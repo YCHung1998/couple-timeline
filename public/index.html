@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>我們的時間</title>
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="我們的時間">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" href="/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></symbol>
+</svg>
+
+<main id="app">
+  <!-- 沒有房間時：建立 -->
+  <section id="setup" hidden>
+    <h1 class="large-title">我們的時間</h1>
+    <p class="lead">兩個時區、兩條時間軸、一條一起掃過的線。建立一個只屬於你們的空間，再把連結傳給對方。</p>
+    <button id="create" class="btn-filled">建立我們的空間</button>
+    <p class="err" id="setupErr"></p>
+  </section>
+
+  <!-- 主畫面：時間軸＋訊息 -->
+  <section id="home" hidden>
+    <header class="nav">
+      <h1 class="large-title">我們的時間</h1>
+      <button id="gear" class="icon-btn" aria-label="設定"><svg><use href="#i-gear"/></svg></button>
+    </header>
+
+    <div class="widget" id="widget"></div>
+    <p class="sync" id="sync"></p>
+
+    <div class="board" id="board"></div>
+
+    <div class="composer">
+      <div class="segmented" id="fxpick" role="radiogroup" aria-label="訊息特效"></div>
+      <div class="field">
+        <input id="msg" maxlength="60" placeholder="傳訊息給對方" enterkeyhint="send" autocomplete="off">
+        <button id="send" class="send" aria-label="送出" disabled><svg><use href="#i-up"/></svg></button>
+      </div>
+    </div>
+    <p class="ver" aria-label="版本"></p>
+  </section>
+</main>
+
+<!-- 齒輪打開的設定頁（iOS 分組清單） -->
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-body">
+    <header class="sheet-nav"><span></span><span class="sheet-title">設定</span><button id="close" class="text-btn">完成</button></header>
+
+    <h3 class="group-header">風格</h3>
+    <div class="themes" id="themes" role="radiogroup" aria-label="風格"></div>
+    <p class="group-footer">選了會一起換成這個風格的建議顏色（你自己的部分）。</p>
+
+    <h3 class="group-header">時間軸樣式</h3>
+    <div class="group"><div class="cell"><div class="segmented wide" id="variants" role="radiogroup" aria-label="時間軸樣式"></div></div></div>
+    <p class="group-footer">日曆：今天 0–24 點；滾動：現在前後 12 小時；倒數：大字倒數共同時光。<br>風格與樣式只影響你自己的網頁和主畫面小工具。</p>
+
+    <h3 class="group-header">我</h3>
+    <div class="group">
+      <label class="cell"><span>名字</span><input type="text" id="f-name" maxlength="20"></label>
+      <button type="button" class="cell" id="tzbtn" aria-label="時區"><span>時區</span><span class="tzval"><span class="flag" id="tzflag"></span><span class="tzname" id="tzname"></span><span class="utc" id="tzutc"></span><svg class="chev"><use href="#i-chev"/></svg></span></button>
+      <label class="cell"><span>入睡</span><input type="time" id="f-sleepStart"></label>
+      <label class="cell"><span>起床</span><input type="time" id="f-sleepEnd"></label>
+    </div>
+
+    <h3 class="group-header">顏色</h3>
+    <div class="group">
+      <label class="cell"><span>我的清醒時段</span><input type="color" id="f-awake"></label>
+      <label class="cell"><span>我的睡眠時段</span><input type="color" id="f-sleepColor"></label>
+      <label class="cell"><span>掃描線</span><input type="color" id="f-lineColor"></label>
+      <label class="cell"><span>共同時光</span><input type="color" id="f-overlapColor"></label>
+      <button class="cell action" id="resetColors">使用建議配色</button>
+    </div>
+    <p class="group-footer">掃描線與共同時光是兩人共用的。</p>
+
+    <div id="share">
+      <h3 class="group-header">邀請對方</h3>
+      <div class="group"><button class="cell action" id="copyLink">分享邀請連結</button></div>
+      <p class="group-footer">拿到連結的人都能看和修改，只傳給對方，不要公開貼出。</p>
+    </div>
+
+    <h3 class="group-header">主畫面小工具</h3>
+    <div class="group">
+      <button class="cell action" id="copyLoader">複製我的小工具程式</button>
+    </div>
+    <ol class="group-footer steps">
+      <li>App Store 下載免費的 Scriptable，打開後按右上「＋」，貼上程式，上方名稱改成「我們的時間」。</li>
+      <li>回主畫面長按空白處 → 左上「＋」→ 搜尋 Scriptable → 選中型（橫的）→ 加入小工具。</li>
+      <li>長按小工具 →「編輯小工具」→ Script 選「我們的時間」。</li>
+    </ol>
+    <p class="group-footer">只要貼這一次：之後網站改版，小工具會自己更新。</p>
+    <p class="group-footer">在這裡改的設定會同步到小工具，但 iOS 會自己決定多久重畫一次（通常幾分鐘到半小時）。想馬上看到：長按小工具 →「編輯小工具」→ 在 Parameter 打一個空格 → 點旁邊空白處，小工具通常會立刻重畫。點一下小工具則會打開這個網站看即時的。</p>
+
+    <h3 class="group-header">我的連結</h3>
+    <div class="group"><div class="cell mono" id="myLink"></div><button class="cell action" id="copyMine">複製我的連結</button></div>
+    <p class="group-footer">換手機或連結弄丟時用，建議存到備忘錄。用 Safari 打開這條 → 分享 → 加入主畫面，就會有全螢幕的圖示。</p>
+    <p class="ver" aria-label="版本"></p>
+  </div>
+</div>
+
+<!-- 時區選擇（可搜尋） -->
+<div id="tzsheet" class="sheet tzsheet" hidden>
+  <div class="sheet-body">
+    <header class="sheet-nav"><button id="tzcancel" class="text-btn start">取消</button><span class="sheet-title">選擇時區</span><span></span></header>
+    <label class="search"><svg><use href="#i-search"/></svg><input id="tzq" type="search" placeholder="搜尋國家、城市或 UTC+8" autocomplete="off" enterkeyhint="search"></label>
+    <div class="group tzlist" id="tzlist" role="listbox" aria-label="時區"></div>
+    <p class="group-footer" id="tzempty" hidden></p>
+  </div>
+</div>
+
+<!-- 新訊息特效 -->
+<div id="fx" class="fx" aria-live="polite"></div>
+<div id="toast" class="toast" role="status"></div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>
