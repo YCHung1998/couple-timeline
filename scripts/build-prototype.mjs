@@ -8,43 +8,75 @@ import { createHash } from 'node:crypto';
 const root = new URL('../', import.meta.url);
 const read = p => readFileSync(new URL(p, root), 'utf8');
 
-// 把一個 ES module 包成 IIFE：import 換成從前面模組解構，export 收集後回傳
+// 把一個 ES module 包成 IIFE：import 換成從前面模組解構，export 收集後回傳。
+// 模組名稱＝相對 public/ 的路徑（core.mjs、ui/home.js）；import 的相對路徑依所在資料夾解析，可以跨多行
 const EXPORTS = {};
+const IMPORT_RE = /^import \{([^}]+)\} from '(\.{1,2}\/[\w./-]+)';\n/gm;
+const resolve = (from, spec) => {
+  const parts = from.split('/').slice(0, -1);
+  for (const seg of spec.split('/')) { if (seg === '..') parts.pop(); else if (seg !== '.') parts.push(seg); }
+  return parts.join('/');
+};
+const importsOf = (name, src) => [...src.matchAll(IMPORT_RE)].map(m => resolve(name, m[2]));
 function wrap(name, src) {
   const imports = [], exportsList = [];
-  src = src.replace(/^import \{([^}]+)\} from '\.\/([\w.]+)';\n/gm, (_, names, file) => {
-    for (const n of names.split(',').map(x => x.trim()).filter(Boolean))   // 先包的模組要真的有 export 這個名字
+  src = src.replace(IMPORT_RE, (_, names, spec) => {
+    const file = resolve(name, spec), list = names.split(',').map(x => x.trim()).filter(Boolean);
+    for (const n of list)   // 先包的模組要真的有 export 這個名字
       if (!(EXPORTS[file] || []).includes(n)) throw new Error(`${name} 要 import 的 ${n} 在 ${file} 找不到`);
-    imports.push(`const {${names}} = __mod[${JSON.stringify(file)}];`); return '';
+    imports.push(`const { ${list.join(', ')} } = __mod[${JSON.stringify(file)}];`); return '';
   });
-  src = src.replace(/^export (const|let|function|class) (\w+)/gm, (_, kw, id) => { exportsList.push(id); return `${kw} ${id}`; });
+  src = src.replace(/^export (const|let|function|class|async function) ([\w$]+)/gm, (_, kw, id) => { exportsList.push(id); return `${kw} ${id}`; });
   EXPORTS[name] = exportsList;
   if (/^\s*(import|export)\b/m.test(src)) throw new Error(`${name}：有無法處理的 import/export`);
   return `__mod[${JSON.stringify(name)}] = (() => {\n${imports.join('\n')}\n${src}\nreturn { ${exportsList.join(', ')} };\n})();\n`;
 }
-const must = (s, a, b) => { if (!s.includes(a)) throw new Error('找不到要替換的片段：' + a.slice(0, 60)); return s.replace(a, b); };
+// 從入口開始照 import 收集所有模組，被依賴的排前面（不能繞圈）
+function collect(entry, patches) {
+  const order = [], state = {};
+  const visit = name => {
+    if (state[name] === 2) return;
+    if (state[name] === 1) throw new Error('模組繞圈：' + name);
+    state[name] = 1;
+    let src = read('public/' + name);
+    for (const [a, b] of patches[name] || []) src = must(src, a, b);
+    for (const dep of importsOf(name, src)) visit(dep);
+    state[name] = 2;
+    order.push([name, src]);
+  };
+  visit(entry);
+  for (const f of Object.keys(patches)) if (!state[f]) throw new Error('要替換的模組沒被用到：' + f);
+  return order;
+}
+// 用函式替換：程式碼裡有 $& 這種字（例如註解）也不會被當成特殊替換符號
+const must = (s, a, b) => { if (!s.includes(a)) throw new Error('找不到要替換的片段：' + a.slice(0, 60)); return s.replace(a, () => b); };
 
 export function buildPrototype() {
   // ── 手機裡的 App：index.html＋內嵌 CSS 與所有模組 ──
-  let app = read('public/app.js');
-  app = must(app, 'new URLSearchParams(location.search)', 'new URLSearchParams(window.__SEARCH || location.search)');
-  app = must(app, "const pull = guard(async () => (await api('GET', `/api/rooms/${room}`)).state);",
-    "const pull = guard(async () => (await api('GET', `/api/rooms/${room}`)).state);\nwindow.__pull = pull;   // prototype：另一支手機改了資料時立刻同步");
-  const modules = [['version.mjs', read('public/version.mjs')], ['tzdata.mjs', read('public/tzdata.mjs')], ['core.mjs', read('public/core.mjs')],
-    ['tzpick.mjs', read('public/tzpick.mjs')], ['app.js', app]];
+  // prototype 專用的替換：網址參數、時區、另一支手機改資料時立刻同步
+  const modules = collect('app.js', {
+    'ui/ctx.js': [
+      ['new URLSearchParams(location.search)', 'new URLSearchParams(window.__SEARCH || location.search)'],
+      // 手機的時區由外層指定（每支手機各自的「所在地」，可以模擬出差）
+      ['export const deviceTz = Intl.DateTimeFormat().resolvedOptions().timeZone;', 'export const deviceTz = window.__DEVICE_TZ || Intl.DateTimeFormat().resolvedOptions().timeZone;'],
+    ],
+    'ui/api.js': [["export const pull = guard(async () => (await api('GET', `/api/rooms/${room}`)).state);",
+      "export const pull = guard(async () => (await api('GET', `/api/rooms/${room}`)).state);\nwindow.__pull = pull;   // prototype：另一支手機改了資料時立刻同步"]],
+  });
   const bundle = 'const __mod = {};\n' + modules.map(([n, s]) => wrap(n, s)).join('\n');
   let html = read('public/index.html');
   html = html.replace(/<link rel="(apple-touch-icon|icon|manifest)"[^>]*>\n/g, '');
   html = must(html, '<link rel="stylesheet" href="/style.css">', `<style>\n${read('public/style.css')}</style>`);
   html = must(html, '<script type="module" src="/app.js"></script>',
-    `<script>\n// prototype：網址參數、時間快轉、後端都接到外層頁面\nwindow.__SEARCH = '__SEARCH__';\n` +
+    `<script>\n// prototype：網址參數、時間快轉、後端都接到外層頁面\nwindow.__SEARCH = '__SEARCH__';\nwindow.__DEVICE_TZ = '__DEVTZ__';\n` +
     `{ const real = Date.now.bind(Date); Date.now = () => real() + (parent.__off || 0); }\n` +
     `window.fetch = (url, opt) => parent.__fetch(String(url), opt);\n</script>\n<script type="module">\n${bundle}</script>`);
 
   const state = wrap('state.js', read('src/state.js'));
+  const coreMod = wrap('core.mjs', read('public/core.mjs'));          // 外層也要 core：模擬小工具通知用同一個 planNotifications
   const changelog = mdToHtml(read('CHANGELOG.md'));
   const version = read('public/version.mjs').match(/VERSION = '([^']+)'/)[1];
-  const hash = createHash('sha256').update(html + state + changelog).digest('hex').slice(0, 8);
+  const hash = createHash('sha256').update(html + state + coreMod + changelog).digest('hex').slice(0, 8);
   const json = s => JSON.stringify(s).replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
 
   return `<!DOCTYPE html>
@@ -83,6 +115,11 @@ export function buildPrototype() {
   .log p { color: #8E8E93; margin: 0 0 6px; font-size: 13px; }
   code { background: #2C2C2E; padding: 1px 5px; border-radius: 5px; font-size: 12px; }
   .hint { color: #8E8E93; font-size: 12px; margin: 8px 0 0; }
+  .nout { margin-top: 10px; display: grid; gap: 8px; }
+  .nout .ph { background: #2C2C2E; border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+  .nout .ph b { color: #FFF; }
+  .nout .ph ul { margin: 6px 0 0; padding-left: 18px; color: #C7C7CC; }
+  .nout .ph .none { color: #8E8E93; }
 </style>
 </head>
 <body>
@@ -100,8 +137,19 @@ export function buildPrototype() {
     </div>
     <div class="card">
       <h2>資料</h2>
-      <div class="row"><button id="reset">重設成範例資料</button></div>
+      <div class="row"><button id="reset">重設成範例資料</button><button id="onboardBtn">看新手引導（我的手機）</button><button id="notJoinedBtn">看「對方還沒加入」</button></div>
       <p class="hint">iPhone 主畫面小工具長得跟手機畫面最上面的卡片一樣；時鐘與倒數在小工具上是 iOS 計時文字，每秒跳。</p>
+    </div>
+    <div class="card">
+      <h2>模擬 iPhone 捷徑（專注模式）</h2>
+      <div class="row"><button id="focusOn">Eason 開勿擾</button><button id="focusOff">Eason 關勿擾</button></div>
+      <p class="hint">等於 iPhone 開／關專注模式時，捷徑自動化送出的 POST。對方手機上 Eason 的名字旁會出現「勿擾」。</p>
+    </div>
+    <div class="card">
+      <h2>模擬小工具通知</h2>
+      <div class="row"><button id="nRun">模擬兩支手機的小工具更新</button><button id="travel">模擬：Eason 人在東京</button><button id="trip">模擬：小美出差到倫敦</button></div>
+      <div id="nOut" class="nout"></div>
+      <p class="hint">iPhone 小工具每次更新（通常 5–30 分鐘）時，用跟這裡一樣的規則決定要排哪些通知。範例資料裡 Eason 開了通知（設定 → 進階 → 通知）。試試：對方手機按 ♥ 後再按「模擬」。「人在東京」＝ Eason 的手機時區變成東京，首頁會出現「更新時區」提示。「小美出差到倫敦」＝ 小美的時區改成倫敦（平常住紐約），Eason 那邊名字旁出現「· 倫敦」、首頁中間多一行。「聯絡」：Eason 那支已選 LINE（小美在忙時第一下只提醒）；小美那支還沒設定，按了會打開設定頁。</p>
     </div>
     <div class="card log"><h2>修正紀錄</h2>${changelog}</div>
   </aside>
@@ -109,14 +157,39 @@ export function buildPrototype() {
 <script>
 const __mod = {};
 ${state}
-const { defaultState, applyPersonPatch, applySharedPatch } = __mod['state.js'];
+${coreMod}
+const { defaultState, applyPersonPatch, applySharedPatch, applyFocus } = __mod['state.js'];
+const { planNotifications } = __mod['core.mjs'];
 const APP = ${json(html)};
 const LOADER = ${json(read('public/widget/loader.js'))};
-const KEY = 'couple-timeline-prototype';
+const KEY = 'couple-timeline-prototype-v${version}';   // 換版本就換一份範例資料（新欄位才會出現）
+// 下一次「當地 hour 點整」的時間點（還沒到就是今天的，過了就是明天的）
+function nextLocal(tz, hour) {
+  const o = {}, now = Date.now();
+  for (const p of new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', hour: '2-digit', minute: '2-digit' }).formatToParts(now)) o[p.type] = p.value;
+  const diff = ((hour * 60 - (+o.hour % 24) * 60 - +o.minute) % 1440 + 1440) % 1440 || 1440;
+  return Math.floor(now / 60e3) * 60e3 + diff * 60e3;
+}
 function sample() {
-  const s = defaultState('Asia/Taipei');
-  Object.assign(s.people[0], { name: 'Eason', msg: '剛下班，搭捷運中', msgAt: Date.now() - 20 * 60e3 });
-  Object.assign(s.people[1], { name: '小美', tz: 'America/New_York', msg: '早安～想你', msgAt: Date.now() - 5 * 60e3, msgFx: 'hearts' });
+  const s = defaultState('Asia/Taipei'), now = Date.now(), M5 = 5 * 60e3;
+  const r5 = t => Math.round(t / M5) * M5;
+  Object.assign(s.people[0], { name: 'Eason', calShare: true, busyAt: now - 8 * 60e3,
+    busy: [[r5(now - 15 * 60e3), r5(now + 45 * 60e3)], [nextLocal('Asia/Taipei', 16) - 2 * 3600e3, nextLocal('Asia/Taipei', 16)]] });   // 開會中＋下午 14–16
+  const nyEnd = nextLocal('America/New_York', 12);                    // 小美：紐約上班 9–12
+  Object.assign(s.people[1], { name: '小美', tz: 'America/New_York', calShare: true, busyAt: now - 3 * 60e3,
+    busy: [[nyEnd - 3 * 3600e3, nyEnd]] });
+  s.people.forEach(p => { p.busy = p.busy.sort((a, b) => a[0] - b[0]).filter(([a, b]) => b > now - 23 * 3600e3); p.onboarded = true; });
+  // 小美剛傳了兩次「想你」；Eason 的勿擾剛關掉（精簡版：沒有留言、一鍵狀態）
+  Object.assign(s.people[1], { pingAt: now - 3 * 60e3, pingN: 2 });
+  s.people[0].focus = { on: false, at: now - 2 * 3600e3 };
+  // 第 5 輪：Eason 週一到週五 09:00–18:00 上班（算忙）；小美週末晚睡晚起
+  s.people[0].work = { start: '09:00', end: '18:00', days: [1, 2, 3, 4, 5] };
+  s.people[1].sleepWeekend = { start: '00:30', end: '10:00' };
+  // 第 7 輪：Eason 開了小工具通知（共同時光前 10 分鐘、小美傳 ♥）
+  s.people[0].notify = { overlap: true, overlapLead: 10, msg: false, ping: true };
+  // 第 8 輪：兩人平常住的時區（出差時對方看得到「· 倫敦」）
+  s.people[0].homeTz = 'Asia/Taipei'; s.people[1].homeTz = 'America/New_York';
+  s.people[1].pingH = +new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', hour: '2-digit' }).format(s.people[1].pingAt) % 24;   // 按 ♥ 那一刻紐約幾點（早安／晚安）
   return s;
 }
 let state;
@@ -132,21 +205,89 @@ window.__fetch = async (url, opt = {}) => {
   if (path.startsWith('/widget/loader.js')) return reply(200, LOADER);
   if (method === 'GET' && /^\\/api\\/rooms\\/proto$/.test(path)) return reply(200, { state });
   let m = path.match(/^\\/api\\/rooms\\/proto\\/people\\/([01])$/), r;
-  if (method === 'PATCH' && m) r = applyPersonPatch(state, +m[1], body, Date.now() + (window.__off || 0));
+  const f = path.match(/^\\/api\\/rooms\\/proto\\/people\\/([01])\\/focus\\/(on|off)$/);
+  if (method === 'POST' && f) r = applyFocus(state, +f[1], f[2] === 'on', Date.now() + (window.__off || 0));   // iOS 捷徑（專注模式）
+  else if (method === 'PATCH' && m) r = applyPersonPatch(state, +m[1], body, Date.now() + (window.__off || 0));
   else if (method === 'PATCH' && path === '/api/rooms/proto/shared') r = applySharedPatch(state, body);
   else return reply(404, { errors: ['找不到'] });
+  if (f) { state = r.state; save(); notify(); return reply(200, { ok: true, focus: state.people[+f[1]].focus }); }
   if (!r.ok) return reply(400, { errors: r.errors });
   state = r.state; save(); notify();
   return reply(200, { state });
 };
-const load = () => frames.forEach((f, i) => { f.srcdoc = APP.replace('__SEARCH__', '?room=proto&me=' + i); });
+// 每支手機的「所在地」時區（可以模擬 Eason 出差到東京）
+const DEVTZ_KEY = KEY + ':devtz';
+let devTz = ['Asia/Taipei', 'America/New_York'];
+try { devTz = JSON.parse(localStorage.getItem(DEVTZ_KEY)) || devTz; } catch {}
+// 精簡版：Eason 這支手機已經選好「聯絡」用 LINE（小美那支還沒設定，按了會打開設定頁）——只存在這支手機
+try { if (!localStorage.getItem('contact:proto:0')) localStorage.setItem('contact:proto:0', JSON.stringify({ k: 'line', v: '' })); } catch {}
+const load = () => frames.forEach((f, i) => { f.srcdoc = APP.replace('__SEARCH__', () => '?room=proto&me=' + i).replace('__DEVTZ__', () => devTz[i]); });
+// 模擬小工具通知：跟 iPhone 小工具同一個 planNotifications；每支手機記自己的 cache（第一次只記下、不送）
+const NKEY = KEY + ':notify';
+let nCache = [null, null];
+try { nCache = JSON.parse(localStorage.getItem(NKEY)) || nCache; } catch {}
+const fmtAt = (t, tz) => new Intl.DateTimeFormat('zh-TW', { timeZone: tz, month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(t);
+const escH = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function runNotify(show) {
+  const t = Date.now() + (window.__off || 0);
+  const html = [0, 1].map(i => {
+    const p = state.people[i], plan = planNotifications(state, i, t, nCache[i], 'proto-' + i), first = !nCache[i];
+    nCache[i] = plan.cache;
+    const tz = p.tz || 'UTC', items = [];
+    for (const o of plan.schedule) items.push('排定 ' + fmtAt(o.at, tz) + '：' + escH(o.body));
+    for (const id of plan.remove) items.push('取消已排的共同時光提醒');
+    for (const o of plan.deliver) items.push('立刻送：' + escH(o.title) + '｜' + escH(o.body));
+    const pending = plan.cache.overlapAt ? '目前排著：' + fmtAt(plan.cache.overlapAt, tz) + ' 的共同時光提醒' : '目前沒有排共同時光提醒';
+    const n = p.notify || {};
+    const off = !n.overlap && !n.msg && !n.ping;
+    return '<div class="ph"><b>' + escH(p.name) + ' 的小工具</b>' + (off ? '（通知全關）' : '') +
+      (items.length ? '<ul>' + items.map(x => '<li>' + x + '</li>').join('') + '</ul>' : '<div class="none">' + (first ? '第一次更新：只記下現況，不補送舊的' : '這次沒有新通知') + '</div>') +
+      '<div class="none">' + pending + '</div></div>';
+  }).join('');
+  try { localStorage.setItem(NKEY, JSON.stringify(nCache)); } catch {}
+  if (show) nOut.innerHTML = html;
+}
+nRun.onclick = () => runNotify(true);
+const travelLabel = () => { travel.textContent = devTz[0] === 'Asia/Tokyo' ? '模擬：Eason 回到台北' : '模擬：Eason 人在東京'; };
+travel.onclick = () => {
+  devTz[0] = devTz[0] === 'Asia/Tokyo' ? 'Asia/Taipei' : 'Asia/Tokyo';
+  try { localStorage.setItem(DEVTZ_KEY, JSON.stringify(devTz)); } catch {}
+  travelLabel(); load();
+};
+travelLabel();
+// 小美出差：她的時區改成倫敦、平常住的（homeTz）還是紐約 → Eason 那邊看到「小美 · 倫敦」和留言板的「小美 換到倫敦時間」
+const tripLabel = () => { trip.textContent = state.people[1].tz === 'Europe/London' ? '模擬：小美回到紐約' : '模擬：小美出差到倫敦'; };
+trip.onclick = () => {
+  const away = state.people[1].tz === 'Europe/London';
+  const r = applyPersonPatch(state, 1, { tz: away ? 'America/New_York' : 'Europe/London', ...(state.people[1].homeTz ? {} : { homeTz: 'America/New_York' }) }, Date.now() + (window.__off || 0));
+  if (r.ok) { state = r.state; save(); }
+  devTz[1] = away ? 'America/New_York' : 'Europe/London';         // 她的手機也跟著到倫敦（不然她那邊會跳「你好像在紐約？」）
+  try { localStorage.setItem(DEVTZ_KEY, JSON.stringify(devTz)); } catch {}
+  tripLabel(); load();
+};
+tripLabel();
 off.oninput = () => {
   window.__off = off.value * 60e3;
   const m = +off.value, a = Math.abs(m);
   offLabel.textContent = m ? (m > 0 ? '快轉 +' : '倒退 −') + Math.floor(a / 60) + ' 小時' + (a % 60 ? ' ' + (a % 60) + ' 分' : '') : '現在';
 };
 now.onclick = () => { off.value = 0; off.oninput(); };
-reset.onclick = () => { state = sample(); save(); load(); };
+reset.onclick = () => { state = sample(); save(); try { localStorage.setItem('contact:proto:0', JSON.stringify({ k: 'line', v: '' })); localStorage.removeItem('contact:proto:1'); } catch {} tripLabel(); nCache = [null, null]; devTz = ['Asia/Taipei', 'America/New_York']; try { localStorage.removeItem(NKEY); localStorage.removeItem(DEVTZ_KEY); } catch {} travelLabel(); runNotify(false); nOut.innerHTML = ''; load(); };
+// 看新手引導：把「我的手機」變回第一次打開（名字、時區清空）
+onboardBtn.onclick = () => {
+  Object.assign(state.people[0], { name: '我', tz: null, onboarded: false });
+  state.version++; save(); load();
+};
+// 看「對方還沒加入」：小美的時區清空（我的手機顯示空心長條「等小美加入」、邀請按鈕；她的手機回到新手引導）
+notJoinedBtn.onclick = () => {
+  Object.assign(state.people[1], { tz: null, onboarded: false });
+  state.version++; save(); load();
+};
+// 模擬 iOS 捷徑：Eason 開／關勿擾（打的就是正式的 POST …/focus/on|off 路由）
+const focus = on => window.__fetch('/api/rooms/proto/people/0/focus/' + (on ? 'on' : 'off'), { method: 'POST' });
+focusOn.onclick = () => focus(true);
+focusOff.onclick = () => focus(false);
+if (!nCache[0]) runNotify(false);          // 打開時先「更新」一次（只記下現況），之後的留言、想你才會變成通知
 load();
 </script>
 </body>

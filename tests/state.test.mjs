@@ -64,3 +64,40 @@ test('msgFx：只接受六種特效', () => {
   for (const fx of ['glow', 'bloom', 'ripple', 'bounce', 'type', 'hearts']) assert.equal(applyPersonPatch(s, 0, { msg: 'hi', msgFx: fx }).state.people[0].msgFx, fx);
   assert.equal(applyPersonPatch(s, 0, { msgFx: 'explode' }).ok, false);
 });
+
+test('行事曆忙碌時段：只收數字、排序合併、記錄更新時間；關掉分享會清掉', () => {
+  const s = defaultState('Asia/Taipei'), now = Date.UTC(2026, 11, 24, 2), h = 3600e3;
+  assert.equal(s.people[0].calShare, false);
+  assert.deepEqual(s.people[0].busy, []);
+  const r = applyPersonPatch(s, 0, { calShare: true, busy: [[now + 3 * h, now + 4 * h], [now, now + h], [now + h / 2, now + 2 * h], [now + 2 * h, now + 2.5 * h]] }, now);
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.state.people[0].busy, [[now, now + 2.5 * h], [now + 3 * h, now + 4 * h]]);
+  assert.equal(r.state.people[0].busyAt, now);
+  const off = applyPersonPatch(r.state, 0, { calShare: false }, now + 1);
+  assert.deepEqual(off.state.people[0].busy, []);
+  assert.equal(off.state.people[0].calShare, false);
+});
+
+test('行事曆忙碌時段：擋掉標題、壞格式、太多段、超出時間窗', () => {
+  const s = defaultState('Asia/Taipei'), now = Date.UTC(2026, 11, 24, 2), h = 3600e3;
+  const bad = [
+    { busy: [{ start: now, end: now + h, title: '面試' }] }, { busy: [[now, now + h, '面試']] }, { busy: [['a', 'b']] },
+    { busy: [[now + h, now]] }, { busy: [[now, now + 25 * h]] }, { busy: [[now - 30 * h, now - 29 * h]] },
+    { busy: [[now + 47 * h, now + 49 * h]] }, { busy: Array.from({ length: 49 }, (_, i) => [now + i * 60e3, now + i * 60e3 + 1000]) },
+    { busy: 'busy' }, { calShare: 'yes' }, { busyAt: 5 },
+  ];
+  for (const p of bad) assert.equal(applyPersonPatch(s, 0, p, now).ok, false, JSON.stringify(p).slice(0, 80));
+});
+
+test('忙碌時段往外取整到 15 分鐘（對方只看得到大概）；重新打開分享會回到「等 iPhone 第一次上傳」', () => {
+  const s = defaultState('Asia/Taipei'), now = Date.UTC(2026, 11, 24, 2), m = 60e3;
+  const r = applyPersonPatch(s, 0, { calShare: true, busy: [[now + 7 * m, now + 52 * m], [now + 70 * m, now + 80 * m]] }, now);
+  assert.deepEqual(r.state.people[0].busy, [[now, now + 90 * m]], '10:07–10:52 → 10:00–11:00、11:10–11:20 → 11:00–11:30，相接就合併');
+  assert.equal(r.state.people[0].busyAt, now);
+  const off = applyPersonPatch(r.state, 0, { calShare: false }, now + m).state;
+  assert.equal(off.people[0].busyAt, 0);
+  const on = applyPersonPatch(off, 0, { calShare: true }, now + 2 * m).state;
+  assert.deepEqual([on.people[0].busy, on.people[0].busyAt], [[], 0], '重新打開：清空，等小工具上傳');
+  const again = applyPersonPatch(r.state, 0, { calShare: true }, now + 3 * m).state;
+  assert.equal(again.people[0].busyAt, now, '本來就開著，再送一次 calShare:true 不影響');
+});

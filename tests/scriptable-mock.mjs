@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-export function installScriptable({ files, family = 'medium', parameter, offline = false, screenWidth = 390, scriptPath = '/iCloud/Mobile Documents/iCloud~dk~simonbs~Scriptable/Documents/我們的時間.js', scriptFile }) {
-  const out = { widget: null, drawings: [], requests: [] };
+export function installScriptable({ files, family = 'medium', parameter, offline = false, screenWidth = 390, calendar, deviceTz = '', notifications = true, notifyFail = false, scriptPath = '/iCloud/Mobile Documents/iCloud~dk~simonbs~Scriptable/Documents/我們的時間.js', scriptFile }) {
+  const out = { widget: null, drawings: [], requests: [], sent: [], calendarCalls: 0, scheduled: [], removed: [] };
   const fsStore = new Map();
   if (scriptFile !== undefined) fsStore.set(scriptPath, scriptFile);
   class Color { constructor(hex, a = 1) { if (!/^#?[0-9a-f]{6}$/i.test(hex)) throw new Error('bad color ' + hex); this.hex = hex.replace(/^#?/, '#'); this.alpha = a; } static white() { return new Color('#ffffff'); } }
@@ -18,6 +18,8 @@ export function installScriptable({ files, family = 'medium', parameter, offline
     addRoundedRect(r, rw) { this.ops.push({ t: 'rr', r, rw }); }
     move(p) { this.ops.push({ t: 'm', p }); }
     addLine(p) { this.ops.push({ t: 'l', p }); }
+    addQuadCurve(p, c) { this.ops.push({ t: 'q', p, c }); }
+    closeSubpath() { this.ops.push({ t: 'z' }); }
   }
   class DrawContext {
     constructor() { this.svg = []; this.path = null; this.align = 'start'; out.drawings.push(this); }
@@ -28,6 +30,10 @@ export function installScriptable({ files, family = 'medium', parameter, offline
     #shape(paint) {
       for (const o of this.path.ops) {
         if (o.t === 'rr') this.svg.push(`<rect x="${o.r.x}" y="${o.r.y}" width="${o.r.width}" height="${o.r.height}" rx="${o.rw}" ${paint}/>`);
+      }
+      if (this.path.ops.some(o => o.t === 'q' || o.t === 'z')) {   // 自己組的路徑（四角各自圓角）
+        const d = this.path.ops.map(o => o.t === 'm' ? `M${o.p.x} ${o.p.y}` : o.t === 'l' ? `L${o.p.x} ${o.p.y}` : o.t === 'q' ? `Q${o.c.x} ${o.c.y} ${o.p.x} ${o.p.y}` : o.t === 'z' ? 'Z' : '').join('');
+        this.svg.push(`<path d="${d}" ${paint}/>`); this.path = null; return;
       }
       const m = this.path.ops.find(o => o.t === 'm'), l = this.path.ops.find(o => o.t === 'l');
       if (m && l) this.svg.push(`<line x1="${m.p.x}" y1="${m.p.y}" x2="${l.p.x}" y2="${l.p.y}" ${paint}/>`);
@@ -64,16 +70,18 @@ export function installScriptable({ files, family = 'medium', parameter, offline
     async presentMedium() { out.widget = this; }
   }
   class Request {
-    constructor(url) { this.url = url; }
+    constructor(url) { this.url = url; this.method = 'GET'; }
     async loadString() {
       out.requests.push(this.url);
+      if (this.method !== 'GET') out.sent.push({ url: this.url, method: this.method, headers: this.headers, body: this.body });
       if (offline) throw new Error('The Internet connection appears to be offline.');
       const path = this.url.replace(/^https?:\/\/[^/]+/, '');
       const hit = Object.entries(files).find(([k]) => path === k || path.startsWith(k + '?'));
       if (!hit) { this.response = { statusCode: 404 }; return '{"errors":["找不到"]}'; }
       this.response = { statusCode: 200 };
-      return typeof hit[1] === 'function' ? hit[1]() : hit[1];
+      return typeof hit[1] === 'function' ? hit[1](this) : hit[1];
     }
+    async loadJSON() { return JSON.parse(await this.loadString()); }
   }
   const fmObj = () => ({
     cacheDirectory: () => '/cache', joinPath: (a, b) => `${a}/${b}`,
@@ -81,9 +89,30 @@ export function installScriptable({ files, family = 'medium', parameter, offline
     writeString: (p, s) => fsStore.set(p, s), readString: p => fsStore.get(p),
   });
   const FileManager = { local: fmObj, iCloud: fmObj };
+  // 行事曆：calendar 是事件陣列（{start, end, isAllDay, availability, title…}）或丟錯的函式；沒給就當作沒有 CalendarEvent
+  const CalendarEvent = calendar === undefined ? undefined : {
+    async between(from, to, calendars) {
+      out.calendarCalls++;
+      if (calendars !== undefined) throw new Error('between() 的 calendars 參數不要傳（省略＝所有行事曆）');
+      const list = typeof calendar === 'function' ? calendar() : calendar;
+      return list.filter(e => e.end > +from && e.start < +to).map(e => ({ ...e, startDate: new Date(e.start), endDate: new Date(e.end) }));
+    },
+  };
+  // 通知：schedule() 記下 { id, title, body, at }；同一個 id 再排＝取代（跟 iOS 一樣）；notifyFail＝模擬沒權限／丟錯
+  class Notification {
+    setTriggerDate(d) { this.at = +d; }
+    async schedule() {
+      if (notifyFail) throw new Error('通知權限被拒');
+      out.scheduled.push({ id: this.identifier, title: this.title, body: this.body, at: this.at, thread: this.threadIdentifier, url: this.openURL });
+    }
+    static async removePending(ids) { out.removed.push(...ids); }
+    static async allPending() { return []; }
+  }
   Object.assign(globalThis, {
+    Notification: notifications ? Notification : undefined,
+    __TEST_DEVICE_TZ: deviceTz,
     Device: { screenSize: () => new Size(screenWidth, 844) },
-    Color, Font, Size, Point, Rect, Path, DrawContext, ListWidget, Request, FileManager,
+    Color, Font, Size, Point, Rect, Path, DrawContext, ListWidget, Request, FileManager, CalendarEvent,
     args: { widgetParameter: parameter },
     module: { filename: scriptPath },
     config: { runsInWidget: true, widgetFamily: family },

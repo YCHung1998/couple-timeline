@@ -1,23 +1,110 @@
-// 小工具畫面程式（由 loader.js 每次下載後執行；參數 LINK、getText，回傳 ListWidget）
+// 小工具畫面程式（由 loader.js 每次下載後執行；參數 LINK、getText、pre，回傳 ListWidget）  @our-time-main
 // 版面與網頁共用 /core.mjs，這裡只負責把 painter 指令翻成 Scriptable 的 DrawContext。
+// pre＝新版 loader 已經抓好（而且驗過）的 { core, state }；舊版 loader 沒有 pre，就自己用 getText 抓。
+// 會在 iPhone 的 Scriptable 裡跑：不要用 iOS 15.4 以後才有的語法（Array.prototype.at、Object.hasOwn、structuredClone…）。
+const NEED_CORE = 4;                                   // 需要的 core.mjs 介面版本（core 的 CORE_API）；太舊就丟錯，loader 會改用上一組好的
+const PRE = typeof pre !== 'undefined' && pre ? pre : null;
 const base = LINK.match(/^https?:\/\/[^/?#]+/)[0];
 const room = (LINK.match(/[?&]room=([A-Za-z0-9_-]+)/) || [])[1];
 const me = /[?&]me=1(?:&|#|$)/.test(LINK) ? 1 : 0;
 const forcedVariant = (LINK.match(/[?&]v=([ABC])/) || [])[1];   // Parameter 加 &v= 可強制；否則跟網站設定
 
-const coreSrc = await getText('core.mjs', base + '/core.mjs');
-const core = new Function(coreSrc.text.replace(/^export /gm, '') +
-  '\nreturn { renderWith, status, durZh, durTimer, local, hhmm, clockStart, tzOf, asleep, themeOf, textW };')();
-const res = await getText(`state-${room}.json`, `${base}/api/rooms/${room}`);
-const state = JSON.parse(res.text).state;
+const coreText = PRE && PRE.core ? PRE.core : (await getText('core.mjs', base + '/core.mjs')).text;
+const core = new Function(coreText.replace(/^export /gm, '') +
+  "\nreturn { CORE_API: typeof CORE_API === 'undefined' ? 0 : CORE_API, renderWith, status, durZh, durTimer, local, hhmm, clockStart, tzOf, busyEnd, themeOf, textW, personStatus, msgAge, pingLine, widgetMsg, cjkSpace, liveState, cornerPath, HATCH, planNotifications, tzMoved };")();
+if (!(core.CORE_API >= NEED_CORE)) throw new Error('共用程式版本太舊');
+const res = PRE && PRE.state ? PRE.state : await getText(`state-${room}.json`, `${base}/api/rooms/${room}`);
+let state = JSON.parse(res.text).state;
 if (!state) throw new Error('找不到這個房間');
 
 const now = Date.now();
+
+// ── 行事曆：只上傳「什麼時候忙」的開始／結束時間，標題、地點、備註都不會離開手機 ──
+// 網站設定裡打開「分享忙碌時段」才會讀；第一次要在 Scriptable 裡按 ▶︎ 執行一次，允許讀取行事曆。
+const HR = 3600e3;
+async function syncBusy() {
+  if (!state.people[me].calShare || typeof CalendarEvent === 'undefined' || res.cached) return;
+  const events = await CalendarEvent.between(new Date(now - 2 * HR), new Date(now + 36 * HR));   // 不給第三個參數＝所有行事曆
+  const raw = [];
+  for (const e of events || []) {
+    if (e.isAllDay || e.availability === 'free') continue;            // 整天的活動、標成「有空」的不算忙（沒有 availability 的行事曆當作忙）
+    // 從這裡「加到行事曆」的共同時光（標題「共同時光 · 小美」）不算忙：不然它會把共同時光自己扣掉。
+    // 標題只在手機上看這一眼，不會上傳
+    if (typeof e.title === 'string' && e.title.indexOf('共同時光 · ') === 0) continue;
+    let a = Math.max(+e.startDate, now - 23 * HR), b = Math.min(+e.endDate, now + 47 * HR);   // 伺服器只收前後 24～48 小時
+    for (; b - a > 12 * HR; a += 12 * HR) raw.push([a, a + 12 * HR]);   // 很長的拆成 12 小時一段（伺服器每段最多 24 小時，取整後也不會超過）
+    if (b > a) raw.push([a, b]);
+  }
+  // 往外取整到 15 分鐘（10:07–10:52 → 10:00–11:00）：對方只看得到大概，不會從精確分鐘猜出是什麼行程
+  const Q = 15 * 60e3, busy = [];
+  for (let [a, b] of raw.sort((x, y) => x[0] - y[0])) {
+    a = Math.max(Math.floor(a / Q) * Q, now - 23.75 * HR); b = Math.min(Math.ceil(b / Q) * Q, now + 47.75 * HR);
+    const last = busy[busy.length - 1];
+    if (last && a <= last[1] && b - last[0] <= 24 * HR) last[1] = Math.max(last[1], b); else busy.push([a, b]);
+  }
+  busy.splice(48);
+  // 跟上次上傳的一樣、而且 30 分鐘內上傳過，就不用再傳
+  const fm = FileManager.local(), file = fm.joinPath(fm.joinPath(fm.cacheDirectory(), 'our-time'), `busy-${room}-${me}.json`);
+  const key = JSON.stringify(busy);
+  let last = null;
+  try { last = fm.fileExists(file) ? JSON.parse(fm.readString(file)) : null; } catch (e) {}
+  if (state.people[me].busyAt && last && last.key === key && now - last.at < 30 * 60e3) return;   // 伺服器上還沒有（剛打開分享）就一定要傳
+  const req = new Request(`${base}/api/rooms/${room}/people/${me}`);
+  req.method = 'PATCH';
+  req.headers = { 'Content-Type': 'application/json' };
+  req.body = JSON.stringify({ busy });
+  req.timeoutInterval = 6;
+  const res2 = await req.loadJSON();
+  if (!req.response || req.response.statusCode >= 300) return;
+  const next = res2 && res2.state;
+  if (next) state = next;
+  fm.writeString(file, JSON.stringify({ key, at: now }));
+}
+try { await syncBusy(); } catch (e) { /* 行事曆讀不到或上傳失敗都不影響小工具 */ }
+
+// ── 通知（網站設定 → 通知 打開才會有）：共同時光開始前提醒；對方的留言、想你、一鍵狀態 ──
+// 要排什麼由 core.planNotifications 決定（純函式，prototype 也用它模擬）；這裡只負責交給 iOS。
+// 只有小工具重畫時才會檢查（iOS 決定，通常 5–30 分鐘），所以留言通知會晚幾分鐘到；共同時光的提醒是事先排好的，會準時。
+// iPhone 沒允許 Scriptable 發通知時，schedule() 不會跳出錯誤也不會顯示——一律包在 try 裡，絕不影響小工具。
+async function syncNotify() {
+  if (typeof Notification === 'undefined') return;
+  const fm = FileManager.local(), file = fm.joinPath(fm.joinPath(fm.cacheDirectory(), 'our-time'), `notify-${room}-${me}.json`);
+  let cache = null;
+  try { cache = fm.fileExists(file) ? JSON.parse(fm.readString(file)) : null; } catch (e) {}
+  const plan = core.planNotifications(state, me, now, cache, `our-time-${room}-${me}`);
+  const make = (o, at) => {
+    const n = new Notification();
+    n.identifier = o.id; n.title = o.title; n.body = o.body;
+    n.threadIdentifier = `our-time-${room}`;
+    n.openURL = LINK;
+    n.setTriggerDate(new Date(at));
+    return n.schedule();
+  };
+  if (plan.remove.length) await Notification.removePending(plan.remove);
+  for (const o of plan.schedule) await make(o, o.at);                  // 同一個 id 再排一次＝改期（取代上一個）
+  for (const o of plan.deliver) await make(o, now + 1000);             // 立刻送：一秒後
+  fm.writeString(file, JSON.stringify(plan.cache));
+}
+try { await syncNotify(); } catch (e) { /* 通知失敗不影響小工具 */ }
+
+// 出差：這支手機的時區跟設定裡的時差不一樣 → 右下角提醒「時區不同？打開網站更新」（不自動改，交給本人決定）
+// （測試用 __TEST_DEVICE_TZ 指定手機時區；iPhone 上沒有這個變數，就問系統）
+let deviceTz = '';
+try { deviceTz = typeof __TEST_DEVICE_TZ !== 'undefined' ? __TEST_DEVICE_TZ : new Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+const moved = core.tzMoved(state.people[me].tz, deviceTz, now);
 const fam = config.widgetFamily || 'medium';
-const mine = state.people[me], other = state.people[1 - me];
+// 畫面用的狀態：還沒加入的人不顯示訊息、想你、狀態（跟網頁一致）；超過一天沒更新的行事曆不算
+const view = core.liveState(state, now);
+const mine = view.people[me], other = view.people[1 - me];
 const st = core.status(state, now);
 const timeOf = p => core.hhmm(core.local(core.tzOf(p), now));
-const zz = p => core.asleep(p, core.local(core.tzOf(p), now)) ? ' · 睡眠中' : '';
+// 狀態字：跟中型、網頁同一套優先順序（core.personStatus）：勿擾 ＞ 一鍵狀態 ＞ 忙到 HH:MM ＞ 上班中 ＞ 通常在睡 ＞ 醒著；
+// 還沒加入的人不寫（時鐘那格已經寫「尚未加入」）
+const statusOf = p => { const s = core.personStatus(p, now, core.themeOf(mine)); return s.k === 'none' ? null : s; };
+const zz = p => { const s = statusOf(p); return s ? ` · ${s.text}` : ''; };
+// 訊息：只顯示 6 小時內的（昨天的「在開會」不會看起來像現在），超過 1 小時加上「· 3 小時前」；
+// 30 分鐘內的 ♥ 比訊息新就先顯示「小美：♥ 晚安」
+const msgLine = p => { const ping = core.pingLine(p, now); if (ping) return ping; const m = core.widgetMsg(p, now); return m ? m + (core.msgAge(p, now) ? ` · ${core.msgAge(p, now)}` : '') : ''; };
 const updated = new Date(now).toTimeString().slice(0, 5);
 
 // ── DrawContext painter ──
@@ -30,11 +117,22 @@ function dcPainter(W, Hh, lives) {
   const col = (hex, a = 1) => new Color(hex, a);
   const font = (w, s) => w === 'bold' ? Font.boldSystemFont(s) : w === 'semibold' ? Font.semiboldSystemFont(s)
     : w === 'heavy' ? Font.heavySystemFont(s) : Font.systemFont(s);
-  const rounded = (x, y, w, h, r) => { const p = new Path(); p.addRoundedRect(new Rect(x, y, w, h), r, r); return p; };
+  // r 是數字：一般圓角；r 是陣列 [左上, 右上, 右下, 左下]：四角各自（例如被時間窗切到的那一側畫直角），用直線＋二次曲線組
+  const rounded = (x, y, w, h, r) => {
+    const p = new Path();
+    if (!Array.isArray(r)) { p.addRoundedRect(new Rect(x, y, w, h), r, r); return p; }
+    for (const [c, ...v] of core.cornerPath(x, y, w, h, r)) {
+      if (c === 'M') p.move(new Point(v[0], v[1]));
+      else if (c === 'L') p.addLine(new Point(v[0], v[1]));
+      else if (c === 'Q') p.addQuadCurve(new Point(v[2], v[3]), new Point(v[0], v[1]));
+      else p.closeSubpath();
+    }
+    return p;
+  };
   return {
     rect(x, y, w, h, o = {}) {
       if (o.fill) { dc.addPath(rounded(x, y, w, h, o.r || 0)); dc.setFillColor(col(o.fill, o.opacity ?? 1)); dc.fillPath(); }
-      if (o.stroke) { dc.addPath(rounded(x, y, w, h, o.r || 0)); dc.setStrokeColor(col(o.stroke, o.strokeOpacity ?? 1)); dc.setLineWidth(1); dc.strokePath(); }
+      if (o.stroke) { dc.addPath(rounded(x, y, w, h, o.r || 0)); dc.setStrokeColor(col(o.stroke, o.strokeOpacity ?? 1)); dc.setLineWidth(o.strokeWidth ?? 1); dc.strokePath(); }
     },
     text(x, y, s, o) {
       if (!s) return;
@@ -66,8 +164,37 @@ function dcPainter(W, Hh, lives) {
         if (R && !L) dc.fillRect(new Rect(px, y, pw - r, h));
       }
     },
+    // 斜線（忙碌）：DrawContext 沒有裁切，每條斜線自己算出落在長條圓角形狀（膠囊）裡的那一段
+    hatch(x, y, w, h, color, o = {}) {
+      const c = o.clip || { x, y, w, h, r: 0 }, r = c.r || 0, cy = c.y + c.h / 2, xl = c.x + r, xr = c.x + c.w - r;
+      dc.setStrokeColor(col(color, o.opacity ?? 1));
+      dc.setLineWidth(core.HATCH.width);
+      const gap = core.HATCH.pitch * Math.SQRT2;                      // 與網頁版條紋同間距（垂直距離 5pt）
+      for (let k = Math.floor((x + y) / gap) * gap; k <= x + w + y + h; k += gap) {
+        const seg = hatchSpan(k, x, y, w, h, c, r, cy, xl, xr);      // 線 x + y = k 上的 Y 範圍
+        if (!seg) continue;
+        const p = new Path(); p.move(new Point(k - seg[0], seg[0])); p.addLine(new Point(k - seg[1], seg[1]));
+        dc.addPath(p); dc.strokePath();
+      }
+    },
     image() { return dc.getImage(); },
   };
+}
+
+// 斜線 x + y = k 與「斜線區塊 ∩ 長條膠囊」的交集，回傳 [Y1, Y2] 或 null。
+// 膠囊＝左圓＋中間矩形＋右圓，三塊的聯集是凸的，所以交集是一段：取三段的最小起點、最大終點。
+function hatchSpan(k, x, y, w, h, c, r, cy, xl, xr) {
+  let lo = Math.max(y, k - x - w), hi = Math.min(y + h, k - x);   // 斜線區塊本身（Y 範圍；x＝k−Y）
+  if (lo >= hi) return null;
+  const parts = [[Math.max(c.y, k - xr), Math.min(c.y + c.h, k - xl)]];   // 中間矩形
+  for (const cx of r > 0 ? [xl, xr] : []) {                       // 左右半圓：(k−Y−cx)² + (Y−cy)² ≤ r²
+    const d = k - cx, disc = (d + cy) ** 2 - 2 * (d * d + cy * cy - r * r);
+    if (disc > 0) parts.push([((d + cy) - Math.sqrt(disc)) / 2, ((d + cy) + Math.sqrt(disc)) / 2]);
+  }
+  const ok = parts.filter(([a, b]) => b > a);
+  if (!ok.length) return null;
+  lo = Math.max(lo, Math.min(...ok.map(p => p[0]))); hi = Math.min(hi, Math.max(...ok.map(p => p[1])));
+  return hi - lo > 0.2 ? [lo, hi] : null;
 }
 
 // ── iOS 計時文字（WidgetDate + timer style）：不必等小工具重畫就會每秒跳動 ──
@@ -99,7 +226,7 @@ function overlayLives(w, lives) {
   }).sort((a, b) => a.top - b.top);
   const rows = [];
   for (const it of items) {
-    const r = rows.at(-1);
+    const r = rows[rows.length - 1];
     if (r && it.top < r.bottom) { r.items.push(it); r.bottom = Math.max(r.bottom, it.bottom); }
     else rows.push({ top: it.top, bottom: it.bottom, items: [it] });
   }
@@ -145,39 +272,46 @@ const addText = (stack, s, size, color, weight) => {
 const to = st.until == null ? null : now + st.until;
 const liveClock = (stack, p, size, color, weight) =>
   timerText(stack, core.clockStart(core.local(core.tzOf(p), now), now), size, color, weight);
-const prefix = st.until == null ? '近兩天沒有共同時光' : st.inOverlap ? '共同時光 · 還剩' : '距離共同時光';
+// 對方還沒加入：不倒數（不然會用預設的睡眠時間算出假的共同時光）
+const noneText = !st.joined ? core.cjkSpace(`等${other.name}加入`) : st.fallback ? '醒著的時間都有行程' : '近兩天沒有共同時光';
+const prefix = st.until == null ? noneText : st.inOverlap ? '共同時光 · 還剩' : '距離共同時光';
 const countdown = st.until == null ? prefix : st.inOverlap ? `共同時光 · 還剩 ${core.durZh(st.until)}` : `共同時光 · ${core.durZh(st.until)}後`;
+// 對方的時鐘：還沒加入就寫「尚未加入」，不畫時鐘
+const otherClock = (stack, size, color, weight) => other.tz ? liveClock(stack, other, size, color, weight) : addText(stack, '尚未加入', size, color, weight);
 const TH = core.themeOf(mine);
 const BG = new Color(TH.bg);
-const note = res.cached ? `離線 · 最後更新 ${updated}` : undefined;
+const note = res.cached ? `離線 · 最後更新 ${updated}` : moved ? '時區不同？打開網站更新｜時區不同？' : undefined;   // 放不下就用短的
 
 if (fam === 'accessoryInline') {
-  addText(w, `${other.name} ${timeOf(other)} · ${countdown}`, 12, '#FFFFFF');
+  addText(w, other.tz ? `${other.name} ${timeOf(other)}${zz(other)} · ${countdown}` : countdown, 12, '#FFFFFF');
 } else if (fam === 'accessoryRectangular') {
   const row = w.addStack();
   row.layoutHorizontally();
   addText(row, prefix, 13, '#FFFFFF', 'semibold');
-  if (to) { row.addSpacer(4); timerText(row, to, 13, '#FFFFFF', 'semibold'); }
+  if (to) { row.addSpacer(4); timerText(row, to, 13, '#FFFFFF', 'semibold'); addText(row, ` · ${core.hhmm(core.local(core.tzOf(mine), to))}`, 13, '#FFFFFF'); }
   const r2 = w.addStack();
   r2.layoutHorizontally();
   addText(r2, other.name, 12, '#FFFFFF');
   r2.addSpacer(4);
-  liveClock(r2, other, 12, '#FFFFFF');
+  otherClock(r2, 12, '#FFFFFF');
   if (zz(other)) addText(r2, zz(other), 12, '#FFFFFF');
-  if (other.msg) addText(w, other.msg, 12, '#FFFFFF');
+  if (msgLine(other)) addText(w, msgLine(other), 12, '#FFFFFF');
 } else if (fam === 'small') {
   w.backgroundColor = BG;
   w.setPadding(16, 16, 16, 16);                       // HIG：widget 標準邊距 16pt
   addText(w, st.inOverlap ? '共同時光中' : '共同時光', 12, TH.label, 'semibold');
-  if (to) timerText(w, to, 30, TH.label, 'bold'); else addText(w, '—', 30, TH.label, 'bold');
-  addText(w, st.until == null ? '近兩天沒有' : st.inOverlap ? '後結束' : '後開始', 12, TH.tick);
+  if (to) timerText(w, to, 30, TH.label, 'bold'); else addText(w, st.joined ? '—' : '等對方', st.joined ? 30 : 24, TH.label, 'bold');
+  // 倒數旁邊寫絕對時間（「後開始 · 19:30」）：iOS 很久沒重畫時，倒數歸零後會變成往上數，看絕對時間才不會誤會
+  addText(w, st.until != null ? `${st.inOverlap ? '後結束' : '後開始'} · ${core.hhmm(core.local(core.tzOf(mine), now + st.until))}` : !st.joined ? '加入後開始倒數' : st.fallback ? '醒著時都有行程' : '近兩天沒有', 12, TH.tick);
   w.addSpacer();
   const r2 = w.addStack();
   r2.layoutHorizontally();
   addText(r2, other.name, 13, TH.label, 'semibold');
   r2.addSpacer(4);
-  liveClock(r2, other, 13, TH.label, 'semibold');
-  addText(w, note || other.msg || (zz(other) ? '睡眠中' : ''), 12, TH.secondary);
+  otherClock(r2, 13, TH.label, 'semibold');
+  const so = statusOf(other);                          // 狀態自己一行、用狀態色（醒著灰、可以打給我綠、勿擾藍紫…）
+  if (so) addText(w, so.text, 12, so.color, 'semibold');
+  addText(w, (note || '').split('｜')[0] || msgLine(other), 12, TH.secondary);   // 小型：寫長的說法（iOS 自己會截）
 } else {
   // medium / large：跟網頁一模一樣的版面；倒數數字另外疊一層會自己跳秒的計時文字
   w.backgroundColor = BG;

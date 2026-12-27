@@ -97,3 +97,54 @@ test('clock／clockStart：從當地午夜往上數＝當地時間（跟 iOS 計
   assert.equal(T - clockStart(lt, T), (1 * 3600 + 6 * 60 + 42) * 1000 + 500);
   assert.equal(clock(local('America/New_York', T)), '12:06:42');
 });
+
+// ── 行事曆忙碌時段 ──
+import { isBusy, busyEnd, isDaytime, renderWith as renderWithCore } from '../public/core.mjs';
+
+test('忙碌：要打開分享才算；相接的時段連起來算「忙到幾點」', () => {
+  const p = { calShare: true, busy: [[T, T + H], [T + H, T + 2 * H], [T + 3 * H, T + 4 * H]] };
+  assert.equal(isBusy(p, T + 30 * MIN), true);
+  assert.equal(isBusy(p, T + 2.5 * H), false);
+  assert.equal(busyEnd(p, T + 10 * MIN), T + 2 * H);
+  assert.equal(busyEnd(p, T + 2.5 * H), null);
+  assert.equal(isBusy({ ...p, calShare: false }, T + 30 * MIN), false);
+  assert.equal(isBusy({ calShare: true }, T), false, '沒有 busy 欄位的舊資料');
+});
+
+test('共同時光扣掉忙碌：紐約那邊 08:00–12:00 台北的共同時光裡，若對方 09:00–10:00（台北）在忙，就少 1 小時', () => {
+  const s = couple(), t0 = dayStart('Asia/Taipei', T);
+  const before = timeline(s, t0, DAY).overlap.reduce((a, [x, y]) => a + (y - x), 0) * DAY;
+  const s2 = structuredClone(s);                                // 時間軸以 state 物件快取：改資料要換新物件（同步時本來就是新物件）
+  s2.people[1].calShare = true; s2.people[1].busy = [[t0 + 9 * H, t0 + 10 * H]];
+  const tl = timeline(s2, t0, DAY);
+  const after = tl.overlap.reduce((a, [x, y]) => a + (y - x), 0) * DAY;
+  assert.equal(Math.round((before - after) / MIN), 60);
+  assert.deepEqual(tl.busy[1].map(([a, b]) => [a * 24, b * 24]), [[9, 10]]);
+  assert.deepEqual(tl.busy[0], []);
+});
+
+test('status：忙碌在非 5 分鐘格線結束時，倒數指向精確的結束時間', () => {
+  const s = couple(), t0 = dayStart('Asia/Taipei', T), now = t0 + 9 * H;     // 台北 09:00，兩人都醒著
+  s.people[0].calShare = true; s.people[0].busy = [[now - H, now + 67 * MIN]];
+  const st = status(s, now);
+  assert.equal(st.inOverlap, false);
+  assert.equal(st.until, 67 * MIN);
+  const st2 = status(s, now + 68 * MIN);                                        // 過了結束點：快取要重算
+  assert.equal(st2.inOverlap, true);
+});
+
+test('日夜：當地 6–18 點是白天（太陽），其他是晚上（月亮）', () => {
+  assert.equal(isDaytime({ h: 6 }), true); assert.equal(isDaytime({ h: 17 }), true);
+  assert.equal(isDaytime({ h: 18 }), false); assert.equal(isDaytime({ h: 2 }), false);
+});
+
+test('畫面：對方在忙時名字下面顯示「忙到 HH:MM」，長條上有斜線（共同時光是框，不再有光帶）', () => {
+  const s = couple(), now = T;                                                  // 紐約 12:06
+  s.people[1].calShare = true; s.people[1].busy = [[now - H, now + 54 * MIN]];  // 紐約忙到 13:00
+  const html = renderWidget(s, 'A', [0, 1], now);
+  assert.match(html, /忙到 13:00/);
+  assert.match(html, /<pattern /);
+  const calls = []; const P = new Proxy({}, { get: (_, k) => (...a) => calls.push(k) });
+  renderWithCore(P, s, 'A', [0, 1], now);
+  assert.ok(calls.includes('hatch') && !calls.includes('band'));
+});

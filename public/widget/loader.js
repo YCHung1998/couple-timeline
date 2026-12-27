@@ -1,5 +1,5 @@
 // 我們的時間 · iPhone 主畫面小工具（Scriptable）  @our-time-loader
-// 貼一次就好：這支程式每次更新時會檢查網站上的新版本並自動更新自己，畫面程式與資料也都從網站抓。
+// 貼一次就好：這支程式每天會檢查網站上的新版本並自動更新自己，畫面程式與資料也都從網站抓。
 // 連結已由網站的「複製小工具」填在下面；小工具的 Parameter 若另外貼了連結，會以 Parameter 為準。
 const MY_LINK = '';
 
@@ -7,36 +7,36 @@ const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 const RAW = ((typeof args !== 'undefined' && args.widgetParameter) || '').trim();
 const findLink = s => (String(s).match(/https?:\/\/[^\s"'<>]+[?&]room=[A-Za-z0-9_-]+[^\s"'<>]*/) || [''])[0];
 const LINK = findLink(RAW) || findLink(MY_LINK);   // 前後有多餘文字、換行都沒關係
-const fm = FileManager.local();
-const dir = fm.joinPath(fm.cacheDirectory(), 'our-time');
-if (!fm.fileExists(dir)) fm.createDirectory(dir, true);
+const TIMEOUT = 6;                                  // 每個請求最多等 6 秒（小工具一次能跑的時間有限）
+const DAY_MS = 86400e3;
+let fm, dir;
 
-// 抓網路資料；失敗就用上次存下來的那份（沒網路時小工具仍顯示最後狀態）
-async function getText(name, url) {
-  const file = fm.joinPath(dir, name);
-  try {
-    const req = new Request(url);
-    req.timeoutInterval = 10;
-    const text = await req.loadString();
-    if (req.response && req.response.statusCode >= 400) throw new Error('HTTP ' + req.response.statusCode);
-    fm.writeString(file, text);
-    return { text, cached: false };
-  } catch (e) {
-    if (fm.fileExists(file)) return { text: fm.readString(file), cached: true };
-    throw e;
-  }
+// 抓一份文字：HTTP 成功而且內容看起來對（ok）才算數。
+// 飯店 Wi-Fi 的登入頁也會回 200，所以一定要驗內容，不然會把好好的快取蓋成一頁 HTML。
+async function fetchText(url, ok) {
+  const req = new Request(url);
+  req.timeoutInterval = TIMEOUT;
+  const text = await req.loadString();
+  const code = req.response && req.response.statusCode;
+  if (!code || code >= 400) throw new Error('HTTP ' + code);
+  if (!ok(text)) throw new Error('內容不對');
+  return text;
 }
+const isState = t => { try { return !!JSON.parse(t).state; } catch (e) { return false; } };
+const read = name => { try { const f = fm.joinPath(dir, name); return fm.fileExists(f) ? fm.readString(f) : null; } catch (e) { return null; } };
+const save = (name, text) => { try { fm.writeString(fm.joinPath(dir, name), text); } catch (e) {} };
 
-// 自動更新這支程式本身：抓網站上的最新版，填回自己的連結；語法檢查通過且內容不同才覆寫
+// 自動更新這支程式本身：一天最多檢查一次；填回自己的連結；語法檢查通過且內容不同才覆寫
 async function selfUpdate(base) {
   try {
     if (typeof module === 'undefined' || !module.filename) return false;
-    const req = new Request(base + '/widget/loader.js');
-    req.timeoutInterval = 8;
-    let code = await req.loadString();
-    if (!req.response || req.response.statusCode !== 200 || !code.includes('@our-time-loader')) return false;
-    code = code.replace("const MY_LINK = '';", `const MY_LINK = ${JSON.stringify(MY_LINK)};`);
-    const sfm = module.filename.includes('/Mobile Documents/') ? FileManager.iCloud() : FileManager.local();
+    const last = +read('loader-checked') || 0;
+    if (Date.now() - last < DAY_MS) return false;
+    save('loader-checked', String(Date.now()));
+    let code = await fetchText(base + '/widget/loader.js', t => t.indexOf('@our-time-loader') >= 0);
+    // 用函式替換：連結裡就算有 $& 這種字也不會被當成特殊符號
+    code = code.replace("const MY_LINK = '';", () => `const MY_LINK = ${JSON.stringify(MY_LINK)};`);
+    const sfm = module.filename.indexOf('/Mobile Documents/') >= 0 ? FileManager.iCloud() : FileManager.local();
     if (sfm.fileExists(module.filename) && sfm.readString(module.filename) === code) return false;
     new AsyncFunction(code);                 // 語法錯誤會在這裡丟出，壞掉的版本不會寫入
     sfm.writeString(module.filename, code);
@@ -56,20 +56,65 @@ function notice(text) {
   return w;
 }
 
-const base = (LINK.match(/^https?:\/\/[^/?#]+/) || [])[0];
-let widget;
-if (!LINK) {
-  // 把收到的內容顯示出來，方便看出是沒貼、貼錯還是格式不對
-  const got = RAW ? `目前收到：${RAW.length > 40 ? RAW.slice(0, 40) + '…' : RAW}` : '找不到連結';
-  widget = notice(`請到網站設定 →「主畫面小工具」重新複製小工具程式，貼到 Scriptable\n\n${got}`);
-} else {
-  try {
-    const main = await getText('main.js', base + '/widget/main.js');
-    widget = await new AsyncFunction('LINK', 'getText', main.text)(LINK, getText);
-  } catch (e) {
-    widget = notice('連不上：' + e.message);
+// 畫面程式（main.js）與共用程式（core.mjs）是一對：網站上的新的一對畫成功了，才存成「上一組好的」；
+// 抓不到、內容不對、或畫的時候出錯，就整對改用上一組好的（不會新舊混用），資料抓不到就用上次的資料。
+async function build() {
+  const base = (LINK.match(/^https?:\/\/[^/?#]+/) || [])[0];
+  const room = (LINK.match(/[?&]room=([A-Za-z0-9_-]+)/) || [])[1];
+  const stateName = `state-${room}.json`;
+  let stateErr = null;
+  const [mainNew, coreNew, stateNew] = await Promise.all([      // 三個一起抓，最多等一次逾時
+    fetchText(base + '/widget/main.js', t => t.indexOf('@our-time-main') >= 0).catch(() => null),
+    fetchText(base + '/core.mjs', t => t.indexOf('@our-time-core') >= 0).catch(() => null),
+    fetchText(`${base}/api/rooms/${room}`, isState).catch(e => { stateErr = e; return null; }),
+  ]);
+  if (stateNew) save(stateName, stateNew);
+  const stateText = stateNew || read(stateName);
+  if (!stateText) {
+    const msg = stateErr ? stateErr.message : '';
+    return notice(`連不上：${msg}${/404/.test(msg) ? '（找不到這個房間，連結可能貼錯了）' : '\n連上網路後再試一次。'}`);
   }
-  await selfUpdate(base);
+  const state = { text: stateText, cached: !stateNew };
+  // 舊版畫面程式會自己呼叫 getText 抓 core 與資料：直接給它這次抓到（或快取）的那一份
+  let core = null;
+  const getText = async (name, url) => {
+    if (name === 'core.mjs' && core) return { text: core, cached: false };
+    if (name === stateName) return state;
+    return { text: await fetchText(url, () => true), cached: false };
+  };
+  const pairs = [];
+  if (mainNew && coreNew) pairs.push([mainNew, coreNew, true]);
+  const goodMain = read('good-main.js'), goodCore = read('good-core.mjs');
+  if (goodMain && goodCore) pairs.push([goodMain, goodCore, false]);
+  const oldMain = read('main.js'), oldCore = read('core.mjs');        // 舊版 loader 留下的快取（只當最後的備案）
+  if (oldMain && oldCore && oldMain.indexOf('<') !== 0) pairs.push([oldMain, oldCore, false]);
+  let err = null;
+  for (const [main, c, fresh] of pairs) {
+    try {
+      core = c;
+      const w = await new AsyncFunction('LINK', 'getText', 'pre', main)(LINK, getText, { core: c, state });
+      if (fresh) { save('good-main.js', main); save('good-core.mjs', c); }
+      return w;
+    } catch (e) { err = e; }
+  }
+  return notice('連不上：' + (err ? err.message : '抓不到畫面程式'));
+}
+
+let widget;
+try {
+  fm = FileManager.local();
+  dir = fm.joinPath(fm.cacheDirectory(), 'our-time');
+  if (!fm.fileExists(dir)) fm.createDirectory(dir, true);
+  if (!LINK) {
+    // 把收到的內容顯示出來，方便看出是沒貼、貼錯還是格式不對
+    const got = RAW ? `目前收到：${RAW.length > 40 ? RAW.slice(0, 40) + '…' : RAW}` : '找不到連結';
+    widget = notice(`請到網站設定 →「主畫面小工具」重新複製小工具程式，貼到 Scriptable\n\n${got}`);
+  } else {
+    widget = await build();
+    await selfUpdate((LINK.match(/^https?:\/\/[^/?#]+/) || [])[0]);
+  }
+} catch (e) {
+  widget = notice('出了點問題：' + e.message);
 }
 if (config.runsInWidget) Script.setWidget(widget);
 else await widget.presentMedium();

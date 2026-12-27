@@ -18,6 +18,7 @@ function recorder() {
     line(x1, y1, x2, y2, o) { items.push({ k: 'line', x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1), h: Math.abs(y2 - y1), o }); },
     circle(cx, cy, r, o) { items.push({ k: 'circle', x: cx - r, y: cy - r, w: 2 * r, h: 2 * r, o }); },
     bar(x, y, w, h) { items.push({ k: 'bar', x, y, w, h }); },
+    hatch(x, y, w, h, c, o) { items.push({ k: 'hatch', x, y, w, h, o }); },
   };
 }
 const hit = (a, b, pad = 0) => a.x < b.x + b.w - pad && b.x < a.x + a.w - pad && a.y < b.y + b.h - pad && b.y < a.y + a.h - pad;
@@ -41,6 +42,18 @@ function scenarios() {
   { const s = base(); s.people[1].tz = 'Pacific/Chatham'; out.push(['45 分時區', s]); }
   { const s = base(); s.people.forEach(p => { p.sleepStart = '00:00'; p.sleepEnd = '23:55'; }); out.push(['幾乎沒有共同時光', s]); }
   { const s = base(); s.people.forEach(p => { p.sleepStart = '03:00'; p.sleepEnd = '03:00'; }); out.push(['完全不睡', s]); }
+  { const s = base(); const busy = (...r) => r.map(([a, b]) => [T0 + a * H, T0 + b * H]);   // 行事曆忙碌（含跨過視窗邊緣的）
+    Object.assign(s.people[0], { calShare: true, busy: busy([-13, -11], [1, 3], [10, 11.5], [21, 27]) });
+    Object.assign(s.people[1], { calShare: true, busy: busy([-1, 5], [8, 9], [20, 22]), msg: '開會中，晚點回你', msgAt: T0 - 60e3 });
+    out.push(['行事曆忙碌', s]); }
+  { const s = base(); s.people[0].name = '一二三四五六七八九十一二三四五六七八九十'; s.people[1].name = 'Alexandria-Maximilian';
+    s.people.forEach(p => Object.assign(p, { calShare: true, busy: [[T0 - 2 * H, T0 + 23 * H]] })); out.push(['長名字＋一直在忙', s]); }
+  { const s = base(); s.people[0].name = '一二三四五六七八九十一二三四五六七八九十'; s.people[1].name = 'Alexandria-Maximilian';   // 第 3 輪：勿擾、一鍵狀態、想你
+    s.people[0].focus = { on: true, at: T0 - H }; s.people[1].status = { k: 'call', at: T0 - H, until: T0 + 30 * H };
+    Object.assign(s.people[1], { pingAt: T0 + 22 * H - 60e3, pingN: 12, msg: '早安', msgAt: T0 - 2 * H }); Object.assign(s.people[0], { pingAt: T0 - 60e3, pingN: 3 });
+    out.push(['長名字＋勿擾＋一鍵狀態＋想你', s]); }
+  { const s = base(); s.people[1].status = { k: 'later', at: T0 - H, until: T0 + 30 * H }; s.people[0].status = { k: 'home', at: T0 - H, until: T0 + 30 * H };
+    Object.assign(s.people[1], { pingAt: T0 - 60e3, pingN: 2 }); out.push(['一鍵狀態＋想你', s]); }
   return out;
 }
 const TIMES = Array.from({ length: 12 }, (_, i) => T0 + i * 2 * H);   // 一天每 2 小時
@@ -68,7 +81,7 @@ for (const v of Object.keys(VARIANTS)) {
 test('對比度（每個風格）：文字色對底色 ≥ 4.5:1；刻度字疊在共同時光色塊、倒數卡上也 ≥ 4.5:1；掃描線看得見', () => {
   assert.deepEqual(Object.keys(THEMES).sort(), [...THEME_IDS].sort(), '伺服器允許的風格與 core 一致');
   for (const [id, T] of Object.entries(THEMES)) {
-    for (const k of ['label', 'secondary', 'tick', 'dim']) assert.ok(contrast(T[k], T.bg) >= 4.5, `${id}.${k} 對比 ${contrast(T[k], T.bg).toFixed(2)}`);
+    for (const k of ['label', 'secondary', 'tick', 'dim', 'free', 'go', 'busy', 'focus', 'quick', 'tint']) assert.ok(contrast(T[k], T.bg) >= 4.5, `${id}.${k} 對比 ${contrast(T[k], T.bg).toFixed(2)}`);
     for (const [alpha, what] of [[0.16, '共同時光柱'], [0.18, '倒數卡']]) {
       const under = mix(T.overlap, T.bg, alpha);
       assert.ok(contrast(T.tick, under) >= 4.5, `${id} 刻度字在${what}上對比 ${contrast(T.tick, under).toFixed(2)}`);

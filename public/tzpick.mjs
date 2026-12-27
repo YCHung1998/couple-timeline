@@ -68,10 +68,28 @@ export function zoneList(t = Date.now(), extra = []) {
       || !!ZH[b.id] - !!ZH[a.id] || a.title.localeCompare(b.title, 'zh-Hant'));   // 同一個偏移：常見城市排前面
 }
 
-/** 搜尋：每個關鍵字都要命中（國名、城市中英文、IANA、UTC+8／+8、時區中文名） */
+/** 搜尋字裡的 UTC 偏移換成標準寫法：+05:30／UTC+05:30／+0530／utc+08／GMT+8 → utc+5:30、utc+8；不是偏移就回傳 null */
+export function offsetWord(w) {
+  const m = /^(?:utc|gmt)?([+-])(\d{1,2})(?::?(\d{2}))?$/.exec(w);
+  if (!m) return null;
+  const h = +m[2], mm = m[3] ? +m[3] : 0;
+  if (h > 14 || mm >= 60) return null;
+  return `utc${h === 0 && !mm ? '+' : m[1]}${h}${mm ? ':' + String(mm).padStart(2, '0') : ''}`;
+}
+/** 搜尋：每個關鍵字都要命中（國名、城市中英文、IANA、UTC+8／+8／+05:30、時區中文名）。
+ *  「utc 8」「UTC 8」這種中間有空白、沒寫正負號的，當作 +8 */
 export function searchZones(list, q) {
-  const words = String(q).trim().split(/\s+/).map(norm).filter(Boolean)
-    .map(w => /^[+-]\d/.test(w) ? 'utc' + w : w);                      // 打「+8」等同「UTC+8」
-  if (!words.length) return list;
-  return list.filter(z => words.every(w => z.keys.some(k => /^utc[+-]/.test(w) ? k === w || k.startsWith(w + ':') : k.includes(w))));
+  const raw = String(q).trim().replace(/[−–]/g, '-').split(/\s+/).filter(Boolean);
+  const words = [];
+  for (let i = 0; i < raw.length; i++) {
+    const w = raw[i].toLowerCase(), next = raw[i + 1];
+    if (/^(utc|gmt)$/.test(w) && next && /^[+-]?\d{1,2}(:?\d{2})?$/.test(next)) {   // 「utc 8」「utc -3」
+      words.push(offsetWord('utc' + (/^[+-]/.test(next) ? next : '+' + next)) || 'utc'); i++; continue;
+    }
+    const off = offsetWord(w.replace(/^gmt/, 'utc')) || (/^(utc|gmt)\d/.test(w) ? offsetWord('utc+' + w.slice(3)) : null);
+    words.push(off || norm(w));
+  }
+  const ws = words.filter(Boolean);
+  if (!ws.length) return list;
+  return list.filter(z => ws.every(w => z.keys.some(k => /^utc[+-]/.test(w) ? k === w || (!w.includes(':') && k.startsWith(w + ':')) : k.includes(w))));
 }

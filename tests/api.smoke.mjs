@@ -28,6 +28,13 @@ const sh = await call('PATCH', `/api/rooms/${room}/shared`, { lineColor: '#ff000
 assert.equal(sh.data.state.lineColor, '#ff0000');
 console.log('✔ 共用顏色');
 
+// iOS 捷徑：專注模式開／關（POST、不需要 body）
+const fo = await call('POST', `/api/rooms/${room}/people/0/focus/on`);
+assert.equal(fo.status, 200); assert.equal(fo.data.focus.on, true);
+assert.equal((await call('GET', `/api/rooms/${room}/people/0/focus/on`)).status, 405);
+assert.equal((await call('POST', `/api/rooms/${room}/people/0/focus/off`)).data.focus.on, false);
+console.log('✔ 專注模式（捷徑）路由');
+
 assert.equal((await call('PATCH', `/api/rooms/${room}/people/0`, { tz: 'Mars/Base' })).status, 400);
 assert.equal((await call('PATCH', `/api/rooms/${room}/people/2`, { name: 'x' })).status, 404);
 assert.equal((await call('GET', '/api/rooms/doesnotexist_aaaaaaaaaaaa')).status, 404);

@@ -23,7 +23,8 @@ test('medium：畫出跟網頁相同的版面（名字、時間、訊息、掃�
   const w = await env.run();
   assert.ok(w.backgroundImage, '應該有背景圖');
   const svg = w.backgroundImage.svg();
-  for (const s of ['Eason', '小美', '小美：早安', '共同時光']) assert.ok(svg.includes(s), s);
+  for (const s of ['Eason', '小美', '早安']) assert.ok(svg.includes(s), s);
+  assert.match(svg, /共同時光|現在就能聊|後開始|後結束/, '共同時光的倒數（字樣依一天中的時段而不同）');   // 底列訊息不再重複名字（圓點顏色＝誰說的）
   assert.equal(w.url, LINK);
   if (preview) writeFileSync(`${preview}/widget-medium.svg`, svg);
 });
@@ -33,7 +34,7 @@ test('medium：B、C 版型可用 &v= 指定', async () => {
     const e2 = installScriptable({ files, parameter: LINK + '&v=' + v });
     const w = await e2.run();
     const svg = w.backgroundImage.svg();
-    assert.ok(v === 'B' ? svg.includes('現在') : /後開始|後結束/.test(svg), v);
+    assert.ok(v === 'B' ? /<rect x="16" y="35"/.test(svg) : /後開始|後結束/.test(svg), v);   // B：長條從左邊距開始、整條寬
     if (preview) writeFileSync(`${preview}/widget-medium-${v}.svg`, svg);
   }
 });
@@ -115,7 +116,7 @@ test('網站上改的樣式與風格會跟到小工具（不用 &v=）', async (
   const e2 = installScriptable({ files: { ...files, [`/api/rooms/${ROOM}`]: () => JSON.stringify({ state: s2 }) }, parameter: LINK });
   const w = await e2.run();
   const svg = w.backgroundImage.svg();
-  assert.ok(svg.includes('現在'), '用了 B 版');
+  assert.ok(/<rect x="16" y="35"/.test(svg), '用了 B 版');
   assert.ok(svg.includes('fill="#FFFFFF"') && w.backgroundColor.hex === '#FFFFFF', '用了日光底色');
 });
 
@@ -145,7 +146,7 @@ function placeDates(w) {
 }
 // 用核心版面（跟網頁同一份）記下 live 文字應該在的位置
 function expectedLives(variant, order) {
-  const lives = [], P = { rect() {}, line() {}, circle() {}, bar() {}, text(x, y, s, o) { if (o.live) lives.push({ x, y, s, ...o }); } };
+  const lives = [], P = { rect() {}, line() {}, circle() {}, bar() {}, hatch() {}, text(x, y, s, o) { if (o.live) lives.push({ x, y, s, ...o }); } };
   renderWith(P, state, variant, order, Date.now(), {});
   return lives.map(o => {
     const bw = textW(o.s, o.size, o.weight) + o.size * 0.6;
@@ -205,4 +206,167 @@ test('倒數歸零、當地午夜都會請 iOS 重畫（refreshAfterDate 不晚�
     const lt = local(tz, t0);
     assert.ok(w.refreshAfterDate.getTime() <= t0 + 86400e3 - ((lt.h * 60 + lt.m) * 60 + lt.s) * 1000 + 2000, tz);
   }
+});
+
+// ── 行事曆：小工具讀 iPhone 行事曆，只上傳忙碌的開始／結束時間 ──
+import { applyPersonPatch } from '../src/state.js';
+function calRoom({ calShare = true, calendar, cachedBusy } = {}) {
+  let s = structuredClone(state);
+  s.people[0].calShare = calShare;
+  const patches = [];
+  const f = {
+    ...files,
+    [`/api/rooms/${ROOM}`]: () => JSON.stringify({ state: s }),
+    [`/api/rooms/${ROOM}/people/0`]: req => {                  // 假伺服器：用跟正式站一樣的驗證
+      const body = JSON.parse(req.body); patches.push(body);
+      const r = applyPersonPatch(s, 0, body);
+      if (!r.ok) { req.response = { statusCode: 400 }; return JSON.stringify({ errors: r.errors }); }
+      s = r.state; return JSON.stringify({ state: s });
+    },
+  };
+  const e = installScriptable({ files: f, parameter: LINK, calendar });
+  return { e, patches, get state() { return s; } };
+}
+const HR = 3600e3;
+const BARS = { A: [[104, 36, 218, 12], [104, 92, 218, 12]], B: [[16, 35, 306, 12], [16, 89, 306, 12]], C: [[140, 33, 182, 12], [140, 97, 182, 12]] };
+const meeting = (from, to, extra = {}) => ({ start: Date.now() + from * HR, end: Date.now() + to * HR, title: '跟主管 1:1', location: '3F 會議室', notes: '機密', availability: 'busy', isAllDay: false, ...extra });
+
+test('行事曆：打開分享才讀；上傳內容只有數字（沒有標題、地點、備註）；整天活動與「有空」不算', async () => {
+  const cal = [meeting(-0.5, 1), meeting(3, 4, { availability: undefined }), meeting(5, 6, { isAllDay: true }), meeting(7, 8, { availability: 'free' }), meeting(9, 10, { availability: 'tentative' })];
+  const off = calRoom({ calShare: false, calendar: cal });
+  await off.e.run();
+  assert.equal(off.e.out.calendarCalls, 0, '沒打開分享就不讀行事曆');
+  assert.equal(off.e.out.sent.length, 0);
+
+  const on = calRoom({ calendar: cal });
+  const w = await on.e.run();
+  assert.equal(on.e.out.sent.length, 1);
+  const sent = on.e.out.sent[0];
+  assert.equal(sent.method, 'PATCH');
+  assert.match(sent.url, new RegExp(`/api/rooms/${ROOM}/people/0$`));
+  assert.doesNotMatch(sent.body, /主管|會議室|機密|title|location|notes/);
+  const { busy } = JSON.parse(sent.body);
+  assert.deepEqual(Object.keys(JSON.parse(sent.body)), ['busy']);
+  assert.equal(busy.length, 3, '忙碌、沒標 availability、暫定都算忙');
+  assert.equal(sent.headers['Content-Type'], 'application/json');
+  assert.ok(busy.flat().every(Number.isSafeInteger));
+  assert.equal(on.state.people[0].busy.length, 3, '伺服器收下了');
+  assert.match(w.backgroundImage.svg(), /忙到 \d\d:\d\d/, '畫面用回傳的新資料：顯示忙到幾點');
+});
+
+test('行事曆：內容沒變而且 30 分鐘內傳過就不重傳；行事曆讀取失敗時小工具照常', async () => {
+  const room = calRoom({ calendar: [meeting(1, 2)] });
+  await room.e.run();
+  await room.e.run();
+  assert.equal(room.e.out.sent.length, 1, '第二次沒變，不重傳');
+  const broken = calRoom({ calendar: () => { throw new Error('沒有行事曆權限'); } });
+  const w = await broken.e.run();
+  assert.ok(w.backgroundImage, '畫面照常');
+  assert.equal(broken.e.out.sent.length, 0);
+});
+
+test('行事曆：DrawContext 的斜線都落在長條的圓角形狀裡', async () => {
+  const room = calRoom({ calendar: [meeting(-30 / 60, 2), meeting(-20, -19)] });   // 涵蓋現在，忙碌從長條中段開始
+  for (const v of ['A', 'B', 'C']) {
+    const e = installScriptable({ files: { ...files, [`/api/rooms/${ROOM}`]: () => JSON.stringify({ state: { ...room.state, people: room.state.people.map((p, i) => i ? p : { ...p, calShare: true, busy: [[Date.now() - 11.5 * HR, Date.now() + 2 * HR]] }) } }) }, parameter: `${LINK}&v=${v}` });
+    const svg = (await e.run()).backgroundImage.svg();
+    const lines = [...svg.matchAll(/<line x1="([\d.e-]+)" y1="([\d.e-]+)" x2="([\d.e-]+)" y2="([\d.e-]+)"[^>]*stroke-width="2"/g)].map(m => m.slice(1, 5).map(Number));
+    // 狀態字前面的 10×8 斜線小圖示（圓角 2）也算合法的位置
+    const icons = [...svg.matchAll(/<rect x="([\d.e-]+)" y="([\d.e-]+)" width="10" height="8" rx="2"/g)].map(m => [+m[1], +m[2]]);
+    assert.ok(lines.length > 5, `${v}：有畫斜線（${lines.length}）`);
+    for (const [x1, y1, x2, y2] of lines) {
+      assert.ok(Math.abs((x1 + y1) - (x2 + y2)) < 1e-6, '45° 斜線');
+      // 端點要在某一條長條的膠囊形狀裡（長條位置跟 core.mjs 各版型一致）
+      const inside = BARS[v].some(([bx, by, bw, bh]) => {
+        const r = bh / 2, cy = by + r;
+        return [[x1, y1], [x2, y2]].every(([px, py]) => {
+          const qx = Math.min(Math.max(px, bx + r), bx + bw - r);
+          return Math.hypot(px - qx, py - cy) <= r + 1e-6;
+        });
+      });
+      const inIcon = icons.some(([ix, iy]) => [[x1, y1], [x2, y2]].every(([px, py]) => px >= ix - 1e-6 && px <= ix + 10 + 1e-6 && py >= iy - 1e-6 && py <= iy + 8 + 1e-6));
+      assert.ok(inside || inIcon, `${v}：斜線 (${x1.toFixed(1)},${y1.toFixed(1)})–(${x2.toFixed(1)},${y2.toFixed(1)}) 超出長條圓角`);
+    }
+  }
+});
+
+// ── 第 2 輪：對方未加入、取整、共同時光框 ──
+test('對方還沒加入：每種尺寸都寫「等對方加入」，不出現倒數計時', async () => {
+  const s0 = defaultState('Asia/Taipei'); s0.people[0].name = 'Eason';
+  const f = { ...files, [`/api/rooms/${ROOM}`]: () => JSON.stringify({ state: s0 }) };
+  for (const fam of ['medium', 'small', 'accessoryRectangular', 'accessoryInline']) {
+    const w = await installScriptable({ files: f, parameter: LINK, family: fam }).run();
+    const all = fam === 'medium' ? w.backgroundImage.svg() : textsOf(w);
+    assert.match(all, /等對方/, fam);
+    const future = w.allDates().filter(d => d.date.getTime() > Date.now());
+    assert.equal(future.length, 0, `${fam}：沒有倒數`);
+  }
+});
+
+test('行事曆上傳：往外取整到 15 分鐘；剛打開分享（伺服器上還沒有）就算內容沒變也要傳', async () => {
+  const Q = 15 * 60e3, at = Math.ceil(Date.now() / Q) * Q + 2 * HR;
+  const room = calRoom({ calendar: [{ ...meeting(0, 0), start: at + 7 * 60e3, end: at + 52 * 60e3 }] });
+  await room.e.run();
+  const { busy } = JSON.parse(room.e.out.sent[0].body);
+  assert.deepEqual(busy, [[at, at + 60 * 60e3]]);
+  // 關掉再打開：伺服器清空、busyAt 歸零 → 小工具下次一定重傳（不看 30 分鐘快取）
+  room.state.people[0].busyAt = 0;
+  await room.e.run();
+  assert.equal(room.e.out.sent.length, 2);
+});
+
+test('DrawContext：共同時光是有外框的框（strokePath，1pt；進行中 1.5pt），不是疊上去的色塊', async () => {
+  const w = await installScriptable({ files, parameter: LINK }).run();
+  const svg = w.backgroundImage.svg();
+  assert.match(svg, /<(rect|path) [^>]*fill="none" stroke="#FFD600" stroke-opacity="0\.(55|9)" stroke-width="1(\.5)?"/);
+});
+
+test('第 3 輪：對方的勿擾／一鍵狀態寫在名字旁；30 分鐘內的「想你」顯示在底列（中型、小型、鎖定畫面）', async () => {
+  const now = Date.now(), s = structuredClone(state);
+  s.people[1].focus = { on: true, at: now - 5 * 60e3 };
+  Object.assign(s.people[1], { pingAt: now - 60e3, pingN: 3 });
+  const f2 = { ...files, [`/api/rooms/${ROOM}`]: () => JSON.stringify({ state: s }) };
+  const svg = (await installScriptable({ files: f2, parameter: LINK }).run()).backgroundImage.svg();
+  assert.ok(svg.includes('勿擾') && svg.includes('小美：') && /♥/.test(svg) && svg.includes('×3'), '中型');
+  for (const fam of ['small', 'accessoryRectangular']) {
+    const t = textsOf(await installScriptable({ files: f2, parameter: LINK, family: fam }).run());
+    assert.ok(/小美：♥( 早安| 晚安)? ×3/.test(t), fam + '：' + t);
+  }
+  const rect = textsOf(await installScriptable({ files: f2, parameter: LINK, family: 'accessoryRectangular' }).run());
+  assert.ok(rect.includes('勿擾'), rect);
+  // 一鍵狀態（勿擾關掉後）
+  s.people[1].focus = { on: false, at: now - 60e3 };
+  s.people[1].status = { k: 'home', at: now - 60e3, until: now + 3 * 3600e3 };
+  assert.ok((await installScriptable({ files: f2, parameter: LINK }).run()).backgroundImage.svg().includes('到家了'));
+});
+
+test('第 8 輪：從網頁「加到行事曆」的共同時光（標題「共同時光 · 」開頭）不算忙，不會把共同時光自己扣掉', async () => {
+  const cal = [meeting(1, 2, { title: '共同時光 · 小美', availability: undefined }), meeting(3, 4)];
+  const room = calRoom({ calendar: cal });
+  await room.e.run();
+  const { busy } = JSON.parse(room.e.out.sent[0].body);
+  assert.equal(busy.length, 1, '只剩真正的會議');
+  assert.ok(busy[0][0] >= Date.now() + 2.5 * HR, '1–2 小時後那段（共同時光）沒有上傳');
+});
+
+test('小型、鎖定畫面的狀態字跟中型同一套（上班中、醒著、晚點回…）', async () => {
+  const run = async (patch, fam) => {
+    const s = structuredClone(state);
+    Object.assign(s.people[1], patch);
+    const f2 = { ...files, [`/api/rooms/${ROOM}`]: () => JSON.stringify({ state: s }) };
+    return textsOf(await installScriptable({ files: f2, parameter: LINK, family: fam }).run());
+  };
+  // 小美一直在上班（每天 00:00–23:59）：鎖定畫面三種都寫「上班中」
+  const work = { work: { start: '00:00', end: '23:59', days: [0, 1, 2, 3, 4, 5, 6] }, sleepStart: '23:59', sleepEnd: '00:00' };
+  for (const fam of ['small', 'accessoryRectangular', 'accessoryInline']) assert.match(await run(work, fam), /上班中/, fam);
+  // 一鍵狀態優先於上班
+  const later = { ...work, status: { k: 'later', at: Date.now(), until: Date.now() + 3600e3 } };
+  for (const fam of ['small', 'accessoryRectangular', 'accessoryInline']) {
+    const t = await run(later, fam);
+    assert.match(t, /晚點回/, fam);
+    assert.doesNotMatch(t, /上班中/, fam);
+  }
+  // 醒著、沒行程：寫「醒著」（以前小型和鎖定畫面不寫）
+  const awake = { sleepStart: '23:59', sleepEnd: '00:00' };
+  for (const fam of ['small', 'accessoryRectangular']) assert.match(await run(awake, fam), /醒著/, fam);
 });
