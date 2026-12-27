@@ -9,10 +9,14 @@ import { appSource } from './app-source.mjs';
 test('public/guides.mjs 跟 docs/ 同步', () => {
   assert.ok(readFileSync(new URL('../public/guides.mjs', import.meta.url), 'utf8') === buildGuides(), '過期了：請跑 npm run guides');
 });
-test('十份說明書都有標題與內容（核心在前、進階三份在後）；網頁上的「怎麼設定？」連結都找得到對應的說明', () => {
-  assert.deepEqual(GUIDES.map(g => g.id), ['start', 'widget', 'schedule', 'travel', 'lost', 'privacy', 'trouble', 'calendar', 'focus', 'notify']);
+test('十四份說明書都有標題與內容（核心在前、進階三份在後）；網頁上的「怎麼設定？」連結都找得到對應的說明', () => {
+  assert.deepEqual(GUIDES.map(g => g.id), ['start', 'contact', 'invite', 'home', 'widget', 'schedule', 'travel', 'lost', 'privacy', 'android', 'trouble', 'calendar', 'focus', 'notify']);
   assert.deepEqual(GUIDES.filter(g => g.adv).map(g => g.id), ['calendar', 'focus', 'notify']);
   for (const g of GUIDES) { assert.ok(g.title.length > 2, g.id); assert.ok(g.html.length > 300, g.id); }
+  // v1.2：「開始使用」只留 5 句＋問問看（使用者 agent 回報 1462 字、要滑 3 個螢幕就關掉了）
+  const startMd = readFileSync(new URL('../docs/開始使用.md', import.meta.url), 'utf8');
+  assert.ok([...startMd.replace(/\s/g, '')].length < 500, '開始使用 < 500 字');
+  assert.equal((startMd.match(/^\d\. /gm) || []).length, 5, '開始使用剛好 5 句');
   const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   for (const id of [...html.matchAll(/data-guide="([^"]*)"/g)].map(m => m[1])) assert.ok(id === '' || GUIDES.some(g => g.id === id), id);
   assert.equal(DOCS.length, GUIDES.length);
@@ -22,7 +26,12 @@ test('說明書寫到關鍵步驟（避免改了功能忘了改說明）', () =>
   assert.match(g.focus, /POST/); assert.match(g.focus, /取得 URL 內容/); assert.match(g.focus, /12 小時/);
   assert.match(g.calendar, /15 分鐘/); assert.match(g.calendar, /3 小時/); assert.match(g.calendar, /24 小時/); assert.match(g.calendar, /允許完整取用/);
   assert.match(g.widget, /Scriptable/);
-  assert.match(g.start, /想你/); assert.match(g.start, /再按一次照樣打開/); assert.match(g.start, /只存在這支手機/);   // 精簡版：♥ 和「聯絡」寫在開始使用
+  assert.match(g.start, /想你/); assert.match(g.start, /問問看/); assert.match(g.start, /加入主畫面/);
+  assert.match(g.contact, /分享給…/); assert.match(g.contact, /只存在這支手機/); assert.match(g.contact, /個人連結/); assert.doesNotMatch(g.contact, /再按一次/);   // v1.2：不再要按兩次
+  assert.match(g.invite, /用 Safari 開啟/);
+  assert.match(g.privacy, /Anthropic/);
+  assert.match(g.android, /目前只支援 iPhone/); assert.match(g.home, /<img src="\/guides\/add-home\.gif"/); assert.match(g.widget, /widget-paste\.gif/);
+  assert.match(g.trouble, /他打開後，畫面上是我的名字/); assert.match(g.trouble, /SyntaxError/);
   assert.match(g.notify, /允許通知/); assert.match(g.notify, /提前 10 分/); assert.match(g.notify, /12 小時/); assert.match(g.notify, /5–30 分鐘/);
   assert.match(g.widget, /時區不同/);
   assert.match(g.schedule, /週五晚上/); assert.match(g.schedule, /凌晨 5 點/); assert.match(g.schedule, /上班中/); assert.match(g.schedule, /夜班/);

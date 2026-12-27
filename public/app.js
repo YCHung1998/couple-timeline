@@ -1,5 +1,5 @@
 // 前端入口：讀網址上的 room / me，跟 Worker 同步狀態，每秒重畫時間軸。各部分在 public/ui/*.js。
-import { inAppBrowser } from './core.mjs';
+import { inAppBrowser, isAndroid } from './core.mjs';
 import { VERSION } from './version.mjs';
 import { $, room, me, deviceTz, POLL_MS, ctx, hooks } from './ui/ctx.js';
 import { api, pull } from './ui/api.js';
@@ -30,7 +30,8 @@ async function start() {
     return;
   }
   $('home').hidden = false;
-  $('inapp').hidden = !inAppBrowser(navigator.userAgent);
+  $('android').hidden = !isAndroid(navigator.userAgent);
+  $('inapp').hidden = !inAppBrowser(navigator.userAgent) || !$('android').hidden;   // Android 只顯示「只支援 iPhone」那一則
   initTimePickers();
   wireDock(); wireShare(); wireTonight(); wireHelp(); wireLegend(); wireTzMove();
   const settings = wireSettings();

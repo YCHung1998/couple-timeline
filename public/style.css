@@ -480,7 +480,7 @@ button.cell:active { background: var(--bg3); }
 #ob-err { min-height: calc(19rem / 17); margin: 10px 4px 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .statuspick, .ping-btn.pop svg, .spage.in, .spage.back, .ob-step.in, .ob-step.back, .invite.flash, .fxprev .card, .reactmenu { animation: none !important; }
+  .statuspick, .ping-btn.pop svg, .spage.in, .spage.back, .ob-step.in, .ob-step.back, .invite.flash, .fxprev .card, .reactmenu, .ob-heart.pop svg, .ask-msg.pending i { animation: none !important; }
   .ob-art i, .ob-art b, .ob-art s, .ob-art em { transition: none !important; }
   .toast { transition: none; }
 }
@@ -669,3 +669,46 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 }
 /* 點時間軸跳出的圖例是浮層（popover）：HIG 說有大量文字的浮層用 regular Liquid Glass；底再加厚，下面的字不會透上來 */
 .legend { background: color-mix(in srgb, var(--bg2) 88%, transparent); border-radius: 18px; }
+
+/* ───── v1.2.0-dev.1：問問看、邊做邊學的新手引導、聯絡按鈕上的小字 ───── */
+/* 「聯絡」：他不方便時按鈕上多一行小字，照樣一按就打開 */
+.contact-lines { display: flex; flex-direction: column; align-items: center; min-width: 0; line-height: 1.15; }
+.contact-lines > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.contact-sub { font-size: calc(12rem / 17); font-weight: 500; opacity: .85; margin-top: 2px; }
+/* 問問看 */
+.askbox { margin-bottom: 8px; }
+.askbox .group-header { margin-top: 16px; }
+.askthread { display: flex; flex-direction: column; gap: 8px; }
+.askthread:empty { display: none; }
+.ask-msg { max-width: 88%; padding: 9px 13px; border-radius: 18px; font-size: calc(15rem / 17); line-height: calc(21rem / 17); word-break: break-word; }
+.ask-msg.user { align-self: flex-end; background: var(--tint); color: #fff; border-bottom-right-radius: 6px; }
+.ask-msg.assistant { align-self: flex-start; background: var(--mat, var(--bg2)); -webkit-backdrop-filter: var(--mat-blur); backdrop-filter: var(--mat-blur); box-shadow: inset 0 0 0 .5px var(--mat-edge, transparent); border-bottom-left-radius: 6px; }
+.ask-msg.pending { color: var(--label2); }
+.ask-msg.pending i { font-style: normal; animation: breathe 1.2s ease-in-out infinite; }
+.ask-msg .guide-link { display: inline; padding: 0; min-height: 0; font: inherit; color: var(--tint); vertical-align: baseline; }
+.ask-go { display: inline-flex; align-items: center; min-height: 32px; margin-top: 6px; padding: 0 12px; border: 0; border-radius: 16px; font: inherit; font-weight: 600;
+  color: var(--tint); background: color-mix(in srgb, var(--tint) 16%, transparent); }
+.askchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.askchips .chip { min-height: 34px; padding: 0 12px; border-radius: 17px; font-size: calc(14rem / 17); }
+.askform { display: flex; align-items: center; gap: 8px; margin-top: 10px; min-height: 44px; padding: 0 6px 0 16px; border-radius: 22px;
+  background: var(--mat, var(--bg2)); -webkit-backdrop-filter: var(--mat-blur); backdrop-filter: var(--mat-blur); box-shadow: inset 0 0 0 .5px var(--mat-edge, var(--sep)); }
+.askform input { flex: 1; min-width: 0; height: 42px; border: 0; background: none; outline: none; font-size: 1rem; color: var(--label); }
+.askform input::placeholder { color: var(--label3); }
+.askform .send:disabled { opacity: .4; }
+/* 新手引導：真的時間軸預覽、♥、次要按鈕 */
+.ob-preview { margin: 4px 0 12px; }
+.ob-step .ob-art { margin-top: 8px; }
+.btn-tinted { width: 100%; height: 50px; margin-top: 14px; border: 0; border-radius: 25px; font-size: 1rem; font-weight: 600; color: var(--tint); background: color-mix(in srgb, var(--tint) 16%, transparent); }
+.btn-tinted:active { opacity: .7; }
+.ob-heart { display: grid; place-items: center; width: 112px; height: 112px; margin: 24px auto 8px; border: 0; border-radius: 56px; color: var(--heart, #FF375F);
+  background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 0 0 .5px var(--glass-edge), var(--glass-shadow); }
+.ob-heart svg { width: 52px; height: 52px; }
+.ob-heart.pop svg { animation: pop .5s cubic-bezier(.34, 1.56, .64, 1); }
+.ob-heart.sent { background: color-mix(in srgb, var(--heart, #FF375F) 22%, var(--glass)); }
+/* 說明書裡的動畫示範（public/guides/*.gif，scripts/gen-gifs.mjs 產生） */
+.guide-gif { margin: 12px 0 16px; text-align: center; }
+.guide-gif img { width: min(270px, 80%); height: auto; border-radius: 22px; box-shadow: 0 0 0 .5px var(--sep), 0 10px 30px rgba(0, 0, 0, .3); }
+.guide-gif figcaption { font-size: calc(12rem / 17); color: var(--label2); margin-top: 6px; }
+/* Android：目前只支援 iPhone（首頁上方說清楚） */
+.inapp.android { background: color-mix(in srgb, #FF9F0A 16%, var(--mat, var(--bg2))); }

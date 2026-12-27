@@ -55,7 +55,13 @@
     <div class="inapp" id="inapp" role="note" hidden>
       <b>用 Safari 打開，才能加入主畫面</b>
       <span>點右上角（LINE 在右下角）的「⋯」→「用 Safari 開啟」或「用預設瀏覽器開啟」，再按分享 →「加入主畫面」。</span>
-      <button type="button" class="link" data-guide="widget">看圖文說明</button>
+      <button type="button" class="link" data-guide="home">看動畫示範</button>
+    </div>
+    <!-- Android：目前只支援 iPhone，一打開就說清楚（小工具、行事曆、通知、勿擾捷徑都不能用） -->
+    <div class="inapp android" id="android" role="note" hidden>
+      <b>目前只支援 iPhone</b>
+      <span>Android 打得開網站，但沒有測試過；主畫面小工具、行事曆忙碌、通知、勿擾捷徑都不能用。</span>
+      <button type="button" class="link" data-guide="android">Android 能做什麼？</button>
     </div>
     <header class="nav">
       <h1 class="large-title">我們的時間</h1>
@@ -95,10 +101,9 @@
 
     <!-- 精簡版：不在這裡聊天。底部只有 ♥（想你）和「聯絡」：打開你們平常用的 LINE／WhatsApp／FaceTime／電話 -->
     <div class="dock" id="dock">
-      <p class="dock-hint" id="contactHint" role="status" hidden></p>
       <div class="dock-row">
         <button id="ping" class="ping-btn" type="button" aria-label="傳「想你」給對方" title="想你"><svg><use href="#i-heart"/></svg></button>
-        <button id="contact" class="btn-filled contact-btn" type="button"><svg aria-hidden="true"><use href="#i-bubble"/></svg><span id="contactText">聯絡對方</span></button>
+        <button id="contact" class="btn-filled contact-btn" type="button"><svg aria-hidden="true"><use href="#i-bubble"/></svg><span class="contact-lines"><span id="contactText">聯絡對方</span><span class="contact-sub" id="contactSub" hidden></span></span></button>
       </div>
     </div>
   </section>
@@ -296,35 +301,57 @@
 <div id="helpsheet" class="sheet helpsheet" role="dialog" aria-modal="true" aria-labelledby="helptitle" hidden>
   <div class="sheet-body">
     <header class="sheet-nav"><span><button id="helpback" class="text-btn start back" hidden><svg><use href="#i-back"/></svg>說明</button></span><span class="sheet-title" id="helptitle">使用說明</span><button id="helpclose" class="text-btn">完成</button></header>
+    <!-- 問問看：說明書 RAG ＋ Claude（POST /api/ask）。回答可以附「帶我去」按鈕（go:頁面）和說明書連結（guide:id） -->
+    <section class="askbox" id="askbox" aria-label="問問看">
+      <h3 class="group-header">問問看</h3>
+      <div class="askthread" id="askthread" aria-live="polite"></div>
+      <div class="askchips" id="askchips"></div>
+      <form class="askform" id="askform"><input type="text" id="askq" maxlength="300" placeholder="例如：怎麼用 LINE 直接找他？" enterkeyhint="send" autocomplete="off" aria-label="你的問題"><button type="submit" class="send" id="asksend" aria-label="送出"><svg><use href="#i-up"/></svg></button></form>
+      <p class="group-footer" id="askfoot">照說明書回答（Claude）。問題會送到 Anthropic，不會存。<button type="button" class="link" data-guide="privacy">隱私</button></p>
+    </section>
     <div id="helplist"></div>
     <article class="guide" id="helpdoc" hidden></article>
   </div>
 </div>
 
-<!-- 新手引導：第一次打開自己的連結時（名字 → 作息 → 時區）。每一頁同一個版型：頂端 ‹ 與頁點、插圖、靠左的標題、內容、底部全寬按鈕 -->
+<!-- 新手引導（邊做邊學，4 步）：名字 → 作息（真的時間軸當場跟著變）→ 聯絡（選好當場試按）→ 送第一顆 ♥／分享邀請連結 -->
 <div id="onboard" class="sheet onboard" role="dialog" aria-modal="true" aria-label="新手引導" hidden>
   <div class="sheet-body">
-    <div class="ob-top"><button type="button" class="text-btn start back" id="ob-prev" aria-label="上一步" hidden><svg><use href="#i-back"/></svg></button><div class="ob-dots" aria-hidden="true"><i></i><i></i><i></i></div><span></span></div>
-    <div class="ob-art" aria-hidden="true"><i class="a"></i><i class="b"></i><b class="f"></b><b class="n"></b><s class="m1"></s><s class="m2"></s><em class="dl">時差</em></div>
+    <div class="ob-top"><button type="button" class="text-btn start back" id="ob-prev" aria-label="上一步" hidden><svg><use href="#i-back"/></svg></button><div class="ob-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span></span></div>
     <div class="ob-steps">
       <section class="ob-step" data-step="0">
+        <div class="ob-art" aria-hidden="true"><i class="a"></i><i class="b"></i><b class="f"></b><b class="n"></b></div>
         <h1 class="ob-title" id="ob-hello">歡迎</h1>
-        <p class="ob-lead" id="ob-sub">兩個時區、兩條時間軸，一眼看出彼此現在方不方便。</p>
+        <p class="ob-lead" id="ob-sub">一眼看出他現在方不方便找。</p>
         <div class="group"><label class="cell"><span>你的名字</span><input type="text" id="ob-name" maxlength="80" placeholder="例如：小美" autocomplete="nickname" enterkeyhint="next"></label></div>
       </section>
       <section class="ob-step" data-step="1" hidden>
         <h1 class="ob-title">你通常幾點睡、幾點起？</h1>
-        <p class="ob-lead">用來算出你們兩個都醒著的「共同時光」。大概就好，之後可以在設定改。</p>
+        <p class="ob-lead" id="ob-overlap">改改看，黃框會跟著動。</p>
+        <div class="widget ob-preview" id="ob-preview" aria-hidden="true"></div>
         <div class="group">
           <label class="cell"><span>入睡</span><span class="tpick" id="ob-sleepStart" aria-label="入睡"></span></label>
           <label class="cell"><span>起床</span><span class="tpick" id="ob-sleepEnd" aria-label="起床"></span></label>
+          <button type="button" class="cell" id="ob-tz"><span>時區</span><span class="tzval"><span class="flag" id="ob-tzflag"></span><span class="tzname" id="ob-tzname"></span><span class="utc" id="ob-tzutc"></span><svg class="chev"><use href="#i-chev"/></svg></span></button>
         </div>
       </section>
       <section class="ob-step" data-step="2" hidden>
-        <h1 class="ob-title">確認你的時區</h1>
-        <p class="ob-lead">已經帶入這支手機的時區。人在別的地方的話可以換。</p>
-        <div class="group"><button type="button" class="cell" id="ob-tz"><span>時區</span><span class="tzval"><span class="flag" id="ob-tzflag"></span><span class="tzname" id="ob-tzname"></span><span class="utc" id="ob-tzutc"></span><svg class="chev"><use href="#i-chev"/></svg></span></button></div>
-        <p class="ob-key"><b>這個網址就是你的鑰匙</b>：存到備忘錄，或用 Safari「分享 → 加入主畫面」。不要轉給別人。</p>
+        <h1 class="ob-title" id="ob-contactTitle">平常用什麼找他？</h1>
+        <p class="ob-lead">首頁的「聯絡」會直接打開它。只存在這支手機。</p>
+        <div class="group">
+          <div class="cell"><div class="segmented wide" id="ob-contactKind" role="radiogroup" aria-label="聯絡方式"></div></div>
+          <label class="cell" id="ob-contactValRow" hidden><span id="ob-contactValLabel">號碼</span><input type="tel" id="ob-contactVal" maxlength="120" autocomplete="off"></label>
+        </div>
+        <p class="field-err" id="ob-err-contact" role="alert" hidden></p>
+        <p class="group-footer" id="ob-contactFoot"></p>
+        <button type="button" class="btn-tinted ob-try" id="ob-try" hidden>試按一下</button>
+      </section>
+      <section class="ob-step" data-step="3" hidden>
+        <h1 class="ob-title" id="ob-lastTitle">送他第一顆 ♥</h1>
+        <p class="ob-lead" id="ob-lastLead">一點就送，不用打字。</p>
+        <button type="button" class="ob-heart" id="ob-heart" aria-label="送出 ♥"><svg><use href="#i-heart"/></svg></button>
+        <button type="button" class="btn-tinted ob-try" id="ob-invite" hidden>分享邀請連結</button>
+        <p class="ob-key" id="ob-key"></p>
       </section>
     </div>
     <p class="err" id="ob-err" role="alert"></p>

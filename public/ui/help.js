@@ -1,20 +1,67 @@
-// 使用說明頁（docs/*.md → public/guides.mjs）。
+// 使用說明頁（docs/*.md → public/guides.mjs），最上面是「問問看」：指引助理（說明書 RAG ＋ Claude，POST /api/ask）。
 import { GUIDES } from '../guides.mjs';
-import { $, escHtml } from './ctx.js';
+import { partnerJoined } from '../core.mjs';
+import { $, escHtml, room, me, ctx, hooks } from './ctx.js';
+import { api } from './api.js';
 import { openModal, closeModal, CLOSERS } from './a11y.js';
+import { contactOf } from './compose.js';
+
+// ── 問問看 ──
+// 回答裡的 [字](guide:id) 變成說明書按鈕、[字](go:頁面) 變成「帶我去」按鈕；**粗體**、換行照樣顯示；其他一律當純文字
+export function askHtml(text) {
+  return escHtml(text).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\((guide|go):([\w-]+)\)/g, (_, label, kind, id) => kind === 'guide'
+      ? (GUIDES.some(g => g.id === id) ? `<button type="button" class="link guide-link" data-guide="${id}">${label}</button>` : label)
+      : `<button type="button" class="ask-go" data-askgo="${id}">${label} ›</button>`)
+    .replace(/\n/g, '<br>');
+}
+const ASK_CHIPS = ['怎麼用 LINE 直接找他？', '黃框是什麼意思？', '小工具怎麼裝？', '他那邊時間不對'];
+const history = [];      // 只留在這個頁面（不存、不上傳），關掉網頁就沒了
+function drawThread(pending) {
+  $('askthread').innerHTML = history.map(t => `<div class="ask-msg ${t.role}">${t.role === 'user' ? escHtml(t.text) : askHtml(t.text)}</div>`).join('') +
+    (pending ? '<div class="ask-msg assistant pending" aria-label="想一下">想一下<i>…</i></div>' : '');
+  $('askchips').hidden = history.length > 0;
+}
+async function ask(q) {
+  q = q.trim(); if (!q || $('asksend').disabled) return;
+  const prior = history.slice(-6);
+  history.push({ role: 'user', text: q }); $('askq').value = ''; $('asksend').disabled = true; drawThread(true);
+  const c = contactOf();
+  try {
+    const r = await api('POST', '/api/ask', { room, question: q, history: prior, context: { joined: partnerJoined(ctx.state, me), contact: c ? c.k : '' } });
+    history.push({ role: 'assistant', text: r.answer });
+  } catch (e) {
+    history.pop(); $('askq').value = q;
+    history.push({ role: 'assistant', text: `沒問成功：${e.message}` });
+  }
+  $('asksend').disabled = false; drawThread(false);
+  const last = $('askthread').lastElementChild; if (last) last.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function wireAsk(close) {
+  $('askchips').innerHTML = ASK_CHIPS.map(q => `<button type="button" class="chip">${escHtml(q)}</button>`).join('');
+  $('askchips').onclick = e => { const b = e.target.closest('.chip'); if (b) ask(b.textContent); };
+  $('askform').onsubmit = e => { e.preventDefault(); ask($('askq').value); };
+  // 「帶我去」：關掉說明頁，打開設定的那一頁；invite＝首頁的「分享邀請連結」
+  $('askthread').onclick = e => {
+    const b = e.target.closest('[data-askgo]'); if (!b) return;
+    close();
+    if (b.dataset.askgo === 'invite') $('todayInvite').click(); else hooks.openSettings(b.dataset.askgo);
+  };
+  drawThread(false);
+}
 
 // ───────────────────────── 使用說明 ─────────────────────────
 // 說明書原文在 docs/*.md，由 scripts/gen-guides.mjs 轉成 public/guides.mjs；任何 data-guide 按鈕都能打開（空字串＝清單）
 // 清單每列前面一個彩色圓角圖示（像「設定」App）
 const GUIDE_ICON = {
-  start: ['#34C759', 'i-spark'], widget: ['#0A84FF', 'i-widget'], msg: ['#30B0C7', 'i-bubble'], status: ['#FF375F', 'i-heart'],
+  start: ['#34C759', 'i-spark'], contact: ['#30D158', 'i-bubble'], invite: ['#0A84FF', 'i-link'], home: ['#FF9F0A', 'i-plus'], android: ['#8E8E93', 'i-widget'], widget: ['#0A84FF', 'i-widget'], msg: ['#30B0C7', 'i-bubble'], status: ['#FF375F', 'i-heart'],
   schedule: ['#FF9F0A', 'i-bed'], calendar: ['#FF453A', 'i-cal'], focus: ['#5E5CE6', 'i-moon'], notify: ['#FF3B30', 'i-bell'],
   travel: ['#32ADE6', 'i-sun'], lost: ['#8E8E93', 'i-link'], privacy: ['#636366', 'i-book'], trouble: ['#AC8E68', 'i-gear'],
 };
 export function wireHelp() {
   const show = id => {
     const g = GUIDES.find(x => x.id === id);
-    $('helplist').hidden = !!g; $('helpdoc').hidden = !g; $('helpback').hidden = !g;
+    $('helplist').hidden = !!g; $('askbox').hidden = !!g; $('helpdoc').hidden = !g; $('helpback').hidden = !g;
     $('helptitle').textContent = g ? g.short : '使用說明';
     if (g) $('helpdoc').innerHTML = `<h1>${escHtml(g.title)}</h1>${g.html}`;
     $('helpsheet').scrollTop = 0;
@@ -27,10 +74,11 @@ export function wireHelp() {
   };
   $('helplist').innerHTML = `<div class="group first">${GUIDES.filter(g => !g.adv).map(cell).join('')}</div>` +
     `<h3 class="group-header">進階（不設定也能用）</h3><div class="group">${GUIDES.filter(g => g.adv).map(cell).join('')}</div>` +
-    '<p class="group-footer">有問題也可以直接問對方——你們兩個看到的是同一份。</p>';
+    '<p class="group-footer">也可以直接問對方——你們兩個看到的是同一份。</p>';
   $('helplist').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) show(b.dataset.open); });
   document.addEventListener('click', e => { const b = e.target.closest('[data-guide]'); if (b) open(true, b.dataset.guide); });
   $('helpback').onclick = () => show('');
+  wireAsk(() => open(false));
   $('helpclose').onclick = () => open(false);
   CLOSERS.set($('helpsheet'), () => { if (!$('helpback').hidden) show(''); else open(false); });
 }

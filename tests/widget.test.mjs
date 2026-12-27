@@ -266,9 +266,14 @@ test('行事曆：內容沒變而且 30 分鐘內傳過就不重傳；行事曆�
 });
 
 test('行事曆：DrawContext 的斜線都落在長條的圓角形狀裡', async () => {
-  const room = calRoom({ calendar: [meeting(-30 / 60, 2), meeting(-20, -19)] });   // 涵蓋現在，忙碌從長條中段開始
+  // 斜線只畫在「醒著」的那段：以前用固定作息＋「11.5 小時前到 2 小時後」，半夜跑（例如 00:14）忙碌整段落在睡覺時間，只剩 4 條斜線。
+  // 改成：作息依現在時間排開（睡覺在 6～12 小時後），忙碌涵蓋現在前後各 5 小時，任何時刻跑都畫得到
+  const h = +new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Taipei', hourCycle: 'h23', hour: '2-digit' }).format(Date.now()) % 24;
+  const hh = n => String((h + n) % 24).padStart(2, '0') + ':00';
+  const awakeNow = () => ({ sleepStart: hh(6), sleepEnd: hh(12), sleepWeekend: null });
+  const room = calRoom({ calendar: [meeting(-30 / 60, 2), meeting(-20, -19)] });
   for (const v of ['A', 'B', 'C']) {
-    const e = installScriptable({ files: { ...files, [`/api/rooms/${ROOM}`]: () => JSON.stringify({ state: { ...room.state, people: room.state.people.map((p, i) => i ? p : { ...p, calShare: true, busy: [[Date.now() - 11.5 * HR, Date.now() + 2 * HR]] }) } }) }, parameter: `${LINK}&v=${v}` });
+    const e = installScriptable({ files: { ...files, [`/api/rooms/${ROOM}`]: () => JSON.stringify({ state: { ...room.state, people: room.state.people.map((p, i) => i ? p : { ...p, calShare: true, busy: [[Date.now() - 5 * HR, Date.now() + 5 * HR]], ...awakeNow() }) } }) }, parameter: `${LINK}&v=${v}` });
     const svg = (await e.run()).backgroundImage.svg();
     const lines = [...svg.matchAll(/<line x1="([\d.e-]+)" y1="([\d.e-]+)" x2="([\d.e-]+)" y2="([\d.e-]+)"[^>]*stroke-width="2"/g)].map(m => m.slice(1, 5).map(Number));
     // 狀態字前面的 10×8 斜線小圖示（圓角 2）也算合法的位置

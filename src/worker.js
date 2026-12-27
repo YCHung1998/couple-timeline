@@ -1,7 +1,9 @@
 // Cloudflare Worker：/api/* 處理同步，其餘交給 public/ 靜態檔。
 // 每個房間（一對情侶）是一個 Durable Object，狀態存在它自己的 SQLite 儲存裡。
 import { DurableObject } from 'cloudflare:workers';
-import { defaultState, applyPersonPatch, applySharedPatch, applyFocus, route, rateHit, BODY_MAX } from './state.js';
+import Anthropic from '@anthropic-ai/sdk';
+import { defaultState, applyPersonPatch, applySharedPatch, applyFocus, route, rateHit, BODY_MAX, ROOM_ID } from './state.js';
+import { validateAsk, answer, ASK_LIMIT } from './rag.js';
 
 export class Room extends DurableObject {
   async read() { return (await this.ctx.storage.get('state')) ?? null; }
@@ -25,8 +27,8 @@ export class Room extends DurableObject {
 
 // 建立房間的次數限制：每個 IP 一個小小的 Durable Object，記最近一小時建立的時間（SQLite 儲存，免費方案可用）
 export class Limiter extends DurableObject {
-  async hit(now) {
-    const r = rateHit(await this.ctx.storage.get('hits'), now);
+  async hit(now, limit) {
+    const r = rateHit(await this.ctx.storage.get('hits'), now, limit);
     await this.ctx.storage.put('hits', r.hits);
     return r.ok;
   }
@@ -48,12 +50,35 @@ function newRoomId() {
   return btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
+async function ask(req, env) {
+  if (req.method !== 'POST') return json({ errors: ['不支援的方法'] }, 405);
+  if (!/^application\/json\b/i.test(req.headers.get('content-type') || '')) return json({ errors: ['需要 JSON'] }, 415);
+  if (!env.ANTHROPIC_API_KEY) return json({ errors: ['問問看還沒開通（伺服器沒有設定 ANTHROPIC_API_KEY）'] }, 503);
+  const body = await readBody(req);
+  if (typeof body.room !== 'string' || !ROOM_ID.test(body.room) || !(await env.ROOM.getByName(body.room).read())) return json({ errors: ['找不到這個房間'] }, 404);
+  const v = validateAsk(body);
+  if (!v.ok) return json({ errors: v.errors }, 400);
+  const ip = req.headers.get('cf-connecting-ip') || 'unknown';
+  if (env.LIMITER && !(await env.LIMITER.getByName('ask:' + ip).hit(Date.now(), ASK_LIMIT))) return json({ errors: ['問太多次了，請一小時後再試'] }, 429);
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
+  try {
+    return json(await answer(env, v, params => client.beta.messages.create(params)));
+  } catch (e) {
+    if (e instanceof Anthropic.RateLimitError) return json({ errors: ['助理現在太忙，等一下再問'] }, 503);
+    if (e instanceof Anthropic.AuthenticationError) return json({ errors: ['問問看的設定有問題（API key）'] }, 503);
+    if (e instanceof Anthropic.APIError) return json({ errors: ['助理暫時連不上，等一下再問'] }, 502);
+    throw e;
+  }
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
 
     try {
+      // POST /api/ask → 指引助理（說明書 RAG ＋ Claude）。要帶一個存在的房間 id，免得 API 被陌生人拿去用
+      if (url.pathname === '/api/ask') return await ask(req, env);
       const r = route(req.method, url.pathname);
       if (!r) return json({ errors: ['找不到'] }, 404);
       // POST /api/rooms → 建立新房間

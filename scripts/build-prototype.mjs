@@ -4,6 +4,7 @@
 // 用法：npm run proto（npm test 會檢查 prototype.html 有沒有跟上）
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { runEval } from '../rag/eval.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = p => readFileSync(new URL(p, root), 'utf8');
@@ -63,7 +64,9 @@ export function buildPrototype() {
     'ui/api.js': [["export const pull = guard(async () => (await api('GET', `/api/rooms/${room}`)).state);",
       "export const pull = guard(async () => (await api('GET', `/api/rooms/${room}`)).state);\nwindow.__pull = pull;   // prototype：另一支手機改了資料時立刻同步"]],
   });
-  const bundle = 'const __mod = {};\n' + modules.map(([n, s]) => wrap(n, s)).join('\n');
+  // 說明書的動畫示範：file:// 打開時讀不到 /guides/*.gif，改成直接內嵌（data: 網址）
+  const gifData = name => 'data:image/gif;base64,' + readFileSync(new URL(`public/guides/${name}.gif`, root)).toString('base64');
+  const bundle = 'const __mod = {};\n' + modules.map(([n, s]) => wrap(n, n === 'guides.mjs' ? s.replace(/\/guides\/([\w-]+)\.gif/g, (_, g) => gifData(g)) : s)).join('\n');
   let html = read('public/index.html');
   html = html.replace(/<link rel="(apple-touch-icon|icon|manifest)"[^>]*>\n/g, '');
   html = must(html, '<link rel="stylesheet" href="/style.css">', `<style>\n${read('public/style.css')}</style>`);
@@ -73,6 +76,7 @@ export function buildPrototype() {
     `window.fetch = (url, opt) => parent.__fetch(String(url), opt);\n</script>\n<script type="module">\n${bundle}</script>`);
 
   const state = wrap('state.js', read('src/state.js'));
+  const ragMod = wrap('guide-chunks.js', read('src/guide-chunks.js')) + wrap('rag.js', read('src/rag.js'));   // 問問看：prototype 不呼叫 Claude，用同一份說明書段落做關鍵字檢索
   const coreMod = wrap('core.mjs', read('public/core.mjs'));          // 外層也要 core：模擬小工具通知用同一個 planNotifications
   const changelog = mdToHtml(read('CHANGELOG.md'));
   const version = read('public/version.mjs').match(/VERSION = '([^']+)'/)[1];
@@ -93,6 +97,7 @@ export function buildPrototype() {
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }   /* main 有 display:grid，hidden 才藏得住（分頁切換） */
   body { margin: 0; font: 14px/1.5 -apple-system, "PingFang TC", sans-serif; background: #111114; color: #E5E5EA; }
   .banner { padding: 10px 20px; background: #2C2C2E; font-size: 13px; color: #AEAEB2; border-bottom: .5px solid #3A3A3C; }
   .banner b { color: #FFF; }
@@ -120,11 +125,38 @@ export function buildPrototype() {
   .nout .ph b { color: #FFF; }
   .nout .ph ul { margin: 6px 0 0; padding-left: 18px; color: #C7C7CC; }
   .nout .ph .none { color: #8E8E93; }
+  /* 分頁：App 原型｜RAG 研發 */
+  .tabs { display: inline-flex; gap: 4px; margin-left: 14px; vertical-align: middle; }
+  .tabs button { padding: 4px 12px; color: #AEAEB2; background: #3A3A3C; }
+  .tabs button[aria-pressed="true"] { background: #0A84FF; color: #FFF; font-weight: 600; }
+  .ragdev { padding: 20px; max-width: 1400px; }
+  .ragdev h2 small { font-weight: 400; color: #8E8E93; font-size: 12px; margin-left: 8px; }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+  .metrics .m { background: #2C2C2E; border-radius: 12px; padding: 12px; display: grid; gap: 2px; }
+  .metrics .m b { font-size: 26px; color: #FFF; font-variant-numeric: tabular-nums; }
+  .metrics .m.good b { color: #30D158; } .metrics .m.bad b { color: #FF453A; }
+  .metrics .m span { font-weight: 600; } .metrics .m small { color: #8E8E93; font-size: 12px; line-height: 1.4; }
+  .ragdev table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .ragdev th, .ragdev td { text-align: left; padding: 6px 8px; border-top: .5px solid #3A3A3C; vertical-align: top; }
+  .ragdev th { color: #8E8E93; font-weight: 500; border-top: 0; }
+  .ragdev .ok { color: #30D158; } .ragdev .mid { color: #FFD60A; } .ragdev .no { color: #FF453A; }
+  .ragdev .warn { background: #3A2A10; border-radius: 10px; padding: 8px 12px; color: #FFD60A; }
+  .ragdev .how ol { margin: 0 0 8px; padding-left: 20px; } .ragdev .how li { margin: 4px 0; }
+  .ragdev .filters { margin-bottom: 8px; } .ragdev select { background: #2C2C2E; color: #E5E5EA; border: 0; border-radius: 8px; padding: 6px 8px; font: inherit; }
+  .ragdev input[type=text] { background: #2C2C2E; color: #FFF; border: 0; border-radius: 8px; padding: 8px 10px; font: inherit; }
+  .ragout { margin-top: 10px; display: grid; gap: 6px; }
+  .hitrow { display: grid; grid-template-columns: minmax(220px, 2fr) 3fr 50px; gap: 10px; align-items: center; }
+  .hitrow i { display: block; height: 8px; border-radius: 4px; background: #0A84FF; }
+  .ragout .ans { background: #2C2C2E; border-radius: 10px; padding: 10px 12px; margin-top: 6px; }
+  .chunks { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chunks span { background: #2C2C2E; border-radius: 8px; padding: 3px 8px; font-size: 12px; } .chunks span b { color: #30D158; margin-left: 4px; }
+  .chunks span.zero { outline: 1px solid #FF453A; } .chunks span.zero b { color: #FF453A; }
+  details summary { cursor: pointer; color: #0A84FF; }
 </style>
 </head>
 <body>
-<div class="banner"><b>PROTOTYPE</b> · 跟正式站同一份程式，雙擊就能開 · 兩支手機的資料互相同步（存在這台電腦的瀏覽器裡）· <b>v${version}</b>（${hash}）</div>
-<main>
+<div class="banner"><b>PROTOTYPE</b> · 跟正式站同一份程式，雙擊就能開 · 兩支手機的資料互相同步（存在這台電腦的瀏覽器裡）· <b>v${version}</b>（${hash}）<nav class="tabs" aria-label="分頁"><button data-tab="app" aria-pressed="true">App 原型</button><button data-tab="rag" aria-pressed="false">RAG 研發</button></nav></div>
+<main id="tab-app">
   <div class="phones">
     <div class="phone"><h3>我的手機（me=0）</h3><iframe id="p0" title="我的手機"></iframe></div>
     <div class="phone"><h3>對方的手機（me=1）</h3><iframe id="p1" title="對方的手機"></iframe></div>
@@ -149,16 +181,19 @@ export function buildPrototype() {
       <h2>模擬小工具通知</h2>
       <div class="row"><button id="nRun">模擬兩支手機的小工具更新</button><button id="travel">模擬：Eason 人在東京</button><button id="trip">模擬：小美出差到倫敦</button></div>
       <div id="nOut" class="nout"></div>
-      <p class="hint">iPhone 小工具每次更新（通常 5–30 分鐘）時，用跟這裡一樣的規則決定要排哪些通知。範例資料裡 Eason 開了通知（設定 → 進階 → 通知）。試試：對方手機按 ♥ 後再按「模擬」。「人在東京」＝ Eason 的手機時區變成東京，首頁會出現「更新時區」提示。「小美出差到倫敦」＝ 小美的時區改成倫敦（平常住紐約），Eason 那邊名字旁出現「· 倫敦」、首頁中間多一行。「聯絡」：Eason 那支已選 LINE（小美在忙時第一下只提醒）；小美那支還沒設定，按了會打開設定頁。</p>
+      <p class="hint">iPhone 小工具每次更新（通常 5–30 分鐘）時，用跟這裡一樣的規則決定要排哪些通知。範例資料裡 Eason 開了通知（設定 → 進階 → 通知）。試試：對方手機按 ♥ 後再按「模擬」。「人在東京」＝ Eason 的手機時區變成東京，首頁會出現「更新時區」提示。「小美出差到倫敦」＝ 小美的時區改成倫敦（平常住紐約），Eason 那邊名字旁出現「· 倫敦」、首頁中間多一行。「聯絡」：Eason 那支已選 LINE（打開「分享給…」並先打好訊息；小美在忙時按鈕上多一行小字）；小美那支還沒設定，按了會打開設定頁。</p>
     </div>
     <div class="card log"><h2>修正紀錄</h2>${changelog}</div>
   </aside>
 </main>
+<section id="tab-rag" class="ragdev" hidden aria-label="RAG 研發"></section>
 <script>
 const __mod = {};
 ${state}
 ${coreMod}
+${ragMod}
 const { defaultState, applyPersonPatch, applySharedPatch, applyFocus } = __mod['state.js'];
+const { validateAsk, offlineAnswer } = __mod['rag.js'];
 const { planNotifications } = __mod['core.mjs'];
 const APP = ${json(html)};
 const LOADER = ${json(read('public/widget/loader.js'))};
@@ -204,6 +239,12 @@ window.__fetch = async (url, opt = {}) => {
   const body = opt.body ? JSON.parse(opt.body) : null;
   if (path.startsWith('/widget/loader.js')) return reply(200, LOADER);
   if (method === 'GET' && /^\\/api\\/rooms\\/proto$/.test(path)) return reply(200, { state });
+  if (method === 'POST' && path === '/api/ask') {          // 問問看：跟 Worker 同一個 validateAsk；回答改用說明書最相關的一段（不呼叫 Claude）
+    const v = validateAsk(body);
+    if (!v.ok) return reply(400, { errors: v.errors });
+    await new Promise(r => setTimeout(r, 500));
+    return reply(200, offlineAnswer(v));
+  }
   let m = path.match(/^\\/api\\/rooms\\/proto\\/people\\/([01])$/), r;
   const f = path.match(/^\\/api\\/rooms\\/proto\\/people\\/([01])\\/focus\\/(on|off)$/);
   if (method === 'POST' && f) r = applyFocus(state, +f[1], f[2] === 'on', Date.now() + (window.__off || 0));   // iOS 捷徑（專注模式）
@@ -289,6 +330,11 @@ focusOn.onclick = () => focus(true);
 focusOff.onclick = () => focus(false);
 if (!nCache[0]) runNotify(false);          // 打開時先「更新」一次（只記下現況），之後的留言、想你才會變成通知
 load();
+</script>
+<script>
+// RAG 研發分頁：評分結果在建 prototype 時算好（rag/eval.mjs），「試試看」用上面同一份 src/rag.js
+const RAG_REPORT = ${json(runEval())};
+${read('scripts/proto-rag.js')}
 </script>
 </body>
 </html>

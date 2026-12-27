@@ -132,7 +132,7 @@ export function autoLegend() {
   if (n >= 3 || autoLegend.done) return;
   autoLegend.done = true;
   localStorage.setItem(LEGEND_KEY, String(n + 1));
-  setTimeout(() => setLegend(true), 400);
+  setTimeout(() => { setLegend(true); setTimeout(() => { if (!$('legend').hidden) setLegend(false); }, 6000); }, 400);   // 自己跳出來的 6 秒後收起（點時間軸可以再看）
 }
 export function wireLegend() {
   const set = setLegend = v => { $('legend').hidden = !v; $('widget').setAttribute('aria-expanded', String(v)); };

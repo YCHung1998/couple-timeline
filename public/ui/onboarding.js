@@ -1,57 +1,118 @@
-// 新手引導：名字 → 作息 → 時區，完成才寫入。
-import { dropDangling, cjkSpace } from '../core.mjs';
+// 新手引導（v1.2 邊做邊學，4 步）：名字 → 作息（真的時間軸當場跟著變）→ 聯絡（選好當場試按）→ 送第一顆 ♥／分享邀請連結。
+import { dropDangling, cjkSpace, renderWidget, overlapWindows, durZh, CONTACT_KINDS, inAppBrowser } from '../core.mjs';
 import { zoneInfo } from '../tzpick.mjs';
 import { $, me, deviceTz, ctx, hooks, reduceMotion } from './ctx.js';
 import { patchMe } from './api.js';
-import { openModal, closeModal, toast } from './a11y.js';
+import { openModal, closeModal, toast, segmented } from './a11y.js';
 import { autoLegend } from './home.js';
 import { openTzPicker } from './tzsheet.js';
+import { contactOf, saveContact, VAL_LABEL, contactError, contactLink, openContact } from './compose.js';
 
-// ───────────────────────── 新手引導 ─────────────────────────
-// 第一次用自己的連結打開（還沒設時區，或名字還是預設的「我」「對方」）：名字 → 作息 → 時區，完成才寫入。
-// 每一頁同一個版型（頁點固定、標題靠左、全寬按鈕），換頁 .3s 滑入；做完回到首頁，對方還沒加入就讓「分享邀請連結」亮一下
+const isDefault = n => !n || n === '我' || n === '對方';
 
 export function onboard() {
-  const p = ctx.state.people[me], steps = [...document.querySelectorAll('.ob-step')];
-  let step = 0, tz = p.tz || deviceTz;
-  $('ob-name').value = p.name === '我' || p.name === '對方' ? '' : p.name;
+  const p = ctx.state.people[me], steps = [...document.querySelectorAll('.ob-step')], last = steps.length - 1;
+  let step = 0, tz = p.tz || deviceTz, pinged = false;
+  const them = () => ctx.state.people[1 - me], joined = () => !!them().tz;
+  const themName = () => isDefault(them().name) ? '他' : them().name;
+  // 對方幫你取的名字只放在 placeholder（灰字），不當成已經填好的值：直接打字不會變成「小美小美」；留空就用那個名字
+  const given = isDefault(p.name) ? '' : p.name;
+  $('ob-name').value = ''; $('ob-name').placeholder = given ? `${given}（留空就用這個）` : '例如：小美';
   $('ob-sleepStart').value = p.sleepStart; $('ob-sleepEnd').value = p.sleepEnd;
-  const fillObTz = () => { const z = zoneInfo(tz); $('ob-tzflag').textContent = z.flag; $('ob-tzname').textContent = z.city; $('ob-tzutc').textContent = z.label; };
+  const mine = () => ({ name: dropDangling($('ob-name').value.trim() || given), sleepStart: $('ob-sleepStart').value, sleepEnd: $('ob-sleepEnd').value, tz, homeTz: tz });
+
+  // ── 第 2 步：用真的時間軸預覽（跟首頁同一個 renderWidget），改作息、時區當場重畫，黃框跟著動 ──
+  const preview = () => {
+    const now = Date.now(), s = structuredClone(ctx.state);
+    Object.assign(s.people[me], mine(), { name: mine().name || '你' });
+    $('ob-preview').innerHTML = renderWidget(s, undefined, [me, 1 - me], now);
+    const w = overlapWindows(s, now), win = w.list[0];
+    $('ob-overlap').textContent = !w.joined ? cjkSpace(`改改看。${themName()}加入後，黃框會畫出你們都醒著的時間。`)
+      : !win ? '你們醒著的時間沒有重疊。改改看，黃框會跟著動。'
+      : cjkSpace(`改改看，黃框會跟著動。下一段共同時光：你 ${win.local[me].from}–${win.local[me].to}，共 ${durZh(win.dur)}。`);
+  };
+  const fillObTz = () => { const z = zoneInfo(tz); $('ob-tzflag').textContent = z.flag; $('ob-tzname').textContent = z.city; $('ob-tzutc').textContent = z.label; preview(); };
+  $('ob-sleepStart').onchange = $('ob-sleepEnd').onchange = preview;
+  $('ob-tz').onclick = () => openTzPicker(id => { tz = id; fillObTz(); }, tz);
+
+  // ── 第 3 步：聯絡方式（跟 設定 → 聯絡 存同一個地方），選好就能「試按一下」 ──
+  const fillContactStep = () => {
+    const c = contactOf(), k = c ? c.k : '';
+    $('ob-contactTitle').textContent = cjkSpace(`平常用什麼找${themName()}？`);
+    $('ob-contactKind').querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.k === k)));
+    $('ob-contactValRow').hidden = !VAL_LABEL[k];
+    if (VAL_LABEL[k]) {
+      $('ob-contactValLabel').textContent = VAL_LABEL[k][0]; $('ob-contactVal').placeholder = VAL_LABEL[k][1];
+      $('ob-contactVal').type = k === 'line' ? 'url' : k === 'facetime' ? 'text' : 'tel';
+      if (document.activeElement !== $('ob-contactVal')) $('ob-contactVal').value = c.v || '';
+    }
+    $('ob-contactFoot').textContent = k === 'line' ? (c.v ? '會打開他的 LINE 個人頁，再按「聊天」。' : '會打開 LINE 的「分享給…」，訊息先打好，點他、傳送就好。有他的 LINE 個人連結可以貼上，會直接打開他的個人頁。')
+      : k ? '首頁的「聯絡」會直接打開它。' : '不確定的話可以先跳過，之後在 設定 →「聯絡」選。';
+    $('ob-try').hidden = !contactLink();
+    if (step === 2) $('ob-next').textContent = k ? '下一步' : '先跳過';
+  };
+  segmented($('ob-contactKind'), CONTACT_KINDS, '', k => { const c = contactOf(); saveContact({ k, v: c && c.k === k ? c.v : '' }); fillContactStep(); hooks.draw(); });
+  $('ob-contactKind').querySelectorAll('button').forEach((b, i) => { b.dataset.k = Object.keys(CONTACT_KINDS)[i]; });
+  $('ob-contactVal').onchange = () => {
+    const c = contactOf(); if (!c) return;
+    const v = $('ob-contactVal').value.trim(), err = contactError(c.k, v);
+    saveContact({ k: c.k, v });
+    $('ob-err-contact').hidden = !err; $('ob-err-contact').textContent = err;
+    fillContactStep(); hooks.draw();
+  };
+  $('ob-try').onclick = () => { const url = contactLink(); if (url) openContact(url, t => { $('ob-contactFoot').textContent = t; }); };   // 引導開著時不跳提示（prototype 的說明寫在下面）
+
+  // ── 第 4 步：對方已加入 → 送第一顆 ♥；還沒加入 → 分享邀請連結 ──
+  const fillLast = () => {
+    const j = joined(), inApp = inAppBrowser(navigator.userAgent);
+    $('ob-lastTitle').textContent = j ? cjkSpace(`送${themName()}第一顆 ♥`) : cjkSpace(`把邀請連結傳給${themName()}`);
+    $('ob-lastLead').textContent = j ? (pinged ? '送出了！他的網頁和小工具都看得到。' : '一點就送，不用打字。')
+      : me === 0 ? '他點開後，你們就看得到彼此的時間。' : '等他打開網頁，你們就看得到彼此的時間。';
+    $('ob-heart').hidden = !j; $('ob-invite').hidden = j || me !== 0;
+    $('ob-heart').classList.toggle('sent', pinged);
+    $('ob-key').textContent = inApp ? '在 LINE 裡打開的網頁不能加入主畫面：按右下角「⋯」→「用 Safari 開啟」。'
+      : navigator.standalone ? '' : '下次最快：用 Safari 打開，分享 →「加入主畫面」。';
+    $('ob-key').hidden = !$('ob-key').textContent;
+  };
+  $('ob-heart').onclick = async () => {
+    const b = $('ob-heart');
+    b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+    if (!(await patchMe({ ping: true }))) { $('ob-err').textContent = ctx.lastError; return; }
+    pinged = true; fillLast();
+  };
+  $('ob-invite').onclick = () => $('todayInvite').click();     // 跟首頁「分享邀請連結」同一個（iOS 分享表單／複製）
+
   const go = (n, back = false) => {
     step = n;
     steps.forEach((el, i) => { el.hidden = i !== n; el.classList.remove('in', 'back'); });
     if (!reduceMotion()) steps[n].classList.add(back ? 'back' : 'in');
     document.querySelectorAll('.ob-dots i').forEach((d, i) => d.classList.toggle('on', i <= n));
-    $('onboard').dataset.step = String(n);          // 插圖跟著頁：第 2 頁只亮共同時光的框、第 3 頁標出兩條長條的時差
+    $('onboard').dataset.step = String(n);
     $('ob-prev').hidden = n === 0;
-    $('ob-next').textContent = n === steps.length - 1 ? '完成' : '下一步';
+    $('ob-next').textContent = n === last ? '完成' : '下一步';
     $('ob-err').textContent = '';
     if (n === 0) setTimeout(() => $('ob-name').focus(), 50);
+    if (n === 1) preview();
+    if (n === 2) fillContactStep();
+    if (n === 3) fillLast();
   };
-  // 第一頁的標題：對方先建立的話寫「Eason 邀你一起看彼此的時間」，自己建立的寫「歡迎！先設定你自己」
-  const inviter = ctx.state.people[1 - me], named = inviter.name && inviter.name !== '我' && inviter.name !== '對方';
-  $('ob-hello').textContent = me === 1 && named ? `${inviter.name} 邀你一起看彼此的時間` : '歡迎！先設定你自己';
-  $('ob-sub').textContent = me === 1 ? '三步就好：名字、作息、時區。之後打開這個網址，就看得到對方現在幾點、方不方便。'
-    : '三步就好：名字、作息、時區。完成後把邀請連結傳給對方。';
+  // 第一頁：對方先建立的話寫「Eason 邀你一起看彼此的時間」，自己建立的寫「歡迎！先設定你自己」
+  const inviter = them();
+  $('ob-hello').textContent = me === 1 && !isDefault(inviter.name) ? `${inviter.name} 邀你一起看彼此的時間` : '歡迎！先設定你自己';
+  $('ob-sub').textContent = '四步就好，每一步都會當場看到效果。';
   fillObTz();
-  $('ob-tz').onclick = () => openTzPicker(id => { tz = id; fillObTz(); }, tz);
   $('ob-prev').onclick = () => go(step - 1, true);
   $('ob-name').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('ob-next').click(); } };
   $('ob-next').onclick = async () => {
-    if (step === 0 && !$('ob-name').value.trim()) { $('ob-err').textContent = '請填一個名字'; return; }
-    if (step === 1 && (!$('ob-sleepStart').value || !$('ob-sleepEnd').value)) { $('ob-err').textContent = '請選入睡和起床時間'; return; }
+    if (step === 0 && !$('ob-name').value.trim() && !given) { $('ob-err').textContent = '請填一個名字'; return; }
     if (step === 1 && $('ob-sleepStart').value === $('ob-sleepEnd').value) { $('ob-err').textContent = '入睡和起床時間不能一樣'; return; }
-    if (step < steps.length - 1) { go(step + 1); return; }
-    const ok = await patchMe({ name: dropDangling($('ob-name').value.trim()), sleepStart: $('ob-sleepStart').value, sleepEnd: $('ob-sleepEnd').value, tz, homeTz: tz, onboarded: true });
-    if (!ok) { $('ob-err').textContent = ctx.lastError; return; }
+    // 作息填完就先存（後面兩步是「試用」，中途關掉也不會白填）
+    if (step === 1 && !(await patchMe(mine()))) { $('ob-err').textContent = ctx.lastError; return; }
+    if (step < last) { go(step + 1); return; }
+    if (!(await patchMe({ ...mine(), onboarded: true }))) { $('ob-err').textContent = ctx.lastError; return; }
     closeModal($('onboard'));
-    const them = ctx.state.people[1 - me];
     window.scrollTo({ top: 0 });
-    if (me === 0 && !them.tz) {                    // 回到首頁，讓卡片上的「分享邀請連結」亮一下
-      const b = $('todayInvite');
-      b.classList.remove('flash'); void b.offsetWidth; b.classList.add('flash');
-      setTimeout(() => toast('完成！接著把邀請連結傳給對方'), 250);
-    } else setTimeout(() => toast(them.tz ? cjkSpace(`完成！可以看到${them.name}的時間了`) : '完成！'), 250);
+    setTimeout(() => toast(joined() ? cjkSpace(`完成！可以看到${them().name}的時間了`) : '完成！'), 250);
     setTimeout(() => { hooks.checkNewMessage(); hooks.checkPartnerEvents(); hooks.markSeen(); autoLegend(); }, 260);   // 引導期間先忍住的特效、已看到，現在補上
   };
   openModal($('onboard'), $('ob-name'));

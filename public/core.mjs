@@ -595,14 +595,22 @@ export function personStatus(p, t, th = TH) {
 // ───────────── 精簡版：聯絡對方（聊天交給 LINE／WhatsApp／FaceTime／電話） ─────────────
 // 方式與號碼只存在這支手機（不上傳）。line：打開 LINE 的聊天列表（LINE 不能用網址直接指定某個聊天室）
 export const CONTACT_KINDS = { line: 'LINE', whatsapp: 'WhatsApp', facetime: 'FaceTime', tel: '電話' };
-export function contactUrl(c) {
+// 小工具右下「今天共…」：長到短三種說法，放得下哪個用哪個（core 的 footer 會挑）
+const totalNote = ms => { const d = durZh(ms), h = Math.round(ms / 1800e3) / 2; return `今天共 ${d}｜今天 ${d}｜今天 ${h} 小時`; };   // 一定留「今天」：跟「下一段共 1 小時」才分得出來
+// LINE 不開放用網址打開某個好友的聊天室（官方只給官方帳號用）：
+//   有填他的個人連結（https://line.me/ti/p/…）→ 打開他的個人頁，再按一下「聊天」
+//   沒填 → 打開「分享給…」並先打好訊息（msg），他通常排在最近聯絡的第一個
+export const LINE_LINK = /^https:\/\/line\.me\/(R\/)?ti\/p\/[\w~@%.-]{2,80}$/;
+export function contactUrl(c, msg = '') {
   if (!c || !CONTACT_KINDS[c.k]) return '';
-  if (c.k === 'line') return 'https://line.me/R/nv/chat';
+  if (c.k === 'line') { const v = String(c.v || '').trim(); return LINE_LINK.test(v) ? v : 'https://line.me/R/share?text=' + encodeURIComponent(msg || '在嗎？'); }
   const v = String(c.v || '').trim().replace(/[\s()-]/g, '');
   if (c.k === 'facetime') return /^(\+?\d{6,15}|[^@\s]+@[^@\s]+\.[^@\s]+)$/.test(v) ? 'facetime:' + v : '';
   if (!/^\+?\d{6,15}$/.test(v)) return '';
   return c.k === 'whatsapp' ? 'https://wa.me/' + v.replace(/^\+/, '') : 'tel:' + v;
 }
+/** 「聯絡」先打好的那句話：「在嗎？看到你那邊 21:24」（對方還沒加入就只寫「在嗎？」） */
+export function contactMsg(p, t) { return p && p.tz ? `在嗎？看到你那邊 ${hhmm(local(tzOf(p), t))}` : '在嗎？'; }
 // 按「聯絡」前提醒一下：對方在睡／勿擾／忙／上班時回一句話（null＝現在找他沒問題）
 export function contactNudge(p, t) {
   const st = personStatus(p, t), at = hhmm(local(tzOf(p), t));
@@ -820,7 +828,7 @@ function kit(P, state, t, opts) {
       if (age) P.text(R, B, age, { size: 11, fill: TH.secondary, anchor: 'end' });
       P.text(mr, B, s, { size: 13, fill: TH.label, anchor: 'end' });
       P.circle(mr - textW(s, 13) - 9, B - 4.5, 3, { fill: them.awake });   // 圓點顏色＝誰說的；跟字固定隔 6pt
-    } else P.text(R, B, fit(fallback, avail, 13), { size: 13, fill: TH.secondary, anchor: 'end' });
+    } else { const alts = fallback.split('｜'), n = alts.find(v => textW(v, 13) <= avail) || alts[alts.length - 1]; P.text(R, B, fit(n, avail, 13), { size: 13, fill: TH.secondary, anchor: 'end' }); }   // 「今天共 1 小時 30 分」放不下就寫「共 1 小時 30 分」，不截成「今天共 1 小時 30…」
   };
   const todayTotal = tl => tl.overlap.reduce((a, [x, y]) => a + (y - x), 0) * DAY;
   return { person, nameTag, pingTag, statusTag, statusW, clockText, overlapFrame, dashedLine, personBar, skyMark, playhead, ticks, footer, todayTotal, lineColor, light, ov, frame };
@@ -847,7 +855,7 @@ function variantA(P, state, order, t, opts) {
   // 對方還沒加入：現在線只畫到自己那條，不穿過「等小美加入」那行字
   k.playhead(nowX, T[0] + BY - 4, st.joined ? T[1] + BY + BH + 4 : T[0] + BY + BH + 4);
   order.forEach((pi, r) => k.skyMark(nowX, T[r] + BY + BH / 2, pi, X, W));
-  k.footer(order, st, tl, `今天共 ${durZh(k.todayTotal(tl))}`);
+  k.footer(order, st, tl, totalNote(k.todayTotal(tl)));
 }
 
 // B「以現在為中心」：視窗＝現在前後 12 小時，掃描線固定在正中央（中線本身就是「現在」）。
@@ -875,7 +883,7 @@ function variantB(P, state, order, t, opts) {
   });
   k.playhead(cx, T[0] + BY - 3, st.joined ? T[1] + BY + BH + 3 : T[0] + BY + BH + 3);
   order.forEach((pi, r) => k.skyMark(cx, T[r] + BY + BH / 2, pi, X, W));
-  k.footer(order, st, timeline(state, dayStart(tzOf(state.people[order[0]]), t), DAY), `今天共 ${durZh(k.todayTotal(timeline(state, dayStart(tzOf(state.people[order[0]]), t), DAY)))}`);
+  k.footer(order, st, timeline(state, dayStart(tzOf(state.people[order[0]]), t), DAY), totalNote(k.todayTotal(timeline(state, dayStart(tzOf(state.people[order[0]]), t), DAY))));
 }
 
 // C「大字倒數」：左邊大字倒數卡，右邊兩條長條（現在−4h～+20h），每列：名字＋狀態／時鐘、長條、共同時光細膠囊、訊息。
@@ -959,6 +967,8 @@ export function describe(state, order, t) {
 }
 
 /** 是不是在 LINE、Facebook、Instagram、Messenger、微信裡開的網頁（這些 App 內建的瀏覽器不能「加入主畫面」） */
+/** Android 手機（目前不支援，首頁上方說清楚）；iPad 的「要求桌面版網站」不會被當成 Android */
+export const isAndroid = ua => /\bAndroid\b/i.test(String(ua || ''));
 export const inAppBrowser = ua => /\bLine\/|FBAN|FBAV|FB_IAB|Instagram|Messenger|MicroMessenger/i.test(String(ua || ''));
 
 /** 用任一 painter 畫出 338×158 的 widget；order＝[自己, 對方]；opts.note＝取代右下文字（例如「離線」） */
