@@ -89,11 +89,13 @@ test('durTimer：跟 iOS 計時文字同格式', async () => {
   assert.equal(durTimer(null), '—');
 });
 
-test('clock／clockStart：從當地午夜往上數＝當地時間（跟 iOS 計時文字同格式）', async () => {
-  const { clock, clockStart } = await import('../public/core.mjs');
+test('clock／clockStart：從當地午夜往上數＝當地時間；時鐘一律兩位數（00:17:55，不是 0:17:55）', async () => {
+  const { clock, clockStart, hm24 } = await import('../public/core.mjs');
   const T = Date.UTC(2026, 11, 22, 17, 6, 42, 500);           // 台北 01:06:42
   const lt = local('Asia/Taipei', T);
-  assert.equal(clock(lt), '1:06:42');
+  assert.equal(clock(lt), '01:06:42');
+  assert.equal(clock(local('Asia/Taipei', Date.UTC(2026, 11, 22, 16, 17, 55))), '00:17:55');
+  assert.equal(hm24('Asia/Taipei', Date.UTC(2026, 11, 22, 1, 17)), '09:17');
   assert.equal(T - clockStart(lt, T), (1 * 3600 + 6 * 60 + 42) * 1000 + 500);
   assert.equal(clock(local('America/New_York', T)), '12:06:42');
 });

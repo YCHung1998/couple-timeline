@@ -28,7 +28,8 @@ export function local(tz, t) {
 export const toMin = s => { const [h, m] = s.split(':').map(Number); return h * 60 + m; };
 export const hhmm = lt => String(lt.h).padStart(2, '0') + ':' + String(lt.m).padStart(2, '0');
 /** 會跳秒的時鐘字串，格式跟 iOS 計時文字一樣（H:MM:SS，小時不補零） */
-export const clock = lt => `${lt.h}:${String(lt.m).padStart(2, '0')}:${String(lt.s || 0).padStart(2, '0')}`;
+// 時鐘一律兩位數（00:17:55、09:05:12、11:17:55），跟其他地方的 09:30 一致（以前 0 點會寫成 0:17:55，跟 11:17:55 長得不一樣）
+export const clock = lt => `${String(lt.h).padStart(2, '0')}:${String(lt.m).padStart(2, '0')}:${String(lt.s || 0).padStart(2, '0')}`;
 /** 當地午夜的時間點（以牆上時間回推）：iOS 計時文字從這裡往上數，就等於現在的當地時間 */
 export const clockStart = (lt, t) => t - (t % 1000) - ((lt.h * 60 + lt.m) * 60 + (lt.s || 0)) * 1000;
 
@@ -245,7 +246,7 @@ export const cityZh = tz => CITY_ZH[tz] || (tz === 'UTC' ? 'UTC' : String(tz || 
 /** 出差中：現在的時區跟平常住的（homeTz）不一樣 → 回傳現在所在城市（「倫敦」）；沒在出差回傳空字串 */
 export const travelCity = p => p && p.tz && p.homeTz && p.homeTz !== p.tz ? cityZh(p.tz) : '';
 /** 「9:07」：某時區的 H:MM（小時不補零，24 小時制） */
-export const hm24 = (tz, t) => { const lt = local(tz, t); return `${lt.h}:${String(lt.m).padStart(2, '0')}`; };
+export const hm24 = (tz, t) => hhmm(local(tz, t));   // 「關了勿擾 · 09:17」：一樣兩位數
 /** 留言板的時間：12 小時內「3 小時前」；更久的寫「昨天 18:05」「12/20 18:05」（tz＝看的人自己的時區） */
 export function whenZh(tz, now, at) {
   if (now - at < 12 * H) return agoZh(now - at);
