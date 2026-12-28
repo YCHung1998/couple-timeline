@@ -15,9 +15,9 @@ export function onboard() {
   let step = 0, tz = p.tz || deviceTz, pinged = false;
   const them = () => ctx.state.people[1 - me], joined = () => !!them().tz;
   const themName = () => isDefault(them().name) ? tr('他') : them().name;
-  // 對方幫你取的名字只放在 placeholder（灰字），不當成已經填好的值：直接打字不會變成「小美小美」；留空就用那個名字
+  // 對方幫你取的名字只放在 placeholder（灰字），不當成已經填好的值：直接打字不會變成「BlaireBlaire」；留空就用那個名字
   const given = isDefault(p.name) ? '' : p.name;
-  $('ob-name').value = ''; $('ob-name').placeholder = given ? tr('{name}（留空就用這個）', { name: given }) : tr('例如：小美');
+  $('ob-name').value = ''; $('ob-name').placeholder = given ? tr('{name}（留空就用這個）', { name: given }) : tr('例如：Blaire');
   $('ob-sleepStart').value = p.sleepStart; $('ob-sleepEnd').value = p.sleepEnd;
   const mine = () => ({ name: dropDangling($('ob-name').value.trim() || given), sleepStart: $('ob-sleepStart').value, sleepEnd: $('ob-sleepEnd').value, tz, homeTz: tz });
 

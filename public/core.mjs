@@ -242,7 +242,7 @@ export function pingWord(p, at = p && p.pingAt) {
 }
 /** 「♥ 晚安 ×2」：卡片、提示、留言板共用的那一小段（沒有名字） */
 export const pingLabel = p => ['♥', pingWord(p), p && p.pingN > 1 ? `×${p.pingN}` : ''].filter(Boolean).join(' ');
-/** 小工具底列的「小美：♥ 晚安」：30 分鐘內、而且比最新訊息還新才顯示；否則空字串 */
+/** 小工具底列的「Blaire：♥ 晚安」：30 分鐘內、而且比最新訊息還新才顯示；否則空字串 */
 export function pingLine(p, t) {
   if (!p.pingAt || t - p.pingAt >= PING_MS || !happened(p.pingAt, t)) return '';
   if (p.msg && p.msgAt > p.pingAt) return '';
@@ -644,11 +644,11 @@ export function contactMsg(p, t) { return p && p.tz ? tr('在嗎？看到你那�
 // 按「聯絡」前提醒一下：對方在睡／勿擾／忙／上班時回一句話（null＝現在找他沒問題）
 export function contactNudge(p, t) {
   const st = personStatus(p, t), at = hhmm(local(tzOf(p), t));
-  if (st.k === 'sleep') return tr('{name}那邊 {time}，通常在睡', { name: p.name, time: at });
-  if (st.k === 'focus') return tr('{name}開了勿擾', { name: p.name });
-  if (st.k === 'busy') return tr('{name}忙到 {time}', { name: p.name, time: hhmm(local(tzOf(p), st.until)) });
-  if (st.k === 'work') return tr('{name}上班中（那邊 {time}）', { name: p.name, time: at });
-  if (st.k === 'quick' && st.key !== 'call') return tr('{name}：{status}', { name: p.name, status: st.text });
+  if (st.k === 'sleep') return cjkSpace(tr('{name}那邊 {time}，通常在睡', { name: p.name, time: at }));
+  if (st.k === 'focus') return cjkSpace(tr('{name}開了勿擾', { name: p.name }));
+  if (st.k === 'busy') return cjkSpace(tr('{name}忙到 {time}', { name: p.name, time: hhmm(local(tzOf(p), st.until)) }));
+  if (st.k === 'work') return cjkSpace(tr('{name}上班中（那邊 {time}）', { name: p.name, time: at }));
+  if (st.k === 'quick' && st.key !== 'call') return cjkSpace(tr('{name}：{status}', { name: p.name, status: st.text }));
   return null;
 }
 
@@ -747,15 +747,18 @@ function kit(P, state, t, opts) {
   };
   // 圓點＋名字：名字一律白字，身分色只用在圓點，避免使用者選的顏色對比不足；回傳名字右緣
   // 出差中（時區跟平常住的不一樣）：名字後面加「· 倫敦」（11pt 次要色）；放不下就不加
+  // 名字旁擠不下的出差城市（英文名字較寬，例如「Blaire · 倫敦」）：記下來，一整天版面改接在狀態字後面
+  let cityLeft = '';
   const nameTag = (x, base, color, name, maxW, pi) => {
     const s = fit(name, maxW - 12, 12, 'semibold');
     P.circle(x + 4, base - 4, 4, { fill: color });
     P.text(x + 12, base, s, { size: 12, fill: TH.label, weight: 'semibold' });
     let right = x + 12 + textW(s, 12, 'semibold');
     const city = pi != null ? travelCity(state.people[pi]) : '';
+    cityLeft = city;
     if (city && s === name) {
       const c = `· ${city}`, cw = textW(c, 11) + 4;
-      if (right + cw <= x + maxW) { P.text(right + 4, base, c, { size: 11, fill: TH.secondary }); right += cw; }
+      if (right + cw <= x + maxW) { P.text(right + 4, base, c, { size: 11, fill: TH.secondary }); right += cw; cityLeft = ''; }
     }
     return right;
   };
@@ -776,7 +779,9 @@ function kit(P, state, t, opts) {
     x += ICON[st.k] || 0; maxW -= ICON[st.k] || 0;
     // 淺色底上「忙到 16:50」的字用次要灰（橘色只留在斜線小圖示）：紅褐色的字看起來像出錯
     const fill = light && (st.k === 'busy' || st.k === 'work') ? TH.secondary : st.color;
-    P.text(x, base, fit(s, maxW, 11, 'semibold'), { size: 11, fill, weight: 'semibold' });
+    const f = fit(s, maxW, 11, 'semibold');
+    P.text(x, base, f, { size: 11, fill, weight: 'semibold' });
+    return x + textW(f, 11, 'semibold');
   };
   // 時鐘（iOS 計時文字）：對方的是主角；自己的用次要色。尚未加入的人沒有時鐘
   const clockText = (x, base, pi, size, extra = {}) => {
@@ -880,7 +885,7 @@ function kit(P, state, t, opts) {
       P.text(left, base, s, { size: 11, fill: midnight ? TH.label : TH.tick, weight, tabular: true });
     }
   };
-  // 「小美：♥ 晚安 ×2」：名字＋冒號是標籤色、♥ 一律粉紅、後面的字是標籤色；anchor＝'end' 從右邊往左排，'start' 從左往右
+  // 「Blaire：♥ 晚安 ×2」：名字＋冒號是標籤色、♥ 一律粉紅、後面的字是標籤色；anchor＝'end' 從右邊往左排，'start' 從左往右
   const pingTag = (x, base, p, maxW, size, anchor, P2 = P) => {
     // ♥ 的字寬比估計的寬（約 0.9em），前後各留 3pt，不黏在冒號和「晚安」上
     const word = pingLabel(p).replace(/^♥ ?/, ''), heartW = size * .9 + 3 + (word ? 4 : 0), ww = word ? textW(word, size, 'semibold') : 0;
@@ -940,7 +945,7 @@ function kit(P, state, t, opts) {
       // note 可以是「長說法｜短說法」：放不下長的就用短的（共同時光中「現在就能聊 · 還剩」佔掉左邊時，不會被截成「打開網…」）
       if (opts.note) { const alts = opts.note.split('｜'), n = alts.find(v => textW(v, 13) <= avail) || alts[alts.length - 1]; F.text(R, B, fitR(n, avail, 13), { size: 13, fill: TH.secondary, anchor: 'end' }); return; }
       if (invite) { if (opts.me === 0) F.text(R, B, fitR(tr('設定 → 分享邀請連結'), avail, 13), { size: 13, fill: TH.tint, anchor: 'end' }); return; }   // 只有建立的人（me=0）有邀請連結
-      if (pingLine(them.p, t)) { pingTag(R, B, them.p, avail, 13, 'end', F); return; }   // 30 分鐘內的 ♥：比訊息新就先顯示「小美：♥ 晚安」
+      if (pingLine(them.p, t)) { pingTag(R, B, them.p, avail, 13, 'end', F); return; }   // 30 分鐘內的 ♥：比訊息新就先顯示「Blaire：♥ 晚安」
       const msg = widgetMsg(them.p, t);                                // 只顯示 6 小時內的留言（昨天的「在開會」不會看起來像現在）
       if (msg) {
         const age = msgAge(them.p, t), aw = age ? textW(age, 11) + 6 : 0, room = avail - aw - 9;
@@ -959,7 +964,7 @@ function kit(P, state, t, opts) {
     if (F !== P) P.row(F.items, { base: B, left: M, right: R, avail });
   };
   const todayTotal = tl => tl.overlap.reduce((a, [x, y]) => a + (y - x), 0) * DAY;
-  return { person, nameTag, pingTag, statusTag, statusW, clockText, overlapFrame, dashedLine, personBar, skyMark, playhead, ticks, footer, todayTotal, lineColor, light, ov, frame };
+  return { person, nameTag, cityLeft: () => cityLeft, pingTag, statusTag, statusW, clockText, overlapFrame, dashedLine, personBar, skyMark, playhead, ticks, footer, todayTotal, lineColor, light, ov, frame };
 }
 
 // A「一整天」：視窗＝自己當地 00:00–24:00，掃描線從左走到右。
@@ -976,11 +981,12 @@ function variantA(P, state, order, t, opts) {
     const y = T[r], { st: ps, name, awake } = k.person(pi), mine = r === 0;
     k.nameTag(M, y + 11, awake, name, X - M - 6, pi);
     k.clockText(M, y + 32, pi, 18);                                   // 兩個時鐘一樣大（Eason：大小不一要統一）；主角靠顏色分：自己的是次要灰
-    k.statusTag(M, y + 46, ps, X - M - 6);
+    const sx = k.statusTag(M, y + 46, ps, X - M - 6), city = k.cityLeft();
+    if (city) { const c = `· ${city}`; if (sx + 4 + textW(c, 11) <= X - 6) P.text(sx + 4, y + 46, c, { size: 11, fill: TH.secondary }); }
     k.personBar(pi, X, y + BY, W, BH, tl, nowX);
     k.ticks(tl, pi, X, W, y + 46, 6, true, nowX, r === 0 ? edges : []);
   });
-  // 對方還沒加入：現在線只畫到自己那條，不穿過「等小美加入」那行字
+  // 對方還沒加入：現在線只畫到自己那條，不穿過「等 Blaire 加入」那行字
   k.playhead(nowX, T[0] + BY - 4, st.joined ? T[1] + BY + BH + 4 : T[0] + BY + BH + 4);
   order.forEach((pi, r) => k.skyMark(nowX, T[r] + BY + BH / 2, pi, X, W));
   k.footer(order, st, tl, totalNote(k.todayTotal(tl)));
@@ -1064,7 +1070,7 @@ function variantC(P, state, order, t, opts) {
     }
     if (k.person(pi).joined) { k.playhead(nowX, y + 14, y + 37); k.skyMark(nowX, y + 17 + BH / 2, pi, X, W); }
     const msg = widgetMsg(p, t);
-    if (pingLine(p, t)) k.pingTag(X, y + 51, p, W, 12, 'start');     // ♥ 比訊息新：先顯示「小美：♥ 晚安」
+    if (pingLine(p, t)) k.pingTag(X, y + 51, p, W, 12, 'start');     // ♥ 比訊息新：先顯示「Blaire：♥ 晚安」
     else if (msg) {                                                   // 6 小時內的訊息靠左、「3 小時前」靠右；只截訊息，時間不截
       const age = msgAge(p, t), aw = age ? textW(age, 11) + 8 : 0;
       if (age) P.text(R, y + 51, age, { size: 11, fill: TH.secondary, anchor: 'end' });
@@ -1080,7 +1086,7 @@ export const VARIANTS = {
   C: { name: '大字倒數', render: variantC },
 };
 
-/** 一句話描述整張卡（給 VoiceOver 唸）：「小美 2 點 05 分，通常在睡；你 15 點 05 分，忙到 16:00；距離共同時光 4 小時 54 分」 */
+/** 一句話描述整張卡（給 VoiceOver 唸）：「Blaire 2 點 05 分，通常在睡；你 15 點 05 分，忙到 16:00；距離共同時光 4 小時 54 分」 */
 export function describe(state, order, t) {
   state = liveState(state, t);
   const st = status(state, t);

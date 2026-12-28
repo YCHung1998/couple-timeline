@@ -13,7 +13,7 @@ const T = Date.UTC(2026, 11, 24, 6, 0);              // 台北 14:00、紐約 01
 function couple() {
   const s = defaultState('Asia/Taipei');
   Object.assign(s.people[0], { name: 'Eason', homeTz: 'Asia/Taipei', onboarded: true });
-  Object.assign(s.people[1], { name: '小美', tz: 'America/New_York', homeTz: 'America/New_York', onboarded: true });
+  Object.assign(s.people[1], { name: 'Blaire', tz: 'America/New_York', homeTz: 'America/New_York', onboarded: true });
   return s;
 }
 function recorder() {
@@ -26,7 +26,7 @@ test('中英文之間補空格：「留言給 Eason」「Eason 的時區」；�
   assert.equal(cjkSpace('留言給Eason'), '留言給 Eason');
   assert.equal(cjkSpace('Eason的時區'), 'Eason 的時區');
   assert.equal(cjkSpace('留言給 Eason'), '留言給 Eason');
-  assert.equal(cjkSpace('留言給小美'), '留言給小美');
+  assert.equal(cjkSpace('留言給 Blaire'), '留言給 Blaire');
   assert.equal(cjkSpace('等Alex加入'), '等 Alex 加入');
 });
 
@@ -66,7 +66,7 @@ test('共同時光中：底列「現在就能聊 · 到 HH:MM · 還剩」＋每
   assert.equal(P2.items.find(i => i.k === 'text' && /^現在就能聊/.test(i.s)).s, '現在就能聊 · 還剩', '右邊有留言：先拿掉「到 HH:MM」');
 });
 
-test('出差：時區跟平常住的不一樣 → 名字後「· 倫敦」、留言板「小美 換到倫敦時間」；首頁「更新時區」只改 tz', () => {
+test('出差：時區跟平常住的不一樣 → 名字後「· 倫敦」、留言板「Blaire 換到倫敦時間」；首頁「更新時區」只改 tz', () => {
   const s = couple();
   assert.equal(travelCity(s.people[1]), '');
   const r = applyPersonPatch(s, 1, { tz: 'Europe/London' }, T);
@@ -75,7 +75,7 @@ test('出差：時區跟平常住的不一樣 → 名字後「· 倫敦」、留
   assert.equal(travelCity(r.state.people[1]), '倫敦');
   const P = recorder(); renderWith(P, r.state, 'A', [0, 1], T, {});
   assert.ok(P.items.some(i => i.k === 'text' && i.s === '· 倫敦'), '名字後面加「· 倫敦」');
-  assert.ok(boardEvents(r.state, 0, T).some(e => e.k === 'travel' && e.text === '小美 換到倫敦時間'));
+  assert.ok(boardEvents(r.state, 0, T).some(e => e.k === 'travel' && e.text === 'Blaire 換到倫敦時間'));
   assert.equal(applyPersonPatch(s, 1, { homeTz: 'nowhere/zone' }, T).ok, false);
   assert.equal(applyPersonPatch(s, 1, { homeTz: 'europe/london' }, T).state.people[1].homeTz, 'Europe/London', '存正規名稱');
 });
@@ -91,7 +91,7 @@ test('留言板系統列：對方勿擾／一鍵狀態一行小字（不跳卡�
   s.people[1].focus = { on: true, at: T - 5 * MIN };
   s.people[1].status = { k: 'later', at: T - 10 * MIN, until: T + H };
   let ev = boardEvents(s, 0, T);
-  assert.deepEqual(ev.map(e => e.text), ['小美 設成 晚點回 · 13:50', '小美 開了勿擾 · 13:55']);
+  assert.deepEqual(ev.map(e => e.text), ['Blaire 設成 晚點回 · 13:50', 'Blaire 開了勿擾 · 13:55']);
   Object.assign(s.people[0], { pingAt: T - 3 * MIN, pingN: 2 });
   Object.assign(s.people[1], { pingAt: T - 10 * MIN, pingN: 1 });
   ev = boardEvents(s, 0, T).filter(e => e.k === 'ping');
@@ -122,18 +122,18 @@ test('長按回應：只能回應對方「現在這一則」；對方換新留�
 
 test('加到行事曆（.ics）：CRLF、UTC 時間、特殊字元跳脫、提前 10 分鐘提醒、顯示為「有空」、長行折行', () => {
   const win = { start: Date.UTC(2026, 11, 24, 12, 0), end: Date.UTC(2026, 11, 24, 14, 0) };
-  const ics = makeIcs(win, '小美', '你 20:00–22:00, 小美 07:00–09:00; 備註\\測試\n第二行', Date.UTC(2026, 11, 24, 6, 0));
+  const ics = makeIcs(win, 'Blaire', '你 20:00–22:00, Blaire 07:00–09:00; 備註\\測試\n第二行', Date.UTC(2026, 11, 24, 6, 0));
   assert.ok(ics.endsWith('\r\n'));
   assert.doesNotMatch(ics.replace(/\r\n/g, ''), /\n/, '只用 CRLF 換行');
   for (const l of ['BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT', 'DTSTART:20261224T120000Z', 'DTEND:20261224T140000Z', 'DTSTAMP:20261224T060000Z',
     'TRANSP:TRANSPARENT', 'X-OUR-TIME:overlap', 'TRIGGER:-PT10M', 'END:VCALENDAR']) assert.ok(ics.split('\r\n').includes(l), l);
   const unfolded = ics.replace(/\r\n /g, '');
-  assert.match(unfolded, new RegExp(`SUMMARY:${OVERLAP_PREFIX}小美\r\n`), '標題自動加上「共同時光 · 」（小工具讀行事曆時認得它）');
-  assert.match(unfolded, /DESCRIPTION:你 20:00–22:00\\, 小美 07:00–09:00\\; 備註\\\\測試\\n第二行\r\n/);
+  assert.match(unfolded, new RegExp(`SUMMARY:${OVERLAP_PREFIX}Blaire\r\n`), '標題自動加上「共同時光 · 」（小工具讀行事曆時認得它）');
+  assert.match(unfolded, /DESCRIPTION:你 20:00–22:00\\, Blaire 07:00–09:00\\; 備註\\\\測試\\n第二行\r\n/);
   for (const l of ics.split('\r\n')) assert.ok(Buffer.byteLength(l, 'utf8') <= 75, '每行 ≤ 75 位元組：' + l);
   const long = foldIcs('DESCRIPTION:' + '共同時光'.repeat(20));
   assert.equal(long.replace(/\r\n /g, ''), 'DESCRIPTION:' + '共同時光'.repeat(20), '折行後接回來一字不差（不切開中文字）');
-  assert.equal(makeIcs(win, `${OVERLAP_PREFIX}小美`, '', 0).match(/共同時光 · /g).length, 2, '標題已有前綴就不重複加（SUMMARY＋提醒各一次）');
+  assert.equal(makeIcs(win, `${OVERLAP_PREFIX}Blaire`, '', 0).match(/共同時光 · /g).length, 2, '標題已有前綴就不重複加（SUMMARY＋提醒各一次）');
 });
 
 test('24 小時制時間選擇器：值的格式、分鐘一分一格（07:07 原樣保留）；網頁不再用 type=time', () => {

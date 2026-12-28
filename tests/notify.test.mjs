@@ -13,7 +13,7 @@ const T0 = Date.UTC(2027, 0, 6, 7, 0);
 function room(notify = ON) {
   const s = defaultState('Asia/Taipei');
   Object.assign(s.people[0], { name: 'Eason', notify });
-  Object.assign(s.people[1], { name: '小美', tz: 'America/New_York' });
+  Object.assign(s.people[1], { name: 'Blaire', tz: 'America/New_York' });
   return s;
 }
 
@@ -33,7 +33,7 @@ test('共同時光：排一則，時間＝開始前 10 分鐘，內文有兩人�
   const w = overlapWindows(s, T0).list[0];
   assert.equal(p1.schedule[0].at, w.start - 10 * MIN);
   assert.equal(p1.schedule[0].id, 'x-overlap');
-  assert.equal(p1.schedule[0].body, '再 10 分鐘就是共同時光（你 20:00 · 小美 07:00），到 00:30');
+  assert.equal(p1.schedule[0].body, '再 10 分鐘就是共同時光（你 20:00 · Blaire 07:00），到 00:30');
   const p2 = planNotifications(s, 0, T0 + 5 * MIN, p1.cache, 'x');
   assert.equal(p2.schedule.length + p2.remove.length, 0, '同一個時間不重排');
 });
@@ -44,7 +44,7 @@ test('共同時光：時間變了就改期；準時（0 分）的文字；關掉
   assert.match(p1.schedule[0].body, /^共同時光開始了（你 20:00/);
   const later = applyPersonPatch(s, 0, { sleepStart: '01:00' }, T0).state;   // 結束時間變了但開始沒變：不重排
   assert.equal(planNotifications(later, 0, T0, p1.cache, 'x').schedule.length, 0);
-  const shifted = applyPersonPatch(s, 1, { sleepEnd: '08:00' }, T0).state;   // 小美晚一小時起：開始改成 21:00
+  const shifted = applyPersonPatch(s, 1, { sleepEnd: '08:00' }, T0).state;   // Blaire 晚一小時起：開始改成 21:00
   const p2 = planNotifications(shifted, 0, T0, p1.cache, 'x');
   assert.equal(p2.schedule.length, 1);
   assert.equal(p2.schedule[0].at - p1.schedule[0].at, H);
@@ -73,8 +73,8 @@ test('留言、想你、一鍵狀態：第一次只記下來不送；之後比�
   s = applyPersonPatch(s, 0, { msg: '我自己的' }, T0 + 4 * MIN).state;
   const p = planNotifications(s, 0, T0 + 5 * MIN, first.cache, 'x');
   assert.deepEqual(p.deliver.map(d => d.id), ['x-msg', 'x-ping', 'x-status']);
-  assert.equal(p.deliver[0].title, '小美'); assert.equal(p.deliver[0].body, '想你了');
-  assert.match(p.deliver[1].body, /^小美：♥( 早安| 晚安)?$/);
+  assert.equal(p.deliver[0].title, 'Blaire'); assert.equal(p.deliver[0].body, '想你了');
+  assert.match(p.deliver[1].body, /^Blaire：♥( 早安| 晚安)?$/);
   assert.match(p.deliver[2].body, /^可以打給我（\d\d:\d\d 前）$/);
   assert.equal(planNotifications(s, 0, T0 + 6 * MIN, p.cache, 'x').deliver.length, 0, '同一則不送第二次');
 });
@@ -130,7 +130,7 @@ test('小工具：排共同時光通知（固定 id、點了打開網站）；�
   s.cur = applyPersonPatch(s.cur, 1, { msg: '晚安' }).state;
   await e.run();
   assert.equal(e.out.scheduled.length, 2);
-  assert.deepEqual([e.out.scheduled[1].title, e.out.scheduled[1].body], ['小美', '晚安']);
+  assert.deepEqual([e.out.scheduled[1].title, e.out.scheduled[1].body], ['Blaire', '晚安']);
   assert.ok(e.out.scheduled[1].at - Date.now() < 5000, '立刻送');
 });
 

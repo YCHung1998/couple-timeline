@@ -10,7 +10,7 @@ const read = p => readFileSync(new URL('../public/' + p, import.meta.url), 'utf8
 const ROOM = 'testroom_aaaaaaaaaaaaaaaa';
 const state = defaultState('Asia/Taipei');
 Object.assign(state.people[0], { name: 'Eason', msg: '剛下班 🚇', msgAt: Date.now() - 5 * 60e3 });
-Object.assign(state.people[1], { name: '小美', tz: 'America/New_York', msg: '早安～今天好冷', msgAt: Date.now() - 2 * 60e3 });
+Object.assign(state.people[1], { name: 'Blaire', tz: 'America/New_York', msg: '早安～今天好冷', msgAt: Date.now() - 2 * 60e3 });
 const files = { '/widget/main.js': read('widget/main.js'), '/core.mjs': read('core.mjs'), [`/api/rooms/${ROOM}`]: () => JSON.stringify({ state }) };
 const LINK = `https://example.test/?room=${ROOM}&me=0`;
 const env = installScriptable({ files, parameter: LINK });
@@ -23,7 +23,7 @@ test('medium：畫出跟網頁相同的版面（名字、時間、訊息、掃�
   const w = await env.run();
   assert.ok(w.backgroundImage, '應該有背景圖');
   const svg = shownText(w);
-  for (const s of ['Eason', '小美', '早安']) assert.ok(svg.includes(s), s);
+  for (const s of ['Eason', 'Blaire', '早安']) assert.ok(svg.includes(s), s);
   assert.match(svg, /共同時光|現在就能聊|後開始|後結束/, '共同時光的倒數（字樣依一天中的時段而不同）');   // 底列訊息不再重複名字（圓點顏色＝誰說的）
   assert.ok(w.url.startsWith(LINK + '&'), '點小工具打開自己的連結（後面帶 sn／glass 給網頁）');
   if (preview) writeFileSync(`${preview}/widget-medium.svg`, svg);
@@ -42,7 +42,7 @@ test('medium：B、C 版型可用 &v= 指定', async () => {
 test('乙方視角：自己排在上面', async () => {
   const e2 = installScriptable({ files, parameter: `https://example.test/?room=${ROOM}&me=1` });
   const svg = (await e2.run()).backgroundImage.svg();
-  assert.ok(svg.indexOf('小美') < svg.indexOf('Eason'));
+  assert.ok(svg.indexOf('Blaire') < svg.indexOf('Eason'));
 });
 
 test('small、鎖定畫面：文字版', async () => {
@@ -50,8 +50,8 @@ test('small、鎖定畫面：文字版', async () => {
     const e2 = installScriptable({ files, parameter: LINK, family: fam });
     const w = await e2.run();
     const t = textsOf(w);
-    if (fam === 'accessoryInline') assert.match(t, /小美 \d\d:\d\d/, fam);   // 單行只能放純文字
-    else assert.ok(t.includes('小美') && w.allDates().length === 2, fam);      // 其他：對方時鐘是會跳秒的計時文字
+    if (fam === 'accessoryInline') assert.match(t, /Blaire \d\d:\d\d/, fam);   // 單行只能放純文字
+    else assert.ok(t.includes('Blaire') && w.allDates().length === 2, fam);      // 其他：對方時鐘是會跳秒的計時文字
     if (preview) writeFileSync(`${preview}/widget-${fam}.txt`, t);
   }
 });
@@ -356,10 +356,10 @@ test('第 3 輪：對方的勿擾／一鍵狀態寫在名字旁；30 分鐘內�
   Object.assign(s.people[1], { pingAt: now - 60e3, pingN: 3 });
   const f2 = { ...files, [`/api/rooms/${ROOM}`]: () => JSON.stringify({ state: s }) };
   const svg = shownText(await installScriptable({ files: f2, parameter: LINK }).run());
-  assert.ok(svg.includes('勿擾') && svg.includes('小美：') && /♥/.test(svg) && svg.includes('×3'), '中型');
+  assert.ok(svg.includes('勿擾') && svg.includes('Blaire：') && /♥/.test(svg) && svg.includes('×3'), '中型');
   for (const fam of ['small', 'accessoryRectangular']) {
     const t = textsOf(await installScriptable({ files: f2, parameter: LINK, family: fam }).run());
-    assert.ok(/小美：♥( 早安| 晚安)? ×3/.test(t), fam + '：' + t);
+    assert.ok(/Blaire：♥( 早安| 晚安)? ×3/.test(t), fam + '：' + t);
   }
   const rect = textsOf(await installScriptable({ files: f2, parameter: LINK, family: 'accessoryRectangular' }).run());
   assert.ok(rect.includes('勿擾'), rect);
@@ -370,7 +370,7 @@ test('第 3 輪：對方的勿擾／一鍵狀態寫在名字旁；30 分鐘內�
 });
 
 test('第 8 輪：從網頁「加到行事曆」的共同時光（標題「共同時光 · 」開頭）不算忙，不會把共同時光自己扣掉', async () => {
-  const cal = [meeting(1, 2, { title: '共同時光 · 小美', availability: undefined }), meeting(3, 4)];
+  const cal = [meeting(1, 2, { title: '共同時光 · Blaire', availability: undefined }), meeting(3, 4)];
   const room = calRoom({ calendar: cal });
   await room.e.run();
   const { busy } = JSON.parse(room.e.out.sent[0].body);
@@ -385,7 +385,7 @@ test('小型、鎖定畫面的狀態字跟中型同一套（上班中、醒著�
     const f2 = { ...files, [`/api/rooms/${ROOM}`]: () => JSON.stringify({ state: s }) };
     return textsOf(await installScriptable({ files: f2, parameter: LINK, family: fam }).run());
   };
-  // 小美一直在上班（每天 00:00–23:59）：鎖定畫面三種都寫「上班中」
+  // Blaire 一直在上班（每天 00:00–23:59）：鎖定畫面三種都寫「上班中」
   const work = { work: { start: '00:00', end: '23:59', days: [0, 1, 2, 3, 4, 5, 6] }, sleepStart: '23:59', sleepEnd: '00:00' };
   for (const fam of ['small', 'accessoryRectangular', 'accessoryInline']) assert.match(await run(work, fam), /上班中/, fam);
   // 一鍵狀態優先於上班

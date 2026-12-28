@@ -31,7 +31,7 @@ const mix = (fg, bg, a) => '#' + [1, 3, 5].map(i => Math.round(parseInt(fg.slice
 // 壓力測試情境
 const T0 = Date.UTC(2026, 11, 22, 17, 6);
 function scenarios() {
-  const base = () => { const s = defaultState('Asia/Taipei'); Object.assign(s.people[0], { name: 'Eason' }); Object.assign(s.people[1], { name: '小美', tz: 'America/New_York' }); return s; };
+  const base = () => { const s = defaultState('Asia/Taipei'); Object.assign(s.people[0], { name: 'Eason' }); Object.assign(s.people[1], { name: 'Blaire', tz: 'America/New_York' }); return s; };
   const out = [];
   out.push(['預設', base()]);
   { const s = base(); s.people[0].name = '一二三四五六七八九十一二三四五六七八九十'; s.people[1].name = 'Alexandria-Maximilian'; out.push(['超長名字', s]); }

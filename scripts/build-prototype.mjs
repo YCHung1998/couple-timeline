@@ -193,9 +193,9 @@ export function buildPrototype() {
     </div>
     <div class="card">
       <h2>模擬小工具通知</h2>
-      <div class="row"><button id="nRun">模擬兩支手機的小工具更新</button><button id="travel">模擬：Eason 人在東京</button><button id="trip">模擬：小美出差到倫敦</button></div>
+      <div class="row"><button id="nRun">模擬兩支手機的小工具更新</button><button id="travel">模擬：Eason 人在東京</button><button id="trip">模擬：Blaire 出差到倫敦</button></div>
       <div id="nOut" class="nout"></div>
-      <p class="hint">iPhone 小工具每次更新（通常 5–30 分鐘）時，用跟這裡一樣的規則決定要排哪些通知。範例資料裡 Eason 開了通知（設定 → 進階 → 通知）。試試：對方手機按 ♥ 後再按「模擬」。「人在東京」＝ Eason 的手機時區變成東京，首頁會出現「更新時區」提示。「小美出差到倫敦」＝ 小美的時區改成倫敦（平常住紐約），Eason 那邊名字旁出現「· 倫敦」、首頁中間多一行。「聯絡」：Eason 那支已選 LINE（打開「分享給…」並先打好訊息；小美在忙時按鈕上多一行小字）；小美那支還沒設定，按了會打開設定頁。</p>
+      <p class="hint">iPhone 小工具每次更新（通常 5–30 分鐘）時，用跟這裡一樣的規則決定要排哪些通知。範例資料裡 Eason 開了通知（設定 → 進階 → 通知）。試試：對方手機按 ♥ 後再按「模擬」。「人在東京」＝ Eason 的手機時區變成東京，首頁會出現「更新時區」提示。「Blaire 出差到倫敦」＝ Blaire 的時區改成倫敦（平常住紐約），Eason 那邊名字旁出現「· 倫敦」、首頁中間多一行。「聯絡」：Eason 那支已選 LINE（打開「分享給…」並先打好訊息；Blaire 在忙時按鈕上多一行小字）；Blaire 那支還沒設定，按了會打開設定頁。</p>
     </div>
     <div class="card log"><h2>修正紀錄</h2>${changelog}</div>
   </aside>
@@ -224,17 +224,17 @@ function sample() {
   const r5 = t => Math.round(t / M5) * M5;
   Object.assign(s.people[0], { name: 'Eason', calShare: true, busyAt: now - 8 * 60e3,
     busy: [[r5(now - 15 * 60e3), r5(now + 45 * 60e3)], [nextLocal('Asia/Taipei', 16) - 2 * 3600e3, nextLocal('Asia/Taipei', 16)]] });   // 開會中＋下午 14–16
-  const nyEnd = nextLocal('America/New_York', 12);                    // 小美：紐約上班 9–12
-  Object.assign(s.people[1], { name: '小美', tz: 'America/New_York', calShare: true, busyAt: now - 3 * 60e3,
+  const nyEnd = nextLocal('America/New_York', 12);                    // Blaire：紐約上班 9–12
+  Object.assign(s.people[1], { name: 'Blaire', tz: 'America/New_York', calShare: true, busyAt: now - 3 * 60e3,
     busy: [[nyEnd - 3 * 3600e3, nyEnd]] });
   s.people.forEach(p => { p.busy = p.busy.sort((a, b) => a[0] - b[0]).filter(([a, b]) => b > now - 23 * 3600e3); p.onboarded = true; });
-  // 小美剛傳了兩次「想你」；Eason 的勿擾剛關掉（精簡版：沒有留言、一鍵狀態）
+  // Blaire 剛傳了兩次「想你」；Eason 的勿擾剛關掉（精簡版：沒有留言、一鍵狀態）
   Object.assign(s.people[1], { pingAt: now - 3 * 60e3, pingN: 2 });
   s.people[0].focus = { on: false, at: now - 2 * 3600e3 };
-  // 第 5 輪：Eason 週一到週五 09:00–18:00 上班（算忙）；小美週末晚睡晚起
+  // 第 5 輪：Eason 週一到週五 09:00–18:00 上班（算忙）；Blaire 週末晚睡晚起
   s.people[0].work = { start: '09:00', end: '18:00', days: [1, 2, 3, 4, 5] };
   s.people[1].sleepWeekend = { start: '00:30', end: '10:00' };
-  // 第 7 輪：Eason 開了小工具通知（共同時光前 10 分鐘、小美傳 ♥）
+  // 第 7 輪：Eason 開了小工具通知（共同時光前 10 分鐘、Blaire 傳 ♥）
   s.people[0].notify = { overlap: true, overlapLead: 10, msg: false, ping: true };
   // 第 8 輪：兩人平常住的時區（出差時對方看得到「· 倫敦」）
   s.people[0].homeTz = 'Asia/Taipei'; s.people[1].homeTz = 'America/New_York';
@@ -274,7 +274,7 @@ window.__fetch = async (url, opt = {}) => {
 const DEVTZ_KEY = KEY + ':devtz';
 let devTz = ['Asia/Taipei', 'America/New_York'];
 try { devTz = JSON.parse(localStorage.getItem(DEVTZ_KEY)) || devTz; } catch {}
-// 精簡版：Eason 這支手機已經選好「聯絡」用 LINE（小美那支還沒設定，按了會打開設定頁）——只存在這支手機
+// 精簡版：Eason 這支手機已經選好「聯絡」用 LINE（Blaire 那支還沒設定，按了會打開設定頁）——只存在這支手機
 try { if (!localStorage.getItem('contact:proto:0')) localStorage.setItem('contact:proto:0', JSON.stringify({ k: 'line', v: '' })); } catch {}
 const load = () => frames.forEach((f, i) => { f.srcdoc = APP.replace('__SEARCH__', () => '?room=proto&me=' + i).replace('__DEVTZ__', () => devTz[i]); });
 // 模擬小工具通知：跟 iPhone 小工具同一個 planNotifications；每支手機記自己的 cache（第一次只記下、不送）
@@ -310,8 +310,8 @@ travel.onclick = () => {
   travelLabel(); load();
 };
 travelLabel();
-// 小美出差：她的時區改成倫敦、平常住的（homeTz）還是紐約 → Eason 那邊看到「小美 · 倫敦」和留言板的「小美 換到倫敦時間」
-const tripLabel = () => { trip.textContent = state.people[1].tz === 'Europe/London' ? '模擬：小美回到紐約' : '模擬：小美出差到倫敦'; };
+// Blaire 出差：她的時區改成倫敦、平常住的（homeTz）還是紐約 → Eason 那邊看到「Blaire · 倫敦」和留言板的「Blaire 換到倫敦時間」
+const tripLabel = () => { trip.textContent = state.people[1].tz === 'Europe/London' ? '模擬：Blaire 回到紐約' : '模擬：Blaire 出差到倫敦'; };
 trip.onclick = () => {
   const away = state.people[1].tz === 'Europe/London';
   const r = applyPersonPatch(state, 1, { tz: away ? 'America/New_York' : 'Europe/London', ...(state.people[1].homeTz ? {} : { homeTz: 'America/New_York' }) }, Date.now() + (window.__off || 0));
@@ -333,7 +333,7 @@ onboardBtn.onclick = () => {
   Object.assign(state.people[0], { name: '我', tz: null, onboarded: false });
   state.version++; save(); load();
 };
-// 看「對方還沒加入」：小美的時區清空（我的手機顯示空心長條「等小美加入」、邀請按鈕；她的手機回到新手引導）
+// 看「對方還沒加入」：Blaire 的時區清空（我的手機顯示空心長條「等 Blaire 加入」、邀請按鈕；她的手機回到新手引導）
 notJoinedBtn.onclick = () => {
   Object.assign(state.people[1], { tz: null, onboarded: false });
   state.version++; save(); load();

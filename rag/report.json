@@ -1,5 +1,5 @@
 {
- "ragVersion": "e50f5d993e5d",
+ "ragVersion": "4bba32b3ee5d",
  "retriever": "keyword（bigram × IDF ＋ 標題加權 ＋ 同義詞 ＋ Android 意圖路由）",
  "threshold": 2,
  "k": 5,
@@ -587,7 +587,7 @@
      "id": "contact-3",
      "title": "聯絡與想你",
      "heading": "他不方便的時候",
-     "score": 4.526,
+     "score": 4.546,
      "routed": false,
      "ok": false
     },
@@ -694,7 +694,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 1.647,
+     "score": 1.651,
      "routed": false,
      "ok": false
     },
@@ -1099,7 +1099,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 4.474,
+     "score": 4.485,
      "routed": false,
      "ok": false
     },
@@ -1115,7 +1115,7 @@
      "id": "contact-3",
      "title": "聯絡與想你",
      "heading": "他不方便的時候",
-     "score": 3.581,
+     "score": 3.597,
      "routed": false,
      "ok": false
     }
@@ -1206,15 +1206,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.082,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "contact-2",
-     "title": "聯絡與想你",
-     "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 1.723,
+     "score": 3.089,
      "routed": false,
      "ok": false
     },
@@ -1222,6 +1214,14 @@
      "id": "contact-3",
      "title": "聯絡與想你",
      "heading": "他不方便的時候",
+     "score": 1.731,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "contact-2",
+     "title": "聯絡與想你",
+     "heading": "他的 LINE 個人連結（可以不填）",
      "score": 1.723,
      "routed": false,
      "ok": false
@@ -1235,7 +1235,7 @@
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n點一下就送出，不用打字。\n· 會依你當地的時間自動帶一句：晚上 9 點到清晨 5 點是「♥ 晚安」，早上 5 點到 11 點是「♥ 早安」，其他時間就是「♥」。\n· 他開著網頁的話會看到愛心噴出來；他的小工具底下會顯示「小美：♥ 晚安」（30 分鐘內）。\n· 首頁中間會有一行「小美 傳了 ♥ 早安 · 3 分鐘前」。\n· 他還沒加入前，♥ 先不能按，因為送了他也收不到。「聯絡」可以照常用。\n[看〈聯絡與想你〉](guide:contact)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n點一下就送出，不用打字。\n· 會依你當地的時間自動帶一句：晚上 9 點到清晨 5 點是「♥ 晚安」，早上 5 點到 11 點是「♥ 早安」，其他時間就是「♥」。\n· 他開著網頁的話會看到愛心噴出來；他的小工具底下會顯示「Blaire：♥ 晚安」（30 分鐘內）。\n· 首頁中間會有一行「Blaire 傳了 ♥ 早安 · 3 分鐘前」。\n· 他還沒加入前，♥ 先不能按，因為送了他也收不到。「聯絡」可以照常用。\n[看〈聯絡與想你〉](guide:contact)"
   },
   {
    "id": "q019",
@@ -1250,14 +1250,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 4.239,
+   "top": 4.249,
    "rejected": false,
    "retrieved": [
     {
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 4.239,
+     "score": 4.249,
      "routed": false,
      "ok": true
     },
@@ -1289,12 +1289,12 @@
      "id": "notify-2",
      "title": "通知",
      "heading": "有哪幾種",
-     "score": 2.266,
+     "score": 2.273,
      "routed": false,
      "ok": true
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 「聯絡」只是幫你打開 LINE 等 App，訊息會不會響，照他手機的通知設定：他開了勿擾或睡眠模式，就不會響。\n· 他在睡、開勿擾、在忙時，按鈕上會先寫出來（例如「小美那邊 03:12，通常在睡」），你可以決定要不要現在傳。\n· ♥ 不會讓他的手機響：只有他開著網頁時會看到愛心，小工具下次更新時會顯示；他自己開了 通知（見〈通知〉） 才會跳通知。\n[看〈聯絡與想你〉](guide:contact)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 「聯絡」只是幫你打開 LINE 等 App，訊息會不會響，照他手機的通知設定：他開了勿擾或睡眠模式，就不會響。\n· 他在睡、開勿擾、在忙時，按鈕上會先寫出來（例如「Blaire 那邊 03:12，通常在睡」），你可以決定要不要現在傳。\n· ♥ 不會讓他的手機響：只有他開著網頁時會看到愛心，小工具下次更新時會顯示；他自己開了 通知（見〈通知〉） 才會跳通知。\n[看〈聯絡與想你〉](guide:contact)"
   },
   {
    "id": "q020",
@@ -1330,7 +1330,7 @@
      "id": "notify-2",
      "title": "通知",
      "heading": "有哪幾種",
-     "score": 1.037,
+     "score": 1.04,
      "routed": false,
      "ok": false
     },
@@ -1346,12 +1346,12 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 0.98,
+     "score": 0.982,
      "routed": false,
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n點一下就送出，不用打字。\n· 會依你當地的時間自動帶一句：晚上 9 點到清晨 5 點是「♥ 晚安」，早上 5 點到 11 點是「♥ 早安」，其他時間就是「♥」。\n· 他開著網頁的話會看到愛心噴出來；他的小工具底下會顯示「小美：♥ 晚安」（30 分鐘內）。\n· 首頁中間會有一行「小美 傳了 ♥ 早安 · 3 分鐘前」。\n· 他還沒加入前，♥ 先不能按，因為送了他也收不到。「聯絡」可以照常用。\n[看〈聯絡與想你〉](guide:contact)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n點一下就送出，不用打字。\n· 會依你當地的時間自動帶一句：晚上 9 點到清晨 5 點是「♥ 晚安」，早上 5 點到 11 點是「♥ 早安」，其他時間就是「♥」。\n· 他開著網頁的話會看到愛心噴出來；他的小工具底下會顯示「Blaire：♥ 晚安」（30 分鐘內）。\n· 首頁中間會有一行「Blaire 傳了 ♥ 早安 · 3 分鐘前」。\n· 他還沒加入前，♥ 先不能按，因為送了他也收不到。「聯絡」可以照常用。\n[看〈聯絡與想你〉](guide:contact)"
   },
   {
    "id": "q021",
@@ -1365,14 +1365,14 @@
    "go": "invite",
    "oos": false,
    "rank": 1,
-   "top": 3.093,
+   "top": 3.107,
    "rejected": false,
    "retrieved": [
     {
      "id": "invite-2",
      "title": "邀請對方",
      "heading": "邀請他",
-     "score": 3.093,
+     "score": 3.107,
      "routed": false,
      "ok": true
     },
@@ -1409,7 +1409,7 @@
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 新手引導最後一步，或首頁「接下來的共同時光」卡片裡，按「分享邀請連結」。\n· 用 LINE、iMessage 傳給他。\n· 他點開後一樣走新手引導；完成後兩邊就都看得到彼此的時間了。他還沒加入前，他那條時間軸是空心的，寫著「等小美加入」。\n· 邀請連結只傳給他一個人。拿到連結的人就能看和改你們的資料。\n· 兩個人都把自己的連結存到備忘錄：換手機或連結弄丟（見〈換手機或連結弄丟〉） 時用得到。\n[看〈邀請對方〉](guide:invite)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 新手引導最後一步，或首頁「接下來的共同時光」卡片裡，按「分享邀請連結」。\n· 用 LINE、iMessage 傳給他。\n· 他點開後一樣走新手引導；完成後兩邊就都看得到彼此的時間了。他還沒加入前，他那條時間軸是空心的，寫著「等 Blaire 加入」。\n· 邀請連結只傳給他一個人。拿到連結的人就能看和改你們的資料。\n· 兩個人都把自己的連結存到備忘錄：換手機或連結弄丟（見〈換手機或連結弄丟〉） 時用得到。\n[看〈邀請對方〉](guide:invite)"
   },
   {
    "id": "q022",
@@ -1453,7 +1453,7 @@
      "id": "invite-2",
      "title": "邀請對方",
      "heading": "邀請他",
-     "score": 2.527,
+     "score": 2.538,
      "routed": false,
      "ok": true
     },
@@ -1520,7 +1520,7 @@
      "id": "notify-2",
      "title": "通知",
      "heading": "有哪幾種",
-     "score": 2.247,
+     "score": 2.254,
      "routed": false,
      "ok": false
     }
@@ -1855,7 +1855,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.029,
+     "score": 3.037,
      "routed": false,
      "ok": false
     },
@@ -1897,7 +1897,7 @@
      "id": "invite-2",
      "title": "邀請對方",
      "heading": "邀請他",
-     "score": 1.285,
+     "score": 1.291,
      "routed": false,
      "ok": false
     },
@@ -2184,7 +2184,7 @@
      "id": "notify-2",
      "title": "通知",
      "heading": "有哪幾種",
-     "score": 4.017,
+     "score": 4.029,
      "routed": false,
      "ok": false
     },
@@ -2299,7 +2299,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.683,
+     "score": 3.692,
      "routed": false,
      "ok": false
     },
@@ -2315,7 +2315,7 @@
      "id": "contact-3",
      "title": "聯絡與想你",
      "heading": "他不方便的時候",
-     "score": 1.511,
+     "score": 1.518,
      "routed": false,
      "ok": false
     },
@@ -2341,14 +2341,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 8.745,
+   "top": 8.772,
    "rejected": false,
    "retrieved": [
     {
      "id": "notify-2",
      "title": "通知",
      "heading": "有哪幾種",
-     "score": 8.745,
+     "score": 8.772,
      "routed": false,
      "ok": true
     },
@@ -2385,7 +2385,7 @@
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n通知：什麼時候跳：準不準時 \n 共同時光開始前：下一段共同時光開始前（準時、提前 10 分、提前 30 分，自己選）：準時：事先排好的 \n 對方傳 ♥（開關上寫的是對方的名字，例如「小美傳 ♥」）：對方按了 ♥：晚一點：要等小工具下次更新 \n「晚一點」是多久：iPhone 自己決定小工具多久更新一次，通常 5–30 分鐘。想馬上知道，打開網站就是即時的。\n[看〈通知〉](guide:notify)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n通知：什麼時候跳：準不準時 \n 共同時光開始前：下一段共同時光開始前（準時、提前 10 分、提前 30 分，自己選）：準時：事先排好的 \n 對方傳 ♥（開關上寫的是對方的名字，例如「Blaire 傳 ♥」）：對方按了 ♥：晚一點：要等小工具下次更新 \n「晚一點」是多久：iPhone 自己決定小工具多久更新一次，通常 5–30 分鐘。想馬上知道，打開網站就是即時的。\n[看〈通知〉](guide:notify)"
   },
   {
    "id": "q039",
@@ -2413,7 +2413,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 4.101,
+     "score": 4.11,
      "routed": false,
      "ok": false
     },
@@ -2535,7 +2535,7 @@
      "id": "notify-2",
      "title": "通知",
      "heading": "有哪幾種",
-     "score": 3.192,
+     "score": 3.202,
      "routed": false,
      "ok": false
     },
@@ -2650,7 +2650,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.556,
+     "score": 3.565,
      "routed": false,
      "ok": false
     },
@@ -2733,14 +2733,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 8.841,
+   "top": 8.862,
    "rejected": false,
    "retrieved": [
     {
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 8.841,
+     "score": 8.862,
      "routed": false,
      "ok": true
     },
@@ -2756,7 +2756,7 @@
      "id": "contact-3",
      "title": "聯絡與想你",
      "heading": "他不方便的時候",
-     "score": 4.398,
+     "score": 4.417,
      "routed": false,
      "ok": false
     },
@@ -2777,27 +2777,27 @@
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 「聯絡」只是幫你打開 LINE 等 App，訊息會不會響，照他手機的通知設定：他開了勿擾或睡眠模式，就不會響。\n· 他在睡、開勿擾、在忙時，按鈕上會先寫出來（例如「小美那邊 03:12，通常在睡」），你可以決定要不要現在傳。\n· ♥ 不會讓他的手機響：只有他開著網頁時會看到愛心，小工具下次更新時會顯示；他自己開了 通知（見〈通知〉） 才會跳通知。\n[看〈聯絡與想你〉](guide:contact)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 「聯絡」只是幫你打開 LINE 等 App，訊息會不會響，照他手機的通知設定：他開了勿擾或睡眠模式，就不會響。\n· 他在睡、開勿擾、在忙時，按鈕上會先寫出來（例如「Blaire 那邊 03:12，通常在睡」），你可以決定要不要現在傳。\n· ♥ 不會讓他的手機響：只有他開著網頁時會看到愛心，小工具下次更新時會顯示；他自己開了 通知（見〈通知〉） 才會跳通知。\n[看〈聯絡與想你〉](guide:contact)"
   },
   {
    "id": "q046",
    "persona": "newbie",
    "type": "what",
-   "q": "按鈕上寫「小美忙到 12:00」是什麼意思",
+   "q": "按鈕上寫「Blaire 忙到 12:00」是什麼意思",
    "expect": [
     "contact:他不方便的時候"
    ],
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 6.857,
+   "top": 5.434,
    "rejected": false,
    "retrieved": [
     {
      "id": "contact-3",
      "title": "聯絡與想你",
      "heading": "他不方便的時候",
-     "score": 6.857,
+     "score": 5.434,
      "routed": false,
      "ok": true
     },
@@ -2805,7 +2805,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.306,
+     "score": 3.314,
      "routed": false,
      "ok": false
     },
@@ -2834,7 +2834,7 @@
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n他在睡、開勿擾、行事曆上有事或上班中時，按鈕上會多一行小字，例如「小美忙到 12:00」。照樣按就會打開，只是讓你先知道。\n[看〈聯絡與想你〉](guide:contact)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n他在睡、開勿擾、行事曆上有事或上班中時，按鈕上會多一行小字，例如「Blaire 忙到 12:00」。照樣按就會打開，只是讓你先知道。\n[看〈聯絡與想你〉](guide:contact)"
   },
   {
    "id": "q047",
@@ -3810,7 +3810,7 @@
      "id": "notify-2",
      "title": "通知",
      "heading": "有哪幾種",
-     "score": 2.37,
+     "score": 2.378,
      "routed": false,
      "ok": false
     }
@@ -3843,7 +3843,7 @@
      "id": "invite-2",
      "title": "邀請對方",
      "heading": "邀請他",
-     "score": 3.969,
+     "score": 3.987,
      "routed": false,
      "ok": false
     },
@@ -4304,7 +4304,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.846,
+     "score": 3.855,
      "routed": false,
      "ok": false
     },
@@ -4726,10 +4726,10 @@
      "ok": false
     },
     {
-     "id": "focus-5",
-     "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
-     "heading": "確認有沒有成功",
-     "score": 1.18,
+     "id": "notify-2",
+     "title": "通知",
+     "heading": "有哪幾種",
+     "score": 1.183,
      "routed": false,
      "ok": false
     }
@@ -4763,15 +4763,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.082,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "contact-2",
-     "title": "聯絡與想你",
-     "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 1.723,
+     "score": 3.089,
      "routed": false,
      "ok": false
     },
@@ -4779,6 +4771,14 @@
      "id": "contact-3",
      "title": "聯絡與想你",
      "heading": "他不方便的時候",
+     "score": 1.731,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "contact-2",
+     "title": "聯絡與想你",
+     "heading": "他的 LINE 個人連結（可以不填）",
      "score": 1.723,
      "routed": false,
      "ok": false
@@ -4792,7 +4792,7 @@
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n點一下就送出，不用打字。\n· 會依你當地的時間自動帶一句：晚上 9 點到清晨 5 點是「♥ 晚安」，早上 5 點到 11 點是「♥ 早安」，其他時間就是「♥」。\n· 他開著網頁的話會看到愛心噴出來；他的小工具底下會顯示「小美：♥ 晚安」（30 分鐘內）。\n· 首頁中間會有一行「小美 傳了 ♥ 早安 · 3 分鐘前」。\n· 他還沒加入前，♥ 先不能按，因為送了他也收不到。「聯絡」可以照常用。\n[看〈聯絡與想你〉](guide:contact)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n點一下就送出，不用打字。\n· 會依你當地的時間自動帶一句：晚上 9 點到清晨 5 點是「♥ 晚安」，早上 5 點到 11 點是「♥ 早安」，其他時間就是「♥」。\n· 他開著網頁的話會看到愛心噴出來；他的小工具底下會顯示「Blaire：♥ 晚安」（30 分鐘內）。\n· 首頁中間會有一行「Blaire 傳了 ♥ 早安 · 3 分鐘前」。\n· 他還沒加入前，♥ 先不能按，因為送了他也收不到。「聯絡」可以照常用。\n[看〈聯絡與想你〉](guide:contact)"
   },
   {
    "id": "q081",
@@ -4845,7 +4845,7 @@
      "id": "invite-2",
      "title": "邀請對方",
      "heading": "邀請他",
-     "score": 1.44,
+     "score": 1.447,
      "routed": false,
      "ok": false
     }

@@ -69,7 +69,7 @@ export const QUESTIONS = [
   Q('newbie', 'what', '小工具上的時間會不會不準', ['widget:常見問題', 'trouble:時間不對']),
   Q('newbie', 'how', '怎麼換顏色跟風格', ['widget:小、中、大'], 'adv'),
   Q('newbie', 'what', '他在忙的時候我傳 LINE 他會不會被吵到', ['contact:會不會吵到他']),
-  Q('newbie', 'what', '按鈕上寫「小美忙到 12:00」是什麼意思', ['contact:他不方便的時候']),
+  Q('newbie', 'what', '按鈕上寫「Blaire 忙到 12:00」是什麼意思', ['contact:他不方便的時候']),
   // ── 沒看說明：不會放到桌面、搞混圖示和小工具 ──
   Q('noread', 'how', '要怎麼放到手機桌面', ['home']),
   Q('noread', 'how', '怎麼把這個網站變成 app', ['home']),

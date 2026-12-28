@@ -7,7 +7,7 @@ import { defaultState } from '../src/state.js';
 
 // 甲（台北）睡 00:30–08:00，乙（紐約）睡 23:00–07:00 → 每天兩段共同時光：
 //   UTC 00:00–04:00（台北 08:00–12:00＝紐約 19:00–23:00）、UTC 12:00–16:30（台北 20:00–00:30＝紐約 07:00–11:30）
-const couple = () => { const s = defaultState('Asia/Taipei'); s.people[1].tz = 'America/New_York'; s.people[1].name = '小美'; return s; };
+const couple = () => { const s = defaultState('Asia/Taipei'); s.people[1].tz = 'America/New_York'; s.people[1].name = 'Blaire'; return s; };
 const T = Date.UTC(2026, 11, 22, 17, 6);              // 台北 01:06（甲在睡），下一段是 UTC 00:00
 const U = (d, h, m = 0) => Date.UTC(2026, 11, d, h, m);
 
@@ -104,7 +104,7 @@ test('小工具上的訊息：「● 訊息」＋ 11pt 灰色的多久前；超�
   const s = couple(); Object.assign(s.people[1], { msg: '晚安', msgAt: T - 3 * H });
   let svg = renderWidget(s, 'A', [0, 1], T);
   assert.match(svg, />晚安</); assert.match(svg, /font-size="11" fill="#98989F"[^>]*>3 小時前</);
-  assert.doesNotMatch(svg, /小美 · 3 小時前：/, '底列不再重複名字');
+  assert.doesNotMatch(svg, /Blaire · 3 小時前：/, '底列不再重複名字');
   s.people[1].msgAt = T - 8 * H;
   svg = renderWidget(s, 'A', [0, 1], T);
   assert.doesNotMatch(svg, />晚安</, '8 小時前的留言不放在底列');

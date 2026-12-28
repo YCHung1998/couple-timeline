@@ -84,8 +84,8 @@ test('睡眠邊界精確到分鐘：起床 07:07 的共同時光就從 07:07 開
 
 test('手機時鐘慢一點（2 分鐘內）：對方剛按的想你、狀態、勿擾照樣看得到', () => {
   const at = Date.UTC(2026, 11, 24, 6), slow = at - 90e3;   // 收方手機慢 90 秒
-  const p = { name: '小美', tz: 'UTC', pingAt: at, pingN: 1, status: { k: 'call', at, until: at + H }, focus: { on: true, at } };
-  assert.equal(pingLine(p, slow), '小美：♥ 早安');   // UTC 06:00 按的：早安
+  const p = { name: 'Blaire', tz: 'UTC', pingAt: at, pingN: 1, status: { k: 'call', at, until: at + H }, focus: { on: true, at } };
+  assert.equal(pingLine(p, slow), 'Blaire：♥ 早安');   // UTC 06:00 按的：早安
   assert.ok(activeStatus(p, slow));
   assert.equal(focusOn(p, slow), true);
   assert.equal(pingLine(p, at - SKEW - 60e3), '', '差太多（未來的時間）還是不算');
@@ -95,7 +95,7 @@ test('名字、訊息：拿掉換行、零寬、方向控制字元；emoji 組�
   assert.equal(cleanText('a​b‮c\nd'), 'a b c d');
   assert.equal(cleanText('早安 👩‍❤️‍👨'), '早安 👩‍❤️‍👨');
   const s = defaultState('Asia/Taipei');
-  assert.equal(applyPersonPatch(s, 0, { name: '‮​小美\n' }).state.people[0].name, '小美');
+  assert.equal(applyPersonPatch(s, 0, { name: '‮​Blaire\n' }).state.people[0].name, 'Blaire');
   assert.equal(applyPersonPatch(s, 0, { name: '​​' }).ok, false, '清完是空的就不收');
   assert.equal(applyPersonPatch(s, 0, { msg: '晚安\n\n想你' }).state.people[0].msg, '晚安 想你');
 });
@@ -125,7 +125,7 @@ const pub = p => read('public/' + p);
 const ROOM = 'robustroom_aaaaaaaaaaaaaa';
 const st0 = defaultState('Asia/Taipei');
 Object.assign(st0.people[0], { name: 'Eason' });
-Object.assign(st0.people[1], { name: '小美', tz: 'America/New_York' });
+Object.assign(st0.people[1], { name: 'Blaire', tz: 'America/New_York' });
 const LINK = `https://example.test/?room=${ROOM}&me=0`;
 const good = { '/widget/main.js': pub('widget/main.js'), '/core.mjs': pub('core.mjs'), [`/api/rooms/${ROOM}`]: () => JSON.stringify({ state: st0 }) };
 const PORTAL = '<html><body>請先登入飯店 Wi-Fi</body></html>';

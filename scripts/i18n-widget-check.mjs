@@ -9,7 +9,7 @@ const dict = lang === 'zh-TW' ? null : JSON.parse(readFileSync(new URL(`../publi
 const H = 3600e3, t = Date.UTC(2026, 11, 28, 14, 0);
 const base = () => {
   const s = defaultState('Asia/Taipei');
-  s.people[0] = { ...s.people[0], name: 'Mei', tz: 'Asia/Taipei', sleepStart: '00:30', sleepEnd: '08:00' };
+  s.people[0] = { ...s.people[0], name: 'Blaire', tz: 'Asia/Taipei', sleepStart: '00:30', sleepEnd: '08:00' };
   s.people[1] = { ...s.people[1], name: 'Ming', tz: 'America/Los_Angeles', sleepStart: '23:30', sleepEnd: '07:00' };
   return s;
 };

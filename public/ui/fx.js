@@ -42,7 +42,7 @@ export function playFx(p, preview = false, self = false) {
   clearTimeout(playFx.t);
   playFx.t = setTimeout(close, self ? FX_MS.self : FX_MS.full);
 }
-// 對方的 ♥：愛心噴出來（卡片寫「小美／♥ 晚安」——依對方當地時間帶早安、晚安）
+// 對方的 ♥：愛心噴出來（卡片寫「Blaire／♥ 晚安」——依對方當地時間帶早安、晚安）
 function playPing(p) {
   playFx({ name: p.name, awake: HEART_C(), msgFx: 'hearts', msg: pingLabel(p) });
 }

@@ -10,7 +10,7 @@ const read = p => readFileSync(new URL('../public/' + p, import.meta.url), 'utf8
 const ROOM = 'testroom_aaaaaaaaaaaaaaaa', LINK = `https://example.test/?room=${ROOM}&me=0`;
 const state = defaultState('Asia/Taipei');
 Object.assign(state.people[0], { name: 'Eason' });
-Object.assign(state.people[1], { name: '小美', tz: 'America/New_York' });
+Object.assign(state.people[1], { name: 'Blaire', tz: 'America/New_York' });
 const files = { '/widget/main.js': read('widget/main.js'), '/core.mjs': read('core.mjs'), [`/api/rooms/${ROOM}`]: () => JSON.stringify({ state }) };
 const lumOf = hex => { const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 const contrast = (a, b) => { const [x, y] = [lumOf(a), lumOf(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
@@ -61,7 +61,7 @@ test('有玻璃：中型先畫模糊桌布、再疊玻璃色、亮邊，最後�
   assert.match(svg, new RegExp(`width="338" height="158" fill="#000000" fill-opacity="${tint.alpha}"`), '玻璃色');
   assert.doesNotMatch(svg, /<rect x="0" y="0" width="338" height="158" rx="0" fill="#1C1C1E"/, '沒有實心底色');
   assert.match(svg, /stroke="#FFFFFF"/, '亮邊');
-  assert.ok(svg.includes('Eason') && svg.includes('小美'), '內容照畫');
+  assert.ok(svg.includes('Eason') && svg.includes('Blaire'), '內容照畫');
 });
 test('沒設定玻璃、或在小工具裡（不是 App）：照舊實心底色，也不會跳選單', async () => {
   const env = installScriptable({ files, parameter: LINK });

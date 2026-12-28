@@ -18,9 +18,9 @@ test('validTz', () => {
 
 test('applyPersonPatch：合法欄位會寫入、版本 +1、原物件不變', () => {
   const s = defaultState('Asia/Taipei');
-  const r = applyPersonPatch(s, 1, { name: '  小美 ', tz: 'Europe/London', sleepStart: '22:30', awake: '#AABBCC' });
+  const r = applyPersonPatch(s, 1, { name: '  Blaire ', tz: 'Europe/London', sleepStart: '22:30', awake: '#AABBCC' });
   assert.equal(r.ok, true);
-  assert.equal(r.state.people[1].name, '小美');
+  assert.equal(r.state.people[1].name, 'Blaire');
   assert.equal(r.state.people[1].tz, 'Europe/London');
   assert.equal(r.state.version, 2);
   assert.equal(s.version, 1);

@@ -9,8 +9,8 @@ import { defaultState } from '../src/state.js';
 import { appSource } from './app-source.mjs';
 
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
-const couple = () => { const s = defaultState('Asia/Taipei'); s.people[0].name = 'Eason'; s.people[1].tz = 'America/New_York'; s.people[1].name = '小美'; return s; };
-const T = Date.UTC(2026, 11, 22, 17, 6);              // 台北 01:06、紐約 12:06（小美醒著）
+const couple = () => { const s = defaultState('Asia/Taipei'); s.people[0].name = 'Eason'; s.people[1].tz = 'America/New_York'; s.people[1].name = 'Blaire'; return s; };
+const T = Date.UTC(2026, 11, 22, 17, 6);              // 台北 01:06、紐約 12:06（Blaire 醒著）
 function recorder() {
   const items = [];
   return { items,
@@ -39,10 +39,10 @@ test('狀態色表：一個顏色只代表一件事（醒著＝灰、綠只給�
   assert.equal(personStatus(s.people[1], T, th).color, th.focus);
 });
 
-test('♥ 一律粉紅（不是傳的人的顏色）；「小美：♥ ×2」', () => {
+test('♥ 一律粉紅（不是傳的人的顏色）；「Blaire：♥ ×2」', () => {
   const s = couple();
   Object.assign(s.people[1], { pingAt: T - MIN, pingN: 2, awake: '#0091FF' });
-  assert.match(pingLine(s.people[1], T), /^小美：♥( 早安| 晚安)? ×2$/);
+  assert.match(pingLine(s.people[1], T), /^Blaire：♥( 早安| 晚安)? ×2$/);
   for (const v of ['A', 'C']) {
     const P = recorder(); renderWith(P, s, v, [0, 1], T);
     const heart = P.items.find(i => i.k === 'text' && i.s === '♥');

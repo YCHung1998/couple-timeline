@@ -7,7 +7,7 @@ import { personStatus, activeStatus, focusOn, pingLine, STATUS_TEXT, FOCUS_MS, T
 import { appSource } from './app-source.mjs';
 
 const T = Date.UTC(2026, 11, 24, 6);          // 台北 14:00、紐約 01:00
-const couple = () => { const s = defaultState('Asia/Taipei'); Object.assign(s.people[0], { name: 'Eason' }); Object.assign(s.people[1], { name: '小美', tz: 'America/New_York' }); return s; };
+const couple = () => { const s = defaultState('Asia/Taipei'); Object.assign(s.people[0], { name: 'Eason' }); Object.assign(s.people[1], { name: 'Blaire', tz: 'America/New_York' }); return s; };
 const TH = THEMES.night;
 
 test('伺服器與畫面的一鍵狀態種類一致、勿擾時效一致', () => {
@@ -25,7 +25,7 @@ test('一鍵狀態：送鍵值，伺服器補上 at／until；null 清除；不�
 });
 
 test('「要睡了」到那個人的當地起床時間為止', () => {
-  const s = couple();                                   // 小美 07:00 起床；紐約 01:00 → 6 小時後
+  const s = couple();                                   // Blaire 07:00 起床；紐約 01:00 → 6 小時後
   const st = applyPersonPatch(s, 1, { status: 'sleep' }, T).state.people[1].status;
   assert.equal(st.until, T + 6 * H);
   assert.deepEqual(local('America/New_York', st.until).h, 7);
@@ -91,12 +91,12 @@ test('狀態字優先順序：勿擾 ＞ 一鍵狀態 ＞ 忙到（行事曆）�
 });
 
 test('想你在小工具上：30 分鐘內、比最新訊息新才顯示；×N 只在第 2 次以後', () => {
-  const p = { name: '小美', pingAt: T, pingN: 1, msg: '早安', msgAt: T - H };
-  assert.match(pingLine(p, T + MIN), /^小美：♥( 早安| 晚安)?$/);
-  assert.match(pingLine({ ...p, pingN: 3 }, T + MIN), /^小美：♥( 早安| 晚安)? ×3$/);
+  const p = { name: 'Blaire', pingAt: T, pingN: 1, msg: '早安', msgAt: T - H };
+  assert.match(pingLine(p, T + MIN), /^Blaire：♥( 早安| 晚安)?$/);
+  assert.match(pingLine({ ...p, pingN: 3 }, T + MIN), /^Blaire：♥( 早安| 晚安)? ×3$/);
   assert.equal(pingLine(p, T + 31 * MIN), '');
   assert.equal(pingLine({ ...p, msgAt: T + MIN }, T + 2 * MIN), '', '之後傳了訊息就換成訊息');
-  assert.equal(pingLine({ name: '小美', pingAt: 0 }, T), '');
+  assert.equal(pingLine({ name: 'Blaire', pingAt: 0 }, T), '');
 });
 
 test('新手引導旗標、已看到：只收對的型別', () => {

@@ -27,17 +27,17 @@ test('聯絡網址：LINE 開「分享給…」並先打好訊息、有個人連
 
 test('按「聯絡」前的提醒：在睡、勿擾、忙、上班中會提醒；醒著、可以打給我不提醒', () => {
   const s = defaultState('Asia/Taipei'), p = s.people[0];
-  Object.assign(p, { name: '小美', tz: 'Asia/Taipei', sleepStart: '23:00', sleepEnd: '07:00' });
+  Object.assign(p, { name: 'Blaire', tz: 'Asia/Taipei', sleepStart: '23:00', sleepEnd: '07:00' });
   const at = (h, m = 0) => Date.UTC(2026, 11, 22, h - 8, m);           // 台北時間（週二）
-  assert.equal(contactNudge(p, at(3, 12)), '小美那邊 03:12，通常在睡');
+  assert.equal(contactNudge(p, at(3, 12)), 'Blaire 那邊 03:12，通常在睡');
   assert.equal(contactNudge(p, at(20)), null, '醒著：不提醒');
   p.focus = { on: true, at: at(19, 50) };
-  assert.equal(contactNudge(p, at(20)), '小美開了勿擾');
+  assert.equal(contactNudge(p, at(20)), 'Blaire 開了勿擾');
   p.focus = null;
   p.work = { start: '09:00', end: '18:00', days: [1, 2, 3, 4, 5] };
-  assert.equal(contactNudge(p, at(10)), '小美上班中（那邊 10:00）');
+  assert.equal(contactNudge(p, at(10)), 'Blaire 上班中（那邊 10:00）');
   p.calShare = true; p.busyAt = at(9, 50); p.busy = [[at(9, 30), at(11)]];
-  assert.match(contactNudge(p, at(10)), /^小美忙到 11:00$/);
+  assert.match(contactNudge(p, at(10)), /^Blaire 忙到 11:00$/);
   p.work = null; p.busy = []; p.status = { k: 'call', at: at(19), until: at(21) };
   assert.equal(contactNudge(p, at(20)), null, '「可以打給我」：不提醒');
 });
@@ -67,7 +67,7 @@ test('新手引導邊做邊學：4 步（名字 → 作息＋真的時間軸 →
   for (const id of ['ob-preview', 'ob-contactKind', 'ob-try', 'ob-heart', 'ob-invite']) assert.match(ob, new RegExp(`id="${id}"`), id);
   assert.doesNotMatch(ob, /鑰匙/);
   const src = app.slice(app.indexOf('// 新手引導（v1.2'), app.indexOf('openModal($(\'onboard\')'));
-  assert.match(src, /\$\('ob-name'\)\.value = ''; \$\('ob-name'\)\.placeholder = given/, '對方取的名字只放 placeholder（不會變成「小美小美」）');
+  assert.match(src, /\$\('ob-name'\)\.value = ''; \$\('ob-name'\)\.placeholder = given/, '對方取的名字只放 placeholder（不會變成「BlaireBlaire」）');
   assert.match(src, /\$\('ob-name'\)\.value\.trim\(\) \|\| given/, '留空就用對方取的名字');
   assert.match(src, /renderWidget\(s, undefined, \[me, 1 - me\], now\)/, '預覽用真的時間軸');
   assert.match(src, /\$\('ob-sleepStart'\)\.onchange = \$\('ob-sleepEnd'\)\.onchange = preview/, '改作息當場重畫');
@@ -77,7 +77,7 @@ test('小工具右下「今天共…」放不下時改短說法，不會被截�
   const { renderWidget } = await import('../public/core.mjs');
   const s = defaultState('Asia/Taipei');
   Object.assign(s.people[0], { name: 'Eason', tz: 'Asia/Taipei', sleepStart: '00:30', sleepEnd: '08:00' });
-  Object.assign(s.people[1], { name: '小美', tz: 'America/New_York', sleepStart: '23:00', sleepEnd: '07:00' });
+  Object.assign(s.people[1], { name: 'Blaire', tz: 'America/New_York', sleepStart: '23:00', sleepEnd: '07:00' });
   for (const v of ['A', 'B', 'C']) for (let h = 0; h < 24; h++) {
     const svg = renderWidget(s, v, [0, 1], Date.UTC(2026, 11, 22, h, 7));
     assert.doesNotMatch(svg, />今天共[^<]*…</, `${v} ${h}:07`);

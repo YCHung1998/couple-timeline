@@ -17,7 +17,7 @@ console.log('✔ 建立房間', room);
 
 // 甲送訊息、乙加入並設時區，雙方讀到同一份
 await call('PATCH', `/api/rooms/${room}/people/0`, { msg: '剛下班 🚇', name: 'Eason' });
-await call('PATCH', `/api/rooms/${room}/people/1`, { tz: 'America/New_York', name: '小美' });
+await call('PATCH', `/api/rooms/${room}/people/1`, { tz: 'America/New_York', name: 'Blaire' });
 const r1 = await call('GET', `/api/rooms/${room}`);
 assert.equal(r1.data.state.people[0].msg, '剛下班 🚇');
 assert.equal(r1.data.state.people[1].tz, 'America/New_York');

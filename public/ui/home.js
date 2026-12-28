@@ -11,7 +11,7 @@ import { fillTz } from './tzsheet.js';
 // ───────────────────────── 主畫面 ─────────────────────────
 
 let boardHtml = '';
-// 動態：置中的一兩行（core.boardEvents）——最新一次的 ♥（「小美 傳了 ♥ 早安 · 3 分鐘前」）、對方開了勿擾、出差換時區。
+// 動態：置中的一兩行（core.boardEvents）——最新一次的 ♥（「Blaire 傳了 ♥ 早安 · 3 分鐘前」）、對方開了勿擾、出差換時區。
 // 沒有留言泡泡：要說話請用 LINE（底部的「聯絡」）
 const heartify = t => escHtml(t).replace('♥', '<b class="hc">♥</b>');
 function drawBoard(now) {
@@ -109,7 +109,7 @@ function drawToday(now) {
   });
   const more = w.list.length > 1 ? (todayOpen ? tr('收起') : tr('再 {n} 段', { n: w.list.length - 1 })) : '';
   const invite = me === 0 && !w.joined;
-  // 「今晚晚睡」：兩個人的都列出來（「小美今晚改成 01:30 睡、09:00 起（平常 23:00–07:00）」）
+  // 「今晚晚睡」：兩個人的都列出來（「Blaire 今晚改成 01:30 睡、09:00 起（平常 23:00–07:00）」）
   const tonight = [1 - me, me].map(pi => {
     const p = view().people[pi], ti = tonightInfo(p, now);
     return ti ? escHtml(cjkSpace(tr('{name}今晚改成 {start} 睡、{end} 起（平常 {ns}–{ne}）', { name: pi === me ? tr('你') : p.name, start: ti.start, end: ti.end, ns: ti.normal.start, ne: ti.normal.end }))) : '';

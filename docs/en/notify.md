@@ -6,7 +6,7 @@ You can get notifications without an app: the iPhone home screen widget (Scripta
 | Notification | When it shows up | On time? |
 |---|---|---|
 | Before together time | Before your next together time starts (on time, 10 min before or 30 min before, your choice) | **On time**: scheduled in advance |
-| Partner sends ♥ (the switch shows their name, e.g. "Mei sends ♥") | When they tap ♥ | A bit late: waits for the widget's next update |
+| Partner sends ♥ (the switch shows their name, e.g. "Blaire sends ♥") | When they tap ♥ | A bit late: waits for the widget's next update |
 
 How late is "a bit late"? Your iPhone decides how often the widget updates, usually every 5–30 minutes. To know right away, open the site, which is always live.
 

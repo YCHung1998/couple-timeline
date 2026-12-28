@@ -39,7 +39,7 @@ async function syncBusy() {
   const raw = [];
   for (const e of events || []) {
     if (e.isAllDay || e.availability === 'free') continue;            // 整天的活動、標成「有空」的不算忙（沒有 availability 的行事曆當作忙）
-    // 從這裡「加到行事曆」的共同時光（標題「共同時光 · 小美」）不算忙：不然它會把共同時光自己扣掉。
+    // 從這裡「加到行事曆」的共同時光（標題「共同時光 · Blaire」）不算忙：不然它會把共同時光自己扣掉。
     // 標題只在手機上看這一眼，不會上傳
     if (typeof e.title === 'string' && (e.title.indexOf('共同時光 · ') === 0 || e.title.indexOf(tr('共同時光 · ')) === 0)) continue;
     let a = Math.max(+e.startDate, now - 23 * HR), b = Math.min(+e.endDate, now + 47 * HR);   // 伺服器只收前後 24～48 小時
@@ -114,7 +114,7 @@ const timeOf = p => core.hhmm(core.local(core.tzOf(p), now));
 const statusOf = p => { const s = core.personStatus(p, now, core.themeOf(mine)); return s.k === 'none' ? null : s; };
 const zz = p => { const s = statusOf(p); return s ? ` · ${s.text}` : ''; };
 // 訊息：只顯示 6 小時內的（昨天的「在開會」不會看起來像現在），超過 1 小時加上「· 3 小時前」；
-// 30 分鐘內的 ♥ 比訊息新就先顯示「小美：♥ 晚安」
+// 30 分鐘內的 ♥ 比訊息新就先顯示「Blaire：♥ 晚安」
 const msgLine = p => { const ping = core.pingLine(p, now); if (ping) return ping; const m = core.widgetMsg(p, now); return m ? m + (core.msgAge(p, now) ? ` · ${core.msgAge(p, now)}` : '') : ''; };
 const updated = new Date(now).toTimeString().slice(0, 5);
 

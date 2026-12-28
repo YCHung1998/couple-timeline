@@ -6,7 +6,7 @@ import { renderWidget, renderWith, BAR_FX, barFxOf, hueShift } from '../public/c
 import { defaultState, applyPersonPatch, BAR_FX_IDS } from '../src/state.js';
 
 const s = defaultState('Asia/Taipei');
-Object.assign(s.people[0], { name: 'Eason' }); Object.assign(s.people[1], { name: '小美', tz: 'America/New_York' });
+Object.assign(s.people[0], { name: 'Eason' }); Object.assign(s.people[1], { name: 'Blaire', tz: 'America/New_York' });
 const T = Date.UTC(2026, 11, 28, 8, 0);
 const svg = fx => renderWidget(s, 'A', [0, 1], T, { me: 0, barFx: fx });
 const rects = fx => { const out = []; const P = { rect: (x, y, w, h, o) => out.push({ x, y, w, h, ...o }), line() {}, circle() {}, bar() {}, hatch() {}, text() {} }; renderWith(P, s, 'A', [0, 1], T, { barFx: fx }); return out; };

@@ -1,5 +1,5 @@
 // 首頁底部：♥（想你）與「聯絡」。精簡版不在這裡聊天：「聯絡」直接打開你們平常用的 LINE／WhatsApp／FaceTime／電話。
-// 對方在睡、勿擾、忙、上班時，按鈕上直接多一行小字（「小美忙到 12:00」），照樣一按就打開（v1.2：不再要按兩次）。
+// 對方在睡、勿擾、忙、上班時，按鈕上直接多一行小字（「Blaire 忙到 12:00」），照樣一按就打開（v1.2：不再要按兩次）。
 // LINE：打開「分享給…」並先打好「在嗎？看到你那邊 21:24」；有填他的 LINE 個人連結就打開他的個人頁。
 import { pingLabel, CONTACT_KINDS, contactUrl, contactNudge, contactMsg, LINE_LINK, cjkSpace, partnerJoined, tr, N_ } from '../core.mjs';
 import { $, room, me, ctx, hooks } from './ctx.js';
@@ -24,7 +24,7 @@ export const contactLink = () => contactUrl(contactOf(), contactMsg(them(), Date
 // prototype 在 iframe 裡，不真的離開，只用提示說會打開什麼
 export const openContact = (url, say = toast) => { if (window.__SEARCH) { say(tr('（prototype）會打開 {url}', { url: decodeURIComponent(url) })); return; } location.href = url; };
 
-// 每秒重畫時更新按鈕字（「用 LINE 找小美」）
+// 每秒重畫時更新按鈕字（「用 LINE 找 Blaire」）
 export function drawDock() {
   const c = contactOf(), url = contactUrl(c), name = partnerName();
   const text = url ? cjkSpace(tr('用 {app} 找{name}', { app: tr(CONTACT_KINDS[c.k]), name })) : cjkSpace(tr('設定怎麼聯絡{name}', { name }));

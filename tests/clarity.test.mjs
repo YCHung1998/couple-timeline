@@ -8,7 +8,7 @@ import { defaultState } from '../src/state.js';
 
 // 甲（台北）睡 00:30–08:00，乙（紐約）睡 23:00–07:00 → 每天兩段共同時光：
 //   UTC 00:00–04:00（台北 08:00–12:00）、UTC 12:00–16:30（台北 20:00–00:30）
-const couple = () => { const s = defaultState('Asia/Taipei'); s.people[0].name = 'Eason'; s.people[1].tz = 'America/New_York'; s.people[1].name = '小美'; return s; };
+const couple = () => { const s = defaultState('Asia/Taipei'); s.people[0].name = 'Eason'; s.people[1].tz = 'America/New_York'; s.people[1].name = 'Blaire'; return s; };
 const T = Date.UTC(2026, 11, 22, 17, 6);              // 台北 01:06（甲在睡）、紐約 12:06（乙醒著）
 const U = (d, h, m = 0) => Date.UTC(2026, 11, d, h, m);
 
@@ -183,8 +183,8 @@ test('共同時光進行中：現在這個框加粗（1.5pt），底列變綠「
 
 test('VoiceOver：卡片有一句完整的描述', () => {
   const d = describe(couple(), [0, 1], T);
-  assert.equal(d, '小美 12 點 06 分，醒著；你 1 點 06 分，通常在睡；距離共同時光 6 小時 54 分');
-  assert.match(renderWidget(couple(), 'A', [0, 1], T), /aria-label="小美 12 點 06 分，醒著；/);
+  assert.equal(d, 'Blaire 12 點 06 分，醒著；你 1 點 06 分，通常在睡；距離共同時光 6 小時 54 分');
+  assert.match(renderWidget(couple(), 'A', [0, 1], T), /aria-label="Blaire 12 點 06 分，醒著；/);
   const s = couple(); s.people[1].tz = null;
   assert.match(describe(s, [0, 1], T), /還沒加入.*等對方加入/);
 });
