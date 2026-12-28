@@ -766,24 +766,32 @@ function kit(P, state, t, opts) {
     P.text(x, base, clock(lt), { size, fill: mine || sleeping ? (mine ? TH.secondary : TH.dim) : TH.label, weight: 'semibold', tabular: true, live: clockStart(lt, t), ...extra });
   };
   // 虛線框（DrawContext 畫不出虛線，用一段段 3×1.5 的小矩形排出來）
-  const dashedRect = (x, y, w, h, color, opacity) => {
-    const D = 3, G = 6, Tk = 1.5;
-    for (let u = x; u + D <= x + w + .01; u += G) { P.rect(u, y, D, Tk, { fill: color, opacity }); P.rect(u, y + h - Tk, D, Tk, { fill: color, opacity }); }
-    for (let v = y + G; v + D <= y + h - Tk - .01; v += G) { P.rect(x, v, Tk, D, { fill: color, opacity }); P.rect(x + w - Tk, v, Tk, D, { fill: color, opacity }); }
+  // r＞0：四角是圓角，直的部分照排，轉角沿著圓弧放兩個小點
+  const dashedRect = (x, y, w, h, color, opacity, r = 0) => {
+    const D = 3, G = 6, Tk = 1.5, o = { fill: color, opacity };
+    for (let u = x + r; u + D <= x + w - r + .01; u += G) { P.rect(u, y, D, Tk, o); P.rect(u, y + h - Tk, D, Tk, o); }
+    for (let v = y + (r || G); v + D <= y + h - Math.max(r, Tk) - .01; v += G) { P.rect(x, v, Tk, D, o); P.rect(x + w - Tk, v, Tk, D, o); }
+    if (r > 0) for (const [cx, cy, sx, sy] of [[x + r, y + r, -1, -1], [x + w - r, y + r, 1, -1], [x + w - r, y + h - r, 1, 1], [x + r, y + h - r, -1, 1]])
+      for (const deg of [30, 60]) { const q = deg * Math.PI / 180, rr = r - Tk / 2;
+        P.rect(cx + sx * rr * Math.cos(q) - Tk / 2, cy + sy * rr * Math.sin(q) - Tk / 2, Tk, Tk, { ...o, r: Tk / 2 }); }
   };
   const dashedLine = (x, y, w, color, opacity) => { for (let u = x; u + 3 <= x + w + .01; u += 6) P.rect(u, y, 3, 1.5, { fill: color, opacity }); };
   // 共同時光：放在長條「下面」的框（填色很淡，顏色靠外框表達，深色底上才不會混成泥色）
   // awake＝退而求其次的「都醒著但有行程」：只畫虛線框；nowX 落在框裡＝共同時光進行中：框加粗加亮
-  // 被時間窗切到的那一側畫直角（不畫成「(」）；被切到又窄於 10pt 的不畫
-  const overlapFrame = (runs, x, w, y1, y2, awake = false, nowX = null) => {
-    const edges = [];
+  // 四角都是圓角，半徑＝長條半高＋框和長條的間距（pad），跟長條兩端的圓頭同心；
+  // 被時間窗切到的那一側：框往外多 pad，包住長條的圓頭（不在長條端點直直切掉）；被切到又窄於 10pt 的不畫
+  const overlapFrame = (runs, x, w, y1, y2, awake = false, nowX = null, pad = 4, bh = 12) => {
+    const edges = [], r = Math.min(bh / 2 + pad, (y2 - y1) / 2);
     for (const [a, b] of runs) {
-      const x1 = x + a * w, x2 = x + b * w, cutL = a <= 1e-6, cutR = b >= 1 - 1e-6;
+      const cutL = a <= 1e-6, cutR = b >= 1 - 1e-6;
+      let x1 = x + a * w, x2 = x + b * w;
       if (x2 - x1 < 2 || ((cutL || cutR) && x2 - x1 < 10)) continue;
-      if (awake) dashedRect(x1, y1, x2 - x1, y2 - y1, frame, light ? 1 : .8);
+      if (cutL) x1 -= pad;
+      if (cutR) x2 += pad;
+      if (awake) dashedRect(x1, y1, x2 - x1, y2 - y1, frame, light ? 1 : .8, Math.min(r, (x2 - x1) / 2));
       else {
         const cur = nowX != null && nowX >= x1 && nowX <= x2;
-        P.rect(x1, y1, x2 - x1, y2 - y1, { r: [cutL ? 0 : 4, cutR ? 0 : 4, cutR ? 0 : 4, cutL ? 0 : 4], fill: ov,
+        P.rect(x1, y1, x2 - x1, y2 - y1, { r: Math.min(r, (x2 - x1) / 2), fill: ov,
           opacity: cur ? (light ? .26 : .16) : (light ? .18 : .08), stroke: frame, strokeWidth: cur ? 1.5 : 1,
           strokeOpacity: light ? 1 : TH.mono ? .5 : cur ? .9 : .55 });
       }
@@ -943,8 +951,8 @@ function variantA(P, state, order, t, opts) {
   const X = 104, W = R - X, T = [16, 72], BH = 12, BY = 20, nowX = X + (t - t0) / DAY * W;
   // 共同時光框：從上面長條頂端 −4 到下面長條底端 +4（只在右欄，不會框到名字）
   const edges = !st.joined ? [] : st.until == null && st.fallback
-    ? k.overlapFrame(tl.awake, X, W, T[0] + BY - 4, T[1] + BY + BH + 4, true)
-    : k.overlapFrame(tl.overlap, X, W, T[0] + BY - 4, T[1] + BY + BH + 4, false, st.inOverlap ? nowX : null);
+    ? k.overlapFrame(tl.awake, X, W, T[0] + BY - 4, T[1] + BY + BH + 4, true, null, 4, BH)
+    : k.overlapFrame(tl.overlap, X, W, T[0] + BY - 4, T[1] + BY + BH + 4, false, st.inOverlap ? nowX : null, 4, BH);
   order.forEach((pi, r) => {
     const y = T[r], { st: ps, name, awake } = k.person(pi), mine = r === 0;
     k.nameTag(M, y + 11, awake, name, X - M - 6, pi);
@@ -973,7 +981,7 @@ function variantB(P, state, order, t, opts) {
   const dim = st.until == null && !!st.fallback;
   order.forEach((pi, r) => {
     const y = T[r], { st: ps, name, awake } = k.person(pi);
-    const edges = st.joined ? k.overlapFrame(dim ? tlS.awake : tlS.overlap, X, W, y + BY - 3, y + BY + BH + 3, dim, st.inOverlap ? cx : null) : [];
+    const edges = st.joined ? k.overlapFrame(dim ? tlS.awake : tlS.overlap, X, W, y + BY - 3, y + BY + BH + 3, dim, st.inOverlap ? cx : null, 3, BH) : [];
     const tw = textW('00:00:00', 15, 'semibold');                     // 預留最寬的寬度，跳秒時不會撞到旁邊
     k.clockText(R, y + 12, pi, 15, { anchor: 'end' });
     const room = cx - 8 - X;                                          // 名字＋狀態不越過中間的掃描線

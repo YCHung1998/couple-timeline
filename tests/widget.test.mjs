@@ -25,7 +25,7 @@ test('medium：畫出跟網頁相同的版面（名字、時間、訊息、掃�
   const svg = shownText(w);
   for (const s of ['Eason', '小美', '早安']) assert.ok(svg.includes(s), s);
   assert.match(svg, /共同時光|現在就能聊|後開始|後結束/, '共同時光的倒數（字樣依一天中的時段而不同）');   // 底列訊息不再重複名字（圓點顏色＝誰說的）
-  assert.equal(w.url, LINK);
+  assert.ok(w.url.startsWith(LINK + '&'), '點小工具打開自己的連結（後面帶 sn／glass 給網頁）');
   if (preview) writeFileSync(`${preview}/widget-medium.svg`, svg);
 });
 

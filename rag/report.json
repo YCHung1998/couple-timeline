@@ -1,5 +1,5 @@
 {
- "ragVersion": "c196f1cbf079",
+ "ragVersion": "e50f5d993e5d",
  "retriever": "keyword（bigram × IDF ＋ 標題加權 ＋ 同義詞 ＋ Android 意圖路由）",
  "threshold": 2,
  "k": 5,
@@ -349,7 +349,7 @@
      "id": "about-5",
      "title": "這是什麼",
      "heading": "要錢嗎？要準備什麼？",
-     "score": 3.406,
+     "score": 3.396,
      "routed": false,
      "ok": true
     },
@@ -357,7 +357,7 @@
      "id": "about-4",
      "title": "這是什麼",
      "heading": "會做什麼、不做什麼：不是聊天 App",
-     "score": 3.236,
+     "score": 3.226,
      "routed": false,
      "ok": true
     }
@@ -587,7 +587,7 @@
      "id": "contact-3",
      "title": "聯絡與想你",
      "heading": "他不方便的時候",
-     "score": 4.617,
+     "score": 4.526,
      "routed": false,
      "ok": false
     },
@@ -600,18 +600,18 @@
      "ok": false
     },
     {
-     "id": "about-4",
-     "title": "這是什麼",
-     "heading": "會做什麼、不做什麼：不是聊天 App",
-     "score": 3.671,
-     "routed": false,
-     "ok": false
-    },
-    {
      "id": "about-6",
      "title": "這是什麼",
      "heading": "三分鐘開始",
      "score": 3.636,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "about-4",
+     "title": "這是什麼",
+     "heading": "會做什麼、不做什麼：不是聊天 App",
+     "score": 3.633,
      "routed": false,
      "ok": false
     }
@@ -1076,14 +1076,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 7.748,
+   "top": 7.673,
    "rejected": false,
    "retrieved": [
     {
      "id": "contact-1",
      "title": "聯絡與想你",
      "heading": "「聯絡」按鈕",
-     "score": 7.748,
+     "score": 7.673,
      "routed": false,
      "ok": true
     },
@@ -1091,7 +1091,7 @@
      "id": "contact-2",
      "title": "聯絡與想你",
      "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 6.911,
+     "score": 6.82,
      "routed": false,
      "ok": true
     },
@@ -1099,7 +1099,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 4.553,
+     "score": 4.474,
      "routed": false,
      "ok": false
     },
@@ -1107,7 +1107,7 @@
      "id": "contact-5",
      "title": "聯絡與想你",
      "heading": "♥（想你）",
-     "score": 3.974,
+     "score": 3.895,
      "routed": false,
      "ok": false
     },
@@ -1115,7 +1115,7 @@
      "id": "contact-3",
      "title": "聯絡與想你",
      "heading": "他不方便的時候",
-     "score": 3.672,
+     "score": 3.581,
      "routed": false,
      "ok": false
     }
@@ -1997,14 +1997,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 2.898,
+   "top": 2.859,
    "rejected": false,
    "retrieved": [
     {
      "id": "privacy-2",
      "title": "隱私總覽",
      "heading": "對方看不到",
-     "score": 2.898,
+     "score": 2.859,
      "routed": false,
      "ok": true
     },
@@ -2012,7 +2012,7 @@
      "id": "privacy-4",
      "title": "隱私總覽",
      "heading": "連結就是鑰匙",
-     "score": 2.511,
+     "score": 2.464,
      "routed": false,
      "ok": false
     },
@@ -2020,7 +2020,7 @@
      "id": "invite-3",
      "title": "邀請對方",
      "heading": "在 LINE 裡點開的？",
-     "score": 2.387,
+     "score": 2.342,
      "routed": false,
      "ok": false
     },
@@ -2028,7 +2028,7 @@
      "id": "invite-1",
      "title": "邀請對方",
      "heading": "建立（其中一個人做就好）",
-     "score": 2.319,
+     "score": 2.276,
      "routed": false,
      "ok": false
     },
@@ -2036,7 +2036,7 @@
      "id": "privacy-3",
      "title": "隱私總覽",
      "heading": "伺服器存了什麼",
-     "score": 2.288,
+     "score": 2.246,
      "routed": false,
      "ok": false
     }
@@ -2512,14 +2512,14 @@
    "go": null,
    "oos": false,
    "rank": 2,
-   "top": 4.932,
+   "top": 4.731,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-7",
      "title": "主畫面小工具安裝",
      "heading": "毛玻璃背景（透出桌布）",
-     "score": 4.932,
+     "score": 4.731,
      "routed": false,
      "ok": false
     },
@@ -2556,7 +2556,7 @@
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n小工具預設是實心底色。想要像 iOS 那樣透出後面的桌布、霧霧的玻璃感：\n· 到主畫面長按空白處，進入編輯模式，滑到最後面的空白頁，截一張圖（畫面上不要有小工具）。\n· 打開 Scriptable，點一下「我們的時間」→「設定玻璃背景」→「選截圖」，選剛剛那張。\n· 依序選：主畫面的圖示大小（有的 iPhone 才會問）、小工具的大小（小型或中型）、小工具放在哪裡（上、中、下）。\n· 回到主畫面看看。桌布顏色會透過玻璃；字太難讀的桌布，…\n[看〈主畫面小工具安裝〉](guide:widget)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n小工具預設是實心底色。想要像 iOS 那樣透出後面的桌布、霧霧的玻璃感：\n· 到主畫面長按空白處，進入編輯模式，滑到最後面的空白頁，截一張圖（畫面上不要有小工具）。\n· 在網站的「設定 → 主畫面小工具」按「設定玻璃背景」，會直接打開 Scriptable（第一次從小工具點進網站之後，名稱改過的程式也找得到）；或自己打開 Scriptable，點一下「我們的時間」→「設定玻璃背景」。再按「選截圖」，選剛剛那張。\n· 依序選：主畫面的圖示…\n[看〈主畫面小工具安裝〉](guide:widget)"
   },
   {
    "id": "q042",
@@ -2704,18 +2704,18 @@
      "ok": true
     },
     {
-     "id": "widget-7",
-     "title": "主畫面小工具安裝",
-     "heading": "毛玻璃背景（透出桌布）",
-     "score": 0.887,
-     "routed": false,
-     "ok": false
-    },
-    {
      "id": "widget-6",
      "title": "主畫面小工具安裝",
      "heading": "看懂畫面",
      "score": 0.867,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "widget-7",
+     "title": "主畫面小工具安裝",
+     "heading": "毛玻璃背景（透出桌布）",
+     "score": 0.851,
      "routed": false,
      "ok": false
     }
@@ -2904,14 +2904,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 5.963,
+   "top": 5.94,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 5.963,
+     "score": 5.94,
      "routed": false,
      "ok": true
     },
@@ -2919,7 +2919,7 @@
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 4.875,
+     "score": 4.852,
      "routed": false,
      "ok": true
     },
@@ -2927,7 +2927,7 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 4.836,
+     "score": 4.814,
      "routed": false,
      "ok": true
     },
@@ -2935,7 +2935,7 @@
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 4.685,
+     "score": 4.663,
      "routed": false,
      "ok": true
     },
@@ -2943,7 +2943,7 @@
      "id": "focus-2",
      "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
      "heading": "先拿到兩個網址",
-     "score": 2.725,
+     "score": 2.712,
      "routed": false,
      "ok": false
     }
@@ -3521,7 +3521,7 @@
      "id": "widget-7",
      "title": "主畫面小工具安裝",
      "heading": "毛玻璃背景（透出桌布）",
-     "score": 3.572,
+     "score": 3.427,
      "routed": false,
      "ok": false
     }
@@ -3598,14 +3598,14 @@
    "go": null,
    "oos": false,
    "rank": 3,
-   "top": 4.485,
+   "top": 4.303,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-7",
      "title": "主畫面小工具安裝",
      "heading": "毛玻璃背景（透出桌布）",
-     "score": 4.485,
+     "score": 4.303,
      "routed": false,
      "ok": false
     },
@@ -3642,7 +3642,7 @@
      "ok": true
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n小工具預設是實心底色。想要像 iOS 那樣透出後面的桌布、霧霧的玻璃感：\n· 到主畫面長按空白處，進入編輯模式，滑到最後面的空白頁，截一張圖（畫面上不要有小工具）。\n· 打開 Scriptable，點一下「我們的時間」→「設定玻璃背景」→「選截圖」，選剛剛那張。\n· 依序選：主畫面的圖示大小（有的 iPhone 才會問）、小工具的大小（小型或中型）、小工具放在哪裡（上、中、下）。\n· 回到主畫面看看。桌布顏色會透過玻璃；字太難讀的桌布，…\n[看〈主畫面小工具安裝〉](guide:widget)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n小工具預設是實心底色。想要像 iOS 那樣透出後面的桌布、霧霧的玻璃感：\n· 到主畫面長按空白處，進入編輯模式，滑到最後面的空白頁，截一張圖（畫面上不要有小工具）。\n· 在網站的「設定 → 主畫面小工具」按「設定玻璃背景」，會直接打開 Scriptable（第一次從小工具點進網站之後，名稱改過的程式也找得到）；或自己打開 Scriptable，點一下「我們的時間」→「設定玻璃背景」。再按「選截圖」，選剛剛那張。\n· 依序選：主畫面的圖示…\n[看〈主畫面小工具安裝〉](guide:widget)"
   },
   {
    "id": "q061",
@@ -3714,14 +3714,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 10.393,
+   "top": 10.381,
    "rejected": false,
    "retrieved": [
     {
      "id": "travel-4",
      "title": "出差、旅行與時區",
      "heading": "主畫面小工具",
-     "score": 10.393,
+     "score": 10.381,
      "routed": false,
      "ok": true
     },
@@ -3729,7 +3729,7 @@
      "id": "widget-8",
      "title": "主畫面小工具安裝",
      "heading": "常見問題",
-     "score": 7.504,
+     "score": 7.495,
      "routed": false,
      "ok": true
     },
@@ -3737,7 +3737,7 @@
      "id": "widget-2",
      "title": "主畫面小工具安裝",
      "heading": "先把網站加入主畫面（建議）",
-     "score": 3.389,
+     "score": 3.369,
      "routed": false,
      "ok": false
     },
@@ -3745,7 +3745,7 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 2.762,
+     "score": 2.74,
      "routed": false,
      "ok": false
     },
@@ -3753,7 +3753,7 @@
      "id": "travel-2",
      "title": "出差、旅行與時區",
      "heading": "網站會提醒你",
-     "score": 2.363,
+     "score": 2.343,
      "routed": false,
      "ok": false
     }
@@ -3828,14 +3828,14 @@
    "go": null,
    "oos": false,
    "rank": 5,
-   "top": 8.969,
+   "top": 8.928,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-6",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 按「聯絡」打開的是我自己的 LINE 個人頁",
-     "score": 8.969,
+     "score": 8.928,
      "routed": false,
      "ok": false
     },
@@ -3843,7 +3843,7 @@
      "id": "invite-2",
      "title": "邀請對方",
      "heading": "邀請他",
-     "score": 3.984,
+     "score": 3.969,
      "routed": false,
      "ok": false
     },
@@ -3859,7 +3859,7 @@
      "id": "lost-2",
      "title": "換手機或連結弄丟",
      "heading": "先備份（現在就做）",
-     "score": 3.768,
+     "score": 3.745,
      "routed": false,
      "ok": false
     },
@@ -3867,7 +3867,7 @@
      "id": "trouble-2",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 他打開後，畫面上是我的名字",
-     "score": 2.908,
+     "score": 2.888,
      "routed": false,
      "ok": true
     }
@@ -4002,14 +4002,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 8.09,
+   "top": 8.036,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-3",
      "title": "疑難排解",
      "heading": "設定複製錯了 › Scriptable 跑出紅字（SyntaxError、Unexpected…）",
-     "score": 8.09,
+     "score": 8.036,
      "routed": false,
      "ok": true
     },
@@ -4017,7 +4017,7 @@
      "id": "lost-3",
      "title": "換手機或連結弄丟",
      "heading": "換新手機",
-     "score": 1.89,
+     "score": 1.84,
      "routed": false,
      "ok": false
     },
@@ -4025,7 +4025,7 @@
      "id": "widget-4",
      "title": "主畫面小工具安裝",
      "heading": "步驟",
-     "score": 1.611,
+     "score": 1.569,
      "routed": false,
      "ok": false
     },
@@ -4041,7 +4041,7 @@
      "id": "trouble-4",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 小工具寫「Select script in widget configurator」",
-     "score": 1.082,
+     "score": 1.02,
      "routed": false,
      "ok": false
     }
@@ -4059,14 +4059,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 6.997,
+   "top": 6.942,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-3",
      "title": "疑難排解",
      "heading": "設定複製錯了 › Scriptable 跑出紅字（SyntaxError、Unexpected…）",
-     "score": 6.997,
+     "score": 6.942,
      "routed": false,
      "ok": true
     },
@@ -4204,7 +4204,7 @@
      "id": "widget-7",
      "title": "主畫面小工具安裝",
      "heading": "毛玻璃背景（透出桌布）",
-     "score": 1.712,
+     "score": 1.643,
      "routed": false,
      "ok": false
     },
@@ -4461,14 +4461,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 16.479,
+   "top": 16.438,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-6",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 按「聯絡」打開的是我自己的 LINE 個人頁",
-     "score": 16.479,
+     "score": 16.438,
      "routed": false,
      "ok": true
     },
@@ -4476,7 +4476,7 @@
      "id": "trouble-2",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 他打開後，畫面上是我的名字",
-     "score": 5.363,
+     "score": 5.343,
      "routed": false,
      "ok": false
     },
@@ -4576,14 +4576,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 8.501,
+   "top": 8.447,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-7",
      "title": "疑難排解",
      "heading": "行事曆沒有分享出去",
-     "score": 8.501,
+     "score": 8.447,
      "routed": false,
      "ok": true
     },
@@ -4599,7 +4599,7 @@
      "id": "calendar-4",
      "title": "分享忙碌時段（行事曆）",
      "heading": "四種狀態",
-     "score": 4.442,
+     "score": 4.399,
      "routed": false,
      "ok": false
     },
@@ -4607,7 +4607,7 @@
      "id": "calendar-3",
      "title": "分享忙碌時段（行事曆）",
      "heading": "怎麼開",
-     "score": 4.171,
+     "score": 4.13,
      "routed": false,
      "ok": false
     },
@@ -5121,20 +5121,20 @@
      "ok": true
     },
     {
-     "id": "privacy-2",
-     "title": "隱私總覽",
-     "heading": "對方看不到",
-     "score": 1.621,
-     "routed": false,
-     "ok": false
-    },
-    {
      "id": "android-2",
      "title": "Android 手機",
      "heading": "那 Android 還能做什麼",
      "score": 1.604,
      "routed": false,
      "ok": true
+    },
+    {
+     "id": "privacy-2",
+     "title": "隱私總覽",
+     "heading": "對方看不到",
+     "score": 1.582,
+     "routed": false,
+     "ok": false
     }
    ],
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n「我們的時間」目前只支援 iPhone。Android 手機打得開網站，但沒有測試過，有些地方可能怪怪的；下面這些功能在 Android 上完全不能用：\n 功能：為什麼不能用 \n 主畫面小工具：要用 iPhone 的 App「Scriptable」 \n 分享忙碌時段（行事曆）：靠 iPhone 小工具讀行事曆 \n 通知：靠 iPhone 小工具 \n 專注模式（勿擾）捷徑：要用 iPhone 的「捷徑」App\n[看〈Android 手機〉](guide:android)"

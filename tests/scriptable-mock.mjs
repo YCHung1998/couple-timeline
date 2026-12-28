@@ -8,7 +8,7 @@ export const shownText = w => (w.backgroundImage && w.backgroundImage.svg ? w.ba
 /** 底列那一排（overlayLives 最後加的橫向、靠底對齊的 stack） */
 export const footerOf = w => [...w.items].reverse().find(i => i.horizontal && i.alignBottom);
 export function installScriptable({ files, family = 'medium', parameter, offline = false, screenWidth = 390, calendar, deviceTz = '', notifications = true, notifyFail = false, scriptPath = '/iCloud/Mobile Documents/iCloud~dk~simonbs~Scriptable/Documents/我們的時間.js', scriptFile,
-  inApp = false, answers = [], photo = null, webview = null, store }) {
+  inApp = false, answers = [], photo = null, webview = null, store, query, scriptName = '我們的時間' }) {
   // inApp＝在 Scriptable App 裡打開；answers＝每個選單依序選第幾個（-1＝取消）；photo＝相簿選到的圖 { size }；webview＝evaluateJavaScript 的回傳
   const out = { widget: null, drawings: [], requests: [], sent: [], calendarCalls: 0, scheduled: [], removed: [], alerts: [], images: [], js: [] };
   const fsStore = store || new Map();
@@ -133,10 +133,10 @@ export function installScriptable({ files, family = 'medium', parameter, offline
     __TEST_DEVICE_TZ: deviceTz,
     Device: { screenSize: () => new Size(screenWidth, 844) },
     Color, Font, Size, Point, Rect, Path, DrawContext, ListWidget, Request, FileManager, CalendarEvent, Image, Data, WebView, Alert, Photos,
-    args: { widgetParameter: parameter },
+    args: { widgetParameter: parameter, queryParameters: query || {} },
     module: { filename: scriptPath },
     config: { runsInWidget: !inApp, runsInApp: inApp, widgetFamily: inApp ? undefined : family },
-    Script: { setWidget: w => { out.widget = w; }, complete() {} },
+    Script: { setWidget: w => { out.widget = w; }, complete() {}, name: () => scriptName },
   });
   return {
     out,

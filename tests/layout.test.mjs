@@ -67,7 +67,9 @@ for (const v of Object.keys(VARIANTS)) {
       for (const it of P.items) {
         if (it.k === 'line') continue;                                   // 掃描線可以穿過
         if (it.k === 'rect' && it.w === SIZE.w && it.h === SIZE.h) continue;   // 底色
-        assert.ok(it.x >= SIZE.m - 0.5 && it.x + it.w <= SIZE.w - SIZE.m + 0.5, `${where}：${it.k}「${it.s ?? ''}」超出左右邊距 x=${it.x.toFixed(1)} w=${it.w.toFixed(1)}`);
+        // 文字守 16pt；圖形（共同時光框包住長條圓頭）可用 Apple 的窄邊距 11pt
+        const m = it.k === 'text' ? SIZE.m : 11;
+        assert.ok(it.x >= m - 0.5 && it.x + it.w <= SIZE.w - m + 0.5, `${where}：${it.k}「${it.s ?? ''}」超出左右邊距 x=${it.x.toFixed(1)} w=${it.w.toFixed(1)}`);
         assert.ok(it.y >= SIZE.m - 1 && it.y + it.h <= SIZE.h - 11, `${where}：${it.k}「${it.s ?? ''}」超出上下邊距 y=${it.y.toFixed(1)}`);
       }
       for (const a of texts) assert.ok(a.o.size >= 11, `${where}：「${a.s}」字級 ${a.o.size} < 11`);

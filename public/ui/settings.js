@@ -2,7 +2,7 @@
 import { BAR_FX, barFxOf, VARIANTS, THEMES, themeOf, calState, calStateFor, agoZh, focusOn, FOCUS_MS, graphemes, notifyOf, cjkSpace, tr, N_, LANGS } from '../core.mjs';
 import { savedLang, setLang } from './i18n.js';
 import { zoneInfo } from '../tzpick.mjs';
-import { $, room, me, deviceTz, ORIGIN, WIDGET_HINT, NAME_MAX, ctx, hooks, reduceMotion, addMin } from './ctx.js';
+import { $, room, me, deviceTz, ORIGIN, WIDGET_HINT, NAME_MAX, ctx, hooks, reduceMotion, addMin, widgetInfo } from './ctx.js';
 import { patchMe, patchShared } from './api.js';
 import { segmented, openModal, closeModal, fieldErr, toast, crossfade, copy, limitInput, CLOSERS } from './a11y.js';
 import { fillTz, wireTzPicker } from './tzsheet.js';
@@ -218,7 +218,12 @@ export function wireShare() {
   $('copyLoader').onclick = () => loader
     ? copy(personalLoader(loader, savedLang() ? `${myLink}&lang=${savedLang()}` : myLink), tr('已複製小工具程式'))   // 選了語言：小工具也用同一種
     : toast(tr('還在載入，請再按一次'));
+  $('glassBtn').onclick = openGlassSetup;
 }
+
+// 叫 Scriptable 直接跑「設定玻璃背景」：程式名稱用小工具點進來時記下的（沒有就用說明書教的名稱）
+export const glassUrl = sn => `scriptable:///run/${encodeURIComponent(sn || tr('我們的時間'))}?glass=1`;
+export const openGlassSetup = () => { const w = widgetInfo(); location.href = glassUrl(w && w.sn); };
 
 // 用函式替換：連結裡就算有 $& 這種字也不會被當成特殊符號（跟 loader 自我更新時的寫法一致）
 export const personalLoader = (code, link) => code.replace("const MY_LINK = '';", () => `const MY_LINK = ${JSON.stringify(link)};`);

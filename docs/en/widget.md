@@ -61,7 +61,7 @@ On the site, tap the timeline card to open a legend of these symbols too.
 ## Frosted glass background (see your wallpaper)
 By default the widget has a solid background. To make it see-through like iOS glass, showing a soft blur of your wallpaper:
 1. On the Home Screen, touch and hold an empty spot to enter edit mode, swipe to the last empty page, and take a screenshot (no widgets on screen).
-2. Open Scriptable, tap “Our Time” → “Set glass background” → “Choose screenshot”, and pick that screenshot.
+2. On the website, go to Settings → Home screen widget and tap “Set glass background”: it opens Scriptable directly (after you have opened the site from the widget once, it finds the script even if you renamed it). Or open Scriptable yourself and tap “Our Time” → “Set glass background”. Then tap “Choose screenshot” and pick that screenshot.
 3. Choose, in order: your Home Screen icon size (only some iPhones ask), the widget size (small or medium), and where the widget sits (top, middle or bottom).
 4. Go back to the Home Screen. Your wallpaper's colors show through the glass; on wallpapers where text would be hard to read, the glass gets a bit darker automatically.
 

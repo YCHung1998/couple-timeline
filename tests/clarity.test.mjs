@@ -147,23 +147,26 @@ test('醒著的時間都有行程：虛線框（一段段 3×1.5 的小矩形）
   const items = draw(s, 'A', T);
   const dashes = items.filter(i => i.k === 'rect' && !i.o.stroke && ((i.w === 3 && i.h === 1.5) || (i.w === 1.5 && i.h === 3)));
   assert.ok(dashes.length >= 20, `虛線段數 ${dashes.length}`);
-  for (const d of dashes) assert.ok(d.x >= 104 - .01 && d.x + d.w <= 322 + .01 && d.y >= 32 - .01 && d.y + d.h <= 108 + .01, '虛線都在框的範圍裡');
+  const dots = items.filter(i => i.k === 'rect' && !i.o.stroke && i.w === 1.5 && i.h === 1.5 && i.o.r === .75);
+  assert.ok(dots.length >= 8, `轉角圓弧上的小點 ${dots.length}`);
+  for (const d of dashes) assert.ok(d.x >= 100 - .01 && d.x + d.w <= 326 + .01 && d.y >= 32 - .01 && d.y + d.h <= 108 + .01, '虛線都在框的範圍裡');
   assert.ok(!items.some(i => i.k === 'rect' && i.o.stroke && i.o.fill), '沒有實線框');
   assert.ok(texts(items).some(x => /^兩人都醒著 [\d.]+ 小時，但都排了行程$/.test(x)));
   const c = texts(draw(s, 'C', T));
   assert.ok(c.includes('兩人都醒著') && c.includes('但都排了行程'));
 });
 
-test('被時間窗切到的框：那一側畫直角；切到又窄於 10pt 的不畫', () => {
+test('共同時光框：四角圓角、跟長條圓頭同心；被時間窗切到的那一側往外包住圓頭；切到又窄於 10pt 的不畫', () => {
   const s = couple();
   const frames = draw(s, 'A', T).filter(i => i.k === 'rect' && i.o.stroke && i.o.fill);   // 台北今天：08:00–12:00、20:00–24:00（被切）
-  const cut = frames.find(f => Math.abs(f.x + f.w - 322) < 1e-6);
-  assert.ok(cut, '有一個框貼著右邊');
-  assert.deepEqual(cut.o.r, [4, 0, 0, 4], '右邊直角、左邊圓角');
+  assert.ok(frames.length >= 2 && frames.every(f => f.o.r === 10), '每個框都是圓角 10（長條半高 6＋間距 4）');
+  const cut = frames.find(f => Math.abs(f.x + f.w - 326) < 1e-6);
+  assert.ok(cut, '被切的框往右多 4pt（322＋4），包住長條右端的圓頭');
+  assert.ok(326 <= 338 - 11, '仍在 11pt 窄邊距內');
   // 只剩一點點（5 分鐘＝約 0.8pt 寬）的被切框不畫
   const s2 = couple(); s2.people[0].sleepStart = '00:05';           // 台北 00:00–00:05 還醒著 → 今天 0 點那邊被切出一小段
   const f2 = draw(s2, 'A', U(23, 2)).filter(i => i.k === 'rect' && i.o.stroke && i.o.fill);
-  assert.ok(f2.every(f => f.w >= 10 || (f.o.r.every(v => v === 4))), '被切到的框都 ≥ 10pt');
+  assert.ok(f2.every(f => f.w >= 10), '被切到的框都 ≥ 10pt');
 });
 
 test('共同時光進行中：現在這個框加粗（1.5pt），底列變綠「現在就能聊 · 到 04:00 · 還剩」，倒數照樣每秒跳', () => {

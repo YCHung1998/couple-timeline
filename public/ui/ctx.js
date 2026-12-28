@@ -6,6 +6,16 @@ export const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 export const room = params.get('room');
 export const me = params.get('me') === '1' ? 1 : 0;
+// 從主畫面小工具點進來時網址會帶 sn（Scriptable 裡的程式名稱）、glass（小工具有沒有設定玻璃背景）：記下來，再從網址拿掉
+export const WIDGET_KEY = 'ourtime:widget';
+try {
+  if (params.has('sn') || params.has('glass')) {
+    const prev = JSON.parse(localStorage.getItem(WIDGET_KEY) || '{}');
+    localStorage.setItem(WIDGET_KEY, JSON.stringify({ ...prev, sn: params.get('sn') || prev.sn || '', glass: params.get('glass') === '1', at: Date.now() }));
+    const u = new URL(location.href); u.searchParams.delete('sn'); u.searchParams.delete('glass'); history.replaceState(null, '', u);
+  }
+} catch {}
+export const widgetInfo = () => { try { return JSON.parse(localStorage.getItem(WIDGET_KEY) || 'null'); } catch { return null; } };
 export const deviceTz = Intl.DateTimeFormat().resolvedOptions().timeZone;
 export const POLL_MS = 15e3;
 export const SEEN_KEY = `seen:${room}:${me}`;          // 這支手機看過對方哪一則（msgAt）

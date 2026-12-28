@@ -77,3 +77,20 @@ test('在 App 裡選「關掉玻璃背景」：檔案清掉，回到實心底色
   assert.equal(store.has('/docs/our-time-glass/glass.json'), false);
   assert.match(env.out.drawings.find(d => d.size.width === 338).getImage().svg(), /fill="#1C1C1E"/);
 });
+test('網頁按鈕打開 scriptable:///run/…?glass=1：不先問要做什麼，直接進「設定玻璃背景」', async () => {
+  const store = new Map();
+  const env = installScriptable({ files, parameter: LINK, inApp: true, store, query: { glass: '1' },
+    answers: [0, 0, 1, 0, 0], photo: { src: 'shot', size: { width: 1179, height: 2556 } }, webview: { png: 'BLURRED', avg: '#3A6EA5' } });
+  await env.run();
+  assert.deepEqual(env.out.alerts.map(a => a.title), ['設定玻璃背景', '主畫面的圖示大小？', '小工具的大小？', '小工具放在哪裡？', '設定好了']);
+  assert.deepEqual(store.get('/docs/our-time-glass/medium.png'), { image: 'data:BLURRED' });
+});
+test('點小工具打開的網址帶上程式名稱（sn）和有沒有玻璃（glass），網頁才能放按鈕叫回 Scriptable', async () => {
+  const env = installScriptable({ files, parameter: LINK, scriptName: 'Our Time 2' });
+  await env.run();
+  assert.equal(env.out.widget.url, LINK + '&sn=Our%20Time%202&glass=0');
+  const store = new Map([['/docs/our-time-glass/medium.png', { image: 'x' }], ['/docs/our-time-glass/glass.json', JSON.stringify({ medium: { avg: '#3A6EA5' } })]]);
+  const env2 = installScriptable({ files, parameter: LINK, store });
+  await env2.run();
+  assert.match(env2.out.widget.url, /&sn=%E6%88%91%E5%80%91%E7%9A%84%E6%99%82%E9%96%93&glass=1$/);
+});

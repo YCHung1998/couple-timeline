@@ -288,7 +288,11 @@ async function setupGlass() {
   return true;
 }
 // 在 App 裡打開（不是小工具在跑）：先問要做什麼。測試與舊版 loader 不會進來（config.runsInApp 為 true 才問）
-if (typeof config !== 'undefined' && config.runsInApp && typeof Alert !== 'undefined') {
+// 網頁「設定玻璃背景」按鈕打開的是 scriptable:///run/<程式名稱>?glass=1：直接進設定，不先問
+const glassNow = typeof args !== 'undefined' && args && args.queryParameters && args.queryParameters.glass === '1';
+if (glassNow && typeof config !== 'undefined' && config.runsInApp && typeof Alert !== 'undefined') {
+  try { if (await setupGlass()) await ask(tr('設定好了'), tr('回到主畫面看看。換了位置或桌布，再設定一次就好。'), [], tr('好')); } catch (e) { await ask(tr('沒有設定成功'), String(e && e.message || e), [], tr('好')); }
+} else if (typeof config !== 'undefined' && config.runsInApp && typeof Alert !== 'undefined') {
   const opts = [tr('預覽小工具'), tr('設定玻璃背景')].concat(GLASS.any() ? [tr('關掉玻璃背景')] : []);
   const i = await ask(tr('我們的時間'), tr('玻璃背景：小工具透出後面的桌布（毛玻璃）。換桌布或換位置時重新設定。'), opts, tr('取消'));
   if (i === 1) { try { if (await setupGlass()) await ask(tr('設定好了'), tr('回到主畫面看看。換了位置或桌布，再設定一次就好。'), [], tr('好')); } catch (e) { await ask(tr('沒有設定成功'), String(e && e.message || e), [], tr('好')); } }
@@ -418,7 +422,9 @@ function overlayLives(w, lives) {
 
 // ── 組 widget ──
 const w = new ListWidget();
-w.url = LINK;
+// 點小工具打開網頁時順便告訴網頁：這支程式在 Scriptable 叫什麼、有沒有設定玻璃背景（網頁才能放「設定玻璃背景」按鈕直接叫回來）
+const scriptName = typeof Script !== 'undefined' && typeof Script.name === 'function' ? Script.name() : '';
+w.url = LINK + (scriptName ? '&sn=' + encodeURIComponent(scriptName) : '') + '&glass=' + (GLASS.any() ? 1 : 0);
 // 請 iOS 5 分鐘後更新（實際頻率由 iOS 決定）；倒數歸零那一刻也請它重畫一次
 // 也要在兩人各自的當地午夜重畫：時鐘是從午夜往上數的計時文字，過了午夜要歸零
 const toMidnight = p => { const lt = core.local(core.tzOf(p), now); return 86400e3 - ((lt.h * 60 + lt.m) * 60 + lt.s) * 1000; };

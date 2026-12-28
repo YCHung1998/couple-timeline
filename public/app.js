@@ -1,13 +1,13 @@
 // 前端入口：讀網址上的 room / me，跟 Worker 同步狀態，每秒重畫時間軸。各部分在 public/ui/*.js。
 import { inAppBrowser, isAndroid, tr } from './core.mjs';
 import { VERSION } from './version.mjs';
-import { $, room, me, deviceTz, POLL_MS, ctx, hooks } from './ui/ctx.js';
+import { $, room, me, deviceTz, POLL_MS, ctx, hooks, widgetInfo } from './ui/ctx.js';
 import { api, pull } from './ui/api.js';
 import { onboarding, needsOnboarding, checkNewMessage, checkPartnerEvents, markSeen } from './ui/fx.js';
 import { draw, wireTzMove, autoLegend, wireLegend, wireToday } from './ui/home.js';
 import { wireDock, fillContact } from './ui/compose.js';
 import { wireTonight } from './ui/status.js';
-import { fillSettings, wireSettings, wireShare } from './ui/settings.js';
+import { fillSettings, wireSettings, wireShare, openGlassSetup } from './ui/settings.js';
 import { wireHelp } from './ui/help.js';
 import { onboard } from './ui/onboarding.js';
 import { initTimePickers } from './ui/timepick.js';
@@ -34,6 +34,11 @@ async function start() {
   $('home').hidden = false;
   $('android').hidden = !isAndroid(navigator.userAgent);
   $('inapp').hidden = !inAppBrowser(navigator.userAgent) || !$('android').hidden;   // Android 只顯示「只支援 iPhone」那一則
+  // 從小工具點進來、小工具還沒設定玻璃背景：提醒一次（按「不用了」或設定過就不再出現）
+  const wi = widgetInfo(), TIP_KEY = 'ourtime:glassTip';
+  $('glassTip').hidden = !wi || wi.glass || !!localStorage.getItem(TIP_KEY) || !$('inapp').hidden;
+  $('glassTipGo').onclick = () => { localStorage.setItem(TIP_KEY, 'go'); $('glassTip').hidden = true; openGlassSetup(); };
+  $('glassTipNo').onclick = () => { localStorage.setItem(TIP_KEY, 'no'); $('glassTip').hidden = true; };
   initTimePickers();
   wireDock(); wireShare(); wireTonight(); wireHelp(); wireLegend(); wireTzMove();
   const settings = wireSettings();
