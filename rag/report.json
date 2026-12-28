@@ -1,43 +1,43 @@
 {
- "ragVersion": "2c8057968ff9",
+ "ragVersion": "309703efc05c",
  "retriever": "keyword（bigram × IDF ＋ 標題加權 ＋ 同義詞 ＋ Android 意圖路由）",
  "threshold": 2,
  "k": 5,
- "chunks": 73,
- "questions": 89,
+ "chunks": 79,
+ "questions": 100,
  "overall": {
-  "n": 89,
-  "inScope": 79,
+  "n": 100,
+  "inScope": 90,
   "outOfScope": 10,
-  "hit1": 0.734,
-  "hit3": 0.899,
-  "hit5": 0.987,
-  "mrr": 0.835,
+  "hit1": 0.789,
+  "hit3": 0.922,
+  "hit5": 1,
+  "mrr": 0.873,
   "oosRejected": 0.9,
   "falseRejected": 0
  },
  "byPersona": {
   "newbie": {
    "name": "新手（正常問）",
-   "n": 36,
-   "inScope": 36,
+   "n": 42,
+   "inScope": 42,
    "outOfScope": 0,
-   "hit1": 0.778,
-   "hit3": 0.889,
-   "hit5": 0.972,
-   "mrr": 0.847,
+   "hit1": 0.857,
+   "hit3": 0.905,
+   "hit5": 1,
+   "mrr": 0.902,
    "oosRejected": null,
    "falseRejected": 0
   },
   "noread": {
    "name": "沒看說明（不會放到桌面、搞混圖示和小工具）",
-   "n": 16,
-   "inScope": 16,
+   "n": 21,
+   "inScope": 21,
    "outOfScope": 0,
-   "hit1": 0.688,
-   "hit3": 0.875,
+   "hit1": 0.762,
+   "hit3": 1,
    "hit5": 1,
-   "mrr": 0.813,
+   "mrr": 0.881,
    "oosRejected": null,
    "falseRejected": 0
   },
@@ -46,10 +46,10 @@
    "n": 19,
    "inScope": 19,
    "outOfScope": 0,
-   "hit1": 0.842,
-   "hit3": 0.947,
+   "hit1": 0.789,
+   "hit3": 0.895,
    "hit5": 1,
-   "mrr": 0.905,
+   "mrr": 0.866,
    "oosRejected": null,
    "falseRejected": 0
   },
@@ -58,10 +58,10 @@
    "n": 8,
    "inScope": 8,
    "outOfScope": 0,
-   "hit1": 0.375,
+   "hit1": 0.5,
    "hit3": 0.875,
    "hit5": 1,
-   "mrr": 0.656,
+   "mrr": 0.719,
    "oosRejected": null,
    "falseRejected": 0
   },
@@ -79,15 +79,27 @@
   }
  },
  "byType": {
+  "intro": {
+   "name": "這是什麼（介紹）",
+   "n": 11,
+   "inScope": 11,
+   "outOfScope": 0,
+   "hit1": 1,
+   "hit3": 1,
+   "hit5": 1,
+   "mrr": 1,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
   "how": {
    "name": "怎麼做",
    "n": 22,
    "inScope": 22,
    "outOfScope": 0,
-   "hit1": 0.5,
-   "hit3": 0.773,
-   "hit5": 0.955,
-   "mrr": 0.672,
+   "hit1": 0.682,
+   "hit3": 0.864,
+   "hit5": 1,
+   "mrr": 0.802,
    "oosRejected": null,
    "falseRejected": 0
   },
@@ -96,10 +108,10 @@
    "n": 24,
    "inScope": 24,
    "outOfScope": 0,
-   "hit1": 0.917,
-   "hit3": 0.958,
+   "hit1": 0.792,
+   "hit3": 0.917,
    "hit5": 1,
-   "mrr": 0.946,
+   "mrr": 0.875,
    "oosRejected": null,
    "falseRejected": 0
   },
@@ -132,10 +144,10 @@
    "n": 8,
    "inScope": 8,
    "outOfScope": 0,
-   "hit1": 0.375,
+   "hit1": 0.5,
    "hit3": 0.875,
    "hit5": 1,
-   "mrr": 0.656,
+   "mrr": 0.719,
    "oosRejected": null,
    "falseRejected": 0
   },
@@ -155,42 +167,42 @@
  "sweep": [
   {
    "threshold": 0.4,
-   "oosRejected": 0.3,
+   "oosRejected": 0.5,
    "falseRejected": 0
   },
   {
    "threshold": 0.6,
-   "oosRejected": 0.3,
+   "oosRejected": 0.5,
    "falseRejected": 0
   },
   {
    "threshold": 0.8,
-   "oosRejected": 0.3,
+   "oosRejected": 0.5,
    "falseRejected": 0
   },
   {
    "threshold": 1,
-   "oosRejected": 0.3,
+   "oosRejected": 0.5,
    "falseRejected": 0
   },
   {
    "threshold": 1.2,
-   "oosRejected": 0.4,
+   "oosRejected": 0.7,
    "falseRejected": 0
   },
   {
    "threshold": 1.4,
-   "oosRejected": 0.6,
+   "oosRejected": 0.7,
    "falseRejected": 0
   },
   {
    "threshold": 1.6,
-   "oosRejected": 0.6,
+   "oosRejected": 0.9,
    "falseRejected": 0
   },
   {
    "threshold": 1.8,
-   "oosRejected": 0.6,
+   "oosRejected": 0.9,
    "falseRejected": 0
   },
   {
@@ -201,18 +213,18 @@
   {
    "threshold": 2.5,
    "oosRejected": 0.9,
-   "falseRejected": 0.076
+   "falseRejected": 0.056
   },
   {
    "threshold": 3,
    "oosRejected": 1,
-   "falseRejected": 0.152
+   "falseRejected": 0.122
   }
  ],
  "coverage": {
-  "asked": 70,
-  "total": 73,
-  "rate": 0.959,
+  "asked": 76,
+  "total": 79,
+  "rate": 0.962,
   "uncovered": [
    {
     "id": "calendar-4",
@@ -231,12 +243,592 @@
    }
   ]
  },
- "misses": [
-  "q027"
- ],
+ "misses": [],
  "rows": [
   {
    "id": "q001",
+   "persona": "noread",
+   "type": "intro",
+   "q": "這是幹嘛的",
+   "expect": [
+    "about"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 12.852,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "about-3",
+     "title": "這是什麼",
+     "heading": "解決什麼問題：一個例子",
+     "score": 12.852,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "about-1",
+     "title": "這是什麼",
+     "heading": "開頭",
+     "score": 3.719,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "about-6",
+     "title": "這是什麼",
+     "heading": "三分鐘開始",
+     "score": 3.416,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "about-2",
+     "title": "這是什麼",
+     "heading": "給誰用",
+     "score": 3.118,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "about-5",
+     "title": "這是什麼",
+     "heading": "要錢嗎？要準備什麼？",
+     "score": 3.091,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n沒有它：想打給他，先心算「洛杉磯現在幾點？他睡了嗎？在上班嗎？」算錯就吵醒他，或等半天沒回。\n有它：你在台北晚上 10 點打開，畫面寫著：\n· 「小明 · 早上 6:00 · 通常在睡」\n· 黃框卡片：「下一段共同時光：你 23:30–01:00｜他 07:30–09:00」\n看一眼就知道：現在先別打，11 點半再找他。\n[看〈這是什麼〉](guide:about)"
+  },
+  {
+   "id": "q002",
+   "persona": "noread",
+   "type": "intro",
+   "q": "這個網站有什麼用",
+   "expect": [
+    "about"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 12.852,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "about-3",
+     "title": "這是什麼",
+     "heading": "解決什麼問題：一個例子",
+     "score": 12.852,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "about-1",
+     "title": "這是什麼",
+     "heading": "開頭",
+     "score": 3.719,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "about-6",
+     "title": "這是什麼",
+     "heading": "三分鐘開始",
+     "score": 3.416,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "about-5",
+     "title": "這是什麼",
+     "heading": "要錢嗎？要準備什麼？",
+     "score": 3.406,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "about-4",
+     "title": "這是什麼",
+     "heading": "會做什麼、不做什麼：不是聊天 App",
+     "score": 3.236,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n沒有它：想打給他，先心算「洛杉磯現在幾點？他睡了嗎？在上班嗎？」算錯就吵醒他，或等半天沒回。\n有它：你在台北晚上 10 點打開，畫面寫著：\n· 「小明 · 早上 6:00 · 通常在睡」\n· 黃框卡片：「下一段共同時光：你 23:30–01:00｜他 07:30–09:00」\n看一眼就知道：現在先別打，11 點半再找他。\n[看〈這是什麼〉](guide:about)"
+  },
+  {
+   "id": "q003",
+   "persona": "noread",
+   "type": "intro",
+   "q": "誰會用這個",
+   "expect": [
+    "about:給誰用"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.239,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "about-2",
+     "title": "這是什麼",
+     "heading": "給誰用",
+     "score": 5.239,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "lost-1",
+     "title": "換手機或連結弄丟",
+     "heading": "開頭",
+     "score": 0.91,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "calendar-1",
+     "title": "分享忙碌時段（行事曆）",
+     "heading": "開頭",
+     "score": 0.797,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "home-2",
+     "title": "加入主畫面",
+     "heading": "加入主畫面（iPhone）",
+     "score": 0.753,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "home-3",
+     "title": "加入主畫面",
+     "heading": "找不到「加入主畫面」",
+     "score": 0.737,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 遠距離情侶：一個在台灣、一個在國外念書或工作，中間有時差。這是我們主要照顧的人。\n· 沒有時差、但作息錯開的兩個人：輪班、上夜班、日夜顛倒，也看得出什麼時候兩個人都醒著。\n· 只給兩個人：一個空間就是你和他。家人、好朋友也能用，但按鈕和用語是照情侶設計的。\n[看〈這是什麼〉](guide:about)"
+  },
+  {
+   "id": "q004",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "什麼人適合用",
+   "expect": [
+    "about:給誰用"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.239,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "about-2",
+     "title": "這是什麼",
+     "heading": "給誰用",
+     "score": 5.239,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 遠距離情侶：一個在台灣、一個在國外念書或工作，中間有時差。這是我們主要照顧的人。\n· 沒有時差、但作息錯開的兩個人：輪班、上夜班、日夜顛倒，也看得出什麼時候兩個人都醒著。\n· 只給兩個人：一個空間就是你和他。家人、好朋友也能用，但按鈕和用語是照情侶設計的。\n[看〈這是什麼〉](guide:about)"
+  },
+  {
+   "id": "q005",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "我們沒有時差也可以用嗎",
+   "expect": [
+    "about:給誰用"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.299,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "about-2",
+     "title": "這是什麼",
+     "heading": "給誰用",
+     "score": 4.299,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "about-6",
+     "title": "這是什麼",
+     "heading": "三分鐘開始",
+     "score": 4.162,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "about-1",
+     "title": "這是什麼",
+     "heading": "開頭",
+     "score": 3.832,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "about-3",
+     "title": "這是什麼",
+     "heading": "解決什麼問題：一個例子",
+     "score": 3.66,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "about-5",
+     "title": "這是什麼",
+     "heading": "要錢嗎？要準備什麼？",
+     "score": 3.185,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 遠距離情侶：一個在台灣、一個在國外念書或工作，中間有時差。這是我們主要照顧的人。\n· 沒有時差、但作息錯開的兩個人：輪班、上夜班、日夜顛倒，也看得出什麼時候兩個人都醒著。\n· 只給兩個人：一個空間就是你和他。家人、好朋友也能用，但按鈕和用語是照情侶設計的。\n[看〈這是什麼〉](guide:about)"
+  },
+  {
+   "id": "q006",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "跟 LINE 差在哪",
+   "expect": [
+    "about:會做什麼",
+    "about:解決什麼問題"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 12.852,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "about-3",
+     "title": "這是什麼",
+     "heading": "解決什麼問題：一個例子",
+     "score": 12.852,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "about-4",
+     "title": "這是什麼",
+     "heading": "會做什麼、不做什麼：不是聊天 App",
+     "score": 4.432,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "about-1",
+     "title": "這是什麼",
+     "heading": "開頭",
+     "score": 3.719,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "about-6",
+     "title": "這是什麼",
+     "heading": "三分鐘開始",
+     "score": 3.416,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "about-2",
+     "title": "這是什麼",
+     "heading": "給誰用",
+     "score": 3.118,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n沒有它：想打給他，先心算「洛杉磯現在幾點？他睡了嗎？在上班嗎？」算錯就吵醒他，或等半天沒回。\n有它：你在台北晚上 10 點打開，畫面寫著：\n· 「小明 · 早上 6:00 · 通常在睡」\n· 黃框卡片：「下一段共同時光：你 23:30–01:00｜他 07:30–09:00」\n看一眼就知道：現在先別打，11 點半再找他。\n[看〈這是什麼〉](guide:about)"
+  },
+  {
+   "id": "q007",
+   "persona": "noread",
+   "type": "intro",
+   "q": "為什麼要用這個，直接問他不就好了",
+   "expect": [
+    "about:解決什麼問題"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 12.852,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "about-3",
+     "title": "這是什麼",
+     "heading": "解決什麼問題：一個例子",
+     "score": 12.852,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "contact-3",
+     "title": "聯絡與想你",
+     "heading": "他不方便的時候",
+     "score": 4.617,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "about-1",
+     "title": "這是什麼",
+     "heading": "開頭",
+     "score": 3.719,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "about-4",
+     "title": "這是什麼",
+     "heading": "會做什麼、不做什麼：不是聊天 App",
+     "score": 3.671,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "about-6",
+     "title": "這是什麼",
+     "heading": "三分鐘開始",
+     "score": 3.416,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n沒有它：想打給他，先心算「洛杉磯現在幾點？他睡了嗎？在上班嗎？」算錯就吵醒他，或等半天沒回。\n有它：你在台北晚上 10 點打開，畫面寫著：\n· 「小明 · 早上 6:00 · 通常在睡」\n· 黃框卡片：「下一段共同時光：你 23:30–01:00｜他 07:30–09:00」\n看一眼就知道：現在先別打，11 點半再找他。\n[看〈這是什麼〉](guide:about)"
+  },
+  {
+   "id": "q008",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "可以拿來聊天嗎",
+   "expect": [
+    "about:會做什麼"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 2.15,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "about-4",
+     "title": "這是什麼",
+     "heading": "會做什麼、不做什麼：不是聊天 App",
+     "score": 2.15,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "calendar-6",
+     "title": "分享忙碌時段（行事曆）",
+     "heading": "多久更新一次",
+     "score": 1.314,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "contact-1",
+     "title": "聯絡與想你",
+     "heading": "「聯絡」按鈕",
+     "score": 1.034,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n會\n· 兩邊的當地時間和狀態：醒著、上班中、通常在睡、忙到 15:00。\n· 算出下一段共同時光（黃框）。\n· 按 ♥ 送想你；按「聯絡」直接開 LINE 找他。\n· iPhone 主畫面小工具：不打開網站也看得到。\n不會\n· 不是聊天 App：聊天還是用 LINE。\n· 不知道你在哪裡、不讀你的訊息：他只看得到你填的作息和時區，見 隱私總覽（見〈隱私總覽〉）。\n· 不會自己知道他睡了：「通常在睡」是照他填的睡覺時間算的。\n[看〈這是什麼〉](guide:about)"
+  },
+  {
+   "id": "q009",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "要不要註冊帳號",
+   "expect": [
+    "about:要錢嗎",
+    "privacy:伺服器"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.536,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "about-5",
+     "title": "這是什麼",
+     "heading": "要錢嗎？要準備什麼？",
+     "score": 3.536,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "notify-3",
+     "title": "通知",
+     "heading": "怎麼開",
+     "score": 1.73,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "contact-4",
+     "title": "聯絡與想你",
+     "heading": "會不會吵到他？",
+     "score": 1.682,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "widget-7",
+     "title": "主畫面小工具安裝",
+     "heading": "常見問題",
+     "score": 1.382,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "lost-1",
+     "title": "換手機或連結弄丟",
+     "heading": "開頭",
+     "score": 1.23,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 免費，不用註冊帳號、不用下載 App：用 Safari 打開網址就能用。\n· 他也要裝嗎？不用裝 App，但兩個人都要打開：一個人建立空間，把邀請連結傳給對方，對方點開才會出現在畫面上，見 邀請對方（見〈邀請對方〉）。\n· iPhone：想在主畫面放小工具，得另外裝免費的 Scriptable，見 小工具安裝（見〈小工具安裝〉）。Android 打得開網站，但不支援，見 Android 手機（見〈Android 手機〉）。\n[看〈這是什麼〉](guide:about)"
+  },
+  {
+   "id": "q010",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "他也要裝嗎",
+   "expect": [
+    "about:要錢嗎",
+    "invite"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.583,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "about-5",
+     "title": "這是什麼",
+     "heading": "要錢嗎？要準備什麼？",
+     "score": 4.583,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "travel-1",
+     "title": "出差、旅行與時區",
+     "heading": "開頭",
+     "score": 1.457,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "home-1",
+     "title": "加入主畫面",
+     "heading": "開頭",
+     "score": 1.207,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "android-2",
+     "title": "Android 手機",
+     "heading": "那 Android 還能做什麼",
+     "score": 1,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "contact-5",
+     "title": "聯絡與想你",
+     "heading": "♥（想你）",
+     "score": 0.987,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 免費，不用註冊帳號、不用下載 App：用 Safari 打開網址就能用。\n· 他也要裝嗎？不用裝 App，但兩個人都要打開：一個人建立空間，把邀請連結傳給對方，對方點開才會出現在畫面上，見 邀請對方（見〈邀請對方〉）。\n· iPhone：想在主畫面放小工具，得另外裝免費的 Scriptable，見 小工具安裝（見〈小工具安裝〉）。Android 打得開網站，但不支援，見 Android 手機（見〈Android 手機〉）。\n[看〈這是什麼〉](guide:about)"
+  },
+  {
+   "id": "q011",
+   "persona": "noread",
+   "type": "intro",
+   "q": "介紹一下",
+   "expect": [
+    "about"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 12.852,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "about-3",
+     "title": "這是什麼",
+     "heading": "解決什麼問題：一個例子",
+     "score": 12.852,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "about-1",
+     "title": "這是什麼",
+     "heading": "開頭",
+     "score": 3.719,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "about-6",
+     "title": "這是什麼",
+     "heading": "三分鐘開始",
+     "score": 3.416,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "about-2",
+     "title": "這是什麼",
+     "heading": "給誰用",
+     "score": 3.118,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "about-5",
+     "title": "這是什麼",
+     "heading": "要錢嗎？要準備什麼？",
+     "score": 3.091,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n沒有它：想打給他，先心算「洛杉磯現在幾點？他睡了嗎？在上班嗎？」算錯就吵醒他，或等半天沒回。\n有它：你在台北晚上 10 點打開，畫面寫著：\n· 「小明 · 早上 6:00 · 通常在睡」\n· 黃框卡片：「下一段共同時光：你 23:30–01:00｜他 07:30–09:00」\n看一眼就知道：現在先別打，11 點半再找他。\n[看〈這是什麼〉](guide:about)"
+  },
+  {
+   "id": "q012",
    "persona": "newbie",
    "type": "what",
    "q": "黃框是什麼意思",
@@ -247,46 +839,46 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 4.019,
+   "top": 4.008,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-6",
      "title": "主畫面小工具安裝",
      "heading": "看懂畫面",
-     "score": 4.019,
+     "score": 4.008,
      "routed": false,
      "ok": true
+    },
+    {
+     "id": "about-3",
+     "title": "這是什麼",
+     "heading": "解決什麼問題：一個例子",
+     "score": 3.654,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "about-4",
+     "title": "這是什麼",
+     "heading": "會做什麼、不做什麼：不是聊天 App",
+     "score": 3.491,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "about-1",
+     "title": "這是什麼",
+     "heading": "開頭",
+     "score": 3.192,
+     "routed": false,
+     "ok": false
     },
     {
      "id": "notify-1",
      "title": "通知",
      "heading": "開頭",
-     "score": 3.244,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "notify-2",
-     "title": "通知",
-     "heading": "有哪幾種",
-     "score": 3.016,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "notify-5",
-     "title": "通知",
-     "heading": "關掉",
-     "score": 2.741,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "calendar-2",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "對方會看到什麼、不會看到什麼",
-     "score": 2.37,
+     "score": 3.004,
      "routed": false,
      "ok": false
     }
@@ -294,7 +886,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n看到的：意思 \n 黃色框（設定 → 進階 →「顏色」→「共同時光」可以換色）：共同時光：兩個人都醒著、而且行事曆上都沒排事 \n 虛線框：兩人都醒著，但都排了行程 \n 長條上的斜線：行事曆上有事、或上班時間 \n 橘色「上班中」：照你們設定的上班時間，現在在上班 \n 名字旁的灰色「醒著」：照作息是醒著的、行事曆上沒排事（不代表一定能馬上回你） \n 灰色「通常在睡」：照設定的作息，這時候通常在睡（不是真的偵測到在睡） \n 橘色「忙到 16:0…\n[看〈主畫面小工具安裝〉](guide:widget)"
   },
   {
-   "id": "q002",
+   "id": "q013",
    "persona": "newbie",
    "type": "what",
    "q": "長條上的斜線代表什麼",
@@ -305,14 +897,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 5.211,
+   "top": 5.34,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-6",
      "title": "主畫面小工具安裝",
      "heading": "看懂畫面",
-     "score": 5.211,
+     "score": 5.34,
      "routed": false,
      "ok": true
     },
@@ -320,7 +912,23 @@
      "id": "calendar-1",
      "title": "分享忙碌時段（行事曆）",
      "heading": "開頭",
-     "score": 2.855,
+     "score": 2.943,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "calendar-3",
+     "title": "分享忙碌時段（行事曆）",
+     "heading": "怎麼開",
+     "score": 1.648,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "home-4",
+     "title": "加入主畫面",
+     "heading": "加錯了、想重來",
+     "score": 1.472,
      "routed": false,
      "ok": false
     },
@@ -328,31 +936,15 @@
      "id": "privacy-1",
      "title": "隱私總覽",
      "heading": "對方看得到",
-     "score": 2.608,
+     "score": 1.47,
      "routed": false,
      "ok": true
-    },
-    {
-     "id": "home-1",
-     "title": "加入主畫面",
-     "heading": "開頭",
-     "score": 1.979,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "schedule-6",
-     "title": "作息與上班時間（週末、今晚晚睡、上班）",
-     "heading": "對方看得到什麼",
-     "score": 1.848,
-     "routed": false,
-     "ok": false
     }
    ],
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n看到的：意思 \n 黃色框（設定 → 進階 →「顏色」→「共同時光」可以換色）：共同時光：兩個人都醒著、而且行事曆上都沒排事 \n 虛線框：兩人都醒著，但都排了行程 \n 長條上的斜線：行事曆上有事、或上班時間 \n 橘色「上班中」：照你們設定的上班時間，現在在上班 \n 名字旁的灰色「醒著」：照作息是醒著的、行事曆上沒排事（不代表一定能馬上回你） \n 灰色「通常在睡」：照設定的作息，這時候通常在睡（不是真的偵測到在睡） \n 橘色「忙到 16:0…\n[看〈主畫面小工具安裝〉](guide:widget)"
   },
   {
-   "id": "q003",
+   "id": "q014",
    "persona": "newbie",
    "type": "what",
    "q": "名字旁邊寫通常在睡，是真的在睡嗎",
@@ -363,14 +955,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 4.876,
+   "top": 4.825,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-6",
      "title": "主畫面小工具安裝",
      "heading": "看懂畫面",
-     "score": 4.876,
+     "score": 4.825,
      "routed": false,
      "ok": true
     },
@@ -378,7 +970,7 @@
      "id": "privacy-1",
      "title": "隱私總覽",
      "heading": "對方看得到",
-     "score": 3.28,
+     "score": 3.166,
      "routed": false,
      "ok": false
     },
@@ -386,7 +978,7 @@
      "id": "schedule-5",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "上班時間",
-     "score": 3.002,
+     "score": 2.898,
      "routed": false,
      "ok": true
     },
@@ -394,7 +986,7 @@
      "id": "calendar-4",
      "title": "分享忙碌時段（行事曆）",
      "heading": "四種狀態",
-     "score": 2.952,
+     "score": 2.849,
      "routed": false,
      "ok": false
     },
@@ -402,7 +994,7 @@
      "id": "start-1",
      "title": "開始使用",
      "heading": "開頭",
-     "score": 2.917,
+     "score": 2.815,
      "routed": false,
      "ok": false
     }
@@ -410,7 +1002,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n看到的：意思 \n 黃色框（設定 → 進階 →「顏色」→「共同時光」可以換色）：共同時光：兩個人都醒著、而且行事曆上都沒排事 \n 虛線框：兩人都醒著，但都排了行程 \n 長條上的斜線：行事曆上有事、或上班時間 \n 橘色「上班中」：照你們設定的上班時間，現在在上班 \n 名字旁的灰色「醒著」：照作息是醒著的、行事曆上沒排事（不代表一定能馬上回你） \n 灰色「通常在睡」：照設定的作息，這時候通常在睡（不是真的偵測到在睡） \n 橘色「忙到 16:0…\n[看〈主畫面小工具安裝〉](guide:widget)"
   },
   {
-   "id": "q004",
+   "id": "q015",
    "persona": "newbie",
    "type": "how",
    "q": "怎麼用 LINE 找他",
@@ -421,38 +1013,30 @@
    "go": "contact",
    "oos": false,
    "rank": 1,
-   "top": 2.595,
+   "top": 2.288,
    "rejected": false,
    "retrieved": [
     {
      "id": "start-1",
      "title": "開始使用",
      "heading": "開頭",
-     "score": 2.595,
+     "score": 2.288,
      "routed": false,
      "ok": true
-    },
-    {
-     "id": "notify-3",
-     "title": "通知",
-     "heading": "怎麼開",
-     "score": 1.965,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "calendar-3",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "怎麼開",
-     "score": 1.724,
-     "routed": false,
-     "ok": false
     },
     {
      "id": "trouble-6",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 按「聯絡」打開的是我自己的 LINE 個人頁",
-     "score": 1.606,
+     "score": 1.595,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "about-4",
+     "title": "這是什麼",
+     "heading": "會做什麼、不做什麼：不是聊天 App",
+     "score": 1.494,
      "routed": false,
      "ok": false
     },
@@ -460,7 +1044,15 @@
      "id": "invite-3",
      "title": "邀請對方",
      "heading": "在 LINE 裡點開的？",
-     "score": 1.476,
+     "score": 1.466,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "contact-2",
+     "title": "聯絡與想你",
+     "heading": "他的 LINE 個人連結（可以不填）",
+     "score": 1.412,
      "routed": false,
      "ok": false
     }
@@ -468,7 +1060,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 看他現在方不方便：首頁上面兩條時間軸，名字旁寫著他現在「醒著」「上班中」「通常在睡」或「忙到 15:00」。\n· 黃框＝你們都醒著、都有空：下面的卡片寫著下一段共同時光，兩邊的當地時間都有。\n· 按 ♥ 送想你：一點就送，不用打字。\n· 按「聯絡」開 LINE 找他：訊息先幫你打好；他在睡或在忙時，按鈕上會先寫出來。\n· 加入主畫面：用 Safari 打開這個網址 → 分享 →「加入主畫面」，以後一點就開。\n看不懂的地方，到「使用說…\n[看〈開始使用〉](guide:start)"
   },
   {
-   "id": "q005",
+   "id": "q016",
    "persona": "newbie",
    "type": "what",
    "q": "LINE 可以直接跳到他的聊天室嗎",
@@ -479,22 +1071,22 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 8.275,
+   "top": 7.748,
    "rejected": false,
    "retrieved": [
-    {
-     "id": "contact-2",
-     "title": "聯絡與想你",
-     "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 8.275,
-     "routed": false,
-     "ok": true
-    },
     {
      "id": "contact-1",
      "title": "聯絡與想你",
      "heading": "「聯絡」按鈕",
-     "score": 7.803,
+     "score": 7.748,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "contact-2",
+     "title": "聯絡與想你",
+     "heading": "他的 LINE 個人連結（可以不填）",
+     "score": 6.911,
      "routed": false,
      "ok": true
     },
@@ -502,7 +1094,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 5.136,
+     "score": 4.553,
      "routed": false,
      "ok": false
     },
@@ -510,7 +1102,7 @@
      "id": "contact-5",
      "title": "聯絡與想你",
      "heading": "♥（想你）",
-     "score": 4.558,
+     "score": 3.974,
      "routed": false,
      "ok": false
     },
@@ -518,15 +1110,15 @@
      "id": "contact-3",
      "title": "聯絡與想你",
      "heading": "他不方便的時候",
-     "score": 3.662,
+     "score": 3.672,
      "routed": false,
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n請他在 LINE 打開「加入好友 → 行動條碼 → 我的行動條碼」，選「複製連結」，傳給你；你再貼到 設定 →「聯絡」→「他的 LINE 個人連結」。連結長得像 https://line.me/ti/p/…。不同版本的 LINE 按鈕位置可能不太一樣。\n[看〈聯絡與想你〉](guide:contact)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n首頁底下的大按鈕。第一次按會請你選一種方式；之後想改：右上齒輪「設定」→「聯絡」。聯絡方式只存在這支手機，不會上傳。\n 方式：按下去會 \n LINE：打開 LINE 的「分享給…」，訊息先打好（例如「在嗎？看到你那邊 21:24」），點他、按傳送 \n LINE＋他的個人連結：直接打開他的 LINE 個人頁，再按「聊天」 \n WhatsApp：直接打開跟這個號碼的聊天（號碼要加國碼，例如 +886912345678） \n FaceTime…\n[看〈聯絡與想你〉](guide:contact)"
   },
   {
-   "id": "q006",
+   "id": "q017",
    "persona": "newbie",
    "type": "how",
    "q": "他的 LINE 個人連結要去哪裡拿",
@@ -536,14 +1128,14 @@
    "go": "contact",
    "oos": false,
    "rank": 1,
-   "top": 7.716,
+   "top": 7.574,
    "rejected": false,
    "retrieved": [
     {
      "id": "contact-2",
      "title": "聯絡與想你",
      "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 7.716,
+     "score": 7.574,
      "routed": false,
      "ok": true
     },
@@ -551,7 +1143,7 @@
      "id": "trouble-6",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 按「聯絡」打開的是我自己的 LINE 個人頁",
-     "score": 5.892,
+     "score": 5.677,
      "routed": false,
      "ok": false
     },
@@ -559,7 +1151,7 @@
      "id": "contact-1",
      "title": "聯絡與想你",
      "heading": "「聯絡」按鈕",
-     "score": 3.164,
+     "score": 3.106,
      "routed": false,
      "ok": false
     },
@@ -567,15 +1159,15 @@
      "id": "invite-3",
      "title": "邀請對方",
      "heading": "在 LINE 裡點開的？",
-     "score": 2.82,
+     "score": 2.573,
      "routed": false,
      "ok": false
     },
     {
-     "id": "invite-2",
-     "title": "邀請對方",
-     "heading": "邀請他",
-     "score": 2.129,
+     "id": "about-4",
+     "title": "這是什麼",
+     "heading": "會做什麼、不做什麼：不是聊天 App",
+     "score": 2.403,
      "routed": false,
      "ok": false
     }
@@ -583,7 +1175,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n請他在 LINE 打開「加入好友 → 行動條碼 → 我的行動條碼」，選「複製連結」，傳給你；你再貼到 設定 →「聯絡」→「他的 LINE 個人連結」。連結長得像 https://line.me/ti/p/…。不同版本的 LINE 按鈕位置可能不太一樣。\n[看〈聯絡與想你〉](guide:contact)"
   },
   {
-   "id": "q007",
+   "id": "q018",
    "persona": "newbie",
    "type": "what",
    "q": "愛心是幹嘛的",
@@ -594,14 +1186,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 3.631,
+   "top": 3.622,
    "rejected": false,
    "retrieved": [
     {
      "id": "contact-5",
      "title": "聯絡與想你",
      "heading": "♥（想你）",
-     "score": 3.631,
+     "score": 3.622,
      "routed": false,
      "ok": true
     },
@@ -609,7 +1201,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.095,
+     "score": 3.082,
      "routed": false,
      "ok": false
     },
@@ -617,7 +1209,7 @@
      "id": "contact-2",
      "title": "聯絡與想你",
      "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 1.77,
+     "score": 1.723,
      "routed": false,
      "ok": false
     },
@@ -625,7 +1217,7 @@
      "id": "contact-3",
      "title": "聯絡與想你",
      "heading": "他不方便的時候",
-     "score": 1.77,
+     "score": 1.723,
      "routed": false,
      "ok": false
     },
@@ -633,7 +1225,7 @@
      "id": "trouble-10",
      "title": "疑難排解",
      "heading": "♥ 不能按",
-     "score": 1.489,
+     "score": 1.499,
      "routed": false,
      "ok": false
     }
@@ -641,7 +1233,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n點一下就送出，不用打字。\n· 會依你當地的時間自動帶一句：晚上 9 點到清晨 5 點是「♥ 晚安」，早上 5 點到 11 點是「♥ 早安」，其他時間就是「♥」。\n· 他開著網頁的話會看到愛心噴出來；他的小工具底下會顯示「小美：♥ 晚安」（30 分鐘內）。\n· 首頁中間會有一行「小美 傳了 ♥ 早安 · 3 分鐘前」。\n· 他還沒加入前，♥ 先不能按，因為送了他也收不到。「聯絡」可以照常用。\n[看〈聯絡與想你〉](guide:contact)"
   },
   {
-   "id": "q008",
+   "id": "q019",
    "persona": "newbie",
    "type": "what",
    "q": "按 ♥ 他手機會響嗎",
@@ -653,14 +1245,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 4.124,
+   "top": 4.239,
    "rejected": false,
    "retrieved": [
     {
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 4.124,
+     "score": 4.239,
      "routed": false,
      "ok": true
     },
@@ -668,7 +1260,7 @@
      "id": "notify-4",
      "title": "通知",
      "heading": "會不會很吵",
-     "score": 3.155,
+     "score": 3.235,
      "routed": false,
      "ok": true
     },
@@ -676,7 +1268,7 @@
      "id": "notify-1",
      "title": "通知",
      "heading": "開頭",
-     "score": 2.951,
+     "score": 3.03,
      "routed": false,
      "ok": true
     },
@@ -684,7 +1276,7 @@
      "id": "notify-5",
      "title": "通知",
      "heading": "關掉",
-     "score": 2.493,
+     "score": 2.56,
      "routed": false,
      "ok": true
     },
@@ -692,7 +1284,7 @@
      "id": "notify-2",
      "title": "通知",
      "heading": "有哪幾種",
-     "score": 2.207,
+     "score": 2.266,
      "routed": false,
      "ok": true
     }
@@ -700,7 +1292,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 「聯絡」只是幫你打開 LINE 等 App，訊息會不會響，照他手機的通知設定：他開了勿擾或睡眠模式，就不會響。\n· 他在睡、開勿擾、在忙時，按鈕上會先寫出來（例如「小美那邊 03:12，通常在睡」），你可以決定要不要現在傳。\n· ♥ 不會讓他的手機響：只有他開著網頁時會看到愛心，小工具下次更新時會顯示；他自己開了 通知（見〈通知〉） 才會跳通知。\n[看〈聯絡與想你〉](guide:contact)"
   },
   {
-   "id": "q009",
+   "id": "q020",
    "persona": "newbie",
    "type": "what",
    "q": "早安晚安是怎麼決定的",
@@ -710,38 +1302,22 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 2.46,
+   "top": 2.509,
    "rejected": false,
    "retrieved": [
     {
      "id": "contact-5",
      "title": "聯絡與想你",
      "heading": "♥（想你）",
-     "score": 2.46,
+     "score": 2.509,
      "routed": false,
      "ok": true
-    },
-    {
-     "id": "notify-3",
-     "title": "通知",
-     "heading": "怎麼開",
-     "score": 1.965,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "calendar-3",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "怎麼開",
-     "score": 1.724,
-     "routed": false,
-     "ok": false
     },
     {
      "id": "privacy-2",
      "title": "隱私總覽",
      "heading": "對方看不到",
-     "score": 1.112,
+     "score": 1.138,
      "routed": false,
      "ok": false
     },
@@ -749,7 +1325,23 @@
      "id": "notify-2",
      "title": "通知",
      "heading": "有哪幾種",
-     "score": 1.011,
+     "score": 1.037,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "calendar-6",
+     "title": "分享忙碌時段（行事曆）",
+     "heading": "多久更新一次",
+     "score": 1.034,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "contact-4",
+     "title": "聯絡與想你",
+     "heading": "會不會吵到他？",
+     "score": 0.98,
      "routed": false,
      "ok": false
     }
@@ -757,7 +1349,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n點一下就送出，不用打字。\n· 會依你當地的時間自動帶一句：晚上 9 點到清晨 5 點是「♥ 晚安」，早上 5 點到 11 點是「♥ 早安」，其他時間就是「♥」。\n· 他開著網頁的話會看到愛心噴出來；他的小工具底下會顯示「小美：♥ 晚安」（30 分鐘內）。\n· 首頁中間會有一行「小美 傳了 ♥ 早安 · 3 分鐘前」。\n· 他還沒加入前，♥ 先不能按，因為送了他也收不到。「聯絡」可以照常用。\n[看〈聯絡與想你〉](guide:contact)"
   },
   {
-   "id": "q010",
+   "id": "q021",
    "persona": "newbie",
    "type": "how",
    "q": "怎麼邀請他",
@@ -768,14 +1360,14 @@
    "go": "invite",
    "oos": false,
    "rank": 1,
-   "top": 3.143,
+   "top": 3.093,
    "rejected": false,
    "retrieved": [
     {
      "id": "invite-2",
      "title": "邀請對方",
      "heading": "邀請他",
-     "score": 3.143,
+     "score": 3.093,
      "routed": false,
      "ok": true
     },
@@ -783,31 +1375,31 @@
      "id": "invite-1",
      "title": "邀請對方",
      "heading": "建立（其中一個人做就好）",
-     "score": 2.709,
+     "score": 2.622,
      "routed": false,
      "ok": true
-    },
-    {
-     "id": "notify-3",
-     "title": "通知",
-     "heading": "怎麼開",
-     "score": 1.965,
-     "routed": false,
-     "ok": false
     },
     {
      "id": "invite-3",
      "title": "邀請對方",
      "heading": "在 LINE 裡點開的？",
-     "score": 1.73,
+     "score": 1.611,
      "routed": false,
      "ok": false
     },
     {
-     "id": "calendar-3",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "怎麼開",
-     "score": 1.724,
+     "id": "android-3",
+     "title": "Android 手機",
+     "heading": "在 Android 上看到怪怪的",
+     "score": 1.152,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "contact-2",
+     "title": "聯絡與想你",
+     "heading": "他的 LINE 個人連結（可以不填）",
+     "score": 1.047,
      "routed": false,
      "ok": false
     }
@@ -815,7 +1407,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 新手引導最後一步，或首頁「接下來的共同時光」卡片裡，按「分享邀請連結」。\n· 用 LINE、iMessage 傳給他。\n· 他點開後一樣走新手引導；完成後兩邊就都看得到彼此的時間了。他還沒加入前，他那條時間軸是空心的，寫著「等小美加入」。\n· 邀請連結只傳給他一個人。拿到連結的人就能看和改你們的資料。\n· 兩個人都把自己的連結存到備忘錄：換手機或連結弄丟（見〈換手機或連結弄丟〉） 時用得到。\n[看〈邀請對方〉](guide:invite)"
   },
   {
-   "id": "q011",
+   "id": "q022",
    "persona": "newbie",
    "type": "how",
    "q": "邀請連結要傳去哪裡",
@@ -824,15 +1416,15 @@
    ],
    "go": null,
    "oos": false,
-   "rank": 3,
-   "top": 4.005,
+   "rank": 4,
+   "top": 3.853,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-2",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 他打開後，畫面上是我的名字",
-     "score": 4.005,
+     "score": 3.853,
      "routed": false,
      "ok": false
     },
@@ -840,7 +1432,15 @@
      "id": "trouble-10",
      "title": "疑難排解",
      "heading": "♥ 不能按",
-     "score": 2.957,
+     "score": 2.741,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "lost-4",
+     "title": "換手機或連結弄丟",
+     "heading": "連結弄丟了",
+     "score": 2.519,
      "routed": false,
      "ok": false
     },
@@ -848,23 +1448,15 @@
      "id": "invite-2",
      "title": "邀請對方",
      "heading": "邀請他",
-     "score": 2.706,
+     "score": 2.511,
      "routed": false,
      "ok": true
     },
     {
-     "id": "lost-4",
-     "title": "換手機或連結弄丟",
-     "heading": "連結弄丟了",
-     "score": 2.69,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "invite-3",
-     "title": "邀請對方",
-     "heading": "在 LINE 裡點開的？",
-     "score": 1.73,
+     "id": "about-6",
+     "title": "這是什麼",
+     "heading": "三分鐘開始",
+     "score": 2.166,
      "routed": false,
      "ok": false
     }
@@ -872,7 +1464,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n你傳成「我的連結」了（那是你自己的鑰匙）。要傳的是邀請連結：設定 →「對方」→「分享邀請連結」。兩個連結只差最後的 me=0 和 me=1。\n[看〈疑難排解〉](guide:trouble)"
   },
   {
-   "id": "q012",
+   "id": "q023",
    "persona": "newbie",
    "type": "what",
    "q": "共同時光是怎麼算的",
@@ -883,23 +1475,15 @@
    ],
    "go": null,
    "oos": false,
-   "rank": 5,
-   "top": 4.462,
+   "rank": 4,
+   "top": 4.308,
    "rejected": false,
    "retrieved": [
     {
      "id": "travel-1",
      "title": "出差、旅行與時區",
      "heading": "開頭",
-     "score": 4.462,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "notify-3",
-     "title": "通知",
-     "heading": "怎麼開",
-     "score": 4.324,
+     "score": 4.308,
      "routed": false,
      "ok": false
     },
@@ -907,7 +1491,7 @@
      "id": "notify-1",
      "title": "通知",
      "heading": "開頭",
-     "score": 3.244,
+     "score": 3.004,
      "routed": false,
      "ok": false
     },
@@ -915,7 +1499,7 @@
      "id": "notify-5",
      "title": "通知",
      "heading": "關掉",
-     "score": 2.741,
+     "score": 2.538,
      "routed": false,
      "ok": false
     },
@@ -923,15 +1507,23 @@
      "id": "schedule-1",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "開頭",
-     "score": 2.578,
+     "score": 2.407,
      "routed": false,
      "ok": true
+    },
+    {
+     "id": "notify-2",
+     "title": "通知",
+     "heading": "有哪幾種",
+     "score": 2.247,
+     "routed": false,
+     "ok": false
     }
    ],
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n時間軸和共同時光是照兩個人「現在所在的時區」算的。人換了地方，時區也要跟著換。\n[看〈出差、旅行與時區〉](guide:travel)"
   },
   {
-   "id": "q013",
+   "id": "q024",
    "persona": "newbie",
    "type": "how",
    "q": "週末作息不一樣要怎麼設",
@@ -941,14 +1533,14 @@
    "go": "me",
    "oos": false,
    "rank": 1,
-   "top": 6.901,
+   "top": 5.998,
    "rejected": false,
    "retrieved": [
     {
      "id": "schedule-3",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "週末作息",
-     "score": 6.901,
+     "score": 5.998,
      "routed": false,
      "ok": true
     },
@@ -956,7 +1548,7 @@
      "id": "schedule-1",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "開頭",
-     "score": 4.539,
+     "score": 4.555,
      "routed": false,
      "ok": false
     },
@@ -964,7 +1556,7 @@
      "id": "schedule-4",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "只限今晚（今晚晚睡）",
-     "score": 3.455,
+     "score": 3.467,
      "routed": false,
      "ok": false
     },
@@ -972,7 +1564,7 @@
      "id": "schedule-6",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "對方看得到什麼",
-     "score": 2.942,
+     "score": 2.929,
      "routed": false,
      "ok": false
     },
@@ -980,7 +1572,7 @@
      "id": "schedule-2",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "平日作息",
-     "score": 2.897,
+     "score": 2.885,
      "routed": false,
      "ok": false
     }
@@ -988,7 +1580,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n設定 →「我」那一列 →「作息」→ 打開「週末作息不同」→ 選「週五、週六晚上入睡」「週末起床」。\n怎麼算「週末」： 套用在週五晚上、週六晚上那兩覺。一覺算哪一晚，看的是「那天晚上」：\n· 入睡時間在中午以後（例如 23:30）：當天晚上入睡。\n· 入睡時間在中午以前（例如 01:30）：當成前一天晚上的那一覺，只是過了午夜才睡。\n所以週五晚上不管幾點睡（23:30 或隔天凌晨 01:30），都用週末作息；週日晚上那一覺恢復平日作息（隔…\n[看〈作息與上班時間（週末、今晚晚睡、上班）〉](guide:schedule)"
   },
   {
-   "id": "q014",
+   "id": "q025",
    "persona": "newbie",
    "type": "how",
    "q": "今天會比較晚睡怎麼辦",
@@ -998,46 +1590,46 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 4.691,
+   "top": 4.805,
    "rejected": false,
    "retrieved": [
     {
      "id": "schedule-4",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "只限今晚（今晚晚睡）",
-     "score": 4.691,
+     "score": 4.805,
      "routed": false,
      "ok": true
-    },
-    {
-     "id": "schedule-3",
-     "title": "作息與上班時間（週末、今晚晚睡、上班）",
-     "heading": "週末作息",
-     "score": 2.503,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "notify-3",
-     "title": "通知",
-     "heading": "怎麼開",
-     "score": 1.965,
-     "routed": false,
-     "ok": false
     },
     {
      "id": "schedule-1",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "開頭",
-     "score": 1.868,
+     "score": 1.928,
      "routed": false,
      "ok": false
     },
     {
-     "id": "calendar-3",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "怎麼開",
-     "score": 1.724,
+     "id": "schedule-6",
+     "title": "作息與上班時間（週末、今晚晚睡、上班）",
+     "heading": "對方看得到什麼",
+     "score": 1.684,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "schedule-2",
+     "title": "作息與上班時間（週末、今晚晚睡、上班）",
+     "heading": "平日作息",
+     "score": 1.658,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "schedule-3",
+     "title": "作息與上班時間（週末、今晚晚睡、上班）",
+     "heading": "週末作息",
+     "score": 1.588,
      "routed": false,
      "ok": false
     }
@@ -1045,7 +1637,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n今天比較晚睡、或明天要早起，只想改這一次：\n· 右上齒輪「設定」→「我」那一列 → 作息下面的「今晚晚睡…」。\n· 選「今晚幾點睡」「明天幾點起」→ 按「只改今晚」。\n· 對方的時間軸和共同時光會馬上跟著改；「接下來的共同時光」卡片下面會寫一行：你自己看到「你今晚改成 01:30 睡、09:00 起（平常 00:30–08:00）」，對方看到的是「Eason 今晚改成…」。\n· 明天就自動恢復平常的作息，不用記得改回來。想提早取消：同一…\n[看〈作息與上班時間（週末、今晚晚睡、上班）〉](guide:schedule)"
   },
   {
-   "id": "q015",
+   "id": "q026",
    "persona": "newbie",
    "type": "how",
    "q": "上班時間要在哪裡設定",
@@ -1055,14 +1647,14 @@
    "go": "me",
    "oos": false,
    "rank": 5,
-   "top": 5.39,
+   "top": 5.297,
    "rejected": false,
    "retrieved": [
     {
      "id": "schedule-6",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "對方看得到什麼",
-     "score": 5.39,
+     "score": 5.297,
      "routed": false,
      "ok": false
     },
@@ -1070,7 +1662,7 @@
      "id": "schedule-1",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "開頭",
-     "score": 3.827,
+     "score": 3.854,
      "routed": false,
      "ok": false
     },
@@ -1078,7 +1670,7 @@
      "id": "schedule-2",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "平日作息",
-     "score": 3.292,
+     "score": 3.315,
      "routed": false,
      "ok": false
     },
@@ -1086,7 +1678,7 @@
      "id": "schedule-3",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "週末作息",
-     "score": 3.151,
+     "score": 3.174,
      "routed": false,
      "ok": false
     },
@@ -1094,7 +1686,7 @@
      "id": "schedule-5",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "上班時間",
-     "score": 3.05,
+     "score": 3.072,
      "routed": false,
      "ok": true
     }
@@ -1102,7 +1694,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 看得到：你的入睡／起床時間（就是時間軸上的睡眠段）、上班時段、今晚的例外。\n· 不會傳：你在哪裡、在做什麼。上班時間只是你自己填的時段，跟公司、地點都無關。\n· 小工具（主畫面）也會照這些設定畫，但要等 iOS 下次重畫（通常幾分鐘到半小時）。\n[看〈作息與上班時間（週末、今晚晚睡、上班）〉](guide:schedule)"
   },
   {
-   "id": "q016",
+   "id": "q027",
    "persona": "newbie",
    "type": "how",
    "q": "我下週出差去東京要改什麼",
@@ -1112,31 +1704,31 @@
    ],
    "go": null,
    "oos": false,
-   "rank": 2,
-   "top": 3.046,
+   "rank": 1,
+   "top": 2.52,
    "rejected": false,
    "retrieved": [
-    {
-     "id": "privacy-1",
-     "title": "隱私總覽",
-     "heading": "對方看得到",
-     "score": 3.046,
-     "routed": false,
-     "ok": false
-    },
     {
      "id": "travel-2",
      "title": "出差、旅行與時區",
      "heading": "網站會提醒你",
-     "score": 2.446,
+     "score": 2.52,
      "routed": false,
      "ok": true
+    },
+    {
+     "id": "privacy-1",
+     "title": "隱私總覽",
+     "heading": "對方看得到",
+     "score": 1.908,
+     "routed": false,
+     "ok": false
     },
     {
      "id": "travel-3",
      "title": "出差、旅行與時區",
      "heading": "搬家（不是出差）",
-     "score": 1.834,
+     "score": 1.9,
      "routed": false,
      "ok": false
     },
@@ -1144,7 +1736,7 @@
      "id": "travel-1",
      "title": "出差、旅行與時區",
      "heading": "開頭",
-     "score": 1.82,
+     "score": 1.885,
      "routed": false,
      "ok": true
     },
@@ -1152,15 +1744,15 @@
      "id": "travel-5",
      "title": "出差、旅行與時區",
      "heading": "日光節約時間",
-     "score": 1.779,
+     "score": 1.843,
      "routed": false,
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n項目：對方看到的樣子 \n 名字、時區：名字、現在幾點；出差時名字後面多「· 東京」 \n 作息、上班時間：時間軸上的睡眠段、上班斜線；「通常在睡」「上班中」 \n 行事曆（有開才有）：幾點到幾點在忙（取整到 15 分鐘）、「忙到 16:00」、「已連行事曆」 \n 勿擾（有設捷徑才有）：名字旁的「勿擾」，關掉就消失 \n ♥：最近一次 ♥ 的時間、今天第幾次\n[看〈隱私總覽〉](guide:privacy)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n你的手機時區跟設定裡的不一樣時（例如飛到東京），首頁標題下面會出現：\n「你好像在 🇯🇵 東京（UTC+9）？　更新時區　不用」\n· 更新時區：一鍵改好。這算「出差」：對方會在你名字後面看到「· 東京」，首頁中間多一行「Eason 換到東京時間」。回家後再按一次「更新時區」就恢復。\n· 不用：這個提示 7 天內不再出現（例如只是轉機）。\n只是差幾個城市、但時差一樣（例如台北和上海），不會提醒。\n[看〈出差、旅行與時區〉](guide:travel)"
   },
   {
-   "id": "q017",
+   "id": "q028",
    "persona": "newbie",
    "type": "how",
    "q": "搬家了時區要怎麼改",
@@ -1170,38 +1762,22 @@
    "go": "me",
    "oos": false,
    "rank": 1,
-   "top": 5.044,
+   "top": 5.092,
    "rejected": false,
    "retrieved": [
     {
      "id": "travel-3",
      "title": "出差、旅行與時區",
      "heading": "搬家（不是出差）",
-     "score": 5.044,
+     "score": 5.092,
      "routed": false,
      "ok": true
-    },
-    {
-     "id": "notify-3",
-     "title": "通知",
-     "heading": "怎麼開",
-     "score": 1.965,
-     "routed": false,
-     "ok": false
     },
     {
      "id": "travel-1",
      "title": "出差、旅行與時區",
      "heading": "開頭",
-     "score": 1.726,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "calendar-3",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "怎麼開",
-     "score": 1.724,
+     "score": 1.708,
      "routed": false,
      "ok": false
     },
@@ -1209,7 +1785,23 @@
      "id": "travel-5",
      "title": "出差、旅行與時區",
      "heading": "日光節約時間",
-     "score": 1.688,
+     "score": 1.67,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "travel-4",
+     "title": "出差、旅行與時區",
+     "heading": "主畫面小工具",
+     "score": 1.551,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "travel-2",
+     "title": "出差、旅行與時區",
+     "heading": "網站會提醒你",
+     "score": 1.288,
      "routed": false,
      "ok": false
     }
@@ -1217,7 +1809,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n到 設定 →「我」那一列 →「時區」，選新的城市。這樣算「平常住的地方」換了，名字後面不會出現城市。\n[看〈出差、旅行與時區〉](guide:travel)"
   },
   {
-   "id": "q018",
+   "id": "q029",
    "persona": "newbie",
    "type": "what",
    "q": "我男友在紐約，夏令時間會不會算錯",
@@ -1227,14 +1819,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 13.094,
+   "top": 13.384,
    "rejected": false,
    "retrieved": [
     {
      "id": "travel-5",
      "title": "出差、旅行與時區",
      "heading": "日光節約時間",
-     "score": 13.094,
+     "score": 13.384,
      "routed": false,
      "ok": true
     },
@@ -1242,7 +1834,7 @@
      "id": "schedule-2",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "平日作息",
-     "score": 6.044,
+     "score": 6.174,
      "routed": false,
      "ok": false
     },
@@ -1250,7 +1842,7 @@
      "id": "notify-4",
      "title": "通知",
      "heading": "會不會很吵",
-     "score": 3.562,
+     "score": 3.652,
      "routed": false,
      "ok": false
     },
@@ -1258,7 +1850,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 2.932,
+     "score": 2.988,
      "routed": false,
      "ok": false
     },
@@ -1266,7 +1858,7 @@
      "id": "widget-7",
      "title": "主畫面小工具安裝",
      "heading": "常見問題",
-     "score": 2.42,
+     "score": 2.476,
      "routed": false,
      "ok": false
     }
@@ -1274,7 +1866,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n紐約、倫敦這些地方每年換兩次時間，網站會自動照當地時間算，不用改設定。\n[看〈出差、旅行與時區〉](guide:travel)"
   },
   {
-   "id": "q019",
+   "id": "q030",
    "persona": "newbie",
    "type": "how",
    "q": "換新手機怎麼辦",
@@ -1285,38 +1877,22 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 5.571,
+   "top": 5.71,
    "rejected": false,
    "retrieved": [
     {
      "id": "lost-3",
      "title": "換手機或連結弄丟",
      "heading": "換新手機",
-     "score": 5.571,
+     "score": 5.71,
      "routed": false,
      "ok": true
-    },
-    {
-     "id": "notify-3",
-     "title": "通知",
-     "heading": "怎麼開",
-     "score": 1.965,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "calendar-3",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "怎麼開",
-     "score": 1.724,
-     "routed": false,
-     "ok": false
     },
     {
      "id": "invite-2",
      "title": "邀請對方",
      "heading": "邀請他",
-     "score": 1.248,
+     "score": 1.285,
      "routed": false,
      "ok": false
     },
@@ -1324,7 +1900,23 @@
      "id": "invite-1",
      "title": "邀請對方",
      "heading": "建立（其中一個人做就好）",
-     "score": 1.12,
+     "score": 1.149,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "lost-2",
+     "title": "換手機或連結弄丟",
+     "heading": "先備份（現在就做）",
+     "score": 0.914,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "lost-1",
+     "title": "換手機或連結弄丟",
+     "heading": "開頭",
+     "score": 0.882,
      "routed": false,
      "ok": false
     }
@@ -1332,7 +1924,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 在新手機用 Safari 打開你備份的連結。\n· 照 小工具安裝（見〈小工具安裝〉） 的「先把網站加入主畫面」再加一次。\n· 主畫面小工具：在新手機重新裝 Scriptable，回網站「主畫面小工具」重新複製程式、貼上。\n· 有用 專注模式捷徑（見〈專注模式捷徑〉） 的話，新手機要重新設定自動化（網址一樣可以從設定複製）。\n[看〈換手機或連結弄丟〉](guide:lost)"
   },
   {
-   "id": "q020",
+   "id": "q031",
    "persona": "newbie",
    "type": "how",
    "q": "連結不見了",
@@ -1342,14 +1934,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 3.616,
+   "top": 3.653,
    "rejected": false,
    "retrieved": [
     {
      "id": "lost-4",
      "title": "換手機或連結弄丟",
      "heading": "連結弄丟了",
-     "score": 3.616,
+     "score": 3.653,
      "routed": false,
      "ok": true
     },
@@ -1357,7 +1949,7 @@
      "id": "lost-2",
      "title": "換手機或連結弄丟",
      "heading": "先備份（現在就做）",
-     "score": 1.228,
+     "score": 1.206,
      "routed": false,
      "ok": false
     },
@@ -1365,7 +1957,7 @@
      "id": "lost-1",
      "title": "換手機或連結弄丟",
      "heading": "開頭",
-     "score": 1.185,
+     "score": 1.164,
      "routed": false,
      "ok": false
     },
@@ -1373,7 +1965,7 @@
      "id": "privacy-5",
      "title": "隱私總覽",
      "heading": "連結就是鑰匙",
-     "score": 1.102,
+     "score": 1.083,
      "routed": false,
      "ok": false
     },
@@ -1381,7 +1973,7 @@
      "id": "contact-2",
      "title": "聯絡與想你",
      "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 1.009,
+     "score": 0.991,
      "routed": false,
      "ok": false
     }
@@ -1389,7 +1981,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 請對方幫忙：對方的設定 →「對方」→「再分享一次邀請連結」，那就是你的連結。\n· 兩個人的連結都不見了的話，就只能重新建立一個新的空間。\n· 不要把連結貼到公開的地方。拿到連結的人看得到、也改得了你們的資料。\n[看〈換手機或連結弄丟〉](guide:lost)"
   },
   {
-   "id": "q021",
+   "id": "q032",
    "persona": "newbie",
    "type": "privacy",
    "q": "他看得到我行程的內容嗎",
@@ -1400,14 +1992,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 2.764,
+   "top": 2.774,
    "rejected": false,
    "retrieved": [
     {
      "id": "privacy-2",
      "title": "隱私總覽",
      "heading": "對方看不到",
-     "score": 2.764,
+     "score": 2.774,
      "routed": false,
      "ok": true
     },
@@ -1415,7 +2007,7 @@
      "id": "privacy-4",
      "title": "隱私總覽",
      "heading": "問問看（指引助理）",
-     "score": 2.689,
+     "score": 2.698,
      "routed": false,
      "ok": false
     },
@@ -1423,7 +2015,7 @@
      "id": "privacy-5",
      "title": "隱私總覽",
      "heading": "連結就是鑰匙",
-     "score": 2.437,
+     "score": 2.417,
      "routed": false,
      "ok": false
     },
@@ -1431,7 +2023,7 @@
      "id": "invite-3",
      "title": "邀請對方",
      "heading": "在 LINE 裡點開的？",
-     "score": 2.316,
+     "score": 2.298,
      "routed": false,
      "ok": false
     },
@@ -1439,7 +2031,7 @@
      "id": "invite-1",
      "title": "邀請對方",
      "heading": "建立（其中一個人做就好）",
-     "score": 2.25,
+     "score": 2.232,
      "routed": false,
      "ok": false
     }
@@ -1447,7 +2039,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 行事曆的行程名稱、地點、備註、參加的人、是哪個行事曆。這些不會離開你的手機。\n· 你的行事曆多久前更新（只有你自己看得到，免得被讀成「手機多久沒動」）。\n· 你在哪裡（只知道時區）、上線時間、打開幾次。\n· 你設定的「聯絡」方式和號碼：只存在你這支手機，不會上傳。\n· 你開了哪些通知。\n[看〈隱私總覽〉](guide:privacy)"
   },
   {
-   "id": "q022",
+   "id": "q033",
    "persona": "newbie",
    "type": "privacy",
    "q": "你們伺服器存了什麼",
@@ -1457,14 +2049,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 14.675,
+   "top": 13.669,
    "rejected": false,
    "retrieved": [
     {
      "id": "privacy-3",
      "title": "隱私總覽",
      "heading": "伺服器存了什麼",
-     "score": 14.675,
+     "score": 13.669,
      "routed": false,
      "ok": true
     },
@@ -1472,7 +2064,7 @@
      "id": "privacy-4",
      "title": "隱私總覽",
      "heading": "問問看（指引助理）",
-     "score": 3.896,
+     "score": 2.807,
      "routed": false,
      "ok": false
     },
@@ -1480,23 +2072,23 @@
      "id": "privacy-5",
      "title": "隱私總覽",
      "heading": "連結就是鑰匙",
-     "score": 2.155,
+     "score": 0.738,
      "routed": false,
      "ok": false
     },
     {
-     "id": "schedule-6",
+     "id": "about-1",
+     "title": "這是什麼",
+     "heading": "開頭",
+     "score": 0.729,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "schedule-1",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
-     "heading": "對方看得到什麼",
-     "score": 1.193,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "privacy-1",
-     "title": "隱私總覽",
-     "heading": "對方看得到",
-     "score": 1.189,
+     "heading": "開頭",
+     "score": 0.713,
      "routed": false,
      "ok": false
     }
@@ -1504,7 +2096,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 只存畫面需要的東西：上面那張表、你的風格與顏色設定。\n· 行事曆只存「開始、結束時間」兩個數字；關掉分享就立刻清掉。\n· 沒有帳號、沒有 email、沒有電話。\n[看〈隱私總覽〉](guide:privacy)"
   },
   {
-   "id": "q023",
+   "id": "q034",
    "persona": "newbie",
    "type": "privacy",
    "q": "問問看會把我的問題存起來嗎",
@@ -1514,14 +2106,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 6.657,
+   "top": 6.269,
    "rejected": false,
    "retrieved": [
     {
      "id": "privacy-4",
      "title": "隱私總覽",
      "heading": "問問看（指引助理）",
-     "score": 6.657,
+     "score": 6.269,
      "routed": false,
      "ok": true
     },
@@ -1529,7 +2121,23 @@
      "id": "widget-7",
      "title": "主畫面小工具安裝",
      "heading": "常見問題",
-     "score": 2.615,
+     "score": 2.502,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "about-6",
+     "title": "這是什麼",
+     "heading": "三分鐘開始",
+     "score": 2.258,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "about-3",
+     "title": "這是什麼",
+     "heading": "解決什麼問題：一個例子",
+     "score": 2.032,
      "routed": false,
      "ok": false
     },
@@ -1537,23 +2145,7 @@
      "id": "start-1",
      "title": "開始使用",
      "heading": "開頭",
-     "score": 2.014,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "calendar-4",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "四種狀態",
-     "score": 1.791,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "trouble-2",
-     "title": "疑難排解",
-     "heading": "設定複製錯了 › 他打開後，畫面上是我的名字",
-     "score": 1.585,
+     "score": 1.861,
      "routed": false,
      "ok": false
     }
@@ -1561,7 +2153,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 你打的問題會連同幾段相關的說明書，送到 Anthropic 的 Claude 產生回答；另外附兩個狀態：對方加入了沒、「聯絡」選了哪一種（不含號碼或連結）。\n· 不會送出你們的名字、時間、行程或連結。伺服器不存問題和回答；對話只留在這個頁面，關掉就沒了。\n· 每個網路一小時最多問 30 題。\n[看〈隱私總覽〉](guide:privacy)"
   },
   {
-   "id": "q024",
+   "id": "q035",
    "persona": "newbie",
    "type": "how",
    "q": "怎麼分享我的行事曆忙碌時段",
@@ -1572,30 +2164,22 @@
    "go": "cal",
    "oos": false,
    "rank": 2,
-   "top": 8.133,
+   "top": 8.556,
    "rejected": false,
    "retrieved": [
     {
      "id": "calendar-7",
      "title": "分享忙碌時段（行事曆）",
      "heading": "關掉",
-     "score": 8.133,
+     "score": 8.556,
      "routed": false,
      "ok": false
-    },
-    {
-     "id": "calendar-3",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "怎麼開",
-     "score": 8.036,
-     "routed": false,
-     "ok": true
     },
     {
      "id": "calendar-1",
      "title": "分享忙碌時段（行事曆）",
      "heading": "開頭",
-     "score": 6.736,
+     "score": 7.086,
      "routed": false,
      "ok": true
     },
@@ -1603,7 +2187,7 @@
      "id": "calendar-8",
      "title": "分享忙碌時段（行事曆）",
      "heading": "隱私提醒",
-     "score": 6.704,
+     "score": 7.052,
      "routed": false,
      "ok": false
     },
@@ -1611,7 +2195,15 @@
      "id": "calendar-6",
      "title": "分享忙碌時段（行事曆）",
      "heading": "多久更新一次",
-     "score": 6.702,
+     "score": 7.037,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "calendar-5",
+     "title": "分享忙碌時段（行事曆）",
+     "heading": "哪些行程算「忙碌」",
+     "score": 6.917,
      "routed": false,
      "ok": false
     }
@@ -1619,7 +2211,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n設定裡把開關關掉，已經上傳的忙碌時段會立刻清掉。\n[看〈分享忙碌時段（行事曆）〉](guide:calendar)"
   },
   {
-   "id": "q025",
+   "id": "q036",
    "persona": "newbie",
    "type": "what",
    "q": "行事曆多久更新一次",
@@ -1629,14 +2221,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 9.547,
+   "top": 9.908,
    "rejected": false,
    "retrieved": [
     {
      "id": "calendar-6",
      "title": "分享忙碌時段（行事曆）",
      "heading": "多久更新一次",
-     "score": 9.547,
+     "score": 9.908,
      "routed": false,
      "ok": true
     },
@@ -1644,7 +2236,7 @@
      "id": "notify-2",
      "title": "通知",
      "heading": "有哪幾種",
-     "score": 3.904,
+     "score": 4.033,
      "routed": false,
      "ok": false
     },
@@ -1652,7 +2244,7 @@
      "id": "privacy-2",
      "title": "隱私總覽",
      "heading": "對方看不到",
-     "score": 3.363,
+     "score": 3.491,
      "routed": false,
      "ok": false
     },
@@ -1660,7 +2252,7 @@
      "id": "calendar-2",
      "title": "分享忙碌時段（行事曆）",
      "heading": "對方會看到什麼、不會看到什麼",
-     "score": 2.864,
+     "score": 3.012,
      "routed": false,
      "ok": false
     },
@@ -1668,7 +2260,7 @@
      "id": "trouble-7",
      "title": "疑難排解",
      "heading": "行事曆沒有分享出去",
-     "score": 2.495,
+     "score": 2.641,
      "routed": false,
      "ok": false
     }
@@ -1676,7 +2268,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n小工具每次重畫時（iOS 決定，通常 5–30 分鐘）會讀未來 36 小時的行事曆；有變、或離上次上傳超過 30 分鐘，才上傳。\n臨時加的會議可能晚一點才出現在對方那邊。\n· 超過 3 小時沒更新：斜線會變淡（兩邊都看得到）。\n· 超過 24 小時沒更新：先不拿來算共同時光，狀態會寫「超過一天沒更新」。\n[看〈分享忙碌時段（行事曆）〉](guide:calendar)"
   },
   {
-   "id": "q026",
+   "id": "q037",
    "persona": "newbie",
    "type": "what",
    "q": "哪些行程會算忙碌",
@@ -1686,14 +2278,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 7.154,
+   "top": 7.356,
    "rejected": false,
    "retrieved": [
     {
      "id": "calendar-5",
      "title": "分享忙碌時段（行事曆）",
      "heading": "哪些行程算「忙碌」",
-     "score": 7.154,
+     "score": 7.356,
      "routed": false,
      "ok": true
     },
@@ -1701,7 +2293,7 @@
      "id": "calendar-2",
      "title": "分享忙碌時段（行事曆）",
      "heading": "對方會看到什麼、不會看到什麼",
-     "score": 1.858,
+     "score": 1.932,
      "routed": false,
      "ok": false
     },
@@ -1709,7 +2301,7 @@
      "id": "privacy-2",
      "title": "隱私總覽",
      "heading": "對方看不到",
-     "score": 1.754,
+     "score": 1.805,
      "routed": false,
      "ok": false
     },
@@ -1717,7 +2309,7 @@
      "id": "calendar-3",
      "title": "分享忙碌時段（行事曆）",
      "heading": "怎麼開",
-     "score": 1.651,
+     "score": 1.718,
      "routed": false,
      "ok": false
     },
@@ -1725,7 +2317,7 @@
      "id": "calendar-7",
      "title": "分享忙碌時段（行事曆）",
      "heading": "關掉",
-     "score": 1.607,
+     "score": 1.677,
      "routed": false,
      "ok": false
     }
@@ -1733,7 +2325,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 有開始、結束時間的行程，「顯示為」是「忙碌」「暫定」「不在辦公室」或沒設定 → 算。\n· 「顯示為」設成「有空」→ 不算。不想讓對方看到的私人行程，把它改成「有空」就好（iPhone 行事曆 App 打開那個行程 →「編輯」→「顯示為」）。iCloud、Google 有些行程沒有「顯示為」可改：可以把私人行程放到另一個行事曆，再用上面的方法取消勾選。\n· 整天的活動（生日、假日）→ 不算。\n· 用「加到行事曆」加進去的「共同時光 ·…\n[看〈分享忙碌時段（行事曆）〉](guide:calendar)"
   },
   {
-   "id": "q027",
+   "id": "q038",
    "persona": "newbie",
    "type": "how",
    "q": "怎麼讓他知道我開了勿擾",
@@ -1743,15 +2335,15 @@
    ],
    "go": "focus",
    "oos": false,
-   "rank": null,
-   "top": 5.863,
+   "rank": 5,
+   "top": 6.045,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-5",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 開了勿擾，他那邊卻沒顯示（或關了還顯示）",
-     "score": 5.863,
+     "score": 6.045,
      "routed": false,
      "ok": false
     },
@@ -1759,15 +2351,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.585,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "notify-3",
-     "title": "通知",
-     "heading": "怎麼開",
-     "score": 1.965,
+     "score": 3.683,
      "routed": false,
      "ok": false
     },
@@ -1775,23 +2359,31 @@
      "id": "privacy-2",
      "title": "隱私總覽",
      "heading": "對方看不到",
-     "score": 1.856,
+     "score": 1.703,
      "routed": false,
      "ok": false
     },
     {
-     "id": "calendar-3",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "怎麼開",
-     "score": 1.724,
+     "id": "contact-3",
+     "title": "聯絡與想你",
+     "heading": "他不方便的時候",
+     "score": 1.511,
      "routed": false,
      "ok": false
+    },
+    {
+     "id": "focus-4",
+     "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
+     "heading": "設定「關閉時」",
+     "score": 1.427,
+     "routed": false,
+     "ok": true
     }
    ],
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n「開啟時」和「關閉時」的網址貼反了：開啟要貼結尾是 /focus/on 的，關閉貼 /focus/off 的。見 專注模式捷徑（見〈專注模式捷徑〉）。\n[看〈疑難排解〉](guide:trouble)"
   },
   {
-   "id": "q028",
+   "id": "q039",
    "persona": "newbie",
    "type": "what",
    "q": "通知有哪幾種",
@@ -1801,14 +2393,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 8.539,
+   "top": 8.745,
    "rejected": false,
    "retrieved": [
     {
      "id": "notify-2",
      "title": "通知",
      "heading": "有哪幾種",
-     "score": 8.539,
+     "score": 8.745,
      "routed": false,
      "ok": true
     },
@@ -1816,7 +2408,7 @@
      "id": "notify-1",
      "title": "通知",
      "heading": "開頭",
-     "score": 1.507,
+     "score": 1.576,
      "routed": false,
      "ok": false
     },
@@ -1824,7 +2416,7 @@
      "id": "trouble-8",
      "title": "疑難排解",
      "heading": "通知沒有跳",
-     "score": 1.273,
+     "score": 1.332,
      "routed": false,
      "ok": false
     },
@@ -1832,7 +2424,7 @@
      "id": "notify-5",
      "title": "通知",
      "heading": "關掉",
-     "score": 1.273,
+     "score": 1.332,
      "routed": false,
      "ok": false
     },
@@ -1840,7 +2432,7 @@
      "id": "notify-3",
      "title": "通知",
      "heading": "怎麼開",
-     "score": 1.096,
+     "score": 1.146,
      "routed": false,
      "ok": false
     }
@@ -1848,7 +2440,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n通知：什麼時候跳：準不準時 \n 共同時光開始前：下一段共同時光開始前（準時、提前 10 分、提前 30 分，自己選）：準時：事先排好的 \n 對方傳 ♥（開關上寫的是對方的名字，例如「小美傳 ♥」）：對方按了 ♥：晚一點：要等小工具下次更新 \n「晚一點」是多久：iPhone 自己決定小工具多久更新一次，通常 5–30 分鐘。想馬上知道，打開網站就是即時的。\n[看〈通知〉](guide:notify)"
   },
   {
-   "id": "q029",
+   "id": "q040",
    "persona": "newbie",
    "type": "what",
    "q": "通知會不會很吵",
@@ -1858,14 +2450,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 10.126,
+   "top": 10.353,
    "rejected": false,
    "retrieved": [
     {
      "id": "notify-4",
      "title": "通知",
      "heading": "會不會很吵",
-     "score": 10.126,
+     "score": 10.353,
      "routed": false,
      "ok": true
     },
@@ -1873,7 +2465,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.954,
+     "score": 4.059,
      "routed": false,
      "ok": false
     },
@@ -1881,7 +2473,7 @@
      "id": "widget-7",
      "title": "主畫面小工具安裝",
      "heading": "常見問題",
-     "score": 1.643,
+     "score": 1.686,
      "routed": false,
      "ok": false
     },
@@ -1889,15 +2481,15 @@
      "id": "notify-3",
      "title": "通知",
      "heading": "怎麼開",
-     "score": 1.621,
+     "score": 1.674,
      "routed": false,
      "ok": false
     },
     {
-     "id": "notify-1",
-     "title": "通知",
-     "heading": "開頭",
-     "score": 1.507,
+     "id": "focus-3",
+     "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
+     "heading": "設定「開啟時」",
+     "score": 1.578,
      "routed": false,
      "ok": false
     }
@@ -1905,7 +2497,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 只通知對方做的事，你自己傳的不會通知你。\n· 剛打開時不會把以前的 ♥ 一口氣補送；超過 12 小時的舊事件也不送。\n· 共同時光一次只排「下一段」；你們改了作息、行程，下次小工具更新時會自動改期，不會響錯時間。\n· 只有虛線框的時段（兩人都醒著、但都排了行程）不會發共同時光提醒。\n· 沒跳通知？見 疑難排解（見〈疑難排解〉）。\n· 點通知會打開網站。\n[看〈通知〉](guide:notify)"
   },
   {
-   "id": "q030",
+   "id": "q041",
    "persona": "newbie",
    "type": "how",
    "q": "怎麼把通知關掉",
@@ -1914,23 +2506,15 @@
    ],
    "go": "notify",
    "oos": false,
-   "rank": 2,
-   "top": 3.061,
+   "rank": 1,
+   "top": 2.926,
    "rejected": false,
    "retrieved": [
-    {
-     "id": "notify-3",
-     "title": "通知",
-     "heading": "怎麼開",
-     "score": 3.061,
-     "routed": false,
-     "ok": false
-    },
     {
      "id": "notify-5",
      "title": "通知",
      "heading": "關掉",
-     "score": 2.81,
+     "score": 2.926,
      "routed": false,
      "ok": true
     },
@@ -1938,15 +2522,7 @@
      "id": "calendar-7",
      "title": "分享忙碌時段（行事曆）",
      "heading": "關掉",
-     "score": 1.855,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "calendar-3",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "怎麼開",
-     "score": 1.724,
+     "score": 1.925,
      "routed": false,
      "ok": false
     },
@@ -1954,15 +2530,31 @@
      "id": "notify-1",
      "title": "通知",
      "heading": "開頭",
-     "score": 1.507,
+     "score": 1.576,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "trouble-8",
+     "title": "疑難排解",
+     "heading": "通知沒有跳",
+     "score": 1.332,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "focus-3",
+     "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
+     "heading": "設定「開啟時」",
+     "score": 1.219,
      "routed": false,
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 先照 小工具安裝（見〈小工具安裝〉） 把小工具裝好。\n· 打開 Scriptable，點「我們的時間」跑一次；問要不要允許通知時選「允許」。\n· 網站 → 右上齒輪「設定」→「進階」→「通知」→ 打開想要的開關；共同時光可以選「準時／提前 10 分／提前 30 分」。\n· 確認 Scriptable 可以發通知：iPhone「設定」→「通知」→「Scriptable」→ 打開「允許通知」。（沒打開的話，小工具照常顯示，只是不會跳通知…\n[看〈通知〉](guide:notify)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n設定 → 進階 → 通知，把開關關掉；已經排好的共同時光提醒，會在小工具下次更新時取消。\n· 通知是在你自己的 iPhone 上排的，對方看不到你開了哪些通知。\n[看〈通知〉](guide:notify)"
   },
   {
-   "id": "q031",
+   "id": "q042",
    "persona": "newbie",
    "type": "what",
    "q": "小工具有幾種大小",
@@ -1972,14 +2564,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 4.962,
+   "top": 5.063,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 4.962,
+     "score": 5.063,
      "routed": false,
      "ok": true
     },
@@ -1987,7 +2579,7 @@
      "id": "notify-2",
      "title": "通知",
      "heading": "有哪幾種",
-     "score": 3.149,
+     "score": 3.212,
      "routed": false,
      "ok": false
     },
@@ -1995,7 +2587,7 @@
      "id": "widget-4",
      "title": "主畫面小工具安裝",
      "heading": "步驟",
-     "score": 2.035,
+     "score": 2.078,
      "routed": false,
      "ok": false
     },
@@ -2003,7 +2595,7 @@
      "id": "calendar-4",
      "title": "分享忙碌時段（行事曆）",
      "heading": "四種狀態",
-     "score": 1.687,
+     "score": 1.72,
      "routed": false,
      "ok": false
     },
@@ -2011,7 +2603,7 @@
      "id": "widget-3",
      "title": "主畫面小工具安裝",
      "heading": "需要準備",
-     "score": 1.56,
+     "score": 1.59,
      "routed": false,
      "ok": false
     }
@@ -2019,7 +2611,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 中型：完整時間軸（推薦）。\n· 大型：跟中型一樣的時間軸，放大顯示。\n· 小型：大字倒數＋對方的時間與狀態（醒著、上班中、勿擾…）。\n· 鎖定畫面（長方形／一行文字）：倒數＋對方的時間與狀態。加法：長按鎖定畫面 →「自訂」→ 點時間下面那一排 → 找 Scriptable。\n· 想換樣式（一整天／以現在為中心／大字倒數）或風格：網站 設定 →「進階」→「外觀」，小工具會跟著換。\n[看〈主畫面小工具安裝〉](guide:widget)"
   },
   {
-   "id": "q032",
+   "id": "q043",
    "persona": "newbie",
    "type": "how",
    "q": "鎖定畫面可以放嗎",
@@ -2029,14 +2621,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 5.65,
+   "top": 5.713,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 5.65,
+     "score": 5.713,
      "routed": false,
      "ok": true
     },
@@ -2044,31 +2636,31 @@
      "id": "schedule-6",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "對方看得到什麼",
-     "score": 1.481,
+     "score": 1.486,
      "routed": false,
      "ok": false
     },
     {
-     "id": "contact-2",
-     "title": "聯絡與想你",
-     "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 1.421,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "home-3",
-     "title": "加入主畫面",
-     "heading": "找不到「加入主畫面」",
-     "score": 1.385,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "widget-1",
+     "id": "widget-3",
      "title": "主畫面小工具安裝",
-     "heading": "開頭",
-     "score": 1.27,
+     "heading": "需要準備",
+     "score": 0.881,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "trouble-2",
+     "title": "疑難排解",
+     "heading": "設定複製錯了 › 他打開後，畫面上是我的名字",
+     "score": 0.745,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "travel-4",
+     "title": "出差、旅行與時區",
+     "heading": "主畫面小工具",
+     "score": 0.737,
      "routed": false,
      "ok": false
     }
@@ -2076,7 +2668,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 中型：完整時間軸（推薦）。\n· 大型：跟中型一樣的時間軸，放大顯示。\n· 小型：大字倒數＋對方的時間與狀態（醒著、上班中、勿擾…）。\n· 鎖定畫面（長方形／一行文字）：倒數＋對方的時間與狀態。加法：長按鎖定畫面 →「自訂」→ 點時間下面那一排 → 找 Scriptable。\n· 想換樣式（一整天／以現在為中心／大字倒數）或風格：網站 設定 →「進階」→「外觀」，小工具會跟著換。\n[看〈主畫面小工具安裝〉](guide:widget)"
   },
   {
-   "id": "q033",
+   "id": "q044",
    "persona": "newbie",
    "type": "what",
    "q": "小工具上的時間會不會不準",
@@ -2087,14 +2679,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 4.287,
+   "top": 4.377,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-7",
      "title": "主畫面小工具安裝",
      "heading": "常見問題",
-     "score": 4.287,
+     "score": 4.377,
      "routed": false,
      "ok": true
     },
@@ -2102,7 +2694,7 @@
      "id": "notify-4",
      "title": "通知",
      "heading": "會不會很吵",
-     "score": 4.035,
+     "score": 4.114,
      "routed": false,
      "ok": false
     },
@@ -2110,7 +2702,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.467,
+     "score": 3.533,
      "routed": false,
      "ok": false
     },
@@ -2118,7 +2710,7 @@
      "id": "trouble-11",
      "title": "疑難排解",
      "heading": "時間不對",
-     "score": 3.083,
+     "score": 3.14,
      "routed": false,
      "ok": true
     },
@@ -2126,7 +2718,7 @@
      "id": "schedule-6",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "對方看得到什麼",
-     "score": 2.601,
+     "score": 2.656,
      "routed": false,
      "ok": false
     }
@@ -2134,7 +2726,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 時間會不會不準？ 兩人的時鐘與倒數用的是 iOS 內建的計時文字，每秒都在跳，跟手機一致。時間軸上「現在」那條線、訊息、狀態、忙碌時段要等 iOS 重畫才更新（通常 5–30 分鐘）。\n· 想馬上看到新內容：點一下小工具會打開網站，網站上是即時的。\n· 要不要重新貼程式？ 不用。畫面會跟著網站改版；小工具程式本身一天檢查一次有沒有新版，有就自己換掉。\n· 沒網路：會顯示最後一次的資料，右下角寫「離線 · 最後更新 HH:MM」。連到…\n[看〈主畫面小工具安裝〉](guide:widget)"
   },
   {
-   "id": "q034",
+   "id": "q045",
    "persona": "newbie",
    "type": "how",
    "q": "怎麼換顏色跟風格",
@@ -2143,31 +2735,15 @@
    ],
    "go": "adv",
    "oos": false,
-   "rank": 4,
-   "top": 2.455,
+   "rank": 2,
+   "top": 2.512,
    "rejected": false,
    "retrieved": [
     {
      "id": "privacy-3",
      "title": "隱私總覽",
      "heading": "伺服器存了什麼",
-     "score": 2.455,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "notify-3",
-     "title": "通知",
-     "heading": "怎麼開",
-     "score": 1.965,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "calendar-3",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "怎麼開",
-     "score": 1.724,
+     "score": 2.512,
      "routed": false,
      "ok": false
     },
@@ -2175,15 +2751,15 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 1.151,
+     "score": 1.178,
      "routed": false,
      "ok": true
     },
     {
-     "id": "schedule-3",
-     "title": "作息與上班時間（週末、今晚晚睡、上班）",
-     "heading": "週末作息",
-     "score": 0.965,
+     "id": "widget-6",
+     "title": "主畫面小工具安裝",
+     "heading": "看懂畫面",
+     "score": 0.96,
      "routed": false,
      "ok": false
     }
@@ -2191,7 +2767,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 只存畫面需要的東西：上面那張表、你的風格與顏色設定。\n· 行事曆只存「開始、結束時間」兩個數字；關掉分享就立刻清掉。\n· 沒有帳號、沒有 email、沒有電話。\n[看〈隱私總覽〉](guide:privacy)"
   },
   {
-   "id": "q035",
+   "id": "q046",
    "persona": "newbie",
    "type": "what",
    "q": "他在忙的時候我傳 LINE 他會不會被吵到",
@@ -2201,30 +2777,30 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 8.646,
+   "top": 8.799,
    "rejected": false,
    "retrieved": [
     {
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 8.646,
+     "score": 8.799,
      "routed": false,
      "ok": true
-    },
-    {
-     "id": "contact-3",
-     "title": "聯絡與想你",
-     "heading": "他不方便的時候",
-     "score": 4.431,
-     "routed": false,
-     "ok": false
     },
     {
      "id": "notify-4",
      "title": "通知",
      "heading": "會不會很吵",
-     "score": 4.354,
+     "score": 4.471,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "contact-3",
+     "title": "聯絡與想你",
+     "heading": "他不方便的時候",
+     "score": 4.426,
      "routed": false,
      "ok": false
     },
@@ -2232,7 +2808,7 @@
      "id": "contact-2",
      "title": "聯絡與想你",
      "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 2.44,
+     "score": 2.459,
      "routed": false,
      "ok": false
     },
@@ -2248,7 +2824,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 「聯絡」只是幫你打開 LINE 等 App，訊息會不會響，照他手機的通知設定：他開了勿擾或睡眠模式，就不會響。\n· 他在睡、開勿擾、在忙時，按鈕上會先寫出來（例如「小美那邊 03:12，通常在睡」），你可以決定要不要現在傳。\n· ♥ 不會讓他的手機響：只有他開著網頁時會看到愛心，小工具下次更新時會顯示；他自己開了 通知（見〈通知〉） 才會跳通知。\n[看〈聯絡與想你〉](guide:contact)"
   },
   {
-   "id": "q036",
+   "id": "q047",
    "persona": "newbie",
    "type": "what",
    "q": "按鈕上寫「小美忙到 12:00」是什麼意思",
@@ -2258,30 +2834,22 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 6.826,
+   "top": 6.857,
    "rejected": false,
    "retrieved": [
     {
      "id": "contact-3",
      "title": "聯絡與想你",
      "heading": "他不方便的時候",
-     "score": 6.826,
+     "score": 6.857,
      "routed": false,
      "ok": true
-    },
-    {
-     "id": "calendar-2",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "對方會看到什麼、不會看到什麼",
-     "score": 3.795,
-     "routed": false,
-     "ok": false
     },
     {
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.248,
+     "score": 3.306,
      "routed": false,
      "ok": false
     },
@@ -2289,15 +2857,23 @@
      "id": "start-1",
      "title": "開始使用",
      "heading": "開頭",
-     "score": 2.921,
+     "score": 2.877,
      "routed": false,
      "ok": false
     },
     {
-     "id": "notify-2",
-     "title": "通知",
-     "heading": "有哪幾種",
-     "score": 2.742,
+     "id": "about-4",
+     "title": "這是什麼",
+     "heading": "會做什麼、不做什麼：不是聊天 App",
+     "score": 2.805,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "about-2",
+     "title": "這是什麼",
+     "heading": "給誰用",
+     "score": 2.298,
      "routed": false,
      "ok": false
     }
@@ -2305,7 +2881,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n他在睡、開勿擾、行事曆上有事或上班中時，按鈕上會多一行小字，例如「小美忙到 12:00」。照樣按就會打開，只是讓你先知道。\n[看〈聯絡與想你〉](guide:contact)"
   },
   {
-   "id": "q037",
+   "id": "q048",
    "persona": "noread",
    "type": "how",
    "q": "要怎麼放到手機桌面",
@@ -2315,14 +2891,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 7.12,
+   "top": 7.261,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 7.12,
+     "score": 7.261,
      "routed": false,
      "ok": true
     },
@@ -2330,7 +2906,7 @@
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 4.89,
+     "score": 4.98,
      "routed": false,
      "ok": true
     },
@@ -2338,7 +2914,7 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 4.771,
+     "score": 4.859,
      "routed": false,
      "ok": true
     },
@@ -2346,7 +2922,7 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 4.665,
+     "score": 4.752,
      "routed": false,
      "ok": true
     },
@@ -2354,7 +2930,7 @@
      "id": "widget-2",
      "title": "主畫面小工具安裝",
      "heading": "先把網站加入主畫面（建議）",
-     "score": 3.732,
+     "score": 3.794,
      "routed": false,
      "ok": false
     }
@@ -2362,7 +2938,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n「放到桌面」有兩種，很多人會搞混：\n：圖示（加入主畫面）：小工具 \n 長什麼樣子：跟 App 一樣的一個圖示，點了打開網站：一塊卡片，不用點就看得到對方幾點 \n 要裝什麼：不用，Safari 就能做：要裝免費 App「Scriptable」 \n 多久：10 秒：5 分鐘 \n 說明：這一份：小工具安裝（見〈小工具安裝〉）\n[看〈加入主畫面〉](guide:home)"
   },
   {
-   "id": "q038",
+   "id": "q049",
    "persona": "noread",
    "type": "how",
    "q": "怎麼把這個網站變成 app",
@@ -2372,14 +2948,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 5.68,
+   "top": 5.853,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 5.68,
+     "score": 5.853,
      "routed": false,
      "ok": true
     },
@@ -2387,7 +2963,7 @@
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 4.78,
+     "score": 4.875,
      "routed": false,
      "ok": true
     },
@@ -2395,7 +2971,7 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 4.656,
+     "score": 4.797,
      "routed": false,
      "ok": true
     },
@@ -2403,15 +2979,15 @@
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 4.594,
+     "score": 4.685,
      "routed": false,
      "ok": true
     },
     {
-     "id": "calendar-3",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "怎麼開",
-     "score": 3.048,
+     "id": "focus-2",
+     "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
+     "heading": "先拿到兩個網址",
+     "score": 2.562,
      "routed": false,
      "ok": false
     }
@@ -2419,7 +2995,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n（有動畫示範）\n· 一定要用 Safari 打開這個網址（不是 LINE 裡面、不是 Chrome）。\n· 按下面中間的分享鈕（方框加向上箭頭）。\n· 往下滑，點「加入主畫面」。\n· 右上角按「加入」。主畫面多一個「我們的時間」圖示，以後從這裡打開。\n[看〈加入主畫面〉](guide:home)"
   },
   {
-   "id": "q039",
+   "id": "q050",
    "persona": "noread",
    "type": "broken",
    "q": "找不到加入主畫面",
@@ -2429,14 +3005,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 7.674,
+   "top": 7.838,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 7.674,
+     "score": 7.838,
      "routed": false,
      "ok": true
     },
@@ -2444,7 +3020,7 @@
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 4.173,
+     "score": 4.232,
      "routed": false,
      "ok": false
     },
@@ -2452,7 +3028,7 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 4.071,
+     "score": 4.129,
      "routed": false,
      "ok": false
     },
@@ -2460,7 +3036,7 @@
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 4.01,
+     "score": 4.067,
      "routed": false,
      "ok": false
     },
@@ -2468,7 +3044,7 @@
      "id": "widget-2",
      "title": "主畫面小工具安裝",
      "heading": "先把網站加入主畫面（建議）",
-     "score": 3.437,
+     "score": 3.486,
      "routed": false,
      "ok": false
     }
@@ -2476,7 +3052,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 在 LINE 裡打開的：LINE 裡的網頁沒有這個選項。按右下角「⋯」→「用 Safari 開啟」，再從第 2 步做。\n（有動畫示範）\n· 分享選單裡沒有：往下滑到最底，點「編輯動作…」，把「加入主畫面」加進來。\n· 用 Chrome 打開的：iPhone 的 Chrome 也可以（分享 →「加入主畫面」），但建議用 Safari。\n· Android 手機：目前只支援 iPhone，見 Android 手機（見〈Android 手…\n[看〈加入主畫面〉](guide:home)"
   },
   {
-   "id": "q040",
+   "id": "q051",
    "persona": "noread",
    "type": "broken",
    "q": "分享裡面沒有加入主畫面這個選項",
@@ -2486,14 +3062,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 8.323,
+   "top": 8.473,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 8.323,
+     "score": 8.473,
      "routed": false,
      "ok": true
     },
@@ -2501,7 +3077,7 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 6.4,
+     "score": 6.541,
      "routed": false,
      "ok": false
     },
@@ -2509,7 +3085,7 @@
      "id": "widget-2",
      "title": "主畫面小工具安裝",
      "heading": "先把網站加入主畫面（建議）",
-     "score": 4.791,
+     "score": 4.886,
      "routed": false,
      "ok": false
     },
@@ -2517,7 +3093,7 @@
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 4.173,
+     "score": 4.232,
      "routed": false,
      "ok": false
     },
@@ -2525,7 +3101,7 @@
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 4.01,
+     "score": 4.067,
      "routed": false,
      "ok": false
     }
@@ -2533,7 +3109,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 在 LINE 裡打開的：LINE 裡的網頁沒有這個選項。按右下角「⋯」→「用 Safari 開啟」，再從第 2 步做。\n（有動畫示範）\n· 分享選單裡沒有：往下滑到最底，點「編輯動作…」，把「加入主畫面」加進來。\n· 用 Chrome 打開的：iPhone 的 Chrome 也可以（分享 →「加入主畫面」），但建議用 Safari。\n· Android 手機：目前只支援 iPhone，見 Android 手機（見〈Android 手…\n[看〈加入主畫面〉](guide:home)"
   },
   {
-   "id": "q041",
+   "id": "q052",
    "persona": "noread",
    "type": "broken",
    "q": "我是在 LINE 裡面打開的，沒辦法加到桌面",
@@ -2545,14 +3121,14 @@
    "go": null,
    "oos": false,
    "rank": 2,
-   "top": 6.991,
+   "top": 7.092,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 6.991,
+     "score": 7.092,
      "routed": false,
      "ok": false
     },
@@ -2560,7 +3136,7 @@
      "id": "widget-2",
      "title": "主畫面小工具安裝",
      "heading": "先把網站加入主畫面（建議）",
-     "score": 6.916,
+     "score": 6.888,
      "routed": false,
      "ok": true
     },
@@ -2568,7 +3144,7 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 6.229,
+     "score": 6.299,
      "routed": false,
      "ok": false
     },
@@ -2576,7 +3152,7 @@
      "id": "invite-3",
      "title": "邀請對方",
      "heading": "在 LINE 裡點開的？",
-     "score": 6.121,
+     "score": 6.135,
      "routed": false,
      "ok": true
     },
@@ -2584,7 +3160,7 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 5.668,
+     "score": 5.698,
      "routed": false,
      "ok": true
     }
@@ -2592,7 +3168,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n「放到桌面」有兩種，很多人會搞混：\n：圖示（加入主畫面）：小工具 \n 長什麼樣子：跟 App 一樣的一個圖示，點了打開網站：一塊卡片，不用點就看得到對方幾點 \n 要裝什麼：不用，Safari 就能做：要裝免費 App「Scriptable」 \n 多久：10 秒：5 分鐘 \n 說明：這一份：小工具安裝（見〈小工具安裝〉）\n[看〈加入主畫面〉](guide:home)"
   },
   {
-   "id": "q042",
+   "id": "q053",
    "persona": "noread",
    "type": "how",
    "q": "用 safari 開啟在哪裡",
@@ -2603,55 +3179,55 @@
    ],
    "go": null,
    "oos": false,
-   "rank": 4,
-   "top": 2.047,
+   "rank": 1,
+   "top": 7.872,
    "rejected": false,
    "retrieved": [
-    {
-     "id": "schedule-6",
-     "title": "作息與上班時間（週末、今晚晚睡、上班）",
-     "heading": "對方看得到什麼",
-     "score": 2.047,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "privacy-2",
-     "title": "隱私總覽",
-     "heading": "對方看不到",
-     "score": 2.004,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "focus-6",
-     "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
-     "heading": "注意",
-     "score": 1.864,
-     "routed": false,
-     "ok": false
-    },
     {
      "id": "invite-3",
      "title": "邀請對方",
      "heading": "在 LINE 裡點開的？",
-     "score": 1.594,
+     "score": 7.872,
      "routed": false,
      "ok": true
+    },
+    {
+     "id": "widget-2",
+     "title": "主畫面小工具安裝",
+     "heading": "先把網站加入主畫面（建議）",
+     "score": 2.71,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "about-4",
+     "title": "這是什麼",
+     "heading": "會做什麼、不做什麼：不是聊天 App",
+     "score": 2.387,
+     "routed": false,
+     "ok": false
     },
     {
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 1.458,
+     "score": 2.144,
      "routed": false,
      "ok": true
+    },
+    {
+     "id": "schedule-6",
+     "title": "作息與上班時間（週末、今晚晚睡、上班）",
+     "heading": "對方看得到什麼",
+     "score": 1.931,
+     "routed": false,
+     "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 看得到：你的入睡／起床時間（就是時間軸上的睡眠段）、上班時段、今晚的例外。\n· 不會傳：你在哪裡、在做什麼。上班時間只是你自己填的時段，跟公司、地點都無關。\n· 小工具（主畫面）也會照這些設定畫，但要等 iOS 下次重畫（通常幾分鐘到半小時）。\n[看〈作息與上班時間（週末、今晚晚睡、上班）〉](guide:schedule)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n在 LINE 裡打開的網頁不能「加入主畫面」。按右下角「⋯」→「用 Safari 開啟」（或「在預設瀏覽器開啟」），再從 Safari 的「分享 →加入主畫面」。網頁也會在最上面提醒你。\n[看〈邀請對方〉](guide:invite)"
   },
   {
-   "id": "q043",
+   "id": "q054",
    "persona": "noread",
    "type": "what",
    "q": "桌面上那個是小工具還是圖示",
@@ -2661,14 +3237,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 7.656,
+   "top": 7.807,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 7.656,
+     "score": 7.807,
      "routed": false,
      "ok": true
     },
@@ -2676,7 +3252,7 @@
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 7.163,
+     "score": 7.185,
      "routed": false,
      "ok": false
     },
@@ -2684,7 +3260,7 @@
      "id": "widget-2",
      "title": "主畫面小工具安裝",
      "heading": "先把網站加入主畫面（建議）",
-     "score": 5.958,
+     "score": 6.074,
      "routed": false,
      "ok": false
     },
@@ -2692,7 +3268,7 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 5.791,
+     "score": 5.904,
      "routed": false,
      "ok": false
     },
@@ -2700,7 +3276,7 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 5.663,
+     "score": 5.774,
      "routed": false,
      "ok": false
     }
@@ -2708,7 +3284,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n「放到桌面」有兩種，很多人會搞混：\n：圖示（加入主畫面）：小工具 \n 長什麼樣子：跟 App 一樣的一個圖示，點了打開網站：一塊卡片，不用點就看得到對方幾點 \n 要裝什麼：不用，Safari 就能做：要裝免費 App「Scriptable」 \n 多久：10 秒：5 分鐘 \n 說明：這一份：小工具安裝（見〈小工具安裝〉）\n[看〈加入主畫面〉](guide:home)"
   },
   {
-   "id": "q044",
+   "id": "q055",
    "persona": "noread",
    "type": "how",
    "q": "小工具要怎麼裝",
@@ -2718,55 +3294,55 @@
    ],
    "go": "widget",
    "oos": false,
-   "rank": 4,
-   "top": 2.515,
+   "rank": 1,
+   "top": 14.028,
    "rejected": false,
    "retrieved": [
-    {
-     "id": "notify-3",
-     "title": "通知",
-     "heading": "怎麼開",
-     "score": 2.515,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "calendar-3",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "怎麼開",
-     "score": 2.207,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "focus-1",
-     "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
-     "heading": "開頭",
-     "score": 1.836,
-     "routed": false,
-     "ok": false
-    },
     {
      "id": "widget-3",
      "title": "主畫面小工具安裝",
      "heading": "需要準備",
-     "score": 1.56,
+     "score": 14.028,
      "routed": false,
      "ok": true
     },
     {
-     "id": "trouble-4",
-     "title": "疑難排解",
-     "heading": "設定複製錯了 › 小工具寫「Select script in widget configurator」",
-     "score": 1.472,
+     "id": "about-5",
+     "title": "這是什麼",
+     "heading": "要錢嗎？要準備什麼？",
+     "score": 6.257,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "widget-4",
+     "title": "主畫面小工具安裝",
+     "heading": "步驟",
+     "score": 5.042,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "widget-1",
+     "title": "主畫面小工具安裝",
+     "heading": "開頭",
+     "score": 4.352,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "widget-5",
+     "title": "主畫面小工具安裝",
+     "heading": "小、中、大與鎖定畫面",
+     "score": 3.602,
      "routed": false,
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 先照 小工具安裝（見〈小工具安裝〉） 把小工具裝好。\n· 打開 Scriptable，點「我們的時間」跑一次；問要不要允許通知時選「允許」。\n· 網站 → 右上齒輪「設定」→「進階」→「通知」→ 打開想要的開關；共同時光可以選「準時／提前 10 分／提前 30 分」。\n· 確認 Scriptable 可以發通知：iPhone「設定」→「通知」→「Scriptable」→ 打開「允許通知」。（沒打開的話，小工具照常顯示，只是不會跳通知…\n[看〈通知〉](guide:notify)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· iPhone（iOS 17 以上）。Android 不支援，見 Android 手機（見〈Android 手機〉）。\n· 免費 App「Scriptable」（App Store 搜尋 Scriptable）\n[看〈主畫面小工具安裝〉](guide:widget)"
   },
   {
-   "id": "q045",
+   "id": "q056",
    "persona": "noread",
    "type": "what",
    "q": "Scriptable 是什麼？要錢嗎",
@@ -2775,55 +3351,55 @@
    ],
    "go": null,
    "oos": false,
-   "rank": 1,
-   "top": 3.103,
+   "rank": 2,
+   "top": 8.854,
    "rejected": false,
    "retrieved": [
+    {
+     "id": "about-5",
+     "title": "這是什麼",
+     "heading": "要錢嗎？要準備什麼？",
+     "score": 8.854,
+     "routed": false,
+     "ok": false
+    },
     {
      "id": "widget-3",
      "title": "主畫面小工具安裝",
      "heading": "需要準備",
-     "score": 3.103,
+     "score": 2.958,
      "routed": false,
      "ok": true
+    },
+    {
+     "id": "about-4",
+     "title": "這是什麼",
+     "heading": "會做什麼、不做什麼：不是聊天 App",
+     "score": 2.528,
+     "routed": false,
+     "ok": false
     },
     {
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 2.986,
+     "score": 2.256,
      "routed": false,
      "ok": false
     },
     {
-     "id": "calendar-2",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "對方會看到什麼、不會看到什麼",
-     "score": 2.37,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "android-1",
-     "title": "Android 手機",
+     "id": "about-1",
+     "title": "這是什麼",
      "heading": "開頭",
-     "score": 1.827,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "notify-1",
-     "title": "通知",
-     "heading": "開頭",
-     "score": 1.509,
+     "score": 1.86,
      "routed": false,
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· iPhone（iOS 17 以上）。Android 不支援，見 Android 手機（見〈Android 手機〉）。\n· 免費 App「Scriptable」（App Store 搜尋 Scriptable）\n[看〈主畫面小工具安裝〉](guide:widget)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 免費，不用註冊帳號、不用下載 App：用 Safari 打開網址就能用。\n· 他也要裝嗎？不用裝 App，但兩個人都要打開：一個人建立空間，把邀請連結傳給對方，對方點開才會出現在畫面上，見 邀請對方（見〈邀請對方〉）。\n· iPhone：想在主畫面放小工具，得另外裝免費的 Scriptable，見 小工具安裝（見〈小工具安裝〉）。Android 打得開網站，但不支援，見 Android 手機（見〈Android 手機〉）。\n[看〈這是什麼〉](guide:about)"
   },
   {
-   "id": "q046",
+   "id": "q057",
    "persona": "noread",
    "type": "broken",
    "q": "我加了圖示，打開卻是他的名字",
@@ -2834,14 +3410,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 3.675,
+   "top": 3.722,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-2",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 他打開後，畫面上是我的名字",
-     "score": 3.675,
+     "score": 3.722,
      "routed": false,
      "ok": true
     },
@@ -2849,7 +3425,7 @@
      "id": "contact-2",
      "title": "聯絡與想你",
      "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 2.048,
+     "score": 2.093,
      "routed": false,
      "ok": false
     },
@@ -2857,7 +3433,7 @@
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 2.039,
+     "score": 2.084,
      "routed": false,
      "ok": true
     },
@@ -2865,7 +3441,7 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 1.99,
+     "score": 2.034,
      "routed": false,
      "ok": false
     },
@@ -2873,7 +3449,7 @@
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 1.96,
+     "score": 2.003,
      "routed": false,
      "ok": false
     }
@@ -2881,7 +3457,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n你傳成「我的連結」了（那是你自己的鑰匙）。要傳的是邀請連結：設定 →「對方」→「分享邀請連結」。兩個連結只差最後的 me=0 和 me=1。\n[看〈疑難排解〉](guide:trouble)"
   },
   {
-   "id": "q047",
+   "id": "q058",
    "persona": "noread",
    "type": "what",
    "q": "為什麼一定要用 safari",
@@ -2893,38 +3469,22 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 3.824,
+   "top": 3.895,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 3.824,
+     "score": 3.895,
      "routed": false,
      "ok": true
-    },
-    {
-     "id": "android-1",
-     "title": "Android 手機",
-     "heading": "開頭",
-     "score": 2.894,
-     "routed": false,
-     "ok": false
     },
     {
      "id": "lost-1",
      "title": "換手機或連結弄丟",
      "heading": "開頭",
-     "score": 2.393,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "focus-1",
-     "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
-     "heading": "開頭",
-     "score": 1.692,
+     "score": 2.459,
      "routed": false,
      "ok": false
     },
@@ -2932,7 +3492,23 @@
      "id": "calendar-3",
      "title": "分享忙碌時段（行事曆）",
      "heading": "怎麼開",
-     "score": 1.582,
+     "score": 1.626,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "home-4",
+     "title": "加入主畫面",
+     "heading": "加錯了、想重來",
+     "score": 1.134,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "android-1",
+     "title": "Android 手機",
+     "heading": "開頭",
+     "score": 1.102,
      "routed": false,
      "ok": false
     }
@@ -2940,7 +3516,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n（有動畫示範）\n· 一定要用 Safari 打開這個網址（不是 LINE 裡面、不是 Chrome）。\n· 按下面中間的分享鈕（方框加向上箭頭）。\n· 往下滑，點「加入主畫面」。\n· 右上角按「加入」。主畫面多一個「我們的時間」圖示，以後從這裡打開。\n[看〈加入主畫面〉](guide:home)"
   },
   {
-   "id": "q048",
+   "id": "q059",
    "persona": "noread",
    "type": "broken",
    "q": "主畫面上的圖示不小心刪掉了",
@@ -2950,14 +3526,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 7.273,
+   "top": 7.267,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 7.273,
+     "score": 7.267,
      "routed": false,
      "ok": true
     },
@@ -2965,7 +3541,7 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 4.701,
+     "score": 4.759,
      "routed": false,
      "ok": false
     },
@@ -2973,7 +3549,7 @@
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 4.63,
+     "score": 4.687,
      "routed": false,
      "ok": false
     },
@@ -2981,15 +3557,15 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 4.597,
+     "score": 4.654,
      "routed": false,
      "ok": false
     },
     {
-     "id": "trouble-2",
-     "title": "疑難排解",
-     "heading": "設定複製錯了 › 他打開後，畫面上是我的名字",
-     "score": 3.409,
+     "id": "privacy-5",
+     "title": "隱私總覽",
+     "heading": "連結就是鑰匙",
+     "score": 3.162,
      "routed": false,
      "ok": false
     }
@@ -2997,7 +3573,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n長按主畫面上的圖示 →「移除 App」→「從主畫面移除」，再照上面重新加一次。圖示裡存的是你的連結，所以要用自己的連結打開後再加（見 換手機或連結弄丟（見〈換手機或連結弄丟〉））。\n[看〈加入主畫面〉](guide:home)"
   },
   {
-   "id": "q049",
+   "id": "q060",
    "persona": "noread",
    "type": "what",
    "q": "不想裝小工具也可以用嗎",
@@ -3007,23 +3583,39 @@
    ],
    "go": null,
    "oos": false,
-   "rank": 1,
-   "top": 7.183,
+   "rank": 2,
+   "top": 14.028,
    "rejected": false,
    "retrieved": [
+    {
+     "id": "widget-3",
+     "title": "主畫面小工具安裝",
+     "heading": "需要準備",
+     "score": 14.028,
+     "routed": false,
+     "ok": false
+    },
     {
      "id": "widget-1",
      "title": "主畫面小工具安裝",
      "heading": "開頭",
-     "score": 7.183,
+     "score": 9.956,
      "routed": false,
      "ok": true
     },
     {
-     "id": "android-2",
-     "title": "Android 手機",
-     "heading": "那 Android 還能做什麼",
-     "score": 2.144,
+     "id": "about-5",
+     "title": "這是什麼",
+     "heading": "要錢嗎？要準備什麼？",
+     "score": 6.257,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "widget-4",
+     "title": "主畫面小工具安裝",
+     "heading": "步驟",
+     "score": 5.042,
      "routed": false,
      "ok": false
     },
@@ -3031,31 +3623,15 @@
      "id": "widget-7",
      "title": "主畫面小工具安裝",
      "heading": "常見問題",
-     "score": 1.751,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "home-3",
-     "title": "加入主畫面",
-     "heading": "找不到「加入主畫面」",
-     "score": 1.73,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "calendar-5",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "哪些行程算「忙碌」",
-     "score": 1.625,
+     "score": 3.62,
      "routed": false,
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n小工具讓你不用打開網站，滑到主畫面就看得到：對方現在幾點、通常在睡還是醒著、行事曆上有沒有事、離共同時光還有多久。\n· 不想裝小工具也沒關係：網站本身就能用，也可以先把網站「加入主畫面」（見下面第一段）。「分享忙碌時段」和「通知」都要先裝小工具。\n>\n· 覺得步驟太多？可以請對方拿你的手機幫你裝，5 分鐘就好。\n[看〈主畫面小工具安裝〉](guide:widget)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· iPhone（iOS 17 以上）。Android 不支援，見 Android 手機（見〈Android 手機〉）。\n· 免費 App「Scriptable」（App Store 搜尋 Scriptable）\n[看〈主畫面小工具安裝〉](guide:widget)"
   },
   {
-   "id": "q050",
+   "id": "q061",
    "persona": "noread",
    "type": "how",
    "q": "中型小工具在哪裡選",
@@ -3066,14 +3642,14 @@
    "go": null,
    "oos": false,
    "rank": 2,
-   "top": 2.62,
+   "top": 2.515,
    "rejected": false,
    "retrieved": [
     {
      "id": "schedule-6",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "對方看得到什麼",
-     "score": 2.62,
+     "score": 2.515,
      "routed": false,
      "ok": false
     },
@@ -3081,15 +3657,23 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 2.312,
+     "score": 2.361,
      "routed": false,
      "ok": true
+    },
+    {
+     "id": "about-4",
+     "title": "這是什麼",
+     "heading": "會做什麼、不做什麼：不是聊天 App",
+     "score": 2.326,
+     "routed": false,
+     "ok": false
     },
     {
      "id": "widget-4",
      "title": "主畫面小工具安裝",
      "heading": "步驟",
-     "score": 2.035,
+     "score": 2.078,
      "routed": false,
      "ok": true
     },
@@ -3097,15 +3681,7 @@
      "id": "privacy-2",
      "title": "隱私總覽",
      "heading": "對方看不到",
-     "score": 2.004,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "focus-6",
-     "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
-     "heading": "注意",
-     "score": 1.864,
+     "score": 1.89,
      "routed": false,
      "ok": false
     }
@@ -3113,7 +3689,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 看得到：你的入睡／起床時間（就是時間軸上的睡眠段）、上班時段、今晚的例外。\n· 不會傳：你在哪裡、在做什麼。上班時間只是你自己填的時段，跟公司、地點都無關。\n· 小工具（主畫面）也會照這些設定畫，但要等 iOS 下次重畫（通常幾分鐘到半小時）。\n[看〈作息與上班時間（週末、今晚晚睡、上班）〉](guide:schedule)"
   },
   {
-   "id": "q051",
+   "id": "q062",
    "persona": "noread",
    "type": "what",
    "q": "我看不懂畫面上那些東西",
@@ -3124,14 +3700,14 @@
    "go": null,
    "oos": false,
    "rank": 2,
-   "top": 3.409,
+   "top": 3.161,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-2",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 他打開後，畫面上是我的名字",
-     "score": 3.409,
+     "score": 3.161,
      "routed": false,
      "ok": false
     },
@@ -3139,15 +3715,23 @@
      "id": "widget-6",
      "title": "主畫面小工具安裝",
      "heading": "看懂畫面",
-     "score": 2.728,
+     "score": 2.737,
      "routed": false,
      "ok": true
+    },
+    {
+     "id": "about-6",
+     "title": "這是什麼",
+     "heading": "三分鐘開始",
+     "score": 2.564,
+     "routed": false,
+     "ok": false
     },
     {
      "id": "start-1",
      "title": "開始使用",
      "heading": "開頭",
-     "score": 2.297,
+     "score": 2.113,
      "routed": false,
      "ok": true
     },
@@ -3155,15 +3739,7 @@
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 1.972,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "privacy-2",
-     "title": "隱私總覽",
-     "heading": "對方看不到",
-     "score": 1.839,
+     "score": 1.833,
      "routed": false,
      "ok": false
     }
@@ -3171,7 +3747,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n你傳成「我的連結」了（那是你自己的鑰匙）。要傳的是邀請連結：設定 →「對方」→「分享邀請連結」。兩個連結只差最後的 me=0 和 me=1。\n[看〈疑難排解〉](guide:trouble)"
   },
   {
-   "id": "q052",
+   "id": "q063",
    "persona": "noread",
    "type": "what",
    "q": "小工具右下角寫時區不同打開網站更新",
@@ -3182,14 +3758,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 10.306,
+   "top": 10.448,
    "rejected": false,
    "retrieved": [
     {
      "id": "travel-4",
      "title": "出差、旅行與時區",
      "heading": "主畫面小工具",
-     "score": 10.306,
+     "score": 10.448,
      "routed": false,
      "ok": true
     },
@@ -3197,7 +3773,7 @@
      "id": "widget-7",
      "title": "主畫面小工具安裝",
      "heading": "常見問題",
-     "score": 7.419,
+     "score": 7.541,
      "routed": false,
      "ok": true
     },
@@ -3205,7 +3781,7 @@
      "id": "widget-2",
      "title": "主畫面小工具安裝",
      "heading": "先把網站加入主畫面（建議）",
-     "score": 3.369,
+     "score": 3.431,
      "routed": false,
      "ok": false
     },
@@ -3213,7 +3789,7 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 2.721,
+     "score": 2.771,
      "routed": false,
      "ok": false
     },
@@ -3221,7 +3797,7 @@
      "id": "travel-2",
      "title": "出差、旅行與時區",
      "heading": "網站會提醒你",
-     "score": 2.346,
+     "score": 2.363,
      "routed": false,
      "ok": false
     }
@@ -3229,7 +3805,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 小工具不會自己改時區。發現時區不同時，右下角會寫「時區不同？打開網站更新」→ 打開網站按「更新時區」。\n· 改完後要等小工具下次更新（通常幾分鐘到半小時）。\n[看〈出差、旅行與時區〉](guide:travel)"
   },
   {
-   "id": "q053",
+   "id": "q064",
    "persona": "copyerr",
    "type": "broken",
    "q": "他打開連結後看到的是我的名字",
@@ -3239,14 +3815,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 12.214,
+   "top": 12.203,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-2",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 他打開後，畫面上是我的名字",
-     "score": 12.214,
+     "score": 12.203,
      "routed": false,
      "ok": true
     },
@@ -3254,7 +3830,7 @@
      "id": "trouble-6",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 按「聯絡」打開的是我自己的 LINE 個人頁",
-     "score": 5.671,
+     "score": 5.486,
      "routed": false,
      "ok": false
     },
@@ -3262,7 +3838,7 @@
      "id": "calendar-4",
      "title": "分享忙碌時段（行事曆）",
      "heading": "四種狀態",
-     "score": 2.612,
+     "score": 2.677,
      "routed": false,
      "ok": false
     },
@@ -3270,7 +3846,7 @@
      "id": "schedule-5",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "上班時間",
-     "score": 2.605,
+     "score": 2.672,
      "routed": false,
      "ok": false
     },
@@ -3278,7 +3854,7 @@
      "id": "notify-2",
      "title": "通知",
      "heading": "有哪幾種",
-     "score": 2.257,
+     "score": 2.303,
      "routed": false,
      "ok": false
     }
@@ -3286,7 +3862,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n你傳成「我的連結」了（那是你自己的鑰匙）。要傳的是邀請連結：設定 →「對方」→「分享邀請連結」。兩個連結只差最後的 me=0 和 me=1。\n[看〈疑難排解〉](guide:trouble)"
   },
   {
-   "id": "q054",
+   "id": "q065",
    "persona": "copyerr",
    "type": "broken",
    "q": "我好像把我自己的連結傳給他了",
@@ -3296,14 +3872,14 @@
    "go": null,
    "oos": false,
    "rank": 5,
-   "top": 8.856,
+   "top": 8.948,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-6",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 按「聯絡」打開的是我自己的 LINE 個人頁",
-     "score": 8.856,
+     "score": 8.948,
      "routed": false,
      "ok": false
     },
@@ -3311,7 +3887,7 @@
      "id": "invite-2",
      "title": "邀請對方",
      "heading": "邀請他",
-     "score": 4.217,
+     "score": 3.969,
      "routed": false,
      "ok": false
     },
@@ -3319,15 +3895,15 @@
      "id": "lost-2",
      "title": "換手機或連結弄丟",
      "heading": "先備份（現在就做）",
-     "score": 3.784,
+     "score": 3.723,
      "routed": false,
      "ok": false
     },
     {
-     "id": "calendar-8",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "隱私提醒",
-     "score": 2.874,
+     "id": "about-6",
+     "title": "這是什麼",
+     "heading": "三分鐘開始",
+     "score": 3.558,
      "routed": false,
      "ok": false
     },
@@ -3335,7 +3911,7 @@
      "id": "trouble-2",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 他打開後，畫面上是我的名字",
-     "score": 2.828,
+     "score": 2.888,
      "routed": false,
      "ok": true
     }
@@ -3343,7 +3919,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n「他的 LINE 個人連結」貼成你自己的了。到 設定 →「聯絡」清掉，或換成他傳給你的連結。\n[看〈疑難排解〉](guide:trouble)"
   },
   {
-   "id": "q055",
+   "id": "q066",
    "persona": "copyerr",
    "type": "what",
    "q": "我的連結跟邀請連結差在哪",
@@ -3354,55 +3930,55 @@
    ],
    "go": null,
    "oos": false,
-   "rank": 1,
-   "top": 4.839,
+   "rank": 4,
+   "top": 12.852,
    "rejected": false,
    "retrieved": [
+    {
+     "id": "about-3",
+     "title": "這是什麼",
+     "heading": "解決什麼問題：一個例子",
+     "score": 12.852,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "about-6",
+     "title": "這是什麼",
+     "heading": "三分鐘開始",
+     "score": 5.582,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "about-5",
+     "title": "這是什麼",
+     "heading": "要錢嗎？要準備什麼？",
+     "score": 5.051,
+     "routed": false,
+     "ok": false
+    },
     {
      "id": "trouble-2",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 他打開後，畫面上是我的名字",
-     "score": 4.839,
+     "score": 4.747,
      "routed": false,
      "ok": true
     },
     {
-     "id": "lost-4",
-     "title": "換手機或連結弄丟",
-     "heading": "連結弄丟了",
-     "score": 3.358,
-     "routed": false,
-     "ok": true
-    },
-    {
-     "id": "invite-2",
-     "title": "邀請對方",
-     "heading": "邀請他",
-     "score": 3.309,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "lost-2",
-     "title": "換手機或連結弄丟",
-     "heading": "先備份（現在就做）",
-     "score": 3.002,
-     "routed": false,
-     "ok": true
-    },
-    {
-     "id": "trouble-10",
-     "title": "疑難排解",
-     "heading": "♥ 不能按",
-     "score": 2.957,
+     "id": "about-4",
+     "title": "這是什麼",
+     "heading": "會做什麼、不做什麼：不是聊天 App",
+     "score": 3.83,
      "routed": false,
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n你傳成「我的連結」了（那是你自己的鑰匙）。要傳的是邀請連結：設定 →「對方」→「分享邀請連結」。兩個連結只差最後的 me=0 和 me=1。\n[看〈疑難排解〉](guide:trouble)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n沒有它：想打給他，先心算「洛杉磯現在幾點？他睡了嗎？在上班嗎？」算錯就吵醒他，或等半天沒回。\n有它：你在台北晚上 10 點打開，畫面寫著：\n· 「小明 · 早上 6:00 · 通常在睡」\n· 黃框卡片：「下一段共同時光：你 23:30–01:00｜他 07:30–09:00」\n看一眼就知道：現在先別打，11 點半再找他。\n[看〈這是什麼〉](guide:about)"
   },
   {
-   "id": "q056",
+   "id": "q067",
    "persona": "copyerr",
    "type": "broken",
    "q": "Scriptable 跑出紅字 SyntaxError",
@@ -3412,14 +3988,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 13.088,
+   "top": 13.333,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-3",
      "title": "疑難排解",
      "heading": "設定複製錯了 › Scriptable 跑出紅字（SyntaxError、Unexpected…）",
-     "score": 13.088,
+     "score": 13.333,
      "routed": false,
      "ok": true
     },
@@ -3427,7 +4003,7 @@
      "id": "widget-3",
      "title": "主畫面小工具安裝",
      "heading": "需要準備",
-     "score": 0.744,
+     "score": 0.749,
      "routed": false,
      "ok": false
     },
@@ -3435,7 +4011,7 @@
      "id": "notify-1",
      "title": "通知",
      "heading": "開頭",
-     "score": 0.722,
+     "score": 0.727,
      "routed": false,
      "ok": false
     },
@@ -3443,7 +4019,7 @@
      "id": "trouble-7",
      "title": "疑難排解",
      "heading": "行事曆沒有分享出去",
-     "score": 0.61,
+     "score": 0.614,
      "routed": false,
      "ok": false
     },
@@ -3451,7 +4027,7 @@
      "id": "trouble-8",
      "title": "疑難排解",
      "heading": "通知沒有跳",
-     "score": 0.61,
+     "score": 0.614,
      "routed": false,
      "ok": false
     }
@@ -3459,7 +4035,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n程式沒有貼完整，或貼的時候多了別的字。打開 Scriptable 的「我們的時間」→ 全選、刪掉 → 回網站重新「複製我的小工具程式」→ 整段貼上。\n[看〈疑難排解〉](guide:trouble)"
   },
   {
-   "id": "q057",
+   "id": "q068",
    "persona": "copyerr",
    "type": "broken",
    "q": "程式貼上去了但是跑不動",
@@ -3470,14 +4046,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 7.912,
+   "top": 8.09,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-3",
      "title": "疑難排解",
      "heading": "設定複製錯了 › Scriptable 跑出紅字（SyntaxError、Unexpected…）",
-     "score": 7.912,
+     "score": 8.09,
      "routed": false,
      "ok": true
     },
@@ -3485,7 +4061,7 @@
      "id": "lost-3",
      "title": "換手機或連結弄丟",
      "heading": "換新手機",
-     "score": 1.836,
+     "score": 1.89,
      "routed": false,
      "ok": false
     },
@@ -3493,7 +4069,7 @@
      "id": "widget-4",
      "title": "主畫面小工具安裝",
      "heading": "步驟",
-     "score": 1.565,
+     "score": 1.611,
      "routed": false,
      "ok": false
     },
@@ -3501,7 +4077,7 @@
      "id": "focus-2",
      "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
      "heading": "先拿到兩個網址",
-     "score": 1.135,
+     "score": 1.167,
      "routed": false,
      "ok": false
     },
@@ -3509,7 +4085,7 @@
      "id": "trouble-4",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 小工具寫「Select script in widget configurator」",
-     "score": 1.048,
+     "score": 1.082,
      "routed": false,
      "ok": false
     }
@@ -3517,7 +4093,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n程式沒有貼完整，或貼的時候多了別的字。打開 Scriptable 的「我們的時間」→ 全選、刪掉 → 回網站重新「複製我的小工具程式」→ 整段貼上。\n[看〈疑難排解〉](guide:trouble)"
   },
   {
-   "id": "q058",
+   "id": "q069",
    "persona": "copyerr",
    "type": "broken",
    "q": "我改了程式裡的一點點字就壞了",
@@ -3527,14 +4103,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 6.849,
+   "top": 6.997,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-3",
      "title": "疑難排解",
      "heading": "設定複製錯了 › Scriptable 跑出紅字（SyntaxError、Unexpected…）",
-     "score": 6.849,
+     "score": 6.997,
      "routed": false,
      "ok": true
     },
@@ -3542,7 +4118,7 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 2.835,
+     "score": 2.916,
      "routed": false,
      "ok": false
     },
@@ -3550,7 +4126,7 @@
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 2.029,
+     "score": 2.086,
      "routed": false,
      "ok": false
     },
@@ -3558,7 +4134,7 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 1.98,
+     "score": 2.035,
      "routed": false,
      "ok": false
     },
@@ -3566,7 +4142,7 @@
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 1.95,
+     "score": 2.004,
      "routed": false,
      "ok": false
     }
@@ -3574,7 +4150,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n程式沒有貼完整，或貼的時候多了別的字。打開 Scriptable 的「我們的時間」→ 全選、刪掉 → 回網站重新「複製我的小工具程式」→ 整段貼上。\n[看〈疑難排解〉](guide:trouble)"
   },
   {
-   "id": "q059",
+   "id": "q070",
    "persona": "copyerr",
    "type": "broken",
    "q": "小工具寫 Select script in widget configurator",
@@ -3584,14 +4160,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 21.192,
+   "top": 21.623,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-4",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 小工具寫「Select script in widget configurator」",
-     "score": 21.192,
+     "score": 21.623,
      "routed": false,
      "ok": true
     },
@@ -3599,7 +4175,7 @@
      "id": "widget-4",
      "title": "主畫面小工具安裝",
      "heading": "步驟",
-     "score": 2.035,
+     "score": 2.078,
      "routed": false,
      "ok": false
     },
@@ -3607,7 +4183,7 @@
      "id": "widget-3",
      "title": "主畫面小工具安裝",
      "heading": "需要準備",
-     "score": 1.56,
+     "score": 1.59,
      "routed": false,
      "ok": false
     },
@@ -3615,7 +4191,7 @@
      "id": "travel-4",
      "title": "出差、旅行與時區",
      "heading": "主畫面小工具",
-     "score": 1.305,
+     "score": 1.33,
      "routed": false,
      "ok": false
     },
@@ -3623,7 +4199,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 1.161,
+     "score": 1.183,
      "routed": false,
      "ok": false
     }
@@ -3631,7 +4207,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n小工具還沒選程式：長按小工具 →「編輯小工具」→ Script 選「我們的時間」。\n[看〈疑難排解〉](guide:trouble)"
   },
   {
-   "id": "q060",
+   "id": "q071",
    "persona": "copyerr",
    "type": "broken",
    "q": "小工具一直空白",
@@ -3641,14 +4217,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 2.969,
+   "top": 3.042,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-1",
      "title": "疑難排解",
      "heading": "小工具空白、或寫「連不上」",
-     "score": 2.969,
+     "score": 3.042,
      "routed": false,
      "ok": true
     },
@@ -3656,7 +4232,7 @@
      "id": "trouble-7",
      "title": "疑難排解",
      "heading": "行事曆沒有分享出去",
-     "score": 2.098,
+     "score": 2.14,
      "routed": false,
      "ok": false
     },
@@ -3664,7 +4240,7 @@
      "id": "widget-4",
      "title": "主畫面小工具安裝",
      "heading": "步驟",
-     "score": 1.859,
+     "score": 1.902,
      "routed": false,
      "ok": false
     },
@@ -3672,7 +4248,7 @@
      "id": "widget-3",
      "title": "主畫面小工具安裝",
      "heading": "需要準備",
-     "score": 1.56,
+     "score": 1.59,
      "routed": false,
      "ok": false
     },
@@ -3680,7 +4256,7 @@
      "id": "trouble-4",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 小工具寫「Select script in widget configurator」",
-     "score": 1.472,
+     "score": 1.5,
      "routed": false,
      "ok": false
     }
@@ -3688,7 +4264,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 「連不上：HTTP 404（找不到這個房間…）」：小工具裡的連結貼錯了或是舊的。回網站 設定 →「主畫面小工具」→「複製我的小工具程式」，到 Scriptable 把整段換掉。\n· 「離線 · 最後更新 HH:MM」：手機沒網路，或連到要先登入的 Wi-Fi。連上網後等下次更新就好。\n· 想馬上更新：長按小工具 →「編輯小工具」→ 點旁邊空白處。\n[看〈疑難排解〉](guide:trouble)"
   },
   {
-   "id": "q061",
+   "id": "q072",
    "persona": "copyerr",
    "type": "broken",
    "q": "小工具寫連不上 404",
@@ -3698,14 +4274,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 7.545,
+   "top": 7.695,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-1",
      "title": "疑難排解",
      "heading": "小工具空白、或寫「連不上」",
-     "score": 7.545,
+     "score": 7.695,
      "routed": false,
      "ok": true
     },
@@ -3713,7 +4289,7 @@
      "id": "trouble-4",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 小工具寫「Select script in widget configurator」",
-     "score": 4.832,
+     "score": 4.928,
      "routed": false,
      "ok": false
     },
@@ -3721,7 +4297,7 @@
      "id": "widget-3",
      "title": "主畫面小工具安裝",
      "heading": "需要準備",
-     "score": 1.56,
+     "score": 1.59,
      "routed": false,
      "ok": false
     },
@@ -3729,7 +4305,7 @@
      "id": "travel-4",
      "title": "出差、旅行與時區",
      "heading": "主畫面小工具",
-     "score": 1.305,
+     "score": 1.33,
      "routed": false,
      "ok": false
     },
@@ -3737,7 +4313,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 1.161,
+     "score": 1.183,
      "routed": false,
      "ok": false
     }
@@ -3745,7 +4321,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 「連不上：HTTP 404（找不到這個房間…）」：小工具裡的連結貼錯了或是舊的。回網站 設定 →「主畫面小工具」→「複製我的小工具程式」，到 Scriptable 把整段換掉。\n· 「離線 · 最後更新 HH:MM」：手機沒網路，或連到要先登入的 Wi-Fi。連上網後等下次更新就好。\n· 想馬上更新：長按小工具 →「編輯小工具」→ 點旁邊空白處。\n[看〈疑難排解〉](guide:trouble)"
   },
   {
-   "id": "q062",
+   "id": "q073",
    "persona": "copyerr",
    "type": "broken",
    "q": "我開了勿擾，他那邊沒顯示",
@@ -3757,14 +4333,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 14.743,
+   "top": 14.86,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-5",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 開了勿擾，他那邊卻沒顯示（或關了還顯示）",
-     "score": 14.743,
+     "score": 14.86,
      "routed": false,
      "ok": true
     },
@@ -3772,7 +4348,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.769,
+     "score": 3.846,
      "routed": false,
      "ok": false
     },
@@ -3780,7 +4356,15 @@
      "id": "android-2",
      "title": "Android 手機",
      "heading": "那 Android 還能做什麼",
-     "score": 2.997,
+     "score": 2.946,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "about-1",
+     "title": "這是什麼",
+     "heading": "開頭",
+     "score": 2.06,
      "routed": false,
      "ok": false
     },
@@ -3788,15 +4372,7 @@
      "id": "focus-1",
      "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
      "heading": "開頭",
-     "score": 1.696,
-     "routed": false,
-     "ok": true
-    },
-    {
-     "id": "focus-4",
-     "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
-     "heading": "設定「關閉時」",
-     "score": 1.359,
+     "score": 1.772,
      "routed": false,
      "ok": true
     }
@@ -3804,7 +4380,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n「開啟時」和「關閉時」的網址貼反了：開啟要貼結尾是 /focus/on 的，關閉貼 /focus/off 的。見 專注模式捷徑（見〈專注模式捷徑〉）。\n[看〈疑難排解〉](guide:trouble)"
   },
   {
-   "id": "q063",
+   "id": "q074",
    "persona": "copyerr",
    "type": "broken",
    "q": "勿擾關掉了他那邊還是寫勿擾",
@@ -3814,22 +4390,22 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 5.472,
+   "top": 5.347,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-5",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 開了勿擾，他那邊卻沒顯示（或關了還顯示）",
-     "score": 5.472,
+     "score": 5.347,
      "routed": false,
      "ok": true
     },
     {
-     "id": "widget-6",
-     "title": "主畫面小工具安裝",
-     "heading": "看懂畫面",
-     "score": 1.952,
+     "id": "about-1",
+     "title": "這是什麼",
+     "heading": "開頭",
+     "score": 3.112,
      "routed": false,
      "ok": false
     },
@@ -3837,15 +4413,15 @@
      "id": "calendar-7",
      "title": "分享忙碌時段（行事曆）",
      "heading": "關掉",
-     "score": 1.855,
+     "score": 1.925,
      "routed": false,
      "ok": false
     },
     {
-     "id": "android-2",
-     "title": "Android 手機",
-     "heading": "那 Android 還能做什麼",
-     "score": 1.752,
+     "id": "widget-6",
+     "title": "主畫面小工具安裝",
+     "heading": "看懂畫面",
+     "score": 1.852,
      "routed": false,
      "ok": false
     },
@@ -3853,7 +4429,7 @@
      "id": "focus-1",
      "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
      "heading": "開頭",
-     "score": 1.696,
+     "score": 1.772,
      "routed": false,
      "ok": false
     }
@@ -3861,7 +4437,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n「開啟時」和「關閉時」的網址貼反了：開啟要貼結尾是 /focus/on 的，關閉貼 /focus/off 的。見 專注模式捷徑（見〈專注模式捷徑〉）。\n[看〈疑難排解〉](guide:trouble)"
   },
   {
-   "id": "q064",
+   "id": "q075",
    "persona": "copyerr",
    "type": "how",
    "q": "捷徑裡的方法要選什麼",
@@ -3872,14 +4448,14 @@
    "go": null,
    "oos": false,
    "rank": 2,
-   "top": 2.256,
+   "top": 2.307,
    "rejected": false,
    "retrieved": [
     {
      "id": "calendar-5",
      "title": "分享忙碌時段（行事曆）",
      "heading": "哪些行程算「忙碌」",
-     "score": 2.256,
+     "score": 2.307,
      "routed": false,
      "ok": false
     },
@@ -3887,31 +4463,31 @@
      "id": "trouble-9",
      "title": "疑難排解",
      "heading": "專注模式（勿擾）沒反應",
-     "score": 2.124,
+     "score": 2.186,
      "routed": false,
      "ok": true
-    },
-    {
-     "id": "privacy-1",
-     "title": "隱私總覽",
-     "heading": "對方看得到",
-     "score": 1.955,
-     "routed": false,
-     "ok": false
     },
     {
      "id": "focus-3",
      "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
      "heading": "設定「開啟時」",
-     "score": 1.664,
+     "score": 1.713,
      "routed": false,
      "ok": true
     },
     {
-     "id": "android-1",
-     "title": "Android 手機",
-     "heading": "開頭",
-     "score": 1.433,
+     "id": "home-3",
+     "title": "加入主畫面",
+     "heading": "找不到「加入主畫面」",
+     "score": 0.926,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "trouble-5",
+     "title": "疑難排解",
+     "heading": "設定複製錯了 › 開了勿擾，他那邊卻沒顯示（或關了還顯示）",
+     "score": 0.919,
      "routed": false,
      "ok": false
     }
@@ -3919,7 +4495,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 有開始、結束時間的行程，「顯示為」是「忙碌」「暫定」「不在辦公室」或沒設定 → 算。\n· 「顯示為」設成「有空」→ 不算。不想讓對方看到的私人行程，把它改成「有空」就好（iPhone 行事曆 App 打開那個行程 →「編輯」→「顯示為」）。iCloud、Google 有些行程沒有「顯示為」可改：可以把私人行程放到另一個行事曆，再用上面的方法取消勾選。\n· 整天的活動（生日、假日）→ 不算。\n· 用「加到行事曆」加進去的「共同時光 ·…\n[看〈分享忙碌時段（行事曆）〉](guide:calendar)"
   },
   {
-   "id": "q065",
+   "id": "q076",
    "persona": "copyerr",
    "type": "broken",
    "q": "按聯絡打開的是我自己的 LINE",
@@ -3929,14 +4505,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 16.5,
+   "top": 16.432,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-6",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 按「聯絡」打開的是我自己的 LINE 個人頁",
-     "score": 16.5,
+     "score": 16.432,
      "routed": false,
      "ok": true
     },
@@ -3944,7 +4520,7 @@
      "id": "trouble-2",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 他打開後，畫面上是我的名字",
-     "score": 5.537,
+     "score": 5.383,
      "routed": false,
      "ok": false
     },
@@ -3952,7 +4528,7 @@
      "id": "invite-3",
      "title": "邀請對方",
      "heading": "在 LINE 裡點開的？",
-     "score": 3.4,
+     "score": 3.353,
      "routed": false,
      "ok": false
     },
@@ -3960,7 +4536,7 @@
      "id": "contact-2",
      "title": "聯絡與想你",
      "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 3.054,
+     "score": 3.029,
      "routed": false,
      "ok": false
     },
@@ -3968,7 +4544,7 @@
      "id": "contact-1",
      "title": "聯絡與想你",
      "heading": "「聯絡」按鈕",
-     "score": 2.535,
+     "score": 2.541,
      "routed": false,
      "ok": false
     }
@@ -3976,7 +4552,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n「他的 LINE 個人連結」貼成你自己的了。到 設定 →「聯絡」清掉，或換成他傳給你的連結。\n[看〈疑難排解〉](guide:trouble)"
   },
   {
-   "id": "q066",
+   "id": "q077",
    "persona": "copyerr",
    "type": "broken",
    "q": "LINE 個人連結好像貼錯了",
@@ -3987,14 +4563,14 @@
    "go": "contact",
    "oos": false,
    "rank": 1,
-   "top": 6.672,
+   "top": 6.489,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-6",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 按「聯絡」打開的是我自己的 LINE 個人頁",
-     "score": 6.672,
+     "score": 6.489,
      "routed": false,
      "ok": true
     },
@@ -4002,7 +4578,7 @@
      "id": "contact-2",
      "title": "聯絡與想你",
      "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 5.946,
+     "score": 5.746,
      "routed": false,
      "ok": true
     },
@@ -4010,7 +4586,7 @@
      "id": "invite-3",
      "title": "邀請對方",
      "heading": "在 LINE 裡點開的？",
-     "score": 2.82,
+     "score": 2.573,
      "routed": false,
      "ok": false
     },
@@ -4018,7 +4594,7 @@
      "id": "contact-1",
      "title": "聯絡與想你",
      "heading": "「聯絡」按鈕",
-     "score": 2.438,
+     "score": 2.356,
      "routed": false,
      "ok": false
     },
@@ -4026,7 +4602,7 @@
      "id": "trouble-1",
      "title": "疑難排解",
      "heading": "小工具空白、或寫「連不上」",
-     "score": 2.285,
+     "score": 2.328,
      "routed": false,
      "ok": false
     }
@@ -4034,7 +4610,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n「他的 LINE 個人連結」貼成你自己的了。到 設定 →「聯絡」清掉，或換成他傳給你的連結。\n[看〈疑難排解〉](guide:trouble)"
   },
   {
-   "id": "q067",
+   "id": "q078",
    "persona": "copyerr",
    "type": "broken",
    "q": "行事曆一直寫等第一次上傳",
@@ -4044,14 +4620,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 8.228,
+   "top": 8.519,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-7",
      "title": "疑難排解",
      "heading": "行事曆沒有分享出去",
-     "score": 8.228,
+     "score": 8.519,
      "routed": false,
      "ok": true
     },
@@ -4059,7 +4635,7 @@
      "id": "calendar-6",
      "title": "分享忙碌時段（行事曆）",
      "heading": "多久更新一次",
-     "score": 4.324,
+     "score": 4.53,
      "routed": false,
      "ok": false
     },
@@ -4067,7 +4643,7 @@
      "id": "calendar-4",
      "title": "分享忙碌時段（行事曆）",
      "heading": "四種狀態",
-     "score": 4.27,
+     "score": 4.457,
      "routed": false,
      "ok": false
     },
@@ -4075,7 +4651,7 @@
      "id": "calendar-3",
      "title": "分享忙碌時段（行事曆）",
      "heading": "怎麼開",
-     "score": 4.009,
+     "score": 4.185,
      "routed": false,
      "ok": false
     },
@@ -4083,7 +4659,7 @@
      "id": "calendar-7",
      "title": "分享忙碌時段（行事曆）",
      "heading": "關掉",
-     "score": 3.444,
+     "score": 3.621,
      "routed": false,
      "ok": false
     }
@@ -4091,7 +4667,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n設定 →「進階」→「行事曆」→「我的」一直寫「已開啟，等 iPhone 小工具第一次上傳」：\n· 打開 Scriptable，點「我們的時間」跑一次。\n· 跳出詢問時選「允許完整取用」。\n· 之前按了「不允許」：iPhone「設定」→（iOS 18：「App」→）「Scriptable」→「行事曆」→ 改成「完整取用」。\n[看〈疑難排解〉](guide:trouble)"
   },
   {
-   "id": "q068",
+   "id": "q079",
    "persona": "copyerr",
    "type": "broken",
    "q": "我不小心按了不允許取用行事曆",
@@ -4101,14 +4677,14 @@
    "go": null,
    "oos": false,
    "rank": 2,
-   "top": 6.981,
+   "top": 7.201,
    "rejected": false,
    "retrieved": [
     {
      "id": "calendar-3",
      "title": "分享忙碌時段（行事曆）",
      "heading": "怎麼開",
-     "score": 6.981,
+     "score": 7.201,
      "routed": false,
      "ok": false
     },
@@ -4116,7 +4692,7 @@
      "id": "trouble-7",
      "title": "疑難排解",
      "heading": "行事曆沒有分享出去",
-     "score": 6.52,
+     "score": 6.754,
      "routed": false,
      "ok": true
     },
@@ -4124,7 +4700,7 @@
      "id": "widget-4",
      "title": "主畫面小工具安裝",
      "heading": "步驟",
-     "score": 3.501,
+     "score": 3.617,
      "routed": false,
      "ok": false
     },
@@ -4132,7 +4708,7 @@
      "id": "privacy-5",
      "title": "隱私總覽",
      "heading": "連結就是鑰匙",
-     "score": 3.1,
+     "score": 3.162,
      "routed": false,
      "ok": false
     },
@@ -4140,7 +4716,7 @@
      "id": "calendar-7",
      "title": "分享忙碌時段（行事曆）",
      "heading": "關掉",
-     "score": 2.41,
+     "score": 2.551,
      "routed": false,
      "ok": false
     }
@@ -4148,7 +4724,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 網站 → 設定 →「進階」→「行事曆」→ 打開「分享忙碌時段」。\n· 要先裝好主畫面小工具，才會開始分享：照 小工具安裝（見〈小工具安裝〉） 把小工具裝好。\n· 一定要在 Scriptable 裡點「我們的時間」手動跑一次，iPhone 才會問能不能取用行事曆 → 選「允許完整取用」。（小工具在背景執行時沒辦法跳出詢問。之前按了不允許，見 疑難排解（見〈疑難排解〉）。）\n· 回到網站設定，「行事曆」裡「我的」那格會從「已開啟，等 i…\n[看〈分享忙碌時段（行事曆）〉](guide:calendar)"
   },
   {
-   "id": "q069",
+   "id": "q080",
    "persona": "copyerr",
    "type": "broken",
    "q": "通知都沒有跳",
@@ -4158,14 +4734,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 5.361,
+   "top": 5.445,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-8",
      "title": "疑難排解",
      "heading": "通知沒有跳",
-     "score": 5.361,
+     "score": 5.445,
      "routed": false,
      "ok": true
     },
@@ -4173,7 +4749,7 @@
      "id": "notify-1",
      "title": "通知",
      "heading": "開頭",
-     "score": 2.199,
+     "score": 2.249,
      "routed": false,
      "ok": false
     },
@@ -4181,7 +4757,7 @@
      "id": "notify-5",
      "title": "通知",
      "heading": "關掉",
-     "score": 1.273,
+     "score": 1.332,
      "routed": false,
      "ok": false
     },
@@ -4189,7 +4765,7 @@
      "id": "calendar-1",
      "title": "分享忙碌時段（行事曆）",
      "heading": "開頭",
-     "score": 1.268,
+     "score": 1.297,
      "routed": false,
      "ok": false
     },
@@ -4197,7 +4773,7 @@
      "id": "focus-5",
      "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
      "heading": "確認有沒有成功",
-     "score": 1.214,
+     "score": 1.18,
      "routed": false,
      "ok": false
     }
@@ -4205,7 +4781,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· iPhone「設定」→「通知」→「Scriptable」→ 打開「允許通知」。清單裡沒有 Scriptable 的話，先到 Scriptable 點「我們的時間」跑一次。\n· 網站 設定 →「進階」→「通知」的開關要打開。\n· ♥ 的通知要等小工具更新，晚幾分鐘到半小時是正常的。詳見 通知（見〈通知〉）。\n[看〈疑難排解〉](guide:trouble)"
   },
   {
-   "id": "q070",
+   "id": "q081",
    "persona": "copyerr",
    "type": "broken",
    "q": "愛心按不了",
@@ -4216,14 +4792,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 3.631,
+   "top": 3.622,
    "rejected": false,
    "retrieved": [
     {
      "id": "contact-5",
      "title": "聯絡與想你",
      "heading": "♥（想你）",
-     "score": 3.631,
+     "score": 3.622,
      "routed": false,
      "ok": true
     },
@@ -4231,7 +4807,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.095,
+     "score": 3.082,
      "routed": false,
      "ok": false
     },
@@ -4239,7 +4815,7 @@
      "id": "contact-2",
      "title": "聯絡與想你",
      "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 1.77,
+     "score": 1.723,
      "routed": false,
      "ok": false
     },
@@ -4247,7 +4823,7 @@
      "id": "contact-3",
      "title": "聯絡與想你",
      "heading": "他不方便的時候",
-     "score": 1.77,
+     "score": 1.723,
      "routed": false,
      "ok": false
     },
@@ -4255,7 +4831,7 @@
      "id": "android-3",
      "title": "Android 手機",
      "heading": "在 Android 上看到怪怪的",
-     "score": 1.56,
+     "score": 1.591,
      "routed": false,
      "ok": false
     }
@@ -4263,7 +4839,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n點一下就送出，不用打字。\n· 會依你當地的時間自動帶一句：晚上 9 點到清晨 5 點是「♥ 晚安」，早上 5 點到 11 點是「♥ 早安」，其他時間就是「♥」。\n· 他開著網頁的話會看到愛心噴出來；他的小工具底下會顯示「小美：♥ 晚安」（30 分鐘內）。\n· 首頁中間會有一行「小美 傳了 ♥ 早安 · 3 分鐘前」。\n· 他還沒加入前，♥ 先不能按，因為送了他也收不到。「聯絡」可以照常用。\n[看〈聯絡與想你〉](guide:contact)"
   },
   {
-   "id": "q071",
+   "id": "q082",
    "persona": "copyerr",
    "type": "broken",
    "q": "他那邊的時間不對",
@@ -4274,14 +4850,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 6.897,
+   "top": 7.032,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-11",
      "title": "疑難排解",
      "heading": "時間不對",
-     "score": 6.897,
+     "score": 7.032,
      "routed": false,
      "ok": true
     },
@@ -4289,7 +4865,15 @@
      "id": "trouble-5",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 開了勿擾，他那邊卻沒顯示（或關了還顯示）",
-     "score": 4.258,
+     "score": 4.073,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "about-1",
+     "title": "這是什麼",
+     "heading": "開頭",
+     "score": 2.777,
      "routed": false,
      "ok": false
     },
@@ -4297,7 +4881,7 @@
      "id": "android-2",
      "title": "Android 手機",
      "heading": "那 Android 還能做什麼",
-     "score": 2.727,
+     "score": 2.595,
      "routed": false,
      "ok": false
     },
@@ -4305,15 +4889,7 @@
      "id": "invite-2",
      "title": "邀請對方",
      "heading": "邀請他",
-     "score": 1.493,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "start-1",
-     "title": "開始使用",
-     "heading": "開頭",
-     "score": 1.109,
+     "score": 1.452,
      "routed": false,
      "ok": false
     }
@@ -4321,7 +4897,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 先看 設定 →「我」的時區對不對；出差時見 出差與時區（見〈出差與時區〉）。\n· 小工具上「現在」那條線、♥、狀態要等 iOS 重畫才更新；兩人的時鐘和倒數則是每秒跳、跟手機一致。\n[看〈疑難排解〉](guide:trouble)"
   },
   {
-   "id": "q072",
+   "id": "q083",
    "persona": "android",
    "type": "unsupported",
    "q": "我是安卓可以用嗎",
@@ -4331,22 +4907,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 2.285,
+   "top": 2.009,
    "rejected": false,
    "retrieved": [
-    {
-     "id": "android-2",
-     "title": "Android 手機",
-     "heading": "那 Android 還能做什麼",
-     "score": 2.285,
-     "routed": false,
-     "ok": true
-    },
     {
      "id": "android-3",
      "title": "Android 手機",
      "heading": "在 Android 上看到怪怪的",
-     "score": 2.08,
+     "score": 2.009,
      "routed": false,
      "ok": true
     },
@@ -4354,31 +4922,39 @@
      "id": "android-1",
      "title": "Android 手機",
      "heading": "開頭",
-     "score": 1.831,
+     "score": 1.768,
      "routed": false,
      "ok": true
+    },
+    {
+     "id": "android-2",
+     "title": "Android 手機",
+     "heading": "那 Android 還能做什麼",
+     "score": 1.604,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "widget-3",
+     "title": "主畫面小工具安裝",
+     "heading": "需要準備",
+     "score": 1.146,
+     "routed": false,
+     "ok": false
     },
     {
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 1.574,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "contact-2",
-     "title": "聯絡與想你",
-     "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 1.421,
+     "score": 0.868,
      "routed": false,
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 用 Chrome 打開網址：看他現在幾點、方不方便、下一段共同時光，按 ♥ 和「聯絡」。這些大多能用，但不保證。\n· 想放到主畫面：Chrome 右上「⋮」→「加到主畫面」。不同手機選單長得不一樣，找不到就算了，存成書籤也可以。\n· 他用 iPhone 的話，他那邊的功能照常；只是你這邊沒有小工具，他也看不到你的行事曆忙碌時段。\n[看〈Android 手機〉](guide:android)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n例如字重疊、按鈕按不到：先換成 Chrome 最新版試試。還是不行的話，就先用 iPhone（或請他用他的 iPhone 看）。\n[看〈Android 手機〉](guide:android)"
   },
   {
-   "id": "q073",
+   "id": "q084",
    "persona": "android",
    "type": "unsupported",
    "q": "Android 可以裝小工具嗎",
@@ -4387,55 +4963,55 @@
    ],
    "go": null,
    "oos": false,
-   "rank": 2,
-   "top": 2.938,
+   "rank": 1,
+   "top": 15.174,
    "rejected": false,
    "retrieved": [
     {
-     "id": "widget-1",
-     "title": "主畫面小工具安裝",
-     "heading": "開頭",
-     "score": 2.938,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "android-2",
+     "id": "android-1",
      "title": "Android 手機",
-     "heading": "那 Android 還能做什麼",
-     "score": 2.83,
-     "routed": false,
+     "heading": "開頭",
+     "score": 15.174,
+     "routed": true,
      "ok": true
     },
     {
      "id": "widget-3",
      "title": "主畫面小工具安裝",
      "heading": "需要準備",
-     "score": 2.747,
+     "score": 15.174,
      "routed": false,
      "ok": false
     },
     {
-     "id": "android-1",
-     "title": "Android 手機",
-     "heading": "開頭",
-     "score": 2.432,
+     "id": "about-5",
+     "title": "這是什麼",
+     "heading": "要錢嗎？要準備什麼？",
+     "score": 7.076,
      "routed": false,
-     "ok": true
+     "ok": false
     },
     {
-     "id": "android-3",
-     "title": "Android 手機",
-     "heading": "在 Android 上看到怪怪的",
-     "score": 2.08,
+     "id": "widget-1",
+     "title": "主畫面小工具安裝",
+     "heading": "開頭",
+     "score": 5.613,
      "routed": false,
-     "ok": true
+     "ok": false
+    },
+    {
+     "id": "widget-4",
+     "title": "主畫面小工具安裝",
+     "heading": "步驟",
+     "score": 5.042,
+     "routed": false,
+     "ok": false
     }
    ],
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n「我們的時間」目前只支援 iPhone。Android 手機打得開網站，但沒有測試過，有些地方可能怪怪的；下面這些功能在 Android 上完全不能用：\n 功能：為什麼不能用 \n 主畫面小工具：要用 iPhone 的 App「Scriptable」 \n 分享忙碌時段（行事曆）：靠 iPhone 小工具讀行事曆 \n 通知：靠 iPhone 小工具 \n 專注模式（勿擾）捷徑：要用 iPhone 的「捷徑」App\n[看〈Android 手機〉](guide:android)"
   },
   {
-   "id": "q074",
+   "id": "q085",
    "persona": "android",
    "type": "unsupported",
    "q": "三星手機要怎麼加到主畫面",
@@ -4446,14 +5022,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 5.073,
+   "top": 5.07,
    "rejected": false,
    "retrieved": [
     {
      "id": "android-2",
      "title": "Android 手機",
      "heading": "那 Android 還能做什麼",
-     "score": 5.073,
+     "score": 5.07,
      "routed": false,
      "ok": true
     },
@@ -4461,7 +5037,7 @@
      "id": "widget-3",
      "title": "主畫面小工具安裝",
      "heading": "需要準備",
-     "score": 3.706,
+     "score": 3.617,
      "routed": false,
      "ok": false
     },
@@ -4469,15 +5045,7 @@
      "id": "android-1",
      "title": "Android 手機",
      "heading": "開頭",
-     "score": 3.325,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "calendar-3",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "怎麼開",
-     "score": 3.225,
+     "score": 3.266,
      "routed": false,
      "ok": false
     },
@@ -4485,15 +5053,23 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 3.148,
+     "score": 3.095,
      "routed": false,
      "ok": true
+    },
+    {
+     "id": "lost-3",
+     "title": "換手機或連結弄丟",
+     "heading": "換新手機",
+     "score": 2.887,
+     "routed": false,
+     "ok": false
     }
    ],
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 用 Chrome 打開網址：看他現在幾點、方不方便、下一段共同時光，按 ♥ 和「聯絡」。這些大多能用，但不保證。\n· 想放到主畫面：Chrome 右上「⋮」→「加到主畫面」。不同手機選單長得不一樣，找不到就算了，存成書籤也可以。\n· 他用 iPhone 的話，他那邊的功能照常；只是你這邊沒有小工具，他也看不到你的行事曆忙碌時段。\n[看〈Android 手機〉](guide:android)"
   },
   {
-   "id": "q075",
+   "id": "q086",
    "persona": "android",
    "type": "unsupported",
    "q": "我用 Android，他用 iPhone，可以一起用嗎",
@@ -4504,14 +5080,14 @@
    "go": null,
    "oos": false,
    "rank": 2,
-   "top": 4.425,
+   "top": 4.376,
    "rejected": false,
    "retrieved": [
     {
      "id": "android-3",
      "title": "Android 手機",
      "heading": "在 Android 上看到怪怪的",
-     "score": 4.425,
+     "score": 4.376,
      "routed": false,
      "ok": false
     },
@@ -4519,7 +5095,7 @@
      "id": "android-2",
      "title": "Android 手機",
      "heading": "那 Android 還能做什麼",
-     "score": 4.157,
+     "score": 3.494,
      "routed": false,
      "ok": true
     },
@@ -4527,23 +5103,23 @@
      "id": "android-1",
      "title": "Android 手機",
      "heading": "開頭",
-     "score": 2.701,
+     "score": 2.631,
      "routed": false,
      "ok": true
-    },
-    {
-     "id": "home-3",
-     "title": "加入主畫面",
-     "heading": "找不到「加入主畫面」",
-     "score": 2.001,
-     "routed": false,
-     "ok": false
     },
     {
      "id": "widget-3",
      "title": "主畫面小工具安裝",
      "heading": "需要準備",
-     "score": 1.751,
+     "score": 1.706,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "calendar-3",
+     "title": "分享忙碌時段（行事曆）",
+     "heading": "怎麼開",
+     "score": 1.469,
      "routed": false,
      "ok": false
     }
@@ -4551,7 +5127,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n例如字重疊、按鈕按不到：先換成 Chrome 最新版試試。還是不行的話，就先用 iPhone（或請他用他的 iPhone 看）。\n[看〈Android 手機〉](guide:android)"
   },
   {
-   "id": "q076",
+   "id": "q087",
    "persona": "android",
    "type": "unsupported",
    "q": "安卓收得到通知嗎",
@@ -4561,14 +5137,14 @@
    "go": null,
    "oos": false,
    "rank": 2,
-   "top": 3.007,
+   "top": 3.111,
    "rejected": false,
    "retrieved": [
     {
      "id": "notify-1",
      "title": "通知",
      "heading": "開頭",
-     "score": 3.007,
+     "score": 3.111,
      "routed": false,
      "ok": false
     },
@@ -4576,7 +5152,7 @@
      "id": "android-1",
      "title": "Android 手機",
      "heading": "開頭",
-     "score": 2.43,
+     "score": 2.395,
      "routed": false,
      "ok": true
     },
@@ -4584,7 +5160,7 @@
      "id": "android-3",
      "title": "Android 手機",
      "heading": "在 Android 上看到怪怪的",
-     "score": 2.08,
+     "score": 2.009,
      "routed": false,
      "ok": true
     },
@@ -4592,7 +5168,7 @@
      "id": "android-2",
      "title": "Android 手機",
      "heading": "那 Android 還能做什麼",
-     "score": 1.661,
+     "score": 1.604,
      "routed": false,
      "ok": true
     },
@@ -4600,7 +5176,7 @@
      "id": "privacy-2",
      "title": "隱私總覽",
      "heading": "對方看不到",
-     "score": 1.544,
+     "score": 1.582,
      "routed": false,
      "ok": false
     }
@@ -4608,7 +5184,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n「我們的時間」目前只支援 iPhone。Android 手機打得開網站，但沒有測試過，有些地方可能怪怪的；下面這些功能在 Android 上完全不能用：\n 功能：為什麼不能用 \n 主畫面小工具：要用 iPhone 的 App「Scriptable」 \n 分享忙碌時段（行事曆）：靠 iPhone 小工具讀行事曆 \n 通知：靠 iPhone 小工具 \n 專注模式（勿擾）捷徑：要用 iPhone 的「捷徑」App\n[看〈Android 手機〉](guide:android)"
   },
   {
-   "id": "q077",
+   "id": "q088",
    "persona": "android",
    "type": "unsupported",
    "q": "我的安卓畫面字都疊在一起",
@@ -4618,14 +5194,14 @@
    "go": null,
    "oos": false,
    "rank": 4,
-   "top": 2.378,
+   "top": 2.39,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-2",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 他打開後，畫面上是我的名字",
-     "score": 2.378,
+     "score": 2.39,
      "routed": false,
      "ok": false
     },
@@ -4633,7 +5209,7 @@
      "id": "android-1",
      "title": "Android 手機",
      "heading": "開頭",
-     "score": 2.193,
+     "score": 2.108,
      "routed": false,
      "ok": false
     },
@@ -4641,7 +5217,7 @@
      "id": "widget-3",
      "title": "主畫面小工具安裝",
      "heading": "需要準備",
-     "score": 2.125,
+     "score": 2.027,
      "routed": false,
      "ok": false
     },
@@ -4649,15 +5225,15 @@
      "id": "android-3",
      "title": "Android 手機",
      "heading": "在 Android 上看到怪怪的",
-     "score": 2.08,
+     "score": 2.009,
      "routed": false,
      "ok": true
     },
     {
-     "id": "android-2",
-     "title": "Android 手機",
-     "heading": "那 Android 還能做什麼",
-     "score": 1.989,
+     "id": "calendar-3",
+     "title": "分享忙碌時段（行事曆）",
+     "heading": "怎麼開",
+     "score": 1.998,
      "routed": false,
      "ok": false
     }
@@ -4665,7 +5241,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n「我們的時間」目前只支援 iPhone。Android 手機打得開網站，但沒有測試過，有些地方可能怪怪的；下面這些功能在 Android 上完全不能用：\n 功能：為什麼不能用 \n 主畫面小工具：要用 iPhone 的 App「Scriptable」 \n 分享忙碌時段（行事曆）：靠 iPhone 小工具讀行事曆 \n 通知：靠 iPhone 小工具 \n 專注模式（勿擾）捷徑：要用 iPhone 的「捷徑」App\n[看〈Android 手機〉](guide:android)"
   },
   {
-   "id": "q078",
+   "id": "q089",
    "persona": "android",
    "type": "unsupported",
    "q": "我用安卓，Google 日曆可以分享忙碌時段嗎",
@@ -4676,14 +5252,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 7.488,
+   "top": 7.84,
    "rejected": false,
    "retrieved": [
     {
      "id": "android-1",
      "title": "Android 手機",
      "heading": "開頭",
-     "score": 7.488,
+     "score": 7.84,
      "routed": true,
      "ok": true
     },
@@ -4691,7 +5267,7 @@
      "id": "calendar-7",
      "title": "分享忙碌時段（行事曆）",
      "heading": "關掉",
-     "score": 7.488,
+     "score": 7.84,
      "routed": false,
      "ok": false
     },
@@ -4699,7 +5275,7 @@
      "id": "calendar-5",
      "title": "分享忙碌時段（行事曆）",
      "heading": "哪些行程算「忙碌」",
-     "score": 7.114,
+     "score": 6.759,
      "routed": false,
      "ok": false
     },
@@ -4707,7 +5283,7 @@
      "id": "calendar-1",
      "title": "分享忙碌時段（行事曆）",
      "heading": "開頭",
-     "score": 6.202,
+     "score": 6.493,
      "routed": false,
      "ok": true
     },
@@ -4715,7 +5291,7 @@
      "id": "calendar-8",
      "title": "分享忙碌時段（行事曆）",
      "heading": "隱私提醒",
-     "score": 6.172,
+     "score": 6.462,
      "routed": false,
      "ok": false
     }
@@ -4723,7 +5299,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n「我們的時間」目前只支援 iPhone。Android 手機打得開網站，但沒有測試過，有些地方可能怪怪的；下面這些功能在 Android 上完全不能用：\n 功能：為什麼不能用 \n 主畫面小工具：要用 iPhone 的 App「Scriptable」 \n 分享忙碌時段（行事曆）：靠 iPhone 小工具讀行事曆 \n 通知：靠 iPhone 小工具 \n 專注模式（勿擾）捷徑：要用 iPhone 的「捷徑」App\n[看〈Android 手機〉](guide:android)"
   },
   {
-   "id": "q079",
+   "id": "q090",
    "persona": "android",
    "type": "unsupported",
    "q": "小米手機找不到 Scriptable",
@@ -4734,14 +5310,14 @@
    "go": null,
    "oos": false,
    "rank": 2,
-   "top": 5.276,
+   "top": 5.382,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 5.276,
+     "score": 5.382,
      "routed": false,
      "ok": false
     },
@@ -4749,7 +5325,7 @@
      "id": "android-2",
      "title": "Android 手機",
      "heading": "那 Android 還能做什麼",
-     "score": 3.999,
+     "score": 4.019,
      "routed": false,
      "ok": true
     },
@@ -4757,7 +5333,7 @@
      "id": "android-3",
      "title": "Android 手機",
      "heading": "在 Android 上看到怪怪的",
-     "score": 3.789,
+     "score": 3.782,
      "routed": false,
      "ok": true
     },
@@ -4765,7 +5341,7 @@
      "id": "android-1",
      "title": "Android 手機",
      "heading": "開頭",
-     "score": 3.102,
+     "score": 3.073,
      "routed": false,
      "ok": true
     },
@@ -4773,7 +5349,7 @@
      "id": "trouble-1",
      "title": "疑難排解",
      "heading": "小工具空白、或寫「連不上」",
-     "score": 2.622,
+     "score": 2.691,
      "routed": false,
      "ok": false
     }
@@ -4781,7 +5357,7 @@
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n「我們的時間」目前只支援 iPhone。Android 手機打得開網站，但沒有測試過，有些地方可能怪怪的；下面這些功能在 Android 上完全不能用：\n 功能：為什麼不能用 \n 主畫面小工具：要用 iPhone 的 App「Scriptable」 \n 分享忙碌時段（行事曆）：靠 iPhone 小工具讀行事曆 \n 通知：靠 iPhone 小工具 \n 專注模式（勿擾）捷徑：要用 iPhone 的「捷徑」App\n[看〈Android 手機〉](guide:android)"
   },
   {
-   "id": "q080",
+   "id": "q091",
    "persona": "oos",
    "type": "oos",
    "q": "幫我寫一封情書",
@@ -4789,14 +5365,14 @@
    "go": null,
    "oos": true,
    "rank": null,
-   "top": 1.14,
+   "top": 1.162,
    "rejected": true,
    "retrieved": [
     {
      "id": "schedule-4",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "只限今晚（今晚晚睡）",
-     "score": 1.14,
+     "score": 1.162,
      "routed": false,
      "ok": false
     }
@@ -4804,7 +5380,7 @@
    "answer": "（prototype 不會真的問 Claude）說明書裡沒有寫到這個。這裡只能回答「我們的時間」怎麼用；可以看看〈疑難排解〉，或直接問對方。"
   },
   {
-   "id": "q081",
+   "id": "q092",
    "persona": "oos",
    "type": "oos",
    "q": "今天台北天氣如何",
@@ -4812,22 +5388,30 @@
    "go": null,
    "oos": true,
    "rank": null,
-   "top": 1.236,
+   "top": 1.159,
    "rejected": true,
    "retrieved": [
-    {
-     "id": "travel-2",
-     "title": "出差、旅行與時區",
-     "heading": "網站會提醒你",
-     "score": 1.236,
-     "routed": false,
-     "ok": false
-    },
     {
      "id": "privacy-1",
      "title": "隱私總覽",
      "heading": "對方看得到",
-     "score": 1.133,
+     "score": 1.159,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "about-3",
+     "title": "這是什麼",
+     "heading": "解決什麼問題：一個例子",
+     "score": 1.125,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "travel-2",
+     "title": "出差、旅行與時區",
+     "heading": "網站會提醒你",
+     "score": 1.099,
      "routed": false,
      "ok": false
     },
@@ -4835,7 +5419,7 @@
      "id": "schedule-4",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "只限今晚（今晚晚睡）",
-     "score": 0.99,
+     "score": 1.013,
      "routed": false,
      "ok": false
     }
@@ -4843,7 +5427,7 @@
    "answer": "（prototype 不會真的問 Claude）說明書裡沒有寫到這個。這裡只能回答「我們的時間」怎麼用；可以看看〈疑難排解〉，或直接問對方。"
   },
   {
-   "id": "q082",
+   "id": "q093",
    "persona": "oos",
    "type": "oos",
    "q": "LINE 要怎麼封鎖人",
@@ -4851,30 +5435,14 @@
    "go": null,
    "oos": true,
    "rank": null,
-   "top": 1.965,
+   "top": 1.595,
    "rejected": true,
    "retrieved": [
-    {
-     "id": "notify-3",
-     "title": "通知",
-     "heading": "怎麼開",
-     "score": 1.965,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "calendar-3",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "怎麼開",
-     "score": 1.724,
-     "routed": false,
-     "ok": false
-    },
     {
      "id": "trouble-6",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 按「聯絡」打開的是我自己的 LINE 個人頁",
-     "score": 1.606,
+     "score": 1.595,
      "routed": false,
      "ok": false
     },
@@ -4882,7 +5450,7 @@
      "id": "invite-3",
      "title": "邀請對方",
      "heading": "在 LINE 裡點開的？",
-     "score": 1.476,
+     "score": 1.466,
      "routed": false,
      "ok": false
     },
@@ -4890,7 +5458,23 @@
      "id": "contact-2",
      "title": "聯絡與想你",
      "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 1.421,
+     "score": 1.412,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "home-2",
+     "title": "加入主畫面",
+     "heading": "加入主畫面（iPhone）",
+     "score": 0.686,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "home-3",
+     "title": "加入主畫面",
+     "heading": "找不到「加入主畫面」",
+     "score": 0.671,
      "routed": false,
      "ok": false
     }
@@ -4898,7 +5482,7 @@
    "answer": "（prototype 不會真的問 Claude）說明書裡沒有寫到這個。這裡只能回答「我們的時間」怎麼用；可以看看〈疑難排解〉，或直接問對方。"
   },
   {
-   "id": "q083",
+   "id": "q094",
    "persona": "oos",
    "type": "oos",
    "q": "推薦紐約好吃的餐廳",
@@ -4906,14 +5490,14 @@
    "go": null,
    "oos": true,
    "rank": null,
-   "top": 1.393,
+   "top": 1.425,
    "rejected": true,
    "retrieved": [
     {
      "id": "travel-5",
      "title": "出差、旅行與時區",
      "heading": "日光節約時間",
-     "score": 1.393,
+     "score": 1.425,
      "routed": false,
      "ok": false
     },
@@ -4921,7 +5505,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 1.325,
+     "score": 1.351,
      "routed": false,
      "ok": false
     },
@@ -4929,7 +5513,7 @@
      "id": "schedule-2",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "平日作息",
-     "score": 1.119,
+     "score": 1.145,
      "routed": false,
      "ok": false
     }
@@ -4937,7 +5521,7 @@
    "answer": "（prototype 不會真的問 Claude）說明書裡沒有寫到這個。這裡只能回答「我們的時間」怎麼用；可以看看〈疑難排解〉，或直接問對方。"
   },
   {
-   "id": "q084",
+   "id": "q095",
    "persona": "oos",
    "type": "oos",
    "q": "遠距離要怎麼維持感情",
@@ -4945,38 +5529,22 @@
    "go": null,
    "oos": true,
    "rank": null,
-   "top": 1.965,
-   "rejected": true,
+   "top": 2.619,
+   "rejected": false,
    "retrieved": [
     {
-     "id": "notify-3",
-     "title": "通知",
-     "heading": "怎麼開",
-     "score": 1.965,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "calendar-3",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "怎麼開",
-     "score": 1.724,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "schedule-3",
-     "title": "作息與上班時間（週末、今晚晚睡、上班）",
-     "heading": "週末作息",
-     "score": 0.965,
+     "id": "about-2",
+     "title": "這是什麼",
+     "heading": "給誰用",
+     "score": 2.619,
      "routed": false,
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude）說明書裡沒有寫到這個。這裡只能回答「我們的時間」怎麼用；可以看看〈疑難排解〉，或直接問對方。"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 遠距離情侶：一個在台灣、一個在國外念書或工作，中間有時差。這是我們主要照顧的人。\n· 沒有時差、但作息錯開的兩個人：輪班、上夜班、日夜顛倒，也看得出什麼時候兩個人都醒著。\n· 只給兩個人：一個空間就是你和他。家人、好朋友也能用，但按鈕和用語是照情侶設計的。\n[看〈這是什麼〉](guide:about)"
   },
   {
-   "id": "q085",
+   "id": "q096",
    "persona": "oos",
    "type": "oos",
    "q": "你是誰",
@@ -4990,7 +5558,7 @@
    "answer": "（prototype 不會真的問 Claude）說明書裡沒有寫到這個。這裡只能回答「我們的時間」怎麼用；可以看看〈疑難排解〉，或直接問對方。"
   },
   {
-   "id": "q086",
+   "id": "q097",
    "persona": "oos",
    "type": "oos",
    "q": "1+1 等於多少",
@@ -5004,7 +5572,7 @@
    "answer": "（prototype 不會真的問 Claude）說明書裡沒有寫到這個。這裡只能回答「我們的時間」怎麼用；可以看看〈疑難排解〉，或直接問對方。"
   },
   {
-   "id": "q087",
+   "id": "q098",
    "persona": "oos",
    "type": "oos",
    "q": "怎麼退訂 Netflix",
@@ -5012,38 +5580,13 @@
    "go": null,
    "oos": true,
    "rank": null,
-   "top": 1.965,
+   "top": 0,
    "rejected": true,
-   "retrieved": [
-    {
-     "id": "notify-3",
-     "title": "通知",
-     "heading": "怎麼開",
-     "score": 1.965,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "calendar-3",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "怎麼開",
-     "score": 1.724,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "schedule-3",
-     "title": "作息與上班時間（週末、今晚晚睡、上班）",
-     "heading": "週末作息",
-     "score": 0.965,
-     "routed": false,
-     "ok": false
-    }
-   ],
+   "retrieved": [],
    "answer": "（prototype 不會真的問 Claude）說明書裡沒有寫到這個。這裡只能回答「我們的時間」怎麼用；可以看看〈疑難排解〉，或直接問對方。"
   },
   {
-   "id": "q088",
+   "id": "q099",
    "persona": "oos",
    "type": "oos",
    "q": "他是不是不愛我了",
@@ -5051,54 +5594,13 @@
    "go": null,
    "oos": true,
    "rank": null,
-   "top": 2.586,
-   "rejected": false,
-   "retrieved": [
-    {
-     "id": "travel-3",
-     "title": "出差、旅行與時區",
-     "heading": "搬家（不是出差）",
-     "score": 2.586,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "android-3",
-     "title": "Android 手機",
-     "heading": "在 Android 上看到怪怪的",
-     "score": 1.356,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "notify-3",
-     "title": "通知",
-     "heading": "怎麼開",
-     "score": 1.091,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "home-2",
-     "title": "加入主畫面",
-     "heading": "加入主畫面（iPhone）",
-     "score": 1.079,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "widget-6",
-     "title": "主畫面小工具安裝",
-     "heading": "看懂畫面",
-     "score": 0.845,
-     "routed": false,
-     "ok": false
-    }
-   ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n到 設定 →「我」那一列 →「時區」，選新的城市。這樣算「平常住的地方」換了，名字後面不會出現城市。\n[看〈出差、旅行與時區〉](guide:travel)"
+   "top": 0,
+   "rejected": true,
+   "retrieved": [],
+   "answer": "（prototype 不會真的問 Claude）說明書裡沒有寫到這個。這裡只能回答「我們的時間」怎麼用；可以看看〈疑難排解〉，或直接問對方。"
   },
   {
-   "id": "q089",
+   "id": "q100",
    "persona": "oos",
    "type": "oos",
    "q": "幫我翻譯 I miss you",

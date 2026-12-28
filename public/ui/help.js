@@ -15,7 +15,7 @@ export function askHtml(text) {
       : `<button type="button" class="ask-go" data-askgo="${id}">${label} ›</button>`)
     .replace(/\n/g, '<br>');
 }
-const ASK_CHIPS = ['怎麼用 LINE 直接找他？', '黃框是什麼意思？', '小工具怎麼裝？', '他那邊時間不對'];
+const ASK_CHIPS = ['這是幹嘛的？', '怎麼用 LINE 直接找他？', '黃框是什麼意思？', '小工具怎麼裝？', '他那邊時間不對'];
 const history = [];      // 只留在這個頁面（不存、不上傳），關掉網頁就沒了
 function drawThread(pending) {
   $('askthread').innerHTML = history.map(t => `<div class="ask-msg ${t.role}">${t.role === 'user' ? escHtml(t.text) : askHtml(t.text)}</div>`).join('') +

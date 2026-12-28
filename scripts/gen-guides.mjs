@@ -9,6 +9,7 @@ const root = new URL('../', import.meta.url);
 // 順序＝說明頁清單的順序；id 給「怎麼設定？」連結用
 // 排列＝使用的順序：先開始使用，疑難排解放最後
 export const DOCS = [
+  ['about', '這是什麼.md'],
   ['start', '開始使用.md'],
   ['contact', '聯絡與想你.md'],
   ['invite', '邀請對方.md'],

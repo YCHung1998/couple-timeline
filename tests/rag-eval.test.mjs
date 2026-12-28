@@ -42,3 +42,13 @@ test('說明書的動畫示範（GIF）都在，而且不大（每個 < 200 KB�
     assert.ok(size > 10e3 && size < 200e3, `${g}.gif ${size} bytes`);
   }
 });
+
+// v1.2.0-dev.2：沒人先看說明書，一進來就問「這是幹嘛的／誰會用」，不能答「說明書沒寫到」
+test('介紹題：這是幹嘛的、誰會用、要錢嗎，離線也答得出來；建立頁先講給誰用＋例子', async () => {
+  const { offlineAnswer } = await import('../src/rag.js');
+  for (const q of ['這是幹嘛的', '誰會用', '什麼人適合用', '介紹一下', '要不要註冊帳號', '他也要裝嗎'])
+    assert.deepEqual(offlineAnswer({ question: q }).sources, ['about'], q);
+  const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  const setup = html.slice(html.indexOf('<section id="setup"'), html.indexOf('</section>', html.indexOf('<section id="setup"')));
+  assert.match(setup, /遠距離/); assert.match(setup, /例子/); assert.match(setup, /免費/); assert.match(setup, /data-guide="about"/);
+});

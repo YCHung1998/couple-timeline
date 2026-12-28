@@ -712,3 +712,10 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .guide-gif figcaption { font-size: calc(12rem / 17); color: var(--label2); margin-top: 6px; }
 /* Android：目前只支援 iPhone（首頁上方說清楚） */
 .inapp.android { background: color-mix(in srgb, #FF9F0A 16%, var(--mat, var(--bg2))); }
+
+/* v1.2：建立頁要先回答「這是什麼、給誰用」（不看說明書的人只會看這一頁） */
+.setup-eg { padding: 12px 16px; margin: 0 0 14px; text-align: left; }
+.setup-eg p { margin: 2px 0; font-size: .95rem; }
+.setup-eg-h, .setup-eg-f { color: var(--label2); font-size: .85rem !important; }
+.setup-facts { margin: 0 0 22px; padding-left: 1.2em; color: var(--label2); font-size: .9rem; line-height: 1.7; text-align: left; }
+#setup .link { display: block; margin: 14px auto 0; }

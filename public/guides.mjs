@@ -1,6 +1,13 @@
 // 自動產生（node scripts/gen-guides.mjs），不要手改：內容來自 docs/*.md
 export const GUIDES = [
  {
+  "id": "about",
+  "short": "這是什麼",
+  "adv": false,
+  "title": "這是什麼：給有時差的兩個人",
+  "html": "<p>打開就知道<strong>他那邊現在幾點、在睡還是在忙</strong>，以及<strong>下一段你們兩個都醒著、都有空的時間</strong>（叫「共同時光」）。</p>\n<h2>給誰用</h2>\n<ul><li><strong>遠距離情侶</strong>：一個在台灣、一個在國外念書或工作，中間有時差。這是我們主要照顧的人。</li><li><strong>沒有時差、但作息錯開的兩個人</strong>：輪班、上夜班、日夜顛倒，也看得出什麼時候兩個人都醒著。</li><li><strong>只給兩個人</strong>：一個空間就是你和他。家人、好朋友也能用，但按鈕和用語是照情侶設計的。</li></ul>\n<h2>解決什麼問題：一個例子</h2>\n<p>沒有它：想打給他，先心算「洛杉磯現在幾點？他睡了嗎？在上班嗎？」算錯就吵醒他，或等半天沒回。</p>\n<p>有它：你在台北晚上 10 點打開，畫面寫著：</p>\n<ul><li>「小明 · 早上 6:00 · 通常在睡」</li><li>黃框卡片：「下一段共同時光：你 23:30–01:00｜他 07:30–09:00」</li></ul>\n<p>看一眼就知道：現在先別打，11 點半再找他。</p>\n<h2>會做什麼、不做什麼：不是聊天 App</h2>\n<p><strong>會</strong></p>\n<ul><li>兩邊的當地時間和狀態：醒著、上班中、通常在睡、忙到 15:00。</li><li>算出下一段共同時光（黃框）。</li><li>按 ♥ 送想你；按「聯絡」直接開 LINE 找他。</li><li>iPhone 主畫面小工具：不打開網站也看得到。</li></ul>\n<p><strong>不會</strong></p>\n<ul><li>不是聊天 App：聊天還是用 LINE。</li><li>不知道你在哪裡、不讀你的訊息：他只看得到你填的作息和時區，見 <button type=\"button\" class=\"link guide-link\" data-guide=\"privacy\">隱私總覽</button>。</li><li>不會自己知道他睡了：「通常在睡」是照他填的睡覺時間算的。</li></ul>\n<h2>要錢嗎？要準備什麼？</h2>\n<ul><li><strong>免費，不用註冊帳號、不用下載 App</strong>：用 Safari 打開網址就能用。</li><li><strong>他也要裝嗎？不用裝 App，但兩個人都要打開</strong>：一個人建立空間，把邀請連結傳給對方，對方點開才會出現在畫面上，見 <button type=\"button\" class=\"link guide-link\" data-guide=\"invite\">邀請對方</button>。</li><li><strong>iPhone</strong>：想在主畫面放小工具，得另外裝免費的 Scriptable，見 <button type=\"button\" class=\"link guide-link\" data-guide=\"widget\">小工具安裝</button>。Android 打得開網站，但不支援，見 <button type=\"button\" class=\"link guide-link\" data-guide=\"android\">Android 手機</button>。</li></ul>\n<h2>三分鐘開始</h2>\n<ol><li>按「建立我們的空間」。</li><li>填名字、睡覺時間（畫面會當場算出共同時光）。</li><li>把邀請連結傳給他。</li></ol>\n<p>接著看 <button type=\"button\" class=\"link guide-link\" data-guide=\"start\">開始使用</button>。看不懂就到「使用說明」最上面的 <strong>問問看</strong> 打字問。</p>"
+ },
+ {
   "id": "start",
   "short": "開始使用",
   "adv": false,

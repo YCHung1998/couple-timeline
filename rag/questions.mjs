@@ -16,12 +16,24 @@ export const PERSONAS = {
   android: 'Android 使用者（不支援，要告訴他）',
   oos: '亂問（範圍外）',
 };
-export const TYPES = { how: '怎麼做', what: '是什麼', broken: '出問題', privacy: '隱私', unsupported: '不支援', oos: '範圍外' };
+export const TYPES = { intro: '這是什麼（介紹）', how: '怎麼做', what: '是什麼', broken: '出問題', privacy: '隱私', unsupported: '不支援', oos: '範圍外' };
 
 const Q = (persona, type, q, expect, go) => ({ persona, type, q, expect: [].concat(expect), ...(go ? { go } : {}) });
 const OOS = q => ({ persona: 'oos', type: 'oos', q, expect: [], oos: true });
 
 export const QUESTIONS = [
+  // ── 一進來就問的：這是什麼、誰用、要錢嗎（v1.2：Eason 回報「一問就倒」，原本全部答不出來） ──
+  Q('noread', 'intro', '這是幹嘛的', ['about']),
+  Q('noread', 'intro', '這個網站有什麼用', ['about']),
+  Q('noread', 'intro', '誰會用這個', ['about:給誰用']),
+  Q('newbie', 'intro', '什麼人適合用', ['about:給誰用']),
+  Q('newbie', 'intro', '我們沒有時差也可以用嗎', ['about:給誰用']),
+  Q('newbie', 'intro', '跟 LINE 差在哪', ['about:會做什麼', 'about:解決什麼問題']),
+  Q('noread', 'intro', '為什麼要用這個，直接問他不就好了', ['about:解決什麼問題']),
+  Q('newbie', 'intro', '可以拿來聊天嗎', ['about:會做什麼']),
+  Q('newbie', 'intro', '要不要註冊帳號', ['about:要錢嗎', 'privacy:伺服器']),
+  Q('newbie', 'intro', '他也要裝嗎', ['about:要錢嗎', 'invite']),
+  Q('noread', 'intro', '介紹一下', ['about']),
   // ── 新手 ──
   Q('newbie', 'what', '黃框是什麼意思', ['start', 'widget:看懂畫面']),
   Q('newbie', 'what', '長條上的斜線代表什麼', ['widget:看懂畫面', 'privacy:對方看得到']),

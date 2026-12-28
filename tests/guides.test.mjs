@@ -9,8 +9,8 @@ import { appSource } from './app-source.mjs';
 test('public/guides.mjs 跟 docs/ 同步', () => {
   assert.ok(readFileSync(new URL('../public/guides.mjs', import.meta.url), 'utf8') === buildGuides(), '過期了：請跑 npm run guides');
 });
-test('十四份說明書都有標題與內容（核心在前、進階三份在後）；網頁上的「怎麼設定？」連結都找得到對應的說明', () => {
-  assert.deepEqual(GUIDES.map(g => g.id), ['start', 'contact', 'invite', 'home', 'widget', 'schedule', 'travel', 'lost', 'privacy', 'android', 'trouble', 'calendar', 'focus', 'notify']);
+test('十五份說明書都有標題與內容（核心在前、進階三份在後）；網頁上的「怎麼設定？」連結都找得到對應的說明', () => {
+  assert.deepEqual(GUIDES.map(g => g.id), ['about', 'start', 'contact', 'invite', 'home', 'widget', 'schedule', 'travel', 'lost', 'privacy', 'android', 'trouble', 'calendar', 'focus', 'notify']);
   assert.deepEqual(GUIDES.filter(g => g.adv).map(g => g.id), ['calendar', 'focus', 'notify']);
   for (const g of GUIDES) { assert.ok(g.title.length > 2, g.id); assert.ok(g.html.length > 300, g.id); }
   // v1.2：「開始使用」只留 5 句＋問問看（使用者 agent 回報 1462 字、要滑 3 個螢幕就關掉了）

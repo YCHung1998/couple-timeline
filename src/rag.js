@@ -53,14 +53,16 @@ const DF = new Map();
 for (const g of GRAMS.values()) for (const x of g) DF.set(x, (DF.get(x) || 0) + 1);
 const idf = x => Math.log((CHUNKS.length + 1) / ((DF.get(x) || 0) + 0.5));
 // 使用者常用的說法 → 說明書裡的寫法（關鍵字檢索才對得到；向量檢索本來就懂）
-const SYNONYMS = [[/桌面|首頁圖示|捷徑圖示/, '加入主畫面'], [/夏令|夏天時間|冬令/, '日光節約時間'], [/吵|打擾|響/, '勿擾 通知'], [/男友|女友|另一半|老公|老婆|男朋友|女朋友/, '對方'], [/桌布|外觀|主題/, '風格 顏色'],
+const SYNONYMS = [[/這是(幹嘛|什麼)|幹嘛用|有什麼用|有啥用|用途|為什麼要用|為何要用|介紹一下|好處|差在哪|有什麼不同/, '這是什麼 解決什麼問題'], [/誰會用|誰在用|誰用|什麼人|適合誰|適合什麼/, '給誰用'], [/桌面|首頁圖示|捷徑圖示/, '加入主畫面'], [/夏令|夏天時間|冬令/, '日光節約時間'], [/吵|打擾|響/, '勿擾 通知'], [/男友|女友|另一半|老公|老婆|男朋友|女朋友/, '對方'], [/桌布|外觀|主題/, '風格 顏色'],
   [/安卓|三星|小米|samsung|pixel|oppo|vivo|華為/i, 'Android'], [/愛心|心心|想你/, '♥ 想你'], [/黃框|黃色的框|框框/, '黃色框 共同時光'],
-  [/要錢|免費|收費|付費/, '免費 App'], [/大小|尺寸/, '小型 中型 大型'], [/壞了|跑不動|紅字|錯誤/, '紅字 錯誤 SyntaxError']];
+  [/要錢|免費|收費|付費/, '免費 App'], [/小工具.*裝|裝.*小工具/, '小工具安裝 步驟 需要準備'], [/safari ?開/i, '在 LINE 裡點開 用 Safari 開啟'], [/大小|尺寸/, '小型 中型 大型'], [/壞了|跑不動|紅字|錯誤/, '紅字 錯誤 SyntaxError']];
+// 問句的功能詞（停用詞）：每個問題都有，不代表在問哪件事；不拿掉的話「LINE 要怎麼封鎖人」會因為「怎麼」對到〈通知〉的小標「怎麼開」
+const STOP = new Set(['怎麼', '要怎', '什麼', '如何', '為什', '可以', '是不', '不是', '一下']);
 export const expandQuery = q => SYNONYMS.reduce((s, [re, add]) => re.test(q) ? `${s} ${add}` : s, q);
 /** 每段的關鍵字分數（由高到低，只回分數 > 0 的）：RAG 研發頁、評分（rag/eval.mjs）也用這個 */
 export function keywordScores(q, k = 5) {
   q = expandQuery(q);
-  const g = [...grams(q)].filter(x => DF.has(x));
+  const g = [...grams(q)].filter(x => DF.has(x) && !STOP.has(x));
   if (!g.length) return [];
   return CHUNKS.map(c => { const cg = GRAMS.get(c.id), tg = TITLE.get(c.id); let n = 0; for (const x of g) if (cg.has(x)) n += idf(x) * (tg.has(x) ? 2 : 1); return { chunk: c, score: n / Math.pow(cg.size, 0.25) }; })
     .filter(r => r.score > 0).sort((a, b) => b.score - a.score).slice(0, k);
@@ -117,7 +119,7 @@ export async function retrieve(env, query, k = 5) {
   } catch { vec = []; via = 'keyword'; }
   const seen = new Set(), out = [];
   for (const c of [...vec, ...kw]) if (!seen.has(c.id) && out.length < k) { seen.add(c.id); out.push(c); }
-  if (!out.length) out.push(...CHUNKS.filter(c => c.guide === 'start').slice(0, 2));   // 完全沒對到：至少給「開始使用」
+  if (!out.length) out.push(...CHUNKS.filter(c => c.guide === 'about').slice(0, 2));   // 完全沒對到：至少給「這是什麼」
   return { chunks: out, via };
 }
 
