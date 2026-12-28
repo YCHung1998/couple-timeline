@@ -1,0 +1,5481 @@
+{
+ "lang": "ja",
+ "ragVersion": "3892a494556d",
+ "retriever": "keyword（bigram × IDF ＋ 標題加權 ＋ 同義詞 ＋ Android 意圖路由）",
+ "threshold": 2.4,
+ "k": 5,
+ "chunks": 80,
+ "questions": 93,
+ "overall": {
+  "n": 93,
+  "inScope": 82,
+  "outOfScope": 11,
+  "hit1": 0.756,
+  "hit3": 0.927,
+  "hit5": 1,
+  "mrr": 0.852,
+  "oosRejected": 0.909,
+  "falseRejected": 0
+ },
+ "byPersona": {
+  "newbie": {
+   "name": "新手（正常問）",
+   "n": 41,
+   "inScope": 41,
+   "outOfScope": 0,
+   "hit1": 0.61,
+   "hit3": 0.878,
+   "hit5": 1,
+   "mrr": 0.76,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "noread": {
+   "name": "沒看說明（不會放到桌面、搞混圖示和小工具）",
+   "n": 18,
+   "inScope": 18,
+   "outOfScope": 0,
+   "hit1": 0.833,
+   "hit3": 0.944,
+   "hit5": 1,
+   "mrr": 0.903,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "copyerr": {
+   "name": "設定複製錯了",
+   "n": 16,
+   "inScope": 16,
+   "outOfScope": 0,
+   "hit1": 0.938,
+   "hit3": 1,
+   "hit5": 1,
+   "mrr": 0.969,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "android": {
+   "name": "Android 使用者（不支援，要告訴他）",
+   "n": 7,
+   "inScope": 7,
+   "outOfScope": 0,
+   "hit1": 1,
+   "hit3": 1,
+   "hit5": 1,
+   "mrr": 1,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "oos": {
+   "name": "亂問（範圍外）",
+   "n": 11,
+   "inScope": 0,
+   "outOfScope": 11,
+   "hit1": null,
+   "hit3": null,
+   "hit5": null,
+   "mrr": null,
+   "oosRejected": 0.909,
+   "falseRejected": null
+  }
+ },
+ "byType": {
+  "intro": {
+   "name": "這是什麼（介紹）",
+   "n": 10,
+   "inScope": 10,
+   "outOfScope": 0,
+   "hit1": 0.9,
+   "hit3": 1,
+   "hit5": 1,
+   "mrr": 0.95,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "how": {
+   "name": "怎麼做",
+   "n": 21,
+   "inScope": 21,
+   "outOfScope": 0,
+   "hit1": 0.667,
+   "hit3": 0.857,
+   "hit5": 1,
+   "mrr": 0.779,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "what": {
+   "name": "是什麼",
+   "n": 23,
+   "inScope": 23,
+   "outOfScope": 0,
+   "hit1": 0.609,
+   "hit3": 0.913,
+   "hit5": 1,
+   "mrr": 0.773,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "broken": {
+   "name": "出問題",
+   "n": 18,
+   "inScope": 18,
+   "outOfScope": 0,
+   "hit1": 0.889,
+   "hit3": 0.944,
+   "hit5": 1,
+   "mrr": 0.931,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "privacy": {
+   "name": "隱私",
+   "n": 3,
+   "inScope": 3,
+   "outOfScope": 0,
+   "hit1": 0.667,
+   "hit3": 1,
+   "hit5": 1,
+   "mrr": 0.833,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "unsupported": {
+   "name": "不支援",
+   "n": 7,
+   "inScope": 7,
+   "outOfScope": 0,
+   "hit1": 1,
+   "hit3": 1,
+   "hit5": 1,
+   "mrr": 1,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "oos": {
+   "name": "範圍外",
+   "n": 11,
+   "inScope": 0,
+   "outOfScope": 11,
+   "hit1": null,
+   "hit3": null,
+   "hit5": null,
+   "mrr": null,
+   "oosRejected": 0.909,
+   "falseRejected": null
+  }
+ },
+ "sweep": [
+  {
+   "threshold": 0.4,
+   "oosRejected": 0.182,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 0.6,
+   "oosRejected": 0.182,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 0.8,
+   "oosRejected": 0.182,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 1,
+   "oosRejected": 0.182,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 1.2,
+   "oosRejected": 0.182,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 1.4,
+   "oosRejected": 0.545,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 1.6,
+   "oosRejected": 0.636,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 1.8,
+   "oosRejected": 0.727,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 2,
+   "oosRejected": 0.727,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 2.5,
+   "oosRejected": 0.909,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 3,
+   "oosRejected": 0.909,
+   "falseRejected": 0.024
+  }
+ ],
+ "coverage": {
+  "asked": 77,
+  "total": 80,
+  "rate": 0.963,
+  "uncovered": [
+   {
+    "id": "ja:calendar-5",
+    "title": "カレンダー共有",
+    "heading": "4つの状態"
+   },
+   {
+    "id": "ja:calendar-8",
+    "title": "カレンダー共有",
+    "heading": "オフにする"
+   },
+   {
+    "id": "ja:calendar-9",
+    "title": "カレンダー共有",
+    "heading": "プライバシーの注意"
+   }
+  ]
+ },
+ "misses": [],
+ "rows": [
+  {
+   "id": "ja001",
+   "persona": "noread",
+   "type": "intro",
+   "q": "これ何？",
+   "expect": [
+    "about"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 16.948,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:about-3",
+     "title": "これは何？",
+     "heading": "どんな問題を解決する？：ひとつの例",
+     "score": 16.948,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:calendar-2",
+     "title": "カレンダー共有",
+     "heading": "相手に見えるもの・見えないもの",
+     "score": 2.033,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:about-1",
+     "title": "これは何？",
+     "heading": "開頭",
+     "score": 1.51,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:about-6",
+     "title": "これは何？",
+     "heading": "3分ではじめる",
+     "score": 1.399,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:about-2",
+     "title": "これは何？",
+     "heading": "だれ向け？",
+     "score": 1.272,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\nこれがないと：電話したくなるたびに「ロサンゼルスっていま何時？寝てる？仕事中？」と暗算。まちがえると起こしてしまったり、返事をずっと待つことに。\nこれがあると：東京で夜10時に開くと、画面にこう出ます。\n· 「ミン · 朝 6:00 · たぶん寝てる」\n· 黄色い枠のカード：「次のいっしょの時間：自分 23:30–01:00｜相手 07:30–09:00」\nひと目でわかります：いまは連絡せず、23時半に連絡しよう。\n[「これは何？」を見る](guide:about)"
+  },
+  {
+   "id": "ja002",
+   "persona": "noread",
+   "type": "intro",
+   "q": "このアプリって何に使うの",
+   "expect": [
+    "about"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 16.948,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:about-3",
+     "title": "これは何？",
+     "heading": "どんな問題を解決する？：ひとつの例",
+     "score": 16.948,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:about-4",
+     "title": "これは何？",
+     "heading": "できること・できないこと：チャットアプリではありません",
+     "score": 3.045,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-1",
+     "title": "ホーム画面に追加",
+     "heading": "開頭",
+     "score": 2.33,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:about-5",
+     "title": "これは何？",
+     "heading": "お金はかかる？何が必要？",
+     "score": 2.254,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:widget-2",
+     "title": "ウィジェット",
+     "heading": "まずサイトをホーム画面に追加（おすすめ）",
+     "score": 2.239,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\nこれがないと：電話したくなるたびに「ロサンゼルスっていま何時？寝てる？仕事中？」と暗算。まちがえると起こしてしまったり、返事をずっと待つことに。\nこれがあると：東京で夜10時に開くと、画面にこう出ます。\n· 「ミン · 朝 6:00 · たぶん寝てる」\n· 黄色い枠のカード：「次のいっしょの時間：自分 23:30–01:00｜相手 07:30–09:00」\nひと目でわかります：いまは連絡せず、23時半に連絡しよう。\n[「これは何？」を見る](guide:about)"
+  },
+  {
+   "id": "ja003",
+   "persona": "noread",
+   "type": "intro",
+   "q": "誰向けのアプリ？",
+   "expect": [
+    "about:だれ向け"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 7.102,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:about-2",
+     "title": "これは何？",
+     "heading": "だれ向け？",
+     "score": 7.102,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-1",
+     "title": "ホーム画面に追加",
+     "heading": "開頭",
+     "score": 2.33,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:about-4",
+     "title": "これは何？",
+     "heading": "できること・できないこと：チャットアプリではありません",
+     "score": 1.876,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-7",
+     "title": "トラブル対処",
+     "heading": "カレンダーが共有されない",
+     "score": 1.679,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:android-1",
+     "title": "Android",
+     "heading": "開頭",
+     "score": 1.614,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· 遠距離のカップル：ひとりは日本、もうひとりは海外で留学や仕事中で、時差があるふたり。いちばん大事にしている使い方です。\n· 時差はないけど、生活リズムがずれているふたり：シフト勤務、夜勤、昼夜逆転でも、ふたりとも起きている時間がわかります。\n· ふたり専用：ひとつのルームはあなたと相手だけ。家族や親友とも使えますが、ボタンや言葉づかいはカップル向けです。\n[「これは何？」を見る](guide:about)"
+  },
+  {
+   "id": "ja004",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "時差がなくても使える？",
+   "expect": [
+    "about:だれ向け"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.082,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:about-2",
+     "title": "これは何？",
+     "heading": "だれ向け？",
+     "score": 4.082,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:about-4",
+     "title": "これは何？",
+     "heading": "できること・できないこと：チャットアプリではありません",
+     "score": 2.695,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-1",
+     "title": "ウィジェット",
+     "heading": "開頭",
+     "score": 2.69,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:schedule-5",
+     "title": "生活リズムと勤務時間",
+     "heading": "勤務時間",
+     "score": 2.65,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:contact-2",
+     "title": "連絡と会いたい",
+     "heading": "相手の LINE のリンク（入れなくてもOK）",
+     "score": 2.504,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· 遠距離のカップル：ひとりは日本、もうひとりは海外で留学や仕事中で、時差があるふたり。いちばん大事にしている使い方です。\n· 時差はないけど、生活リズムがずれているふたり：シフト勤務、夜勤、昼夜逆転でも、ふたりとも起きている時間がわかります。\n· ふたり専用：ひとつのルームはあなたと相手だけ。家族や親友とも使えますが、ボタンや言葉づかいはカップル向けです。\n[「これは何？」を見る](guide:about)"
+  },
+  {
+   "id": "ja005",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "LINEと何が違うの",
+   "expect": [
+    "about:できること",
+    "about:どんな問題"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 13.488,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:about-4",
+     "title": "これは何？",
+     "heading": "できること・できないこと：チャットアプリではありません",
+     "score": 13.488,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:contact-1",
+     "title": "連絡と会いたい",
+     "heading": "「連絡」ボタン",
+     "score": 3.311,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:android-2",
+     "title": "Android",
+     "heading": "Android でもできること",
+     "score": 2.8,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:travel-4",
+     "title": "出張とタイムゾーン",
+     "heading": "ホーム画面ウィジェット",
+     "score": 2.283,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:contact-4",
+     "title": "連絡と会いたい",
+     "heading": "相手を起こしちゃわない？",
+     "score": 2.253,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\nできること\n· ふたりの現地時間と状態：起きてる、仕事中、たぶん寝てる、15:00まで予定あり。\n· 次のいっしょの時間（黄色い枠）を計算。\n· ♥ で「会いたい」を送る。「連絡」で LINE を開いて相手に連絡。\n· iPhone のホーム画面ウィジェット：サイトを開かなくても見られます。\nできないこと\n· チャットアプリではありません：おしゃべりは LINE で。\n· あなたの居場所は知りません。メッセージも読みません：相手に見える…\n[「これは何？」を見る](guide:about)"
+  },
+  {
+   "id": "ja006",
+   "persona": "noread",
+   "type": "intro",
+   "q": "普通に相手に聞けばよくない？",
+   "expect": [
+    "about:どんな問題"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 15.819,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:about-3",
+     "title": "これは何？",
+     "heading": "どんな問題を解決する？：ひとつの例",
+     "score": 15.819,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:trouble-5",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › おやすみモードをオンにしたのに相手に出ない（またはオフにしても出たまま）",
+     "score": 3.524,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:calendar-2",
+     "title": "カレンダー共有",
+     "heading": "相手に見えるもの・見えないもの",
+     "score": 2.792,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:focus-4",
+     "title": "集中モード",
+     "heading": "「オフにしたとき」を設定",
+     "score": 0.966,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:focus-2",
+     "title": "集中モード",
+     "heading": "まず URL を2つ用意",
+     "score": 0.933,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\nこれがないと：電話したくなるたびに「ロサンゼルスっていま何時？寝てる？仕事中？」と暗算。まちがえると起こしてしまったり、返事をずっと待つことに。\nこれがあると：東京で夜10時に開くと、画面にこう出ます。\n· 「ミン · 朝 6:00 · たぶん寝てる」\n· 黄色い枠のカード：「次のいっしょの時間：自分 23:30–01:00｜相手 07:30–09:00」\nひと目でわかります：いまは連絡せず、23時半に連絡しよう。\n[「これは何？」を見る](guide:about)"
+  },
+  {
+   "id": "ja007",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "これでチャットできる？",
+   "expect": [
+    "about:できること"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 12.956,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:about-4",
+     "title": "これは何？",
+     "heading": "できること・できないこと：チャットアプリではありません",
+     "score": 12.956,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:contact-1",
+     "title": "連絡と会いたい",
+     "heading": "「連絡」ボタン",
+     "score": 2.788,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:calendar-6",
+     "title": "カレンダー共有",
+     "heading": "「予定あり」になる予定",
+     "score": 2.213,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-3",
+     "title": "ウィジェット",
+     "heading": "用意するもの",
+     "score": 1.936,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:contact-4",
+     "title": "連絡と会いたい",
+     "heading": "相手を起こしちゃわない？",
+     "score": 1.71,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\nできること\n· ふたりの現地時間と状態：起きてる、仕事中、たぶん寝てる、15:00まで予定あり。\n· 次のいっしょの時間（黄色い枠）を計算。\n· ♥ で「会いたい」を送る。「連絡」で LINE を開いて相手に連絡。\n· iPhone のホーム画面ウィジェット：サイトを開かなくても見られます。\nできないこと\n· チャットアプリではありません：おしゃべりは LINE で。\n· あなたの居場所は知りません。メッセージも読みません：相手に見える…\n[「これは何？」を見る](guide:about)"
+  },
+  {
+   "id": "ja008",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "無料？",
+   "expect": [
+    "about:お金"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.244,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:about-5",
+     "title": "これは何？",
+     "heading": "お金はかかる？何が必要？",
+     "score": 3.244,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:widget-3",
+     "title": "ウィジェット",
+     "heading": "用意するもの",
+     "score": 1.234,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:home-1",
+     "title": "ホーム画面に追加",
+     "heading": "開頭",
+     "score": 1.02,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· 無料、アカウント登録なし、アプリのダウンロードも不要：Safari で URL を開けば使えます。\n· 相手もインストールが必要？アプリは不要ですが、ふたりとも開く必要があります：ひとりがルームを作って招待リンクを相手に送り、相手がそれを開くと画面に現れます。くわしくは 相手を招待（「相手を招待」を参照）。\n· iPhone：ホーム画面にウィジェットを置くなら、無料の Scriptable を別に入れます。くわしくは ウィジェット（…\n[「これは何？」を見る](guide:about)"
+  },
+  {
+   "id": "ja009",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "アカウント登録いる？",
+   "expect": [
+    "about:お金",
+    "privacy:サーバー"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.217,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:about-5",
+     "title": "これは何？",
+     "heading": "お金はかかる？何が必要？",
+     "score": 5.217,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:lost-1",
+     "title": "機種変更・リンク紛失",
+     "heading": "開頭",
+     "score": 3.558,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:privacy-3",
+     "title": "プライバシー",
+     "heading": "サーバーに保存されるもの",
+     "score": 3.262,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:calendar-3",
+     "title": "カレンダー共有",
+     "heading": "オンにする方法",
+     "score": 2.668,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-11",
+     "title": "トラブル対処",
+     "heading": "時間がずれている",
+     "score": 2.277,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· 無料、アカウント登録なし、アプリのダウンロードも不要：Safari で URL を開けば使えます。\n· 相手もインストールが必要？アプリは不要ですが、ふたりとも開く必要があります：ひとりがルームを作って招待リンクを相手に送り、相手がそれを開くと画面に現れます。くわしくは 相手を招待（「相手を招待」を参照）。\n· iPhone：ホーム画面にウィジェットを置くなら、無料の Scriptable を別に入れます。くわしくは ウィジェット（…\n[「これは何？」を見る](guide:about)"
+  },
+  {
+   "id": "ja010",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "相手もアプリ入れなきゃだめ？",
+   "expect": [
+    "about:お金",
+    "invite"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 2.76,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:widget-1",
+     "title": "ウィジェット",
+     "heading": "開頭",
+     "score": 2.76,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:about-5",
+     "title": "これは何？",
+     "heading": "お金はかかる？何が必要？",
+     "score": 2.72,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:contact-2",
+     "title": "連絡と会いたい",
+     "heading": "相手の LINE のリンク（入れなくてもOK）",
+     "score": 2.7,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-7",
+     "title": "トラブル対処",
+     "heading": "カレンダーが共有されない",
+     "score": 2.514,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-3",
+     "title": "ウィジェット",
+     "heading": "用意するもの",
+     "score": 2.512,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\nウィジェットがあれば、サイトを開かなくてもホーム画面を見るだけで、相手がいま何時か、たぶん寝てるか起きてるか、カレンダーに予定があるか、いっしょの時間まであとどれくらいかがわかります。\n· ウィジェットを入れなくても大丈夫：サイトだけでも使えますし、先にサイトを「ホーム画面に追加」しておくこともできます（下の最初の段落）。「予定ありの時間を共有」と「通知」は、先にウィジェットを入れる必要があります。\n>\n· 手順が多いと感じたら、相手に…\n[「ウィジェット」を見る](guide:widget)"
+  },
+  {
+   "id": "ja011",
+   "persona": "newbie",
+   "type": "what",
+   "q": "黄色い枠って何",
+   "expect": [
+    "start",
+    "widget:画面の見かた"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 4,
+   "top": 4.09,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:about-3",
+     "title": "これは何？",
+     "heading": "どんな問題を解決する？：ひとつの例",
+     "score": 4.09,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:notify-1",
+     "title": "通知",
+     "heading": "開頭",
+     "score": 4.041,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:about-4",
+     "title": "これは何？",
+     "heading": "できること・できないこと：チャットアプリではありません",
+     "score": 3.822,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:start-1",
+     "title": "はじめに",
+     "heading": "開頭",
+     "score": 3.687,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:widget-6",
+     "title": "ウィジェット",
+     "heading": "画面の見かた",
+     "score": 3.554,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\nこれがないと：電話したくなるたびに「ロサンゼルスっていま何時？寝てる？仕事中？」と暗算。まちがえると起こしてしまったり、返事をずっと待つことに。\nこれがあると：東京で夜10時に開くと、画面にこう出ます。\n· 「ミン · 朝 6:00 · たぶん寝てる」\n· 黄色い枠のカード：「次のいっしょの時間：自分 23:30–01:00｜相手 07:30–09:00」\nひと目でわかります：いまは連絡せず、23時半に連絡しよう。\n[「これは何？」を見る](guide:about)"
+  },
+  {
+   "id": "ja012",
+   "persona": "newbie",
+   "type": "what",
+   "q": "バーの斜線は何の意味",
+   "expect": [
+    "widget:画面の見かた",
+    "privacy:相手に見えるもの"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 2.589,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:calendar-5",
+     "title": "カレンダー共有",
+     "heading": "4つの状態",
+     "score": 2.589,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-6",
+     "title": "ウィジェット",
+     "heading": "画面の見かた",
+     "score": 2.196,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:schedule-4",
+     "title": "生活リズムと勤務時間",
+     "heading": "今夜だけ（今夜は夜ふかし）",
+     "score": 1.939,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:calendar-4",
+     "title": "カレンダー共有",
+     "heading": "オンにする方法",
+     "score": 1.764,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:privacy-1",
+     "title": "プライバシー",
+     "heading": "相手に見えるもの",
+     "score": 1.635,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n自分に見えるもの（設定 →「詳細設定」→「カレンダー」→「自分」）：\n 状態：意味 \n 共有していません：オフ。タイムラインに斜線は出ません \n オン：iPhoneのウィジェットからの最初のアップロード待ち：オンだけど、ウィジェットがまだカレンダーを読めていない（たいていは Scriptable でまだ手動で実行していない） \n 共有中 · N分前更新：正常に動いています \n 1日以上更新なし（N日前）、いまはいっしょの時間の計算に入れ…\n[「カレンダー共有」を見る](guide:calendar)"
+  },
+  {
+   "id": "ja013",
+   "persona": "newbie",
+   "type": "what",
+   "q": "「たぶん寝てる」って本当に寝てるの？",
+   "expect": [
+    "widget:画面の見かた",
+    "schedule"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.307,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:widget-6",
+     "title": "ウィジェット",
+     "heading": "画面の見かた",
+     "score": 5.307,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:about-4",
+     "title": "これは何？",
+     "heading": "できること・できないこと：チャットアプリではありません",
+     "score": 2.675,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:privacy-1",
+     "title": "プライバシー",
+     "heading": "相手に見えるもの",
+     "score": 2.435,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:about-3",
+     "title": "これは何？",
+     "heading": "どんな問題を解決する？：ひとつの例",
+     "score": 2.399,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-1",
+     "title": "ウィジェット",
+     "heading": "開頭",
+     "score": 2.361,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n見えるもの：意味 \n 黄色い枠（設定 → 詳細設定 →「色」→「いっしょの時間」で色を変えられます）：いっしょの時間：ふたりとも起きてて、カレンダーにも予定がない \n 点線の枠：ふたりとも起きてるけど、どちらも予定あり \n バーの上の斜線：カレンダーに予定がある、または勤務時間 \n オレンジの「仕事中」：設定した勤務時間によると、いま仕事中 \n 名前の横のグレーの「起きてる」：生活リズムでは起きている時間で、カレンダーに予定もない（すぐ…\n[「ウィジェット」を見る](guide:widget)"
+  },
+  {
+   "id": "ja014",
+   "persona": "newbie",
+   "type": "how",
+   "q": "LINEで彼氏に連絡したい",
+   "expect": [
+    "contact:「連絡」ボタン",
+    "start"
+   ],
+   "go": "contact",
+   "oos": false,
+   "rank": 1,
+   "top": 3.983,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:start-1",
+     "title": "はじめに",
+     "heading": "開頭",
+     "score": 3.983,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:contact-2",
+     "title": "連絡と会いたい",
+     "heading": "相手の LINE のリンク（入れなくてもOK）",
+     "score": 2.661,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-6",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › 「連絡」を押すと自分の LINE のプロフィールが開く",
+     "score": 2.655,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:about-3",
+     "title": "これは何？",
+     "heading": "どんな問題を解決する？：ひとつの例",
+     "score": 2.383,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:about-4",
+     "title": "これは何？",
+     "heading": "できること・できないこと：チャットアプリではありません",
+     "score": 1.971,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· 相手がいま大丈夫か見る：ホームの上にあるふたつのタイムライン。名前の横に、相手がいま「起きてる」「仕事中」「たぶん寝てる」「15:00まで予定あり」かが出ます。\n· 黄色い枠＝ふたりとも起きてて、手があいている：下のカードに次のいっしょの時間が、ふたりの現地時間で出ます。\n· ♥ で「会いたい」を送る：タップするだけで送れて、文字を打たなくていい。\n· 「連絡」で LINE を開いて相手に連絡：メッセージは入力済み。相手が寝てる・忙…\n[「はじめに」を見る](guide:start)"
+  },
+  {
+   "id": "ja015",
+   "persona": "newbie",
+   "type": "what",
+   "q": "LINEのトーク画面を直接開ける？",
+   "expect": [
+    "contact:「連絡」ボタン",
+    "contact:LINE のリンク"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 6.117,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:contact-1",
+     "title": "連絡と会いたい",
+     "heading": "「連絡」ボタン",
+     "score": 6.117,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:widget-5",
+     "title": "ウィジェット",
+     "heading": "小・中・大とロック画面",
+     "score": 3.979,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:contact-2",
+     "title": "連絡と会いたい",
+     "heading": "相手の LINE のリンク（入れなくてもOK）",
+     "score": 3.023,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:contact-4",
+     "title": "連絡と会いたい",
+     "heading": "相手を起こしちゃわない？",
+     "score": 2.043,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:contact-3",
+     "title": "連絡と会いたい",
+     "heading": "相手の都合が悪いとき",
+     "score": 1.788,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\nホームのいちばん下にある大きなボタンです。はじめて押すと連絡方法を選ぶ画面が出ます。あとで変えるときは：右上の歯車「設定」→「連絡」。連絡方法はこの iPhone にだけ保存され、アップロードされません。\n 方法：押すと \n LINE：LINE の送信先を選ぶ画面が開き、メッセージは入力済み（例：「いま大丈夫？そっちは21:24だよね」）。相手を選んで送信 \n LINE＋相手のリンク：相手の LINE のプロフィールが直接開くので、「ト…\n[「連絡と会いたい」を見る](guide:contact)"
+  },
+  {
+   "id": "ja016",
+   "persona": "newbie",
+   "type": "how",
+   "q": "相手のLINEのリンクってどこでもらうの",
+   "expect": [
+    "contact:LINE のリンク"
+   ],
+   "go": "contact",
+   "oos": false,
+   "rank": 1,
+   "top": 6.504,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:contact-2",
+     "title": "連絡と会いたい",
+     "heading": "相手の LINE のリンク（入れなくてもOK）",
+     "score": 6.504,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:trouble-6",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › 「連絡」を押すと自分の LINE のプロフィールが開く",
+     "score": 4.58,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:android-3",
+     "title": "Android",
+     "heading": "Android で表示がおかしい",
+     "score": 3.625,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:lost-4",
+     "title": "機種変更・リンク紛失",
+     "heading": "リンクをなくした",
+     "score": 2.946,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:privacy-5",
+     "title": "プライバシー",
+     "heading": "リンクが鍵",
+     "score": 2.893,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n相手に LINE で「友だち追加 → QRコード → マイQRコード」を開いて「リンクをコピー」し、あなたに送ってもらいます。それを 設定 →「連絡」→「相手の LINE のリンク」に貼り付けます。リンクは https://line.me/ti/p/… のような形です。LINE のバージョンによってボタンの場所が少し違うことがあります。\n[「連絡と会いたい」を見る](guide:contact)"
+  },
+  {
+   "id": "ja017",
+   "persona": "newbie",
+   "type": "what",
+   "q": "ハートは何のため？",
+   "expect": [
+    "contact:♥",
+    "start"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 3.371,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:contact-4",
+     "title": "連絡と会いたい",
+     "heading": "相手を起こしちゃわない？",
+     "score": 3.371,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:contact-5",
+     "title": "連絡と会いたい",
+     "heading": "♥（会いたい）",
+     "score": 3.289,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:contact-3",
+     "title": "連絡と会いたい",
+     "heading": "相手の都合が悪いとき",
+     "score": 2.681,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:contact-2",
+     "title": "連絡と会いたい",
+     "heading": "相手の LINE のリンク（入れなくてもOK）",
+     "score": 2.626,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:contact-1",
+     "title": "連絡と会いたい",
+     "heading": "「連絡」ボタン",
+     "score": 2.164,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· 「連絡」は LINE などのアプリを開くだけ。メッセージで通知音が鳴るかどうかは、相手の iPhone の通知設定しだいです。相手がおやすみモードや睡眠モードにしていれば鳴りません。\n· 相手が寝てる・おやすみモード中・忙しいときは、ボタンに先に出ます（例：「メイのところは03:12、たぶん寝てる」）。いま送るかどうかはあなたが決められます。\n· ♥ で相手の iPhone が鳴ることはありません：相手がサイトを開いているときにハー…\n[「連絡と会いたい」を見る](guide:contact)"
+  },
+  {
+   "id": "ja018",
+   "persona": "newbie",
+   "type": "what",
+   "q": "♥押したら相手のスマホ鳴る？",
+   "expect": [
+    "contact:起こしちゃわない",
+    "contact:♥",
+    "notify"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 14.614,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:contact-4",
+     "title": "連絡と会いたい",
+     "heading": "相手を起こしちゃわない？",
+     "score": 14.614,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:notify-3",
+     "title": "通知",
+     "heading": "オンにする方法",
+     "score": 3.425,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:notify-2",
+     "title": "通知",
+     "heading": "通知の種類",
+     "score": 3.227,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:contact-5",
+     "title": "連絡と会いたい",
+     "heading": "♥（会いたい）",
+     "score": 3.179,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:notify-4",
+     "title": "通知",
+     "heading": "うるさくない？",
+     "score": 3.106,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· 「連絡」は LINE などのアプリを開くだけ。メッセージで通知音が鳴るかどうかは、相手の iPhone の通知設定しだいです。相手がおやすみモードや睡眠モードにしていれば鳴りません。\n· 相手が寝てる・おやすみモード中・忙しいときは、ボタンに先に出ます（例：「メイのところは03:12、たぶん寝てる」）。いま送るかどうかはあなたが決められます。\n· ♥ で相手の iPhone が鳴ることはありません：相手がサイトを開いているときにハー…\n[「連絡と会いたい」を見る](guide:contact)"
+  },
+  {
+   "id": "ja019",
+   "persona": "newbie",
+   "type": "what",
+   "q": "おはよう・おやすみはどうやって決まるの",
+   "expect": [
+    "contact:♥"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 4.021,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:trouble-9",
+     "title": "トラブル対処",
+     "heading": "集中モード（おやすみモード）が反応しない",
+     "score": 4.021,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:contact-5",
+     "title": "連絡と会いたい",
+     "heading": "♥（会いたい）",
+     "score": 4.001,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:trouble-5",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › おやすみモードをオンにしたのに相手に出ない（またはオフにしても出たまま）",
+     "score": 3.904,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:notify-2",
+     "title": "通知",
+     "heading": "通知の種類",
+     "score": 2.207,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:focus-1",
+     "title": "集中モード",
+     "heading": "開頭",
+     "score": 2.173,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· URL が古い（リンクや iPhone を変えた）：設定 →「詳細設定」→「集中モード」でもう一度コピーして、ショートカットのオートメーションに貼り直す。\n· オートメーションの「URLの内容を取得」の「方法」は POST にする。\n· くわしくは 集中モード（「集中モード」を参照）。\n[「トラブル対処」を見る](guide:trouble)"
+  },
+  {
+   "id": "ja020",
+   "persona": "newbie",
+   "type": "how",
+   "q": "相手を招待したい",
+   "expect": [
+    "invite:相手を招待する",
+    "invite:ルームを作る"
+   ],
+   "go": "invite",
+   "oos": false,
+   "rank": 2,
+   "top": 4.86,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:invite-3",
+     "title": "相手を招待",
+     "heading": "LINE の中で開いた場合",
+     "score": 4.86,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:invite-1",
+     "title": "相手を招待",
+     "heading": "ルームを作る（どちらかひとりでOK）",
+     "score": 4.831,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:invite-2",
+     "title": "相手を招待",
+     "heading": "相手を招待する",
+     "score": 4.069,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:trouble-10",
+     "title": "トラブル対処",
+     "heading": "♥ が押せない",
+     "score": 2.681,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:about-5",
+     "title": "これは何？",
+     "heading": "お金はかかる？何が必要？",
+     "score": 2.14,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\nLINE の中で開いたページは「ホーム画面に追加」ができません。右下の「⋯」→「Safariで開く」（または「デフォルトのブラウザで開く」）を押して、Safari の「共有 → ホーム画面に追加」から追加します。ページのいちばん上にもお知らせが出ます。\n[「相手を招待」を見る](guide:invite)"
+  },
+  {
+   "id": "ja021",
+   "persona": "newbie",
+   "type": "how",
+   "q": "招待リンクはどこに送ればいい？",
+   "expect": [
+    "invite:相手を招待する"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.01,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:invite-2",
+     "title": "相手を招待",
+     "heading": "相手を招待する",
+     "score": 4.01,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:contact-2",
+     "title": "連絡と会いたい",
+     "heading": "相手の LINE のリンク（入れなくてもOK）",
+     "score": 3.385,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:lost-4",
+     "title": "機種変更・リンク紛失",
+     "heading": "リンクをなくした",
+     "score": 3.205,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:about-6",
+     "title": "これは何？",
+     "heading": "3分ではじめる",
+     "score": 3.198,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:lost-2",
+     "title": "機種変更・リンク紛失",
+     "heading": "まずバックアップ（いますぐ）",
+     "score": 2.947,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· はじめてガイドの最後のステップか、ホームの「これからのいっしょの時間」カードで「招待リンクを共有」を押す。\n· LINE や iMessage で相手に送る。\n· 相手が開くと、同じようにはじめてガイドが始まります。終わればふたりともおたがいの時間が見えます。相手が参加するまでは、相手のタイムラインは中が空で、「メイの参加待ち」と出ます。\n· 招待リンクは相手ひとりにだけ送ってください。リンクを持っている人は、ふたりのデータを見るこ…\n[「相手を招待」を見る](guide:invite)"
+  },
+  {
+   "id": "ja022",
+   "persona": "newbie",
+   "type": "what",
+   "q": "いっしょの時間ってどう計算してる？",
+   "expect": [
+    "start",
+    "widget:画面の見かた",
+    "schedule"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 3,
+   "top": 4.285,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:notify-1",
+     "title": "通知",
+     "heading": "開頭",
+     "score": 4.285,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:travel-1",
+     "title": "出張とタイムゾーン",
+     "heading": "開頭",
+     "score": 4.108,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:schedule-1",
+     "title": "生活リズムと勤務時間",
+     "heading": "開頭",
+     "score": 4.016,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:notify-5",
+     "title": "通知",
+     "heading": "オフにする",
+     "score": 3.756,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:schedule-2",
+     "title": "生活リズムと勤務時間",
+     "heading": "平日の生活リズム",
+     "score": 3.279,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\nアプリがなくても通知を受け取れます：iPhone のホーム画面ウィジェット（Scriptable）が iPhone の通知を予約してくれます。\n[「通知」を見る](guide:notify)"
+  },
+  {
+   "id": "ja023",
+   "persona": "newbie",
+   "type": "how",
+   "q": "週末だけ寝る時間が違うんだけど",
+   "expect": [
+    "schedule:週末"
+   ],
+   "go": "me",
+   "oos": false,
+   "rank": 1,
+   "top": 5.118,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:schedule-3",
+     "title": "生活リズムと勤務時間",
+     "heading": "週末の生活リズム",
+     "score": 5.118,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:schedule-2",
+     "title": "生活リズムと勤務時間",
+     "heading": "平日の生活リズム",
+     "score": 3.207,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:schedule-6",
+     "title": "生活リズムと勤務時間",
+     "heading": "相手に見えるもの",
+     "score": 3.159,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:schedule-4",
+     "title": "生活リズムと勤務時間",
+     "heading": "今夜だけ（今夜は夜ふかし）",
+     "score": 2.849,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:travel-2",
+     "title": "出張とタイムゾーン",
+     "heading": "サイトがお知らせします",
+     "score": 2.545,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n設定 →「自分」の行 →「生活リズム」→「週末は生活リズムが違う」をオン →「金・土の夜に寝る時間」「週末に起きる時間」を選ぶ。\n「週末」の決め方： 金曜の夜と土曜の夜のふたつの睡眠に使います。どの夜の睡眠かは「その日の夜」で決まります：\n· 寝る時間が正午より後（例：23:30）：その日の夜に寝る。\n· 寝る時間が正午より前（例：01:30）：前の日の夜の睡眠で、夜中の0時を過ぎてから寝るだけ、と考えます。\nなので金曜の夜は何時に寝て…\n[「生活リズムと勤務時間」を見る](guide:schedule)"
+  },
+  {
+   "id": "ja024",
+   "persona": "newbie",
+   "type": "how",
+   "q": "今日だけ遅く寝る",
+   "expect": [
+    "schedule:今夜"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 12.591,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:schedule-4",
+     "title": "生活リズムと勤務時間",
+     "heading": "今夜だけ（今夜は夜ふかし）",
+     "score": 12.591,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:schedule-2",
+     "title": "生活リズムと勤務時間",
+     "heading": "平日の生活リズム",
+     "score": 3.86,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:schedule-6",
+     "title": "生活リズムと勤務時間",
+     "heading": "相手に見えるもの",
+     "score": 3.803,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:schedule-3",
+     "title": "生活リズムと勤務時間",
+     "heading": "週末の生活リズム",
+     "score": 3.78,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:schedule-1",
+     "title": "生活リズムと勤務時間",
+     "heading": "開頭",
+     "score": 3.568,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n今日はいつもより遅く寝る、明日は早起き、など今回だけ変えたいとき：\n· 右上の歯車「設定」→「自分」の行 → 生活リズムの下の「今夜は夜ふかし…」。\n· 「今夜寝る時間」「明日起きる時間」を選ぶ →「今夜だけ変更」を押す。\n· 相手のタイムラインといっしょの時間もすぐ変わります。「これからのいっしょの時間」カードの下に一行出ます：自分には「自分は今夜だけ 01:30 に寝て 09:00 に起きる（ふだんは 00:30–08:00）」、相…\n[「生活リズムと勤務時間」を見る](guide:schedule)"
+  },
+  {
+   "id": "ja025",
+   "persona": "newbie",
+   "type": "how",
+   "q": "勤務時間はどこで設定する？",
+   "expect": [
+    "schedule:勤務時間"
+   ],
+   "go": "me",
+   "oos": false,
+   "rank": 4,
+   "top": 3.796,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:schedule-2",
+     "title": "生活リズムと勤務時間",
+     "heading": "平日の生活リズム",
+     "score": 3.796,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:schedule-6",
+     "title": "生活リズムと勤務時間",
+     "heading": "相手に見えるもの",
+     "score": 3.74,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:schedule-1",
+     "title": "生活リズムと勤務時間",
+     "heading": "開頭",
+     "score": 3.628,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:schedule-5",
+     "title": "生活リズムと勤務時間",
+     "heading": "勤務時間",
+     "score": 3.51,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:schedule-3",
+     "title": "生活リズムと勤務時間",
+     "heading": "週末の生活リズム",
+     "score": 3.075,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\nサイト → 右上の歯車「設定」→「自分」の下の自分の名前の行 →「生活リズム」の「寝る時間」「起きる時間」（時と分のふたつの欄から選びます。24時間表示）。\n· 寝る時間と起きる時間を同じにはできません。\n· 時間は分単位：起きる時間を 07:07 にすれば、いっしょの時間も 07:07 から始まります。\n· サマータイムが切り替わる日も現地時間で計算します（例：ニューヨークで3月のその日に 08:00 起きなら、現地の 08:00）。\n[「生活リズムと勤務時間」を見る](guide:schedule)"
+  },
+  {
+   "id": "ja026",
+   "persona": "newbie",
+   "type": "how",
+   "q": "来週シンガポールに出張、何か変える必要ある？",
+   "expect": [
+    "travel:サイトがお知らせ",
+    "travel:開頭"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 3,
+   "top": 4.517,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:privacy-1",
+     "title": "プライバシー",
+     "heading": "相手に見えるもの",
+     "score": 4.517,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:travel-5",
+     "title": "出張とタイムゾーン",
+     "heading": "サマータイム",
+     "score": 4.483,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:travel-2",
+     "title": "出張とタイムゾーン",
+     "heading": "サイトがお知らせします",
+     "score": 4.235,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:travel-1",
+     "title": "出張とタイムゾーン",
+     "heading": "開頭",
+     "score": 2.294,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:travel-4",
+     "title": "出張とタイムゾーン",
+     "heading": "ホーム画面ウィジェット",
+     "score": 2.124,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n項目：相手にはこう見える \n 名前、タイムゾーン：名前、いま何時か。出張中は名前のうしろに「· シンガポール」 \n 生活リズム、勤務時間：タイムラインの睡眠の部分、勤務時間の斜線。「たぶん寝てる」「仕事中」 \n カレンダー（オンにしたときだけ）：何時から何時まで予定があるか（15分単位に丸め）、「16:00まで予定あり」、「カレンダー連携中」 \n おやすみモード（ショートカットを設定したときだけ）：名前の横の「集中モード」。オフにすると…\n[「プライバシー」を見る](guide:privacy)"
+  },
+  {
+   "id": "ja027",
+   "persona": "newbie",
+   "type": "how",
+   "q": "引っ越したらタイムゾーンはどう変える",
+   "expect": [
+    "travel:引っ越し"
+   ],
+   "go": "me",
+   "oos": false,
+   "rank": 4,
+   "top": 10.034,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:travel-1",
+     "title": "出張とタイムゾーン",
+     "heading": "開頭",
+     "score": 10.034,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:travel-5",
+     "title": "出張とタイムゾーン",
+     "heading": "サマータイム",
+     "score": 9.848,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:travel-4",
+     "title": "出張とタイムゾーン",
+     "heading": "ホーム画面ウィジェット",
+     "score": 9.292,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:travel-3",
+     "title": "出張とタイムゾーン",
+     "heading": "引っ越し（出張ではない）",
+     "score": 9.015,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:travel-2",
+     "title": "出張とタイムゾーン",
+     "heading": "サイトがお知らせします",
+     "score": 7.111,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\nタイムラインといっしょの時間は、ふたりの「いまいる場所のタイムゾーン」で計算しています。場所が変わったら、タイムゾーンも変えましょう。\n[「出張とタイムゾーン」を見る](guide:travel)"
+  },
+  {
+   "id": "ja028",
+   "persona": "newbie",
+   "type": "what",
+   "q": "彼女がニューヨークにいるけど、夏時間でずれない？",
+   "expect": [
+    "travel:サマータイム"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.334,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:travel-5",
+     "title": "出張とタイムゾーン",
+     "heading": "サマータイム",
+     "score": 5.334,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:schedule-2",
+     "title": "生活リズムと勤務時間",
+     "heading": "平日の生活リズム",
+     "score": 3.782,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:start-1",
+     "title": "はじめに",
+     "heading": "開頭",
+     "score": 3.094,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-6",
+     "title": "ウィジェット",
+     "heading": "画面の見かた",
+     "score": 3.078,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-11",
+     "title": "トラブル対処",
+     "heading": "時間がずれている",
+     "score": 2.948,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\nニューヨークやロンドンなどは毎年2回時間が切り替わりますが、サイトが自動で現地時間に合わせて計算するので、設定を変える必要はありません。\n[「出張とタイムゾーン」を見る](guide:travel)"
+  },
+  {
+   "id": "ja029",
+   "persona": "newbie",
+   "type": "how",
+   "q": "機種変したらどうすればいい",
+   "expect": [
+    "lost:機種変更",
+    "lost:まずバックアップ"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.752,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:lost-2",
+     "title": "機種変更・リンク紛失",
+     "heading": "まずバックアップ（いますぐ）",
+     "score": 4.752,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:lost-1",
+     "title": "機種変更・リンク紛失",
+     "heading": "開頭",
+     "score": 4.563,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:lost-4",
+     "title": "機種変更・リンク紛失",
+     "heading": "リンクをなくした",
+     "score": 4.006,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:lost-3",
+     "title": "機種変更・リンク紛失",
+     "heading": "新しい iPhone に機種変更",
+     "score": 3.921,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:privacy-5",
+     "title": "プライバシー",
+     "heading": "リンクが鍵",
+     "score": 2.219,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· 設定 →「その他」→「自分のリンク」。\n· 「自分のリンクをコピー」を押す。\n· メモに貼り付ける（または自分宛てに送る）。\n[「機種変更・リンク紛失」を見る](guide:lost)"
+  },
+  {
+   "id": "ja030",
+   "persona": "newbie",
+   "type": "how",
+   "q": "リンクなくした",
+   "expect": [
+    "lost:リンクをなくした"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 3,
+   "top": 5.26,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:lost-2",
+     "title": "機種変更・リンク紛失",
+     "heading": "まずバックアップ（いますぐ）",
+     "score": 5.26,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:lost-1",
+     "title": "機種変更・リンク紛失",
+     "heading": "開頭",
+     "score": 5.051,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:lost-4",
+     "title": "機種変更・リンク紛失",
+     "heading": "リンクをなくした",
+     "score": 4.434,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:lost-3",
+     "title": "機種変更・リンク紛失",
+     "heading": "新しい iPhone に機種変更",
+     "score": 4.341,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:privacy-5",
+     "title": "プライバシー",
+     "heading": "リンクが鍵",
+     "score": 3.417,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· 設定 →「その他」→「自分のリンク」。\n· 「自分のリンクをコピー」を押す。\n· メモに貼り付ける（または自分宛てに送る）。\n[「機種変更・リンク紛失」を見る](guide:lost)"
+  },
+  {
+   "id": "ja031",
+   "persona": "newbie",
+   "type": "privacy",
+   "q": "カレンダーの予定の中身って相手に見える？",
+   "expect": [
+    "privacy:相手に見えないもの",
+    "calendar:相手に見えるもの"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 8.019,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:calendar-2",
+     "title": "カレンダー共有",
+     "heading": "相手に見えるもの・見えないもの",
+     "score": 8.019,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:privacy-2",
+     "title": "プライバシー",
+     "heading": "相手に見えないもの",
+     "score": 6.629,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:calendar-8",
+     "title": "カレンダー共有",
+     "heading": "オフにする",
+     "score": 5.333,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:privacy-3",
+     "title": "プライバシー",
+     "heading": "サーバーに保存されるもの",
+     "score": 5.275,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:privacy-1",
+     "title": "プライバシー",
+     "heading": "相手に見えるもの",
+     "score": 5.123,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n見える：見えない \n 何時から何時まで予定があるか（前後を15分単位に丸めます。例：10:07–10:52 は 10:00–11:00 に）：予定のタイトル、場所、メモ、参加者 \n 名前の横の「16:00まで予定あり」（あなたの現地時間）：どのカレンダーか、どんな予定か \n 「カレンダー連携中」または「カレンダー未連携」：あなたのカレンダーが何分前に更新されたか（自分にだけ見えます。「iPhone をどれくらい触っていないか」と読まれな…\n[「カレンダー共有」を見る](guide:calendar)"
+  },
+  {
+   "id": "ja032",
+   "persona": "newbie",
+   "type": "privacy",
+   "q": "サーバーには何が保存されてる？",
+   "expect": [
+    "privacy:サーバー"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.195,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:privacy-3",
+     "title": "プライバシー",
+     "heading": "サーバーに保存されるもの",
+     "score": 4.195,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:trouble-11",
+     "title": "トラブル対処",
+     "heading": "時間がずれている",
+     "score": 1.268,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:contact-1",
+     "title": "連絡と会いたい",
+     "heading": "「連絡」ボタン",
+     "score": 1.162,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:privacy-2",
+     "title": "プライバシー",
+     "heading": "相手に見えないもの",
+     "score": 0.716,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:privacy-4",
+     "title": "プライバシー",
+     "heading": "質問する（ガイドアシスタント）",
+     "score": 0.692,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· 画面に必要なものだけ：上の表の内容と、あなたのテーマと色の設定。\n· カレンダーは「開始と終了の時刻」のふたつの数字だけ。共有をオフにするとすぐ消えます。\n· アカウントなし、メールアドレスなし、電話番号なし。\n[「プライバシー」を見る](guide:privacy)"
+  },
+  {
+   "id": "ja033",
+   "persona": "newbie",
+   "type": "privacy",
+   "q": "質問した内容は保存される？",
+   "expect": [
+    "privacy:質問する"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 5.147,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:privacy-3",
+     "title": "プライバシー",
+     "heading": "サーバーに保存されるもの",
+     "score": 5.147,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:privacy-4",
+     "title": "プライバシー",
+     "heading": "質問する（ガイドアシスタント）",
+     "score": 2.372,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:widget-7",
+     "title": "ウィジェット",
+     "heading": "よくある質問",
+     "score": 2.034,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-9",
+     "title": "トラブル対処",
+     "heading": "集中モード（おやすみモード）が反応しない",
+     "score": 0.992,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:about-6",
+     "title": "これは何？",
+     "heading": "3分ではじめる",
+     "score": 0.944,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· 画面に必要なものだけ：上の表の内容と、あなたのテーマと色の設定。\n· カレンダーは「開始と終了の時刻」のふたつの数字だけ。共有をオフにするとすぐ消えます。\n· アカウントなし、メールアドレスなし、電話番号なし。\n[「プライバシー」を見る](guide:privacy)"
+  },
+  {
+   "id": "ja034",
+   "persona": "newbie",
+   "type": "how",
+   "q": "カレンダーの予定を共有するには",
+   "expect": [
+    "calendar:オンにする方法",
+    "calendar:開頭"
+   ],
+   "go": "cal",
+   "oos": false,
+   "rank": 5,
+   "top": 9.421,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:calendar-8",
+     "title": "カレンダー共有",
+     "heading": "オフにする",
+     "score": 9.421,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:calendar-6",
+     "title": "カレンダー共有",
+     "heading": "「予定あり」になる予定",
+     "score": 8.038,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:calendar-9",
+     "title": "カレンダー共有",
+     "heading": "プライバシーの注意",
+     "score": 7.14,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:calendar-2",
+     "title": "カレンダー共有",
+     "heading": "相手に見えるもの・見えないもの",
+     "score": 6.968,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:calendar-1",
+     "title": "カレンダー共有",
+     "heading": "開頭",
+     "score": 6.966,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n設定でスイッチをオフにすると、アップロード済みの予定ありの時間はすぐに消えます。\n[「カレンダー共有」を見る](guide:calendar)"
+  },
+  {
+   "id": "ja035",
+   "persona": "newbie",
+   "type": "what",
+   "q": "カレンダーはどれくらいで反映される？",
+   "expect": [
+    "calendar:更新の頻度"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.647,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:calendar-7",
+     "title": "カレンダー共有",
+     "heading": "更新の頻度",
+     "score": 5.647,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:calendar-8",
+     "title": "カレンダー共有",
+     "heading": "オフにする",
+     "score": 3.258,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:calendar-2",
+     "title": "カレンダー共有",
+     "heading": "相手に見えるもの・見えないもの",
+     "score": 2.841,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:calendar-9",
+     "title": "カレンダー共有",
+     "heading": "プライバシーの注意",
+     "score": 2.783,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:calendar-1",
+     "title": "カレンダー共有",
+     "heading": "開頭",
+     "score": 2.715,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\nウィジェットが描き直されるたび（iOS が決めます。ふつう5〜30分）に、この先36時間のカレンダーを読みます。変化があったとき、または前回のアップロードから30分以上たったときだけアップロードします。\n急に入った会議は、相手の画面に出るまで少し遅れることがあります。\n· 3時間以上更新なし：斜線が薄くなります（ふたりとも見えます）。\n· 24時間以上更新なし：いっしょの時間の計算にはいったん使わず、状態は「1日以上更新なし」になります…\n[「カレンダー共有」を見る](guide:calendar)"
+  },
+  {
+   "id": "ja036",
+   "persona": "newbie",
+   "type": "what",
+   "q": "どんな予定が「予定あり」になる？",
+   "expect": [
+    "calendar:「予定あり」になる予定"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.683,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:calendar-6",
+     "title": "カレンダー共有",
+     "heading": "「予定あり」になる予定",
+     "score": 5.683,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:calendar-2",
+     "title": "カレンダー共有",
+     "heading": "相手に見えるもの・見えないもの",
+     "score": 5.298,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:about-3",
+     "title": "これは何？",
+     "heading": "どんな問題を解決する？：ひとつの例",
+     "score": 4.902,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:calendar-1",
+     "title": "カレンダー共有",
+     "heading": "開頭",
+     "score": 2.532,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:calendar-4",
+     "title": "カレンダー共有",
+     "heading": "オンにする方法",
+     "score": 2.417,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· 開始と終了の時刻がある予定で、「表示方法」が「予定あり」「仮」「不在」または未設定 → 予定ありになる。\n· 「表示方法」を「空き時間」にした → ならない。相手に見せたくないプライベートな予定は「空き時間」にするだけでOK（iPhone のカレンダーアプリでその予定を開く →「編集」→「表示方法」）。iCloud や Google の予定には「表示方法」を変えられないものもあります：その場合はプライベートな予定を別のカレンダーに入…\n[「カレンダー共有」を見る](guide:calendar)"
+  },
+  {
+   "id": "ja037",
+   "persona": "newbie",
+   "type": "how",
+   "q": "おやすみモードにしたら相手にわかるようにしたい",
+   "expect": [
+    "focus",
+    "privacy:相手に見えるもの"
+   ],
+   "go": "focus",
+   "oos": false,
+   "rank": 2,
+   "top": 10.394,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:trouble-9",
+     "title": "トラブル対処",
+     "heading": "集中モード（おやすみモード）が反応しない",
+     "score": 10.394,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:focus-1",
+     "title": "集中モード",
+     "heading": "開頭",
+     "score": 7.286,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:trouble-5",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › おやすみモードをオンにしたのに相手に出ない（またはオフにしても出たまま）",
+     "score": 7.278,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:focus-3",
+     "title": "集中モード",
+     "heading": "「オンにしたとき」を設定",
+     "score": 6.896,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:privacy-1",
+     "title": "プライバシー",
+     "heading": "相手に見えるもの",
+     "score": 6.377,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· URL が古い（リンクや iPhone を変えた）：設定 →「詳細設定」→「集中モード」でもう一度コピーして、ショートカットのオートメーションに貼り直す。\n· オートメーションの「URLの内容を取得」の「方法」は POST にする。\n· くわしくは 集中モード（「集中モード」を参照）。\n[「トラブル対処」を見る](guide:trouble)"
+  },
+  {
+   "id": "ja038",
+   "persona": "newbie",
+   "type": "what",
+   "q": "通知って何が来るの",
+   "expect": [
+    "notify:通知の種類"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 5,
+   "top": 3.865,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:trouble-8",
+     "title": "トラブル対処",
+     "heading": "通知が来ない",
+     "score": 3.865,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:notify-4",
+     "title": "通知",
+     "heading": "うるさくない？",
+     "score": 2.4,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:notify-1",
+     "title": "通知",
+     "heading": "開頭",
+     "score": 1.354,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:notify-5",
+     "title": "通知",
+     "heading": "オフにする",
+     "score": 1.187,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:notify-2",
+     "title": "通知",
+     "heading": "通知の種類",
+     "score": 1.059,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· iPhone の「設定」→「通知」→「Scriptable」→「通知を許可」をオン。リストに Scriptable がなければ、先に Scriptable で「わたしたちの時間」をタップして1回実行します。\n· サイトの 設定 →「詳細設定」→「通知」のスイッチをオンにする。\n· ♥ の通知はウィジェットの更新待ちなので、数分〜30分遅れるのはふつうです。くわしくは 通知（「通知」を参照）。\n[「トラブル対処」を見る](guide:trouble)"
+  },
+  {
+   "id": "ja039",
+   "persona": "newbie",
+   "type": "what",
+   "q": "通知うるさくない？",
+   "expect": [
+    "notify:うるさくない"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 11.043,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:contact-4",
+     "title": "連絡と会いたい",
+     "heading": "相手を起こしちゃわない？",
+     "score": 11.043,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:notify-4",
+     "title": "通知",
+     "heading": "うるさくない？",
+     "score": 7.632,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:about-3",
+     "title": "これは何？",
+     "heading": "どんな問題を解決する？：ひとつの例",
+     "score": 2.03,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:notify-1",
+     "title": "通知",
+     "heading": "開頭",
+     "score": 1.354,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:notify-5",
+     "title": "通知",
+     "heading": "オフにする",
+     "score": 1.187,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· 「連絡」は LINE などのアプリを開くだけ。メッセージで通知音が鳴るかどうかは、相手の iPhone の通知設定しだいです。相手がおやすみモードや睡眠モードにしていれば鳴りません。\n· 相手が寝てる・おやすみモード中・忙しいときは、ボタンに先に出ます（例：「メイのところは03:12、たぶん寝てる」）。いま送るかどうかはあなたが決められます。\n· ♥ で相手の iPhone が鳴ることはありません：相手がサイトを開いているときにハー…\n[「連絡と会いたい」を見る](guide:contact)"
+  },
+  {
+   "id": "ja040",
+   "persona": "newbie",
+   "type": "how",
+   "q": "通知を止めたい",
+   "expect": [
+    "notify:オフにする"
+   ],
+   "go": "notify",
+   "oos": false,
+   "rank": 1,
+   "top": 5.46,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:notify-5",
+     "title": "通知",
+     "heading": "オフにする",
+     "score": 5.46,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:calendar-8",
+     "title": "カレンダー共有",
+     "heading": "オフにする",
+     "score": 4.1,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:notify-3",
+     "title": "通知",
+     "heading": "オンにする方法",
+     "score": 2.965,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:focus-4",
+     "title": "集中モード",
+     "heading": "「オフにしたとき」を設定",
+     "score": 2.803,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-5",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › おやすみモードをオンにしたのに相手に出ない（またはオフにしても出たまま）",
+     "score": 2.509,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n設定 → 詳細設定 → 通知 で、スイッチをオフにします。予約済みのいっしょの時間の通知は、ウィジェットの次の更新で取り消されます。\n· 通知はあなた自身の iPhone で予約されます。あなたがどの通知をオンにしているかは相手には見えません。\n[「通知」を見る](guide:notify)"
+  },
+  {
+   "id": "ja041",
+   "persona": "newbie",
+   "type": "what",
+   "q": "ウィジェットのサイズは何がある？",
+   "expect": [
+    "widget:小・中・大"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.56,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:widget-5",
+     "title": "ウィジェット",
+     "heading": "小・中・大とロック画面",
+     "score": 4.56,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:widget-3",
+     "title": "ウィジェット",
+     "heading": "用意するもの",
+     "score": 4.312,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-4",
+     "title": "ウィジェット",
+     "heading": "手順",
+     "score": 4.087,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-1",
+     "title": "ウィジェット",
+     "heading": "開頭",
+     "score": 3.77,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:travel-4",
+     "title": "出張とタイムゾーン",
+     "heading": "ホーム画面ウィジェット",
+     "score": 3.679,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· 中サイズ：タイムラインを全部表示（おすすめ）。\n· 大サイズ：中サイズと同じタイムラインを大きく表示。\n· 小サイズ：大きなカウントダウン＋相手の時間と状態（起きてる、仕事中、集中モード…）。\n· ロック画面（長方形／1行テキスト）：カウントダウン＋相手の時間と状態。追加のしかた：ロック画面を長押し →「カスタマイズ」→ 時刻の下の列をタップ → Scriptable を探す。\n· 表示（1日ぜんぶ／いまを中心に／大きな数字）やテー…\n[「ウィジェット」を見る](guide:widget)"
+  },
+  {
+   "id": "ja042",
+   "persona": "newbie",
+   "type": "how",
+   "q": "ロック画面に置ける？",
+   "expect": [
+    "widget:小・中・大"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 6.586,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:widget-5",
+     "title": "ウィジェット",
+     "heading": "小・中・大とロック画面",
+     "score": 6.586,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-1",
+     "title": "ホーム画面に追加",
+     "heading": "開頭",
+     "score": 2.687,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:android-2",
+     "title": "Android",
+     "heading": "Android でもできること",
+     "score": 2.263,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:focus-3",
+     "title": "集中モード",
+     "heading": "「オンにしたとき」を設定",
+     "score": 1.729,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-2",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › 相手が開いたら、画面に自分の名前が出る",
+     "score": 1.707,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· 中サイズ：タイムラインを全部表示（おすすめ）。\n· 大サイズ：中サイズと同じタイムラインを大きく表示。\n· 小サイズ：大きなカウントダウン＋相手の時間と状態（起きてる、仕事中、集中モード…）。\n· ロック画面（長方形／1行テキスト）：カウントダウン＋相手の時間と状態。追加のしかた：ロック画面を長押し →「カスタマイズ」→ 時刻の下の列をタップ → Scriptable を探す。\n· 表示（1日ぜんぶ／いまを中心に／大きな数字）やテー…\n[「ウィジェット」を見る](guide:widget)"
+  },
+  {
+   "id": "ja043",
+   "persona": "newbie",
+   "type": "how",
+   "q": "テーマや色を変えたい",
+   "expect": [
+    "widget:小・中・大"
+   ],
+   "go": "adv",
+   "oos": false,
+   "rank": 1,
+   "top": 3.562,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:widget-5",
+     "title": "ウィジェット",
+     "heading": "小・中・大とロック画面",
+     "score": 3.562,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-1",
+     "title": "ホーム画面に追加",
+     "heading": "開頭",
+     "score": 2.068,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-6",
+     "title": "ウィジェット",
+     "heading": "画面の見かた",
+     "score": 1.986,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:travel-4",
+     "title": "出張とタイムゾーン",
+     "heading": "ホーム画面ウィジェット",
+     "score": 1.963,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-9",
+     "title": "トラブル対処",
+     "heading": "集中モード（おやすみモード）が反応しない",
+     "score": 1.935,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· 中サイズ：タイムラインを全部表示（おすすめ）。\n· 大サイズ：中サイズと同じタイムラインを大きく表示。\n· 小サイズ：大きなカウントダウン＋相手の時間と状態（起きてる、仕事中、集中モード…）。\n· ロック画面（長方形／1行テキスト）：カウントダウン＋相手の時間と状態。追加のしかた：ロック画面を長押し →「カスタマイズ」→ 時刻の下の列をタップ → Scriptable を探す。\n· 表示（1日ぜんぶ／いまを中心に／大きな数字）やテー…\n[「ウィジェット」を見る](guide:widget)"
+  },
+  {
+   "id": "ja044",
+   "persona": "newbie",
+   "type": "what",
+   "q": "相手が忙しいときにLINEしたら迷惑？",
+   "expect": [
+    "contact:起こしちゃわない"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 14.932,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:contact-4",
+     "title": "連絡と会いたい",
+     "heading": "相手を起こしちゃわない？",
+     "score": 14.932,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:start-1",
+     "title": "はじめに",
+     "heading": "開頭",
+     "score": 3.008,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-6",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › 「連絡」を押すと自分の LINE のプロフィールが開く",
+     "score": 2.841,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-2",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › 相手が開いたら、画面に自分の名前が出る",
+     "score": 2.582,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:about-3",
+     "title": "これは何？",
+     "heading": "どんな問題を解決する？：ひとつの例",
+     "score": 2.499,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· 「連絡」は LINE などのアプリを開くだけ。メッセージで通知音が鳴るかどうかは、相手の iPhone の通知設定しだいです。相手がおやすみモードや睡眠モードにしていれば鳴りません。\n· 相手が寝てる・おやすみモード中・忙しいときは、ボタンに先に出ます（例：「メイのところは03:12、たぶん寝てる」）。いま送るかどうかはあなたが決められます。\n· ♥ で相手の iPhone が鳴ることはありません：相手がサイトを開いているときにハー…\n[「連絡と会いたい」を見る](guide:contact)"
+  },
+  {
+   "id": "ja045",
+   "persona": "newbie",
+   "type": "what",
+   "q": "ボタンに「メイ 12:00まで予定あり」って出てるのは何？",
+   "expect": [
+    "contact:相手の都合が悪いとき"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.687,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:contact-3",
+     "title": "連絡と会いたい",
+     "heading": "相手の都合が悪いとき",
+     "score": 5.687,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:calendar-2",
+     "title": "カレンダー共有",
+     "heading": "相手に見えるもの・見えないもの",
+     "score": 3.214,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:start-1",
+     "title": "はじめに",
+     "heading": "開頭",
+     "score": 3.13,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:contact-4",
+     "title": "連絡と会いたい",
+     "heading": "相手を起こしちゃわない？",
+     "score": 2.887,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:calendar-1",
+     "title": "カレンダー共有",
+     "heading": "開頭",
+     "score": 2.835,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n相手が寝てる、おやすみモード中、カレンダーに予定がある、仕事中のときは、ボタンに小さな一言が出ます。例：「メイ 12:00まで予定あり」。そのまま押せば開きます。先に知らせるだけです。\n[「連絡と会いたい」を見る](guide:contact)"
+  },
+  {
+   "id": "ja046",
+   "persona": "noread",
+   "type": "how",
+   "q": "待ち受けに置くには",
+   "expect": [
+    "home"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 6.867,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:home-1",
+     "title": "ホーム画面に追加",
+     "heading": "開頭",
+     "score": 6.867,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-2",
+     "title": "ホーム画面に追加",
+     "heading": "ホーム画面に追加する（iPhone）",
+     "score": 4.679,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-4",
+     "title": "ホーム画面に追加",
+     "heading": "まちがえた・やり直したい",
+     "score": 4.666,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-3",
+     "title": "ホーム画面に追加",
+     "heading": "「ホーム画面に追加」が見つからない",
+     "score": 4.477,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:widget-2",
+     "title": "ウィジェット",
+     "heading": "まずサイトをホーム画面に追加（おすすめ）",
+     "score": 3.849,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n「ホーム画面に置く」には2種類あって、よくまちがえられます：\n：アイコン（ホーム画面に追加）：ウィジェット \n 見た目：アプリと同じアイコン。タップでサイトが開く：カード。タップしなくても相手の時間が見える \n 必要なもの：なし。Safari だけでできる：無料アプリ「Scriptable」が必要 \n かかる時間：10秒：5分 \n 説明：このページ：ウィジェット（「ウィジェット」を参照）\n[「ホーム画面に追加」を見る](guide:home)"
+  },
+  {
+   "id": "ja047",
+   "persona": "noread",
+   "type": "how",
+   "q": "このサイトをアプリみたいにしたい",
+   "expect": [
+    "home"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 7.785,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:home-1",
+     "title": "ホーム画面に追加",
+     "heading": "開頭",
+     "score": 7.785,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-2",
+     "title": "ホーム画面に追加",
+     "heading": "ホーム画面に追加する（iPhone）",
+     "score": 6.614,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-4",
+     "title": "ホーム画面に追加",
+     "heading": "まちがえた・やり直したい",
+     "score": 6.596,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:widget-2",
+     "title": "ウィジェット",
+     "heading": "まずサイトをホーム画面に追加（おすすめ）",
+     "score": 6.353,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:home-3",
+     "title": "ホーム画面に追加",
+     "heading": "「ホーム画面に追加」が見つからない",
+     "score": 6.328,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n「ホーム画面に置く」には2種類あって、よくまちがえられます：\n：アイコン（ホーム画面に追加）：ウィジェット \n 見た目：アプリと同じアイコン。タップでサイトが開く：カード。タップしなくても相手の時間が見える \n 必要なもの：なし。Safari だけでできる：無料アプリ「Scriptable」が必要 \n かかる時間：10秒：5分 \n 説明：このページ：ウィジェット（「ウィジェット」を参照）\n[「ホーム画面に追加」を見る](guide:home)"
+  },
+  {
+   "id": "ja048",
+   "persona": "noread",
+   "type": "broken",
+   "q": "ホーム画面に追加が見つからない",
+   "expect": [
+    "home:見つからない"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 11.135,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:home-3",
+     "title": "ホーム画面に追加",
+     "heading": "「ホーム画面に追加」が見つからない",
+     "score": 11.135,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-1",
+     "title": "ホーム画面に追加",
+     "heading": "開頭",
+     "score": 5.49,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:home-2",
+     "title": "ホーム画面に追加",
+     "heading": "ホーム画面に追加する（iPhone）",
+     "score": 4.679,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:home-4",
+     "title": "ホーム画面に追加",
+     "heading": "まちがえた・やり直したい",
+     "score": 4.666,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:android-2",
+     "title": "Android",
+     "heading": "Android でもできること",
+     "score": 4.522,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· LINE の中で開いた：LINE の中のページにはこの項目がありません。右下の「⋯」→「Safariで開く」を押して、手順2からやり直します。\n（アニメーションあり）\n· 共有メニューにない：いちばん下までスクロールして「アクションを編集…」をタップし、「ホーム画面に追加」を追加します。\n· Chrome で開いた：iPhone の Chrome でもできます（共有 →「ホーム画面に追加」）が、Safari がおすすめです。\n· A…\n[「ホーム画面に追加」を見る](guide:home)"
+  },
+  {
+   "id": "ja049",
+   "persona": "noread",
+   "type": "broken",
+   "q": "LINEで開いたらホーム画面に追加できない",
+   "expect": [
+    "home:見つからない",
+    "invite:LINE の中",
+    "widget:まずサイト"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 7.594,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:invite-3",
+     "title": "相手を招待",
+     "heading": "LINE の中で開いた場合",
+     "score": 7.594,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:widget-2",
+     "title": "ウィジェット",
+     "heading": "まずサイトをホーム画面に追加（おすすめ）",
+     "score": 6.98,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-3",
+     "title": "ホーム画面に追加",
+     "heading": "「ホーム画面に追加」が見つからない",
+     "score": 6.888,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-4",
+     "title": "ホーム画面に追加",
+     "heading": "まちがえた・やり直したい",
+     "score": 6.022,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:home-2",
+     "title": "ホーム画面に追加",
+     "heading": "ホーム画面に追加する（iPhone）",
+     "score": 5.308,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\nLINE の中で開いたページは「ホーム画面に追加」ができません。右下の「⋯」→「Safariで開く」（または「デフォルトのブラウザで開く」）を押して、Safari の「共有 → ホーム画面に追加」から追加します。ページのいちばん上にもお知らせが出ます。\n[「相手を招待」を見る](guide:invite)"
+  },
+  {
+   "id": "ja050",
+   "persona": "noread",
+   "type": "how",
+   "q": "Safariで開くってどこ？",
+   "expect": [
+    "home:見つからない",
+    "invite:LINE の中",
+    "widget:まずサイト"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 6.404,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:home-3",
+     "title": "ホーム画面に追加",
+     "heading": "「ホーム画面に追加」が見つからない",
+     "score": 6.404,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-1",
+     "title": "ホーム画面に追加",
+     "heading": "開頭",
+     "score": 5.876,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:home-2",
+     "title": "ホーム画面に追加",
+     "heading": "ホーム画面に追加する（iPhone）",
+     "score": 5.828,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:home-4",
+     "title": "ホーム画面に追加",
+     "heading": "まちがえた・やり直したい",
+     "score": 5.53,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-2",
+     "title": "ウィジェット",
+     "heading": "まずサイトをホーム画面に追加（おすすめ）",
+     "score": 5.507,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· LINE の中で開いた：LINE の中のページにはこの項目がありません。右下の「⋯」→「Safariで開く」を押して、手順2からやり直します。\n（アニメーションあり）\n· 共有メニューにない：いちばん下までスクロールして「アクションを編集…」をタップし、「ホーム画面に追加」を追加します。\n· Chrome で開いた：iPhone の Chrome でもできます（共有 →「ホーム画面に追加」）が、Safari がおすすめです。\n· A…\n[「ホーム画面に追加」を見る](guide:home)"
+  },
+  {
+   "id": "ja051",
+   "persona": "noread",
+   "type": "what",
+   "q": "ホーム画面にあるのはウィジェット？アイコン？",
+   "expect": [
+    "home:開頭"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 8.736,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:home-1",
+     "title": "ホーム画面に追加",
+     "heading": "開頭",
+     "score": 8.736,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-2",
+     "title": "ホーム画面に追加",
+     "heading": "ホーム画面に追加する（iPhone）",
+     "score": 8.649,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:home-4",
+     "title": "ホーム画面に追加",
+     "heading": "まちがえた・やり直したい",
+     "score": 7.816,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-2",
+     "title": "ウィジェット",
+     "heading": "まずサイトをホーム画面に追加（おすすめ）",
+     "score": 7.317,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:home-3",
+     "title": "ホーム画面に追加",
+     "heading": "「ホーム画面に追加」が見つからない",
+     "score": 7.008,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n「ホーム画面に置く」には2種類あって、よくまちがえられます：\n：アイコン（ホーム画面に追加）：ウィジェット \n 見た目：アプリと同じアイコン。タップでサイトが開く：カード。タップしなくても相手の時間が見える \n 必要なもの：なし。Safari だけでできる：無料アプリ「Scriptable」が必要 \n かかる時間：10秒：5分 \n 説明：このページ：ウィジェット（「ウィジェット」を参照）\n[「ホーム画面に追加」を見る](guide:home)"
+  },
+  {
+   "id": "ja052",
+   "persona": "noread",
+   "type": "how",
+   "q": "ウィジェットってどうやって入れるの",
+   "expect": [
+    "widget:手順",
+    "widget:用意するもの"
+   ],
+   "go": "widget",
+   "oos": false,
+   "rank": 1,
+   "top": 4.43,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:widget-3",
+     "title": "ウィジェット",
+     "heading": "用意するもの",
+     "score": 4.43,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:widget-2",
+     "title": "ウィジェット",
+     "heading": "まずサイトをホーム画面に追加（おすすめ）",
+     "score": 3.41,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-5",
+     "title": "ウィジェット",
+     "heading": "小・中・大とロック画面",
+     "score": 3.347,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-6",
+     "title": "ウィジェット",
+     "heading": "画面の見かた",
+     "score": 3.263,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-1",
+     "title": "ウィジェット",
+     "heading": "開頭",
+     "score": 3.239,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· iPhone（iOS 17 以降）。Android は非対応です。くわしくは Android（「Android」を参照）。\n· 無料アプリ「Scriptable」（App Store で Scriptable を検索）\n[「ウィジェット」を見る](guide:widget)"
+  },
+  {
+   "id": "ja053",
+   "persona": "noread",
+   "type": "what",
+   "q": "Scriptableって何？有料？",
+   "expect": [
+    "widget:用意するもの"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 3.727,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:about-5",
+     "title": "これは何？",
+     "heading": "お金はかかる？何が必要？",
+     "score": 3.727,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-3",
+     "title": "ウィジェット",
+     "heading": "用意するもの",
+     "score": 1.884,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-1",
+     "title": "ホーム画面に追加",
+     "heading": "開頭",
+     "score": 1.557,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-3",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › Scriptable に赤い文字が出る（SyntaxError、Unexpected…）",
+     "score": 1.065,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:notify-1",
+     "title": "通知",
+     "heading": "開頭",
+     "score": 0.625,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· 無料、アカウント登録なし、アプリのダウンロードも不要：Safari で URL を開けば使えます。\n· 相手もインストールが必要？アプリは不要ですが、ふたりとも開く必要があります：ひとりがルームを作って招待リンクを相手に送り、相手がそれを開くと画面に現れます。くわしくは 相手を招待（「相手を招待」を参照）。\n· iPhone：ホーム画面にウィジェットを置くなら、無料の Scriptable を別に入れます。くわしくは ウィジェット（…\n[「これは何？」を見る](guide:about)"
+  },
+  {
+   "id": "ja054",
+   "persona": "noread",
+   "type": "broken",
+   "q": "アイコンから開いたら相手の名前になってる",
+   "expect": [
+    "home:まちがえた",
+    "trouble:相手が開いたら"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 4,
+   "top": 6.339,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:home-3",
+     "title": "ホーム画面に追加",
+     "heading": "「ホーム画面に追加」が見つからない",
+     "score": 6.339,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:home-2",
+     "title": "ホーム画面に追加",
+     "heading": "ホーム画面に追加する（iPhone）",
+     "score": 5.994,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:home-1",
+     "title": "ホーム画面に追加",
+     "heading": "開頭",
+     "score": 5.528,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:home-4",
+     "title": "ホーム画面に追加",
+     "heading": "まちがえた・やり直したい",
+     "score": 5.353,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:widget-2",
+     "title": "ウィジェット",
+     "heading": "まずサイトをホーム画面に追加（おすすめ）",
+     "score": 4.827,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· LINE の中で開いた：LINE の中のページにはこの項目がありません。右下の「⋯」→「Safariで開く」を押して、手順2からやり直します。\n（アニメーションあり）\n· 共有メニューにない：いちばん下までスクロールして「アクションを編集…」をタップし、「ホーム画面に追加」を追加します。\n· Chrome で開いた：iPhone の Chrome でもできます（共有 →「ホーム画面に追加」）が、Safari がおすすめです。\n· A…\n[「ホーム画面に追加」を見る](guide:home)"
+  },
+  {
+   "id": "ja055",
+   "persona": "noread",
+   "type": "what",
+   "q": "なんでSafariじゃなきゃだめなの",
+   "expect": [
+    "home:ホーム画面に追加する",
+    "widget:まずサイト",
+    "home:見つからない"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 5.413,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:home-1",
+     "title": "ホーム画面に追加",
+     "heading": "開頭",
+     "score": 5.413,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:home-2",
+     "title": "ホーム画面に追加",
+     "heading": "ホーム画面に追加する（iPhone）",
+     "score": 5.369,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-3",
+     "title": "ホーム画面に追加",
+     "heading": "「ホーム画面に追加」が見つからない",
+     "score": 5.137,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-4",
+     "title": "ホーム画面に追加",
+     "heading": "まちがえた・やり直したい",
+     "score": 4.666,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-2",
+     "title": "ウィジェット",
+     "heading": "まずサイトをホーム画面に追加（おすすめ）",
+     "score": 4.417,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n「ホーム画面に置く」には2種類あって、よくまちがえられます：\n：アイコン（ホーム画面に追加）：ウィジェット \n 見た目：アプリと同じアイコン。タップでサイトが開く：カード。タップしなくても相手の時間が見える \n 必要なもの：なし。Safari だけでできる：無料アプリ「Scriptable」が必要 \n かかる時間：10秒：5分 \n 説明：このページ：ウィジェット（「ウィジェット」を参照）\n[「ホーム画面に追加」を見る](guide:home)"
+  },
+  {
+   "id": "ja056",
+   "persona": "noread",
+   "type": "broken",
+   "q": "ホーム画面のアイコン消しちゃった",
+   "expect": [
+    "home:まちがえた"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 8.347,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:home-4",
+     "title": "ホーム画面に追加",
+     "heading": "まちがえた・やり直したい",
+     "score": 8.347,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-1",
+     "title": "ホーム画面に追加",
+     "heading": "開頭",
+     "score": 7.565,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:home-2",
+     "title": "ホーム画面に追加",
+     "heading": "ホーム画面に追加する（iPhone）",
+     "score": 7.504,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:home-3",
+     "title": "ホーム画面に追加",
+     "heading": "「ホーム画面に追加」が見つからない",
+     "score": 7.179,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-2",
+     "title": "ウィジェット",
+     "heading": "まずサイトをホーム画面に追加（おすすめ）",
+     "score": 4.386,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\nホーム画面のアイコンを長押し →「Appを削除」→「ホーム画面から取り除く」。そのあと上の手順でもう一度追加します。アイコンにはあなたのリンクが入っているので、自分のリンクで開いてから追加してください（くわしくは 機種変更・リンク紛失（「機種変更・リンク紛失」を参照））。\n[「ホーム画面に追加」を見る](guide:home)"
+  },
+  {
+   "id": "ja057",
+   "persona": "noread",
+   "type": "what",
+   "q": "ウィジェットなしでも使える？",
+   "expect": [
+    "widget:開頭",
+    "home:開頭"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.537,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:widget-1",
+     "title": "ウィジェット",
+     "heading": "開頭",
+     "score": 4.537,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:widget-3",
+     "title": "ウィジェット",
+     "heading": "用意するもの",
+     "score": 3.27,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:about-5",
+     "title": "これは何？",
+     "heading": "お金はかかる？何が必要？",
+     "score": 3.263,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:android-2",
+     "title": "Android",
+     "heading": "Android でもできること",
+     "score": 3.01,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-4",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › ウィジェットに「Select script in widget configurator」と出る",
+     "score": 2.91,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\nウィジェットがあれば、サイトを開かなくてもホーム画面を見るだけで、相手がいま何時か、たぶん寝てるか起きてるか、カレンダーに予定があるか、いっしょの時間まであとどれくらいかがわかります。\n· ウィジェットを入れなくても大丈夫：サイトだけでも使えますし、先にサイトを「ホーム画面に追加」しておくこともできます（下の最初の段落）。「予定ありの時間を共有」と「通知」は、先にウィジェットを入れる必要があります。\n>\n· 手順が多いと感じたら、相手に…\n[「ウィジェット」を見る](guide:widget)"
+  },
+  {
+   "id": "ja058",
+   "persona": "noread",
+   "type": "what",
+   "q": "画面の見かたがよくわからない",
+   "expect": [
+    "widget:画面の見かた",
+    "start"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 7.668,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:widget-6",
+     "title": "ウィジェット",
+     "heading": "画面の見かた",
+     "score": 7.668,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-3",
+     "title": "ホーム画面に追加",
+     "heading": "「ホーム画面に追加」が見つからない",
+     "score": 2.524,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:home-4",
+     "title": "ホーム画面に追加",
+     "heading": "まちがえた・やり直したい",
+     "score": 2.118,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:start-1",
+     "title": "はじめに",
+     "heading": "開頭",
+     "score": 2.072,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:invite-3",
+     "title": "相手を招待",
+     "heading": "LINE の中で開いた場合",
+     "score": 1.817,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n見えるもの：意味 \n 黄色い枠（設定 → 詳細設定 →「色」→「いっしょの時間」で色を変えられます）：いっしょの時間：ふたりとも起きてて、カレンダーにも予定がない \n 点線の枠：ふたりとも起きてるけど、どちらも予定あり \n バーの上の斜線：カレンダーに予定がある、または勤務時間 \n オレンジの「仕事中」：設定した勤務時間によると、いま仕事中 \n 名前の横のグレーの「起きてる」：生活リズムでは起きている時間で、カレンダーに予定もない（すぐ…\n[「ウィジェット」を見る](guide:widget)"
+  },
+  {
+   "id": "ja059",
+   "persona": "noread",
+   "type": "what",
+   "q": "ウィジェットの右下に「タイムゾーンが違う？」って出てる",
+   "expect": [
+    "widget:よくある質問",
+    "travel:ホーム画面ウィジェット"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 10.673,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:travel-4",
+     "title": "出張とタイムゾーン",
+     "heading": "ホーム画面ウィジェット",
+     "score": 10.673,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:widget-7",
+     "title": "ウィジェット",
+     "heading": "よくある質問",
+     "score": 6.452,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:widget-2",
+     "title": "ウィジェット",
+     "heading": "まずサイトをホーム画面に追加（おすすめ）",
+     "score": 5.246,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:travel-2",
+     "title": "出張とタイムゾーン",
+     "heading": "サイトがお知らせします",
+     "score": 5.189,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-3",
+     "title": "ウィジェット",
+     "heading": "用意するもの",
+     "score": 4.312,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· ウィジェットは自分ではタイムゾーンを変えません。タイムゾーンが違うと、右下に「タイムゾーンが違う？サイトで更新」と出る → サイトを開いて「タイムゾーンを更新」を押します。\n· 変えたあとは、ウィジェットの次の更新を待ちます（ふつう数分〜30分）。\n[「出張とタイムゾーン」を見る](guide:travel)"
+  },
+  {
+   "id": "ja060",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "相手が開いたら私の名前が出てくる",
+   "expect": [
+    "trouble:相手が開いたら"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 10.692,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:trouble-2",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › 相手が開いたら、画面に自分の名前が出る",
+     "score": 10.692,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:notify-2",
+     "title": "通知",
+     "heading": "通知の種類",
+     "score": 3.233,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:invite-3",
+     "title": "相手を招待",
+     "heading": "LINE の中で開いた場合",
+     "score": 3.005,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:start-1",
+     "title": "はじめに",
+     "heading": "開頭",
+     "score": 2.777,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:contact-5",
+     "title": "連絡と会いたい",
+     "heading": "♥（会いたい）",
+     "score": 2.607,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n「自分のリンク」を送ってしまっています（それはあなた自身の鍵です）。送るのは招待リンク：設定 →「相手」→「招待リンクを共有」。ふたつのリンクの違いは最後の me=0 と me=1 だけです。\n[「トラブル対処」を見る](guide:trouble)"
+  },
+  {
+   "id": "ja061",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "自分のリンクを送っちゃったかも",
+   "expect": [
+    "trouble:相手が開いたら"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.993,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:trouble-2",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › 相手が開いたら、画面に自分の名前が出る",
+     "score": 5.993,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:trouble-6",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › 「連絡」を押すと自分の LINE のプロフィールが開く",
+     "score": 5.746,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:lost-2",
+     "title": "機種変更・リンク紛失",
+     "heading": "まずバックアップ（いますぐ）",
+     "score": 5.212,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:contact-2",
+     "title": "連絡と会いたい",
+     "heading": "相手の LINE のリンク（入れなくてもOK）",
+     "score": 4.313,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:privacy-5",
+     "title": "プライバシー",
+     "heading": "リンクが鍵",
+     "score": 3.947,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n「自分のリンク」を送ってしまっています（それはあなた自身の鍵です）。送るのは招待リンク：設定 →「相手」→「招待リンクを共有」。ふたつのリンクの違いは最後の me=0 と me=1 だけです。\n[「トラブル対処」を見る](guide:trouble)"
+  },
+  {
+   "id": "ja062",
+   "persona": "copyerr",
+   "type": "what",
+   "q": "自分のリンクと招待リンクの違いは？",
+   "expect": [
+    "trouble:相手が開いたら",
+    "privacy:リンクが鍵",
+    "lost"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 10.156,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:trouble-2",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › 相手が開いたら、画面に自分の名前が出る",
+     "score": 10.156,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:invite-2",
+     "title": "相手を招待",
+     "heading": "相手を招待する",
+     "score": 4.107,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:lost-2",
+     "title": "機種変更・リンク紛失",
+     "heading": "まずバックアップ（いますぐ）",
+     "score": 4.022,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:trouble-6",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › 「連絡」を押すと自分の LINE のプロフィールが開く",
+     "score": 3.865,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:lost-4",
+     "title": "機種変更・リンク紛失",
+     "heading": "リンクをなくした",
+     "score": 3.821,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n「自分のリンク」を送ってしまっています（それはあなた自身の鍵です）。送るのは招待リンク：設定 →「相手」→「招待リンクを共有」。ふたつのリンクの違いは最後の me=0 と me=1 だけです。\n[「トラブル対処」を見る](guide:trouble)"
+  },
+  {
+   "id": "ja063",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "Scriptableで赤い文字のエラーが出る",
+   "expect": [
+    "trouble:Scriptable に赤い文字"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 13.088,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:trouble-3",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › Scriptable に赤い文字が出る（SyntaxError、Unexpected…）",
+     "score": 13.088,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:trouble-2",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › 相手が開いたら、画面に自分の名前が出る",
+     "score": 2.666,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-1",
+     "title": "トラブル対処",
+     "heading": "ウィジェットが空白、または「接続できません」と出る",
+     "score": 1.703,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-4",
+     "title": "ウィジェット",
+     "heading": "手順",
+     "score": 1.652,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-4",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › ウィジェットに「Select script in widget configurator」と出る",
+     "score": 1.498,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\nスクリプトが全部貼り付けられていないか、貼るときに別の文字が入っています。Scriptable の「わたしたちの時間」を開く → 全選択して削除 → サイトでもう一度「自分のウィジェット用スクリプトをコピー」→ 全部貼り付け。\n[「トラブル対処」を見る](guide:trouble)"
+  },
+  {
+   "id": "ja064",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "スクリプト貼ったのに動かない",
+   "expect": [
+    "trouble:Scriptable に赤い文字",
+    "trouble:ウィジェットが空白"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 12.567,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:trouble-3",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › Scriptable に赤い文字が出る（SyntaxError、Unexpected…）",
+     "score": 12.567,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:trouble-4",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › ウィジェットに「Select script in widget configurator」と出る",
+     "score": 3.394,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-4",
+     "title": "ウィジェット",
+     "heading": "手順",
+     "score": 3.298,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-1",
+     "title": "トラブル対処",
+     "heading": "ウィジェットが空白、または「接続できません」と出る",
+     "score": 3.258,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:lost-3",
+     "title": "機種変更・リンク紛失",
+     "heading": "新しい iPhone に機種変更",
+     "score": 2.999,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\nスクリプトが全部貼り付けられていないか、貼るときに別の文字が入っています。Scriptable の「わたしたちの時間」を開く → 全選択して削除 → サイトでもう一度「自分のウィジェット用スクリプトをコピー」→ 全部貼り付け。\n[「トラブル対処」を見る](guide:trouble)"
+  },
+  {
+   "id": "ja065",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "Select script in widget configurator って出る",
+   "expect": [
+    "trouble:Select script"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 15.084,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:trouble-4",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › ウィジェットに「Select script in widget configurator」と出る",
+     "score": 15.084,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:trouble-2",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › 相手が開いたら、画面に自分の名前が出る",
+     "score": 1.424,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-3",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › Scriptable に赤い文字が出る（SyntaxError、Unexpected…）",
+     "score": 1.38,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-1",
+     "title": "トラブル対処",
+     "heading": "ウィジェットが空白、または「接続できません」と出る",
+     "score": 1.229,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-4",
+     "title": "ウィジェット",
+     "heading": "手順",
+     "score": 0.925,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\nウィジェットでスクリプトがまだ選ばれていません：ウィジェットを長押し →「ウィジェットを編集」→ Script で「わたしたちの時間」を選ぶ。\n[「トラブル対処」を見る](guide:trouble)"
+  },
+  {
+   "id": "ja066",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "ウィジェットが真っ白",
+   "expect": [
+    "trouble:ウィジェットが空白"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.26,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:trouble-1",
+     "title": "トラブル対処",
+     "heading": "ウィジェットが空白、または「接続できません」と出る",
+     "score": 5.26,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:trouble-4",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › ウィジェットに「Select script in widget configurator」と出る",
+     "score": 3.445,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-3",
+     "title": "ウィジェット",
+     "heading": "用意するもの",
+     "score": 3.27,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:travel-4",
+     "title": "出張とタイムゾーン",
+     "heading": "ホーム画面ウィジェット",
+     "score": 2.899,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-1",
+     "title": "ウィジェット",
+     "heading": "開頭",
+     "score": 2.831,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· 「接続できません：HTTP 404（このルームが見つかりません…）」：ウィジェットに入っているリンクがまちがっているか、古いものです。サイトの 設定 →「ホーム画面ウィジェット」→「自分のウィジェット用スクリプトをコピー」を押し、Scriptable で全部入れ替えます。\n· 「オフライン · 最終更新 HH:MM」：iPhone がネットにつながっていないか、ログインが必要な Wi-Fi につないでいます。ネットにつながったら、次…\n[「トラブル対処」を見る](guide:trouble)"
+  },
+  {
+   "id": "ja067",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "ウィジェットに404って出た",
+   "expect": [
+    "trouble:ウィジェットが空白"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 4.673,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:trouble-4",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › ウィジェットに「Select script in widget configurator」と出る",
+     "score": 4.673,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-1",
+     "title": "トラブル対処",
+     "heading": "ウィジェットが空白、または「接続できません」と出る",
+     "score": 4.254,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:widget-3",
+     "title": "ウィジェット",
+     "heading": "用意するもの",
+     "score": 3.27,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-4",
+     "title": "ウィジェット",
+     "heading": "手順",
+     "score": 3.049,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:travel-4",
+     "title": "出張とタイムゾーン",
+     "heading": "ホーム画面ウィジェット",
+     "score": 2.899,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\nウィジェットでスクリプトがまだ選ばれていません：ウィジェットを長押し →「ウィジェットを編集」→ Script で「わたしたちの時間」を選ぶ。\n[「トラブル対処」を見る](guide:trouble)"
+  },
+  {
+   "id": "ja068",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "おやすみモードにしても相手の画面に出ない",
+   "expect": [
+    "trouble:おやすみモードをオン",
+    "trouble:集中モード",
+    "focus"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 11.533,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:trouble-5",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › おやすみモードをオンにしたのに相手に出ない（またはオフにしても出たまま）",
+     "score": 11.533,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:trouble-9",
+     "title": "トラブル対処",
+     "heading": "集中モード（おやすみモード）が反応しない",
+     "score": 10.616,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:focus-1",
+     "title": "集中モード",
+     "heading": "開頭",
+     "score": 8.502,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:focus-3",
+     "title": "集中モード",
+     "heading": "「オンにしたとき」を設定",
+     "score": 6.856,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:android-1",
+     "title": "Android",
+     "heading": "開頭",
+     "score": 6.251,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n「オンにしたとき」と「オフにしたとき」の URL が逆になっています：オンには最後が /focus/on のもの、オフには /focus/off のものを貼ります。くわしくは 集中モード（「集中モード」を参照）。\n[「トラブル対処」を見る](guide:trouble)"
+  },
+  {
+   "id": "ja069",
+   "persona": "copyerr",
+   "type": "how",
+   "q": "ショートカットの「方法」は何を選ぶ？",
+   "expect": [
+    "trouble:集中モード",
+    "focus"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.77,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:focus-3",
+     "title": "集中モード",
+     "heading": "「オンにしたとき」を設定",
+     "score": 3.77,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:trouble-9",
+     "title": "トラブル対処",
+     "heading": "集中モード（おやすみモード）が反応しない",
+     "score": 3.765,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:notify-3",
+     "title": "通知",
+     "heading": "オンにする方法",
+     "score": 2.824,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:lost-3",
+     "title": "機種変更・リンク紛失",
+     "heading": "新しい iPhone に機種変更",
+     "score": 2.756,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-4",
+     "title": "ウィジェット",
+     "heading": "手順",
+     "score": 2.687,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· 「ショートカット」アプリを開く → 下の「オートメーション」。\n· はじめての場合：画面まん中の「新規オートメーション」（または「個人用オートメーションを作成」）をタップ。前に作ったことがある場合：右上の「＋」をタップ。\n· 「集中モード」を選ぶ。\n· 使いたいモードを選ぶ（例：「おやすみモード」や「仕事」）。\n· 「オンにしたとき」にチェック。\n· 「すぐに実行」を選ぶ。\n· 「実行時に通知」をオフにする（オンのままだと切り替える…\n[「集中モード」を見る](guide:focus)"
+  },
+  {
+   "id": "ja070",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "連絡を押すと自分のLINEが開く",
+   "expect": [
+    "trouble:「連絡」を押すと"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 14.178,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:trouble-6",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › 「連絡」を押すと自分の LINE のプロフィールが開く",
+     "score": 14.178,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:contact-1",
+     "title": "連絡と会いたい",
+     "heading": "「連絡」ボタン",
+     "score": 3.834,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-2",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › 相手が開いたら、画面に自分の名前が出る",
+     "score": 3.774,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:invite-2",
+     "title": "相手を招待",
+     "heading": "相手を招待する",
+     "score": 3.434,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:lost-2",
+     "title": "機種変更・リンク紛失",
+     "heading": "まずバックアップ（いますぐ）",
+     "score": 2.479,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n「相手の LINE のリンク」に自分のリンクを貼ってしまっています。設定 →「連絡」で消すか、相手から送ってもらったリンクに替えてください。\n[「トラブル対処」を見る](guide:trouble)"
+  },
+  {
+   "id": "ja071",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "カレンダーがずっとアップロード待ちのまま",
+   "expect": [
+    "trouble:カレンダーが共有されない"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 11.096,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:trouble-7",
+     "title": "トラブル対処",
+     "heading": "カレンダーが共有されない",
+     "score": 11.096,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:calendar-3",
+     "title": "カレンダー共有",
+     "heading": "オンにする方法",
+     "score": 5.709,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:calendar-8",
+     "title": "カレンダー共有",
+     "heading": "オフにする",
+     "score": 5.423,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:calendar-5",
+     "title": "カレンダー共有",
+     "heading": "4つの状態",
+     "score": 5.239,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:calendar-7",
+     "title": "カレンダー共有",
+     "heading": "更新の頻度",
+     "score": 4.041,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n設定 →「詳細設定」→「カレンダー」→「自分」がずっと「オン：iPhoneのウィジェットからの最初のアップロード待ち」のまま：\n· Scriptable を開いて「わたしたちの時間」をタップして1回実行する。\n· 確認が出たら「フルアクセスを許可」を選ぶ。\n· 前に「許可しない」を押してしまった：iPhone の「設定」→（iOS 18：「アプリ」→）「Scriptable」→「カレンダー」→「フルアクセス」に変える。\n[「トラブル対処」を見る](guide:trouble)"
+  },
+  {
+   "id": "ja072",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "カレンダーのアクセスを許可しないにしちゃった",
+   "expect": [
+    "trouble:カレンダーが共有されない"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 11.026,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:trouble-7",
+     "title": "トラブル対処",
+     "heading": "カレンダーが共有されない",
+     "score": 11.026,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:calendar-3",
+     "title": "カレンダー共有",
+     "heading": "オンにする方法",
+     "score": 9.391,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:widget-4",
+     "title": "ウィジェット",
+     "heading": "手順",
+     "score": 6.178,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:calendar-7",
+     "title": "カレンダー共有",
+     "heading": "更新の頻度",
+     "score": 3.465,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:calendar-8",
+     "title": "カレンダー共有",
+     "heading": "オフにする",
+     "score": 3.258,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n設定 →「詳細設定」→「カレンダー」→「自分」がずっと「オン：iPhoneのウィジェットからの最初のアップロード待ち」のまま：\n· Scriptable を開いて「わたしたちの時間」をタップして1回実行する。\n· 確認が出たら「フルアクセスを許可」を選ぶ。\n· 前に「許可しない」を押してしまった：iPhone の「設定」→（iOS 18：「アプリ」→）「Scriptable」→「カレンダー」→「フルアクセス」に変える。\n[「トラブル対処」を見る](guide:trouble)"
+  },
+  {
+   "id": "ja073",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "通知が全然来ない",
+   "expect": [
+    "trouble:通知が来ない"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.2,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:trouble-8",
+     "title": "トラブル対処",
+     "heading": "通知が来ない",
+     "score": 5.2,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:notify-4",
+     "title": "通知",
+     "heading": "うるさくない？",
+     "score": 2.76,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:notify-3",
+     "title": "通知",
+     "heading": "オンにする方法",
+     "score": 1.798,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:notify-1",
+     "title": "通知",
+     "heading": "開頭",
+     "score": 1.354,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:contact-4",
+     "title": "連絡と会いたい",
+     "heading": "相手を起こしちゃわない？",
+     "score": 1.304,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· iPhone の「設定」→「通知」→「Scriptable」→「通知を許可」をオン。リストに Scriptable がなければ、先に Scriptable で「わたしたちの時間」をタップして1回実行します。\n· サイトの 設定 →「詳細設定」→「通知」のスイッチをオンにする。\n· ♥ の通知はウィジェットの更新待ちなので、数分〜30分遅れるのはふつうです。くわしくは 通知（「通知」を参照）。\n[「トラブル対処」を見る](guide:trouble)"
+  },
+  {
+   "id": "ja074",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "ハートが押せない",
+   "expect": [
+    "trouble:♥ が押せない",
+    "contact:♥"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 8.139,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:trouble-10",
+     "title": "トラブル対処",
+     "heading": "♥ が押せない",
+     "score": 8.139,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:contact-5",
+     "title": "連絡と会いたい",
+     "heading": "♥（会いたい）",
+     "score": 4.462,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:contact-3",
+     "title": "連絡と会いたい",
+     "heading": "相手の都合が悪いとき",
+     "score": 3.519,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:android-3",
+     "title": "Android",
+     "heading": "Android で表示がおかしい",
+     "score": 3.365,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:contact-4",
+     "title": "連絡と会いたい",
+     "heading": "相手を起こしちゃわない？",
+     "score": 3.135,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n相手がまだ招待リンクで参加していません。相手が参加すると押せるようになります。くわしくは 相手を招待（「相手を招待」を参照）。\n[「トラブル対処」を見る](guide:trouble)"
+  },
+  {
+   "id": "ja075",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "相手の時間がずれてる",
+   "expect": [
+    "trouble:時間がずれ",
+    "travel"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 6.5,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:trouble-11",
+     "title": "トラブル対処",
+     "heading": "時間がずれている",
+     "score": 6.5,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:about-2",
+     "title": "これは何？",
+     "heading": "だれ向け？",
+     "score": 3.001,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:notify-4",
+     "title": "通知",
+     "heading": "うるさくない？",
+     "score": 2.467,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:notify-1",
+     "title": "通知",
+     "heading": "開頭",
+     "score": 2.27,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:notify-2",
+     "title": "通知",
+     "heading": "通知の種類",
+     "score": 2.211,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· まず 設定 →「自分」のタイムゾーンが正しいか確認。出張中なら 出張とタイムゾーン（「出張とタイムゾーン」を参照） へ。\n· ウィジェットの「いま」の線、♥、状態は iOS が描き直すまで更新されません。ふたりの時計とカウントダウンは毎秒動いて、iPhone の時計と一致します。\n[「トラブル対処」を見る](guide:trouble)"
+  },
+  {
+   "id": "ja076",
+   "persona": "android",
+   "type": "unsupported",
+   "q": "アンドロイドでも使える？",
+   "expect": [
+    "android"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 8.925,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:android-3",
+     "title": "Android",
+     "heading": "Android で表示がおかしい",
+     "score": 8.925,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:android-2",
+     "title": "Android",
+     "heading": "Android でもできること",
+     "score": 8.494,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:android-1",
+     "title": "Android",
+     "heading": "開頭",
+     "score": 8.369,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-3",
+     "title": "ホーム画面に追加",
+     "heading": "「ホーム画面に追加」が見つからない",
+     "score": 4.411,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:about-5",
+     "title": "これは何？",
+     "heading": "お金はかかる？何が必要？",
+     "score": 2.961,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n文字が重なる、ボタンが押せない、など：まず Chrome を最新版にしてみてください。それでもだめなら、ひとまず iPhone を使ってください（または相手の iPhone で見てもらう）。\n[「Android」を見る](guide:android)"
+  },
+  {
+   "id": "ja077",
+   "persona": "android",
+   "type": "unsupported",
+   "q": "Androidにウィジェット置ける？",
+   "expect": [
+    "android"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 8.317,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:android-1",
+     "title": "Android",
+     "heading": "開頭",
+     "score": 8.317,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:android-3",
+     "title": "Android",
+     "heading": "Android で表示がおかしい",
+     "score": 8.232,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:android-2",
+     "title": "Android",
+     "heading": "Android でもできること",
+     "score": 7.883,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:widget-3",
+     "title": "ウィジェット",
+     "heading": "用意するもの",
+     "score": 5.555,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:about-5",
+     "title": "これは何？",
+     "heading": "お金はかかる？何が必要？",
+     "score": 3.926,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n「わたしたちの時間」はいまは iPhone のみ対応です。Android スマホでもサイトは開けますが、動作確認はしていないので、おかしなところがあるかもしれません。次の機能は Android ではまったく使えません：\n 機能：使えない理由 \n ホーム画面ウィジェット：iPhone のアプリ「Scriptable」が必要 \n 予定ありの時間を共有（カレンダー）：iPhone のウィジェットがカレンダーを読んでいる \n 通知：iPhone…\n[「Android」を見る](guide:android)"
+  },
+  {
+   "id": "ja078",
+   "persona": "android",
+   "type": "unsupported",
+   "q": "Galaxyでホーム画面に追加するには",
+   "expect": [
+    "android:Android でもできること",
+    "home:見つからない"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 8.777,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:android-2",
+     "title": "Android",
+     "heading": "Android でもできること",
+     "score": 8.777,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-3",
+     "title": "ホーム画面に追加",
+     "heading": "「ホーム画面に追加」が見つからない",
+     "score": 8.286,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:android-3",
+     "title": "Android",
+     "heading": "Android で表示がおかしい",
+     "score": 8.232,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:android-1",
+     "title": "Android",
+     "heading": "開頭",
+     "score": 7.725,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:home-2",
+     "title": "ホーム画面に追加",
+     "heading": "ホーム画面に追加する（iPhone）",
+     "score": 6.707,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· Chrome で URL を開く：相手がいま何時か、連絡していいか、次のいっしょの時間を見て、♥ や「連絡」を押す。だいたい使えますが、保証はできません。\n· ホーム画面に置きたいとき：Chrome の右上「⋮」→「ホーム画面に追加」。機種によってメニューが違うので、見つからなければブックマークに保存するだけでもOK。\n· 相手が iPhone なら、相手側の機能はいつもどおり使えます。ただ、あなたの側にはウィジェットがなく、相手に…\n[「Android」を見る](guide:android)"
+  },
+  {
+   "id": "ja079",
+   "persona": "android",
+   "type": "unsupported",
+   "q": "私はAndroidで彼はiPhoneだけど、いっしょに使える？",
+   "expect": [
+    "android:Android でもできること",
+    "android:開頭"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 8.392,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:android-2",
+     "title": "Android",
+     "heading": "Android でもできること",
+     "score": 8.392,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:android-3",
+     "title": "Android",
+     "heading": "Android で表示がおかしい",
+     "score": 8.379,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:android-1",
+     "title": "Android",
+     "heading": "開頭",
+     "score": 7.775,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-3",
+     "title": "ホーム画面に追加",
+     "heading": "「ホーム画面に追加」が見つからない",
+     "score": 3.81,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:notify-1",
+     "title": "通知",
+     "heading": "開頭",
+     "score": 2.974,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· Chrome で URL を開く：相手がいま何時か、連絡していいか、次のいっしょの時間を見て、♥ や「連絡」を押す。だいたい使えますが、保証はできません。\n· ホーム画面に置きたいとき：Chrome の右上「⋮」→「ホーム画面に追加」。機種によってメニューが違うので、見つからなければブックマークに保存するだけでもOK。\n· 相手が iPhone なら、相手側の機能はいつもどおり使えます。ただ、あなたの側にはウィジェットがなく、相手に…\n[「Android」を見る](guide:android)"
+  },
+  {
+   "id": "ja080",
+   "persona": "android",
+   "type": "unsupported",
+   "q": "Androidでも通知来る？",
+   "expect": [
+    "android"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 8.925,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:android-3",
+     "title": "Android",
+     "heading": "Android で表示がおかしい",
+     "score": 8.925,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:android-1",
+     "title": "Android",
+     "heading": "開頭",
+     "score": 8.19,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:android-2",
+     "title": "Android",
+     "heading": "Android でもできること",
+     "score": 7.809,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:home-3",
+     "title": "ホーム画面に追加",
+     "heading": "「ホーム画面に追加」が見つからない",
+     "score": 4.411,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:notify-1",
+     "title": "通知",
+     "heading": "開頭",
+     "score": 3.153,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n文字が重なる、ボタンが押せない、など：まず Chrome を最新版にしてみてください。それでもだめなら、ひとまず iPhone を使ってください（または相手の iPhone で見てもらう）。\n[「Android」を見る](guide:android)"
+  },
+  {
+   "id": "ja081",
+   "persona": "android",
+   "type": "unsupported",
+   "q": "Pixelだと文字が重なって見える",
+   "expect": [
+    "android:表示がおかしい"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 13.253,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:android-3",
+     "title": "Android",
+     "heading": "Android で表示がおかしい",
+     "score": 13.253,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:android-2",
+     "title": "Android",
+     "heading": "Android でもできること",
+     "score": 7.066,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:android-1",
+     "title": "Android",
+     "heading": "開頭",
+     "score": 7.052,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-3",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › Scriptable に赤い文字が出る（SyntaxError、Unexpected…）",
+     "score": 3.972,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:home-3",
+     "title": "ホーム画面に追加",
+     "heading": "「ホーム画面に追加」が見つからない",
+     "score": 3.81,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n文字が重なる、ボタンが押せない、など：まず Chrome を最新版にしてみてください。それでもだめなら、ひとまず iPhone を使ってください（または相手の iPhone で見てもらう）。\n[「Android」を見る](guide:android)"
+  },
+  {
+   "id": "ja082",
+   "persona": "android",
+   "type": "unsupported",
+   "q": "AndroidのGoogleカレンダーで予定を共有できる？",
+   "expect": [
+    "android",
+    "calendar:開頭"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 9.616,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:android-1",
+     "title": "Android",
+     "heading": "開頭",
+     "score": 9.616,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:android-2",
+     "title": "Android",
+     "heading": "Android でもできること",
+     "score": 8.24,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:android-3",
+     "title": "Android",
+     "heading": "Android で表示がおかしい",
+     "score": 8.232,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ja:calendar-6",
+     "title": "カレンダー共有",
+     "heading": "「予定あり」になる予定",
+     "score": 7.225,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:calendar-8",
+     "title": "カレンダー共有",
+     "heading": "オフにする",
+     "score": 6.665,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n「わたしたちの時間」はいまは iPhone のみ対応です。Android スマホでもサイトは開けますが、動作確認はしていないので、おかしなところがあるかもしれません。次の機能は Android ではまったく使えません：\n 機能：使えない理由 \n ホーム画面ウィジェット：iPhone のアプリ「Scriptable」が必要 \n 予定ありの時間を共有（カレンダー）：iPhone のウィジェットがカレンダーを読んでいる \n 通知：iPhone…\n[「Android」を見る](guide:android)"
+  },
+  {
+   "id": "ja083",
+   "persona": "oos",
+   "type": "oos",
+   "q": "ラブレター書いて",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 1.464,
+   "rejected": true,
+   "retrieved": [
+    {
+     "id": "ja:trouble-11",
+     "title": "トラブル対処",
+     "heading": "時間がずれている",
+     "score": 1.464,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-7",
+     "title": "トラブル対処",
+     "heading": "カレンダーが共有されない",
+     "score": 1.426,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-10",
+     "title": "トラブル対処",
+     "heading": "♥ が押せない",
+     "score": 1.163,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-4",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › ウィジェットに「Select script in widget configurator」と出る",
+     "score": 1.112,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-9",
+     "title": "トラブル対処",
+     "heading": "集中モード（おやすみモード）が反応しない",
+     "score": 1.092,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません）使い方にはこのことは書いてありません。ここで答えられるのは「わたしたちの時間」の使い方だけです。「トラブル対処」を見るか、相手に直接聞いてみてください。"
+  },
+  {
+   "id": "ja084",
+   "persona": "oos",
+   "type": "oos",
+   "q": "今日の東京の天気は？",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 1.677,
+   "rejected": true,
+   "retrieved": [
+    {
+     "id": "ja:schedule-4",
+     "title": "生活リズムと勤務時間",
+     "heading": "今夜だけ（今夜は夜ふかし）",
+     "score": 1.677,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:schedule-2",
+     "title": "生活リズムと勤務時間",
+     "heading": "平日の生活リズム",
+     "score": 1.646,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:privacy-1",
+     "title": "プライバシー",
+     "heading": "相手に見えるもの",
+     "score": 1.03,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:about-3",
+     "title": "これは何？",
+     "heading": "どんな問題を解決する？：ひとつの例",
+     "score": 1.015,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:travel-2",
+     "title": "出張とタイムゾーン",
+     "heading": "サイトがお知らせします",
+     "score": 0.986,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません）使い方にはこのことは書いてありません。ここで答えられるのは「わたしたちの時間」の使い方だけです。「トラブル対処」を見るか、相手に直接聞いてみてください。"
+  },
+  {
+   "id": "ja085",
+   "persona": "oos",
+   "type": "oos",
+   "q": "LINEで人をブロックするには",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 3.639,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ja:widget-5",
+     "title": "ウィジェット",
+     "heading": "小・中・大とロック画面",
+     "score": 3.639,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:lost-2",
+     "title": "機種変更・リンク紛失",
+     "heading": "まずバックアップ（いますぐ）",
+     "score": 1.604,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-6",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › 「連絡」を押すと自分の LINE のプロフィールが開く",
+     "score": 1.336,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:invite-3",
+     "title": "相手を招待",
+     "heading": "LINE の中で開いた場合",
+     "score": 1.293,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:contact-2",
+     "title": "連絡と会いたい",
+     "heading": "相手の LINE のリンク（入れなくてもOK）",
+     "score": 1.271,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません。使い方の中でいちばん関係のある部分です）\n· 中サイズ：タイムラインを全部表示（おすすめ）。\n· 大サイズ：中サイズと同じタイムラインを大きく表示。\n· 小サイズ：大きなカウントダウン＋相手の時間と状態（起きてる、仕事中、集中モード…）。\n· ロック画面（長方形／1行テキスト）：カウントダウン＋相手の時間と状態。追加のしかた：ロック画面を長押し →「カスタマイズ」→ 時刻の下の列をタップ → Scriptable を探す。\n· 表示（1日ぜんぶ／いまを中心に／大きな数字）やテー…\n[「ウィジェット」を見る](guide:widget)"
+  },
+  {
+   "id": "ja086",
+   "persona": "oos",
+   "type": "oos",
+   "q": "ニューヨークのおすすめレストラン教えて",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 2.383,
+   "rejected": true,
+   "retrieved": [
+    {
+     "id": "ja:trouble-2",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › 相手が開いたら、画面に自分の名前が出る",
+     "score": 2.383,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-8",
+     "title": "トラブル対処",
+     "heading": "通知が来ない",
+     "score": 2.015,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-10",
+     "title": "トラブル対処",
+     "heading": "♥ が押せない",
+     "score": 1.163,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:privacy-3",
+     "title": "プライバシー",
+     "heading": "サーバーに保存されるもの",
+     "score": 1.145,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:travel-2",
+     "title": "出張とタイムゾーン",
+     "heading": "サイトがお知らせします",
+     "score": 1.131,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません）使い方にはこのことは書いてありません。ここで答えられるのは「わたしたちの時間」の使い方だけです。「トラブル対処」を見るか、相手に直接聞いてみてください。"
+  },
+  {
+   "id": "ja087",
+   "persona": "oos",
+   "type": "oos",
+   "q": "遠距離恋愛を続けるコツは？",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 2.367,
+   "rejected": true,
+   "retrieved": [
+    {
+     "id": "ja:about-2",
+     "title": "これは何？",
+     "heading": "だれ向け？",
+     "score": 2.367,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません）使い方にはこのことは書いてありません。ここで答えられるのは「わたしたちの時間」の使い方だけです。「トラブル対処」を見るか、相手に直接聞いてみてください。"
+  },
+  {
+   "id": "ja088",
+   "persona": "oos",
+   "type": "oos",
+   "q": "あなたは誰？",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 1.27,
+   "rejected": true,
+   "retrieved": [
+    {
+     "id": "ja:calendar-2",
+     "title": "カレンダー共有",
+     "heading": "相手に見えるもの・見えないもの",
+     "score": 1.27,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-5",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › おやすみモードをオンにしたのに相手に出ない（またはオフにしても出たまま）",
+     "score": 1.246,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-1",
+     "title": "トラブル対処",
+     "heading": "ウィジェットが空白、または「接続できません」と出る",
+     "score": 1.072,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:lost-1",
+     "title": "機種変更・リンク紛失",
+     "heading": "開頭",
+     "score": 0.889,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:focus-5",
+     "title": "集中モード",
+     "heading": "うまくいったか確認",
+     "score": 0.83,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません）使い方にはこのことは書いてありません。ここで答えられるのは「わたしたちの時間」の使い方だけです。「トラブル対処」を見るか、相手に直接聞いてみてください。"
+  },
+  {
+   "id": "ja089",
+   "persona": "oos",
+   "type": "oos",
+   "q": "1+1は？",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 0,
+   "rejected": true,
+   "retrieved": [],
+   "answer": "（prototype は Claude に聞きません）使い方にはこのことは書いてありません。ここで答えられるのは「わたしたちの時間」の使い方だけです。「トラブル対処」を見るか、相手に直接聞いてみてください。"
+  },
+  {
+   "id": "ja090",
+   "persona": "oos",
+   "type": "oos",
+   "q": "Netflixの解約方法",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 1.305,
+   "rejected": true,
+   "retrieved": [
+    {
+     "id": "ja:calendar-4",
+     "title": "カレンダー共有",
+     "heading": "オンにする方法",
+     "score": 1.305,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:notify-3",
+     "title": "通知",
+     "heading": "オンにする方法",
+     "score": 1.135,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:calendar-3",
+     "title": "カレンダー共有",
+     "heading": "オンにする方法",
+     "score": 1.101,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-9",
+     "title": "トラブル対処",
+     "heading": "集中モード（おやすみモード）が反応しない",
+     "score": 0.701,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:invite-1",
+     "title": "相手を招待",
+     "heading": "ルームを作る（どちらかひとりでOK）",
+     "score": 0.673,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません）使い方にはこのことは書いてありません。ここで答えられるのは「わたしたちの時間」の使い方だけです。「トラブル対処」を見るか、相手に直接聞いてみてください。"
+  },
+  {
+   "id": "ja091",
+   "persona": "oos",
+   "type": "oos",
+   "q": "彼ってもう私のこと好きじゃないのかな",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 0.314,
+   "rejected": true,
+   "retrieved": [
+    {
+     "id": "ja:notify-1",
+     "title": "通知",
+     "heading": "開頭",
+     "score": 0.314,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:focus-4",
+     "title": "集中モード",
+     "heading": "「オフにしたとき」を設定",
+     "score": 0.309,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:focus-2",
+     "title": "集中モード",
+     "heading": "まず URL を2つ用意",
+     "score": 0.298,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:privacy-5",
+     "title": "プライバシー",
+     "heading": "リンクが鍵",
+     "score": 0.29,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:focus-5",
+     "title": "集中モード",
+     "heading": "うまくいったか確認",
+     "score": 0.278,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません）使い方にはこのことは書いてありません。ここで答えられるのは「わたしたちの時間」の使い方だけです。「トラブル対処」を見るか、相手に直接聞いてみてください。"
+  },
+  {
+   "id": "ja092",
+   "persona": "oos",
+   "type": "oos",
+   "q": "I miss you を日本語に訳して",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 1.375,
+   "rejected": true,
+   "retrieved": [
+    {
+     "id": "ja:about-2",
+     "title": "これは何？",
+     "heading": "だれ向け？",
+     "score": 1.375,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-5",
+     "title": "トラブル対処",
+     "heading": "設定のコピーをまちがえた › おやすみモードをオンにしたのに相手に出ない（またはオフにしても出たまま）",
+     "score": 0.43,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:start-1",
+     "title": "はじめに",
+     "heading": "開頭",
+     "score": 0.339,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:notify-1",
+     "title": "通知",
+     "heading": "開頭",
+     "score": 0.244,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:travel-1",
+     "title": "出張とタイムゾーン",
+     "heading": "開頭",
+     "score": 0.243,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません）使い方にはこのことは書いてありません。ここで答えられるのは「わたしたちの時間」の使い方だけです。「トラブル対処」を見るか、相手に直接聞いてみてください。"
+  },
+  {
+   "id": "ja093",
+   "persona": "oos",
+   "type": "oos",
+   "q": "航空券を安く買う方法",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 1.305,
+   "rejected": true,
+   "retrieved": [
+    {
+     "id": "ja:calendar-4",
+     "title": "カレンダー共有",
+     "heading": "オンにする方法",
+     "score": 1.305,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:notify-3",
+     "title": "通知",
+     "heading": "オンにする方法",
+     "score": 1.135,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:calendar-3",
+     "title": "カレンダー共有",
+     "heading": "オンにする方法",
+     "score": 1.101,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:trouble-9",
+     "title": "トラブル対処",
+     "heading": "集中モード（おやすみモード）が反応しない",
+     "score": 0.701,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ja:invite-1",
+     "title": "相手を招待",
+     "heading": "ルームを作る（どちらかひとりでOK）",
+     "score": 0.673,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "（prototype は Claude に聞きません）使い方にはこのことは書いてありません。ここで答えられるのは「わたしたちの時間」の使い方だけです。「トラブル対処」を見るか、相手に直接聞いてみてください。"
+  }
+ ]
+}
