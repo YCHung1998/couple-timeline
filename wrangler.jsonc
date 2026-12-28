@@ -8,6 +8,6 @@
     "bindings": [{ "name": "ROOM", "class_name": "Room" }, { "name": "LIMITER", "class_name": "Limiter" }]
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }, { "tag": "v2", "new_sqlite_classes": ["Limiter"] }],
-  // 問問看（POST /api/ask）目前不上線：沒有 AI／Vectorize 綁定，worker 也要 ASK_ENABLED='true' 才回應（見 AGENTS.md）
+  // 問問看（POST /api/ask）目前不上線：沒有 AI／Vectorize 綁定，worker 端另有開關（見 AGENTS.md）
   "observability": { "enabled": true }
 }
