@@ -362,8 +362,6 @@ body:has(#home.fx-open) .toast { bottom: calc(env(safe-area-inset-bottom) + 114p
 .inapp { margin: 4px 0 8px; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--tint) 18%, var(--bg2)); font-size: calc(13rem / 17); line-height: calc(18rem / 17); color: var(--label2); display: grid; gap: 4px; }
 .inapp b { color: var(--label); font-size: calc(15rem / 17); }
 .inapp .link { justify-self: start; padding: 4px 0 0; min-height: 0; }
-.inapp .tip-actions { display: flex; gap: 20px; }
-.inapp .tip-actions .link + .link { color: var(--label2); }
 @media (prefers-reduced-motion: reduce) { .legend { animation: none; } }
 
 /* 第 5 輪：今晚晚睡、週末作息、上班時間 */
