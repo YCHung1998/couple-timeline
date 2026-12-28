@@ -695,24 +695,34 @@ function kit(P, state, t, opts) {
   };
   // 長條兩端是半圓：x 在長條上的位置 → 那裡上下各要內縮多少，畫在長條裡的東西才不會超出圓角
   const inset = (u, x, w, h) => { const r = h / 2, dx = Math.min(u - x, x + w - u); return dx >= r ? 0 : r - Math.sqrt(Math.max(0, r * r - (r - dx) * (r - dx))); };
-  const barFxBehind = (x, y, w, h, color, lit) => {      // 光暈：三圈越外越淡（光劍、極光）
+  // 跟著時間變動（Eason：小工具不能播動畫，要動的就跟著時間動）：
+  // 亮頭固定在「現在」那條線，往回拖一道彗星尾——小工具每次重畫（約 5–30 分鐘）亮頭就往前走一段；
+  // 極光的色偏也跟著時鐘轉（3 小時一圈）。網頁另外再加會動的光帶。
+  const TRAIL = { flow: 44, saber: 56, aurora: 56 };
+  const auroraPhase = 30 * Math.sin(2 * Math.PI * t / (3 * H));
+  const barFxBehind = (x, y, w, h, color, lit, nowX = null) => {      // 光暈：三圈越外越淡（光劍、極光）；亮頭附近再亮一圈
     if (FX !== 'saber' && FX !== 'aurora') return;
     if (P.begin) P.begin('fx-glow');
+    const c = FX === 'aurora' ? hueShift(color, 40 + auroraPhase) : color;
     for (const [a, b] of lit) {
-      const x1 = x + a * w, x2 = x + b * w, c = FX === 'aurora' ? hueShift(color, 40) : color;
+      const x1 = x + a * w, x2 = x + b * w;
       for (const [i, op] of [[3, light ? .1 : .08], [2, light ? .16 : .14], [1, light ? .26 : .24]])
         P.rect(x1 - i * 1.6, y - i * 1.6, x2 - x1 + i * 3.2, h + i * 3.2, { r: h / 2 + i * 1.6, fill: c, opacity: op });
+      if (nowX != null && nowX > x1 + 1 && nowX <= x2 + .01) {
+        const hx = Math.max(x1, nowX - TRAIL[FX] * .6);
+        P.rect(hx - 3, y - 3, nowX - hx + 6, h + 6, { r: h / 2 + 3, fill: c, opacity: light ? .22 : .2 });
+      }
     }
     if (P.end) P.end();
   };
-  const barFxOver = (x, y, w, h, color, lit) => {
+  const barFxOver = (x, y, w, h, color, lit, nowX = null) => {
     if (FX === 'off') return;
     for (const [a, b] of lit) {
       const x1 = x + a * w, x2 = x + b * w;
-      if (FX === 'aurora') {                              // 極光：沿著長條每 2pt 一條，色相從 -50° 漸變到 +50°（跟著時間軸的位置）
+      if (FX === 'aurora') {                              // 極光：沿著長條每 2pt 一條，色相從 -50° 漸變到 +50°（跟著時間軸的位置），整體再跟著時鐘偏 ±30°
         if (P.begin) P.begin('fx-aurora');
         for (let u = x1; u < x2; u += 2) {
-          const m = u + 1, k2 = inset(m, x, w, h), c = hueShift(color, ((m - x) / w) * 100 - 50);
+          const m = u + 1, k2 = inset(m, x, w, h), c = hueShift(color, ((m - x) / w) * 100 - 50 + auroraPhase);
           P.rect(u, y + k2, Math.min(2.4, x2 - u), h - 2 * k2, { fill: c, opacity: .92 });
         }
         if (P.end) P.end();
@@ -720,6 +730,15 @@ function kit(P, state, t, opts) {
       if (FX === 'flow') P.rect(x1 + 2, y + 1.5, x2 - x1 - 4, h * .3, { r: h * .15, fill: '#FFFFFF', opacity: light ? .35 : .22 });   // 上緣一道反光
       if (FX === 'saber' || FX === 'aurora') P.rect(x1 + 2.5, y + h * .38, x2 - x1 - 5, h * .24, { r: h * .12, fill: '#FFFFFF', opacity: FX === 'saber' ? .75 : .5 });   // 亮芯
       if (P.sheen) P.sheen(x, y, w, h, x1, x2, FX);       // 網頁：一道光沿著長條滑過去（會動）
+      // 彗星尾：從現在往回 TRAIL pt，越靠近現在越亮（14 片、平方遞增）；只畫在醒著的這一段裡
+      if (nowX != null && nowX > x1 + 1 && nowX <= x2 + .01) {
+        const L = TRAIL[FX], N = 14, from = Math.max(x1, nowX - L), sw = (nowX - from) / N;
+        const peak = FX === 'flow' ? (light ? .5 : .42) : FX === 'saber' ? .62 : .5;
+        for (let i = 0; i < N; i++) {
+          const u = from + i * sw, k2 = inset(u + sw / 2, x, w, h);
+          P.rect(u, y + k2, sw + .3, h - 2 * k2, { fill: '#FFFFFF', opacity: +(peak * ((i + 1) / N) ** 2).toFixed(3) });
+        }
+      }
     }
   };
   const person = pi => {
@@ -801,7 +820,7 @@ function kit(P, state, t, opts) {
     return edges;
   };
   // 長條：清醒色＋睡眠色；忙碌（行事曆）是醒著那段上的斜線；尚未加入的人畫空心膠囊，中間寫「等對方加入」
-  const personBar = (pi, x, y, w, h, tl) => {
+  const personBar = (pi, x, y, w, h, tl, nowX = null) => {
     const { p, joined, awake, sleepColor } = person(pi);
     if (!joined) {
       const s = cjkSpace(tr('等{name}加入', { name: fit(p.name, 60, 11, 'semibold') })), tw = textW(s, 11, 'semibold');
@@ -811,9 +830,9 @@ function kit(P, state, t, opts) {
       return;
     }
     const lit = minus([[0, 1]], tl.sleep[pi]).filter(([a, b]) => (b - a) * w >= 8);   // 醒著的那幾段（光效只在這裡；太短的一小截不加，免得變成一顆色點）
-    barFxBehind(x, y, w, h, awake, lit);
+    barFxBehind(x, y, w, h, awake, lit, nowX);
     P.bar(x, y, w, h, awake, tl.sleep[pi], sleepColor);
-    barFxOver(x, y, w, h, awake, lit);
+    barFxOver(x, y, w, h, awake, lit, nowX);
     const age = busyAge(p, t), full = light ? .75 : .65, op = age != null && age > BUSY_FADE ? .3 : full;   // 行事曆太久沒更新：斜線變淡
     const hatchRuns = (runs, o) => { for (const [a, b] of minus(runs, tl.sleep[pi])) {
       const x1 = x + a * w, x2 = x + b * w;
@@ -958,7 +977,7 @@ function variantA(P, state, order, t, opts) {
     k.nameTag(M, y + 11, awake, name, X - M - 6, pi);
     k.clockText(M, y + 32, pi, 18);                                   // 兩個時鐘一樣大（Eason：大小不一要統一）；主角靠顏色分：自己的是次要灰
     k.statusTag(M, y + 46, ps, X - M - 6);
-    k.personBar(pi, X, y + BY, W, BH, tl);
+    k.personBar(pi, X, y + BY, W, BH, tl, nowX);
     k.ticks(tl, pi, X, W, y + 46, 6, true, nowX, r === 0 ? edges : []);
   });
   // 對方還沒加入：現在線只畫到自己那條，不穿過「等小美加入」那行字
@@ -987,7 +1006,7 @@ function variantB(P, state, order, t, opts) {
     const room = cx - 8 - X;                                          // 名字＋狀態不越過中間的掃描線
     const nx = k.nameTag(X, y + 12, awake, name, Math.max(40, room - k.statusW(ps) - 8), pi);
     k.statusTag(nx + 8, y + 12, ps, Math.min(room - (nx + 8 - X), R - tw - 8 - nx - 8));
-    k.personBar(pi, X, y + BY, W, BH, tlS);
+    k.personBar(pi, X, y + BY, W, BH, tlS, cx);
     k.ticks(tlS, pi, X, W, y + 45, 6, false, cx, edges);
   });
   k.playhead(cx, T[0] + BY - 3, st.joined ? T[1] + BY + BH + 3 : T[0] + BY + BH + 3);
@@ -1036,7 +1055,7 @@ function variantC(P, state, order, t, opts) {
     const room = W - tw - 8;
     const nx = k.nameTag(X, y + 11, awake, name, Math.max(36, room - k.statusW(ps, true) - 6), pi);
     k.statusTag(nx + 6, y + 11, ps, X + room - nx - 6);
-    k.personBar(pi, X, y + 17, W, BH, tl);
+    k.personBar(pi, X, y + 17, W, BH, tl, nowX);
     if (st.joined) for (const [a, b] of dim ? tl.awake : tl.overlap) {   // 共同時光：長條正下方一條 3pt 細膠囊（都有行程時是虛線）
       const x1 = X + a * W, x2 = X + b * W;
       if (x2 - x1 < 2) continue;

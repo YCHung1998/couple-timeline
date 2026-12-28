@@ -120,6 +120,7 @@
  "毛玻璃背景": "public/index.html",
  "世界協調時間": "public/tzpick.mjs",
  "主畫面小工具": "public/index.html",
+ "主畫面小工具不能播動畫：光的亮頭跟著「現在」那條線，每次重畫往前走一段。": "public/index.html",
  "主畫面的圖示大小？": "public/widget/main.js",
  "主畫面長按空白處 →「＋」→ 搜尋 Scriptable → 選中型 → 加入小工具。": "public/index.html",
  "他": "public/ui/onboarding.js",

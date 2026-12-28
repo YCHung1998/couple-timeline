@@ -39,3 +39,22 @@ test('極光的顏色：從自己的代表色往兩邊轉，亮得起來（飽�
   for (const c of ['#0091FF', '#FF375F', '#1B3A5C']) for (const d of [-50, 0, 50]) assert.ok(lum(hueShift(c, d)) > 60, `${c} ${d}`);
   assert.notEqual(hueShift('#0091FF', -50), hueShift('#0091FF', 50));
 });
+// 小工具不能播動畫（Eason：要動的就跟著時間動）：沒有 sheen／begin 的 painter＝小工具；比較兩個時刻畫出來的東西
+const at = (fx, t) => { const out = []; const P = { rect: (x, y, w, h, o) => out.push({ x, y, w, h, ...o }), line() {}, circle() {}, bar() {}, hatch() {}, text() {} }; renderWith(P, s, 'A', [0, 1], t, { barFx: fx }); return out; };
+const trail = rs => rs.filter(r => r.fill === '#FFFFFF' && r.r == null && r.w < 5 && r.opacity > 0 && r.opacity < .7);
+test('小工具：亮頭跟著「現在」那條線，每次重畫往前走；越靠近現在越亮', () => {
+  const nowX = t => 104 + ((t - Date.UTC(2026, 11, 27, 16)) / 864e5) * 218;   // 版型 A：台北當天 00:00 起算
+  for (const fx of ['flow', 'saber', 'aurora']) {
+    const t1 = Date.UTC(2026, 11, 28, 2), t2 = Date.UTC(2026, 11, 28, 6);  // 台北 10:00、14:00（Eason 醒著）
+    const a = trail(at(fx, t1)), b = trail(at(fx, t2));
+    assert.ok(a.length >= 10 && b.length >= 10, `${fx} 有彗星尾`);
+    const head = rs => rs.reduce((m, r) => r.opacity > m.opacity ? r : m);
+    assert.ok(Math.abs(head(a).x + head(a).w - nowX(t1)) < 1, `${fx} 最亮的一片貼著現在（10:00）`);
+    assert.ok(head(b).x - head(a).x > 30, `${fx} 4 小時後亮頭往右走（${head(a).x.toFixed(0)} → ${head(b).x.toFixed(0)}）`);
+  }
+});
+test('小工具：極光的顏色跟著時鐘慢慢偏（3 小時一圈）；關＝沒有彗星尾', () => {
+  const cols = t => at('aurora', t).filter(r => r.opacity === .92).map(r => r.fill).join();
+  assert.notEqual(cols(Date.UTC(2026, 11, 28, 2)), cols(Date.UTC(2026, 11, 28, 2, 45)));
+  assert.equal(trail(at('off', Date.UTC(2026, 11, 28, 2))).length, 0);
+});
