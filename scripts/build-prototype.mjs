@@ -110,6 +110,12 @@ export function buildPrototype() {
   .phone iframe { display: block; width: 393px; height: 852px; border: 0; border-radius: 44px; background: #000; box-shadow: 0 0 0 10px #1C1C1E, 0 0 0 11px #3A3A3C; margin: 11px; }
   aside { position: sticky; top: 20px; }
   .card { background: #1C1C1E; border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+  .homemock { position: relative; width: 390px; height: 460px; border-radius: 28px; overflow: hidden; margin: 10px 0; zoom: .78; }
+  .homemock canvas#wpCanvas { position: absolute; inset: 0; }
+  .homemock .wg { position: absolute; left: 26px; top: 60px; width: 338px; height: 158px; border-radius: 22px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  .homemock .wg canvas, .homemock .wg #wgSvg { position: absolute; inset: 0; }
+  .homemock .wg #wgSvg svg { display: block; width: 338px; height: 158px; }
+  label.chk { display: inline-flex; gap: 6px; align-items: center; color: #EBEBF5; font-size: 14px; }
   .card h2 { margin: 0 0 10px; font-size: 15px; }
   .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   input[type=range] { flex: 1; min-width: 160px; }
@@ -164,6 +170,12 @@ export function buildPrototype() {
     <div class="phone"><h3>對方的手機（me=1）</h3><iframe id="p1" title="對方的手機"></iframe></div>
   </div>
   <aside>
+    <div class="card">
+      <h2>iPhone 主畫面：毛玻璃小工具</h2>
+      <div class="row"><button data-wp="sunset">夕陽桌布</button><button data-wp="ocean">海</button><button data-wp="city">夜景</button><button data-wp="paper">淺色</button><label class="chk"><input type="checkbox" id="glassOn" checked> 玻璃背景</label></div>
+      <div class="homemock" id="homeMock"><canvas id="wpCanvas" width="390" height="460"></canvas><div class="wg" id="wgBox"><canvas id="wgGlass" width="338" height="158"></canvas><div id="wgSvg"></div></div></div>
+      <p class="hint">跟 iPhone 上同一套算法：裁出小工具背後那塊桌布 → 模糊（Scriptable 在設定時用 WebView 的 canvas 做一次）→ 依亮度疊黑／疊白到字讀得清楚（core.glassTint）→ 上緣反光、1pt 亮邊 → 內容。iPhone 上要在 Scriptable 裡打開小工具程式，選「設定玻璃背景」，再選一張空白主畫面的截圖。</p>
+    </div>
     <div class="card">
       <h2>時間快轉</h2>
       <div class="row"><input id="off" type="range" min="-1440" max="1440" step="15" value="0"><span id="offLabel">現在</span><button id="now">回到現在</button></div>
@@ -330,6 +342,53 @@ notJoinedBtn.onclick = () => {
 const focus = on => window.__fetch('/api/rooms/proto/people/0/focus/' + (on ? 'on' : 'off'), { method: 'POST' });
 focusOn.onclick = () => focus(true);
 focusOff.onclick = () => focus(false);
+// ── iPhone 主畫面預覽：毛玻璃小工具（跟 public/widget/main.js 的 P.glass 同一套：模糊桌布 → glassTint → 反光、亮邊 → 內容） ──
+{
+  const { renderWidget, glassTint, themeOf } = __mod['core.mjs'];
+  const WP = {   // 示範桌布（程式畫的）
+    sunset: x => { const g = x.createLinearGradient(0, 0, 0, 460); g.addColorStop(0, '#2B1055'); g.addColorStop(.45, '#D53369'); g.addColorStop(1, '#FFB347'); x.fillStyle = g; x.fillRect(0, 0, 390, 460);
+      for (const [cx, cy, r, c] of [[300, 120, 90, '#FFD86F'], [80, 260, 120, '#FF6F91'], [220, 400, 140, '#FFC75F']]) { const q = x.createRadialGradient(cx, cy, 0, cx, cy, r); q.addColorStop(0, c); q.addColorStop(1, c + '00'); x.fillStyle = q; x.fillRect(0, 0, 390, 460); } },
+    ocean: x => { const g = x.createLinearGradient(0, 0, 390, 460); g.addColorStop(0, '#0F2027'); g.addColorStop(.5, '#2C5364'); g.addColorStop(1, '#00B4DB'); x.fillStyle = g; x.fillRect(0, 0, 390, 460);
+      for (let i = 0; i < 9; i++) { x.strokeStyle = 'rgba(255,255,255,' + (.06 + i * .015) + ')'; x.lineWidth = 14; x.beginPath(); for (let px = 0; px <= 390; px += 10) x.lineTo(px, 140 + i * 36 + Math.sin(px / 40 + i) * 12); x.stroke(); } },
+    city: x => { x.fillStyle = '#070B1E'; x.fillRect(0, 0, 390, 460);
+      const cols = ['#FF5E7E', '#FFD166', '#06D6A0', '#4CC9F0', '#F72585', '#FFFFFF'];
+      for (let i = 0; i < 60; i++) { const cx = (i * 97) % 390, cy = (i * 53) % 460, r = 8 + (i * 7) % 26, c = cols[i % cols.length]; const q = x.createRadialGradient(cx, cy, 0, cx, cy, r); q.addColorStop(0, c + 'CC'); q.addColorStop(1, c + '00'); x.fillStyle = q; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); } },
+    paper: x => { const g = x.createLinearGradient(0, 0, 390, 460); g.addColorStop(0, '#F5F0E8'); g.addColorStop(1, '#D9E4F5'); x.fillStyle = g; x.fillRect(0, 0, 390, 460);
+      for (const [cx, cy, r, c] of [[90, 100, 110, '#FFD3B6'], [320, 330, 150, '#A8E6CF']]) { const q = x.createRadialGradient(cx, cy, 0, cx, cy, r); q.addColorStop(0, c); q.addColorStop(1, c + '00'); x.fillStyle = q; x.fillRect(0, 0, 390, 460); } },
+  };
+  let wp = 'sunset', avg = '#000000';
+  const icons = x => { x.fillStyle = 'rgba(255,255,255,.55)'; for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) { x.beginPath(); x.roundRect(30 + c * 88, 250 + r * 70, 60, 60, 14); x.fill(); } };
+  const paint = () => {
+    const x = wpCanvas.getContext('2d'); WP[wp](x); icons(x);
+    // 跟 Scriptable 一樣：裁出小工具後面那塊（多一圈）→ blur＋saturate；平均色拿去算玻璃濃淡
+    const s = document.createElement('canvas'); s.width = 24; s.height = 24; const sx = s.getContext('2d');
+    const src = document.createElement('canvas'); src.width = 390; src.height = 460; WP[wp](src.getContext('2d'));
+    sx.drawImage(src, 26, 60, 338, 158, 0, 0, 24, 24); const d = sx.getImageData(0, 0, 24, 24).data; let R = 0, G = 0, B = 0;
+    for (let i = 0; i < d.length; i += 4) { R += d[i]; G += d[i + 1]; B += d[i + 2]; }
+    avg = '#' + [R, G, B].map(v => Math.round(v / (d.length / 4)).toString(16).padStart(2, '0')).join('').toUpperCase();
+    const g = wgGlass.getContext('2d'); g.clearRect(0, 0, 338, 158); g.save(); g.filter = 'blur(14px) saturate(1.6)'; g.drawImage(src, -26, -60); g.restore();
+    return src;
+  };
+  const draw = () => {
+    if (!state || !state.people) return;
+    const light = themeOf(state.people[0]).page === 'light', on = glassOn.checked;
+    wgGlass.hidden = !on;
+    let opts = { me: 0 };
+    if (on) {
+      paint();
+      const g = wgGlass.getContext('2d'), t = glassTint(avg, light);
+      g.fillStyle = (t.tint === '#ffffff' ? 'rgba(255,255,255,' : 'rgba(0,0,0,') + t.alpha + ')'; g.fillRect(0, 0, 338, 158);
+      for (let i = 0; i < 12; i++) { g.fillStyle = 'rgba(255,255,255,' + (light ? .018 : .012) + ')'; g.fillRect(0, 0, 338, 158 * .45 * (1 - i / 12)); }
+      g.strokeStyle = 'rgba(255,255,255,' + (light ? .5 : .18) + ')'; g.lineWidth = 1; g.beginPath(); g.roundRect(.5, .5, 337, 157, 21.5); g.stroke();
+      g.fillStyle = 'rgba(255,255,255,' + (light ? .55 : .28) + ')'; g.fillRect(22, .5, 294, 1);
+      opts = { me: 0, glass: { bg: t.bg } };
+    } else paint();
+    wgSvg.innerHTML = renderWidget(state, undefined, [0, 1], Date.now(), opts);
+  };
+  document.querySelectorAll('[data-wp]').forEach(b => b.onclick = () => { wp = b.dataset.wp; draw(); });
+  glassOn.onchange = draw;
+  draw(); setInterval(draw, 5000);
+}
 if (!nCache[0]) runNotify(false);          // 打開時先「更新」一次（只記下現況），之後的留言、想你才會變成通知
 load();
 </script>

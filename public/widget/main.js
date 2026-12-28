@@ -2,7 +2,7 @@
 // 版面與網頁共用 /core.mjs，這裡只負責把 painter 指令翻成 Scriptable 的 DrawContext。
 // pre＝新版 loader 已經抓好（而且驗過）的 { core, state }；舊版 loader 沒有 pre，就自己用 getText 抓。
 // 會在 iPhone 的 Scriptable 裡跑：不要用 iOS 15.4 以後才有的語法（Array.prototype.at、Object.hasOwn、structuredClone…）。
-const NEED_CORE = 5;                                   // 需要的 core.mjs 介面版本（core 的 CORE_API）；太舊就丟錯，loader 會改用上一組好的
+const NEED_CORE = 6;                                   // 需要的 core.mjs 介面版本（core 的 CORE_API）；太舊就丟錯，loader 會改用上一組好的
 const PRE = typeof pre !== 'undefined' && pre ? pre : null;
 const base = LINK.match(/^https?:\/\/[^/?#]+/)[0];
 const room = (LINK.match(/[?&]room=([A-Za-z0-9_-]+)/) || [])[1];
@@ -12,7 +12,7 @@ const forcedLang = (LINK.match(/[?&]lang=(zh-TW|en|ja|ko)(?:&|#|$)/) || [])[1]; 
 
 const coreText = PRE && PRE.core ? PRE.core : (await getText('core.mjs', base + '/core.mjs')).text;
 const core = new Function(coreText.replace(/^export /gm, '') +
-  "\nreturn { CORE_API: typeof CORE_API === 'undefined' ? 0 : CORE_API, setLocale, tr, pickLang, renderWith, status, durZh, durTimer, local, hhmm, clockStart, tzOf, busyEnd, themeOf, textW, personStatus, msgAge, pingLine, widgetMsg, cjkSpace, liveState, cornerPath, HATCH, planNotifications, tzMoved };")();
+  "\nreturn { CORE_API: typeof CORE_API === 'undefined' ? 0 : CORE_API, setLocale, tr, pickLang, renderWith, status, durZh, durTimer, local, hhmm, clockStart, tzOf, busyEnd, themeOf, textW, personStatus, msgAge, pingLine, widgetMsg, cjkSpace, liveState, cornerPath, HATCH, planNotifications, tzMoved, glassCrop, glassVariants, glassTint, PHONE_SIZES };")();
 if (!(core.CORE_API >= NEED_CORE)) throw new Error('共用程式版本太舊');
 // 語言：翻譯表從網站抓，存一份在手機上（沒網路時用上一份；都沒有就用繁中原文）
 const lang = forcedLang || core.pickLang(typeof Device !== 'undefined' && Device.preferredLanguages ? Device.preferredLanguages() : []);
@@ -188,8 +188,109 @@ function dcPainter(W, Hh, lives) {
         dc.addPath(p); dc.strokePath();
       }
     },
+    // 毛玻璃底：模糊過的桌布 → 玻璃色（深色風格疊黑、淺色疊白，濃淡由 core.glassTint 依亮度算）→ 上緣反光 → 1pt 亮邊
+    glass(g, light) {
+      dc.drawImageInRect(g.img, new Rect(0, 0, W, Hh));
+      const t = core.glassTint(g.avg, light);
+      dc.setFillColor(new Color(t.tint, t.alpha)); dc.fillRect(new Rect(0, 0, W, Hh));
+      // 上緣反光：一層層很淡的白疊出漸層（DrawContext 沒有漸層），越往下越淡，只到 45% 高
+      for (let i = 0; i < 12; i++) { dc.setFillColor(new Color('#FFFFFF', light ? .018 : .012)); dc.fillRect(new Rect(0, 0, W, Hh * .45 * (1 - i / 12))); }
+      const rim = (a, inset) => { const p = new Path(); p.addRoundedRect(new Rect(inset, inset, W - inset * 2, Hh - inset * 2), 22 - inset, 22 - inset); dc.addPath(p); dc.setStrokeColor(new Color('#FFFFFF', a)); dc.setLineWidth(1); dc.strokePath(); };
+      rim(light ? .5 : .18, .5);                         // 邊緣一圈亮線（iOS 會把小工具切成圓角，線在裡面一點）
+      dc.setFillColor(new Color('#FFFFFF', light ? .55 : .28)); dc.fillRect(new Rect(22, .5, W - 44, 1));   // 上緣多一道（光從上面來）
+      return t;
+    },
     image() { return dc.getImage(); },
   };
+}
+
+// ───────────── 毛玻璃背景（透明小工具）：在 Scriptable App 裡打開這支程式 → 選「設定玻璃背景」 ─────────────
+// 小工具看不到桌布，只能用使用者截的空白主畫面：裁出小工具背後那一塊（位置表在 core.PHONE_SIZES）→ 用 WebView 的 canvas 模糊 → 存在手機上。
+// 每種大小（小型／中型／大型）各存一張；換桌布、換位置時重新設定一次。
+const GLASS = (() => {
+  try {
+    const f = FileManager.local(), root = f.documentsDirectory ? f.documentsDirectory() : f.cacheDirectory();
+    const dir = f.joinPath(root, 'our-time-glass');
+    const meta = () => { try { const p = f.joinPath(dir, 'glass.json'); return f.fileExists(p) ? JSON.parse(f.readString(p)) : {}; } catch (e) { return {}; } };
+    return {
+      load(family) {
+        const m = meta()[family], p = f.joinPath(dir, `${family}.png`);
+        if (!m || !f.fileExists(p)) return null;
+        const img = Image.fromFile(p);
+        return img ? { img, avg: m.avg } : null;
+      },
+      save(family, img, avg) {
+        if (!f.fileExists(dir)) f.createDirectory(dir, true);
+        f.writeImage(f.joinPath(dir, `${family}.png`), img);
+        const m = meta(); m[family] = { avg, at: Date.now() };
+        f.writeString(f.joinPath(dir, 'glass.json'), JSON.stringify(m));
+      },
+      clear() { for (const n of ['glass.json', 'small.png', 'medium.png']) try { const p = f.joinPath(dir, n); if (f.fileExists(p)) f.remove(p); } catch (e) {} },
+      any: () => Object.keys(meta()).length > 0,
+    };
+  } catch (e) { return { load: () => null, save() {}, clear() {}, any: () => false }; }
+})();
+// 選單：回傳選到第幾個（取消＝-1）
+async function ask(title, message, options, cancel = tr('取消')) {
+  const a = new Alert(); a.title = title; a.message = message || '';
+  for (const o of options) a.addAction(o);
+  a.addCancelAction(cancel);
+  return a.presentSheet ? await a.presentSheet() : await a.present();
+}
+// 用 WebView 的 canvas 模糊：先裁一塊比小工具大一圈的（邊緣才有真的桌布可以糊），糊完再切回小工具的大小；順便算平均色
+async function blurInWebView(padded, pad, w, h) {
+  const b64 = Data.fromPNG(padded).toBase64String();
+  const wv = new WebView();
+  await wv.loadHTML('<canvas id="a"></canvas><canvas id="b"></canvas>');
+  const js = `(() => { const im = new Image(); im.onload = () => {
+    const pad = ${pad}, w = ${w}, h = ${h}, r = Math.round(h * 0.09);
+    const s = document.createElement('canvas'); s.width = 24; s.height = 24; const sx = s.getContext('2d');
+    sx.drawImage(im, pad, pad, w, h, 0, 0, 24, 24); const d = sx.getImageData(0, 0, 24, 24).data; let R = 0, G = 0, B = 0;
+    for (let i = 0; i < d.length; i += 4) { R += d[i]; G += d[i + 1]; B += d[i + 2]; }
+    const n = d.length / 4, hex = '#' + [R, G, B].map(v => Math.round(v / n).toString(16).padStart(2, '0')).join('');
+    const c = document.getElementById('b'); c.width = w; c.height = h; const x = c.getContext('2d');
+    x.fillStyle = hex; x.fillRect(0, 0, w, h);
+    x.filter = 'blur(' + r + 'px) saturate(1.6)'; x.drawImage(im, -pad, -pad);
+    completion(JSON.stringify({ png: c.toDataURL('image/png').split(',')[1], avg: hex.toUpperCase() }));
+  }; im.src = 'data:image/png;base64,${b64}'; })()`;
+  const out = JSON.parse(await wv.evaluateJavaScript(js, true));
+  return { img: Image.fromData(Data.fromBase64String(out.png)), avg: out.avg };
+}
+async function setupGlass() {
+  const ok = await ask(tr('設定玻璃背景'), tr('先到主畫面：長按空白處進入編輯模式，滑到最後面的空白頁，截一張圖（畫面上不要有小工具）。截好再回來按「選截圖」。'), [tr('選截圖')]);
+  if (ok !== 0) return false;
+  const shot = await Photos.fromLibrary();
+  const H = Math.round(shot.size.height), variants = core.glassVariants(H);
+  if (variants === undefined) { await ask(tr('這支 iPhone 的尺寸還不支援'), tr('截圖高度 {h} 像素不在位置表裡。', { h: H }), [], tr('好')); return false; }
+  let variant = null;
+  if (variants) {
+    const labels = { text: tr('小圖示（有 App 名稱）'), notext: tr('大圖示（沒有 App 名稱）'), x: 'iPhone X／XS／11 Pro', mini: 'iPhone 12 mini／13 mini' };
+    const i = await ask(variants[0] === 'text' ? tr('主畫面的圖示大小？') : tr('哪一支 iPhone？'), '', variants.map(v => labels[v]));
+    if (i < 0) return false;
+    variant = variants[i];
+  }
+  // 大型的畫面是中型那張圖放大，比例不同，玻璃對不準：只做小型、中型
+  const fams = ['small', 'medium'], fi = await ask(tr('小工具的大小？'), '', [tr('小型'), tr('中型')]);
+  if (fi < 0) return false;
+  const family = fams[fi];
+  const POS = family === 'small'
+    ? [['top left', tr('左上')], ['top right', tr('右上')], ['middle left', tr('左中')], ['middle right', tr('右中')], ['bottom left', tr('左下')], ['bottom right', tr('右下')]]
+    : [['top', tr('上')], ['middle', tr('中')], ['bottom', tr('下')]];
+  const pi = await ask(tr('小工具放在哪裡？'), tr('照主畫面上的位置選（從上面數）'), POS.map(p => p[1]));
+  if (pi < 0) return false;
+  const c = core.glassCrop(H, family, POS[pi][0], variant), pad = Math.round(c.h * 0.2);
+  const dc = new DrawContext(); dc.size = new Size(c.w + pad * 2, c.h + pad * 2); dc.opaque = false; dc.respectScreenScale = false;
+  dc.drawImageAtPoint(shot, new Point(-(c.x - pad), -(c.y - pad)));
+  const g = await blurInWebView(dc.getImage(), pad, c.w, c.h);
+  GLASS.save(family, g.img, g.avg);
+  return true;
+}
+// 在 App 裡打開（不是小工具在跑）：先問要做什麼。測試與舊版 loader 不會進來（config.runsInApp 為 true 才問）
+if (typeof config !== 'undefined' && config.runsInApp && typeof Alert !== 'undefined') {
+  const opts = [tr('預覽小工具'), tr('設定玻璃背景')].concat(GLASS.any() ? [tr('關掉玻璃背景')] : []);
+  const i = await ask(tr('我們的時間'), tr('玻璃背景：小工具透出後面的桌布（毛玻璃）。換桌布或換位置時重新設定。'), opts, tr('取消'));
+  if (i === 1) { try { if (await setupGlass()) await ask(tr('設定好了'), tr('回到主畫面看看。換了位置或桌布，再設定一次就好。'), [], tr('好')); } catch (e) { await ask(tr('沒有設定成功'), String(e && e.message || e), [], tr('好')); } }
+  if (i === 2) GLASS.clear();
 }
 
 // 斜線 x + y = k 與「斜線區塊 ∩ 長條膠囊」的交集，回傳 [Y1, Y2] 或 null。
@@ -308,7 +409,9 @@ if (fam === 'accessoryInline') {
   if (zz(other)) addText(r2, zz(other), 12, '#FFFFFF');
   if (msgLine(other)) addText(w, msgLine(other), 12, '#FFFFFF');
 } else if (fam === 'small') {
-  w.backgroundColor = BG;
+  const sg = GLASS.load('small');
+  if (sg) { const P = dcPainter(158, 158, null); P.glass(sg, TH.page === 'light'); w.backgroundImage = P.image(); }
+  else w.backgroundColor = BG;
   w.setPadding(16, 16, 16, 16);                       // HIG：widget 標準邊距 16pt
   addText(w, st.inOverlap ? tr('共同時光中') : tr('共同時光'), 12, TH.label, 'semibold');
   if (to) timerText(w, to, 30, TH.label, 'bold'); else addText(w, st.joined ? '—' : tr('等對方'), st.joined ? 30 : 24, TH.label, 'bold');
@@ -329,7 +432,9 @@ if (fam === 'accessoryInline') {
   w.setPadding(0, 0, 0, 0);
   const lives = fam === 'medium' ? [] : null;          // 大型的版面比例不同，數字直接畫在圖裡
   const P = dcPainter(338, 158, lives);
-  core.renderWith(P, state, forcedVariant, [me, 1 - me], now, { note });
+  const g = fam === 'medium' ? GLASS.load('medium') : null;   // 有設定玻璃背景：先畫玻璃，內容疊在上面
+  const tint = g ? P.glass(g, TH.page === 'light') : null;
+  core.renderWith(P, state, forcedVariant, [me, 1 - me], now, { note, ...(tint ? { glass: { bg: tint.bg } } : {}) });
   w.backgroundImage = P.image();
   if (lives) overlayLives(w, lives);
 }

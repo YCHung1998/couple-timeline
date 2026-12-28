@@ -64,6 +64,7 @@ test('說明書之間的連結都指到存在的說明書；寫成「」的設�
     for (const x of m[0].matchAll(/「([^」]{2,14})」/g)) labels.add(x[1]);
   // 不是網頁上的字（iPhone 系統設定、別的 App、例句）
   const OUTSIDE = new Set(['App', '行事曆帳號', 'Scriptable', '允許通知', '完整取用', '帳號', '通知', '行事曆', '專注模式', '自動化', '顯示為', '編輯', '自訂', '加入小工具', '編輯小工具', 'Done', 'Untitled Script', '取得 URL 內容', '方法', '開啟時', '關閉時',
+    '選截圖', '關掉玻璃背景',   // Scriptable 裡的選單（public/widget/main.js）
     '已分享 · 剛剛更新', '勿擾中 · 剛剛']);   // 最後兩個是會變的例子（「剛剛」會換成幾分鐘前）
   const missing = [...labels].filter(l => !OUTSIDE.has(l) && !ui.includes(l.replace(/『/g, '「').replace(/』/g, '」')));
   assert.deepEqual(missing, [], '說明書提到但網頁上找不到的名稱');

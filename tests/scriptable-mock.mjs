@@ -3,9 +3,11 @@ import { readFileSync } from 'node:fs';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-export function installScriptable({ files, family = 'medium', parameter, offline = false, screenWidth = 390, calendar, deviceTz = '', notifications = true, notifyFail = false, scriptPath = '/iCloud/Mobile Documents/iCloud~dk~simonbs~Scriptable/Documents/我們的時間.js', scriptFile }) {
-  const out = { widget: null, drawings: [], requests: [], sent: [], calendarCalls: 0, scheduled: [], removed: [] };
-  const fsStore = new Map();
+export function installScriptable({ files, family = 'medium', parameter, offline = false, screenWidth = 390, calendar, deviceTz = '', notifications = true, notifyFail = false, scriptPath = '/iCloud/Mobile Documents/iCloud~dk~simonbs~Scriptable/Documents/我們的時間.js', scriptFile,
+  inApp = false, answers = [], photo = null, webview = null, store }) {
+  // inApp＝在 Scriptable App 裡打開；answers＝每個選單依序選第幾個（-1＝取消）；photo＝相簿選到的圖 { size }；webview＝evaluateJavaScript 的回傳
+  const out = { widget: null, drawings: [], requests: [], sent: [], calendarCalls: 0, scheduled: [], removed: [], alerts: [], images: [], js: [] };
+  const fsStore = store || new Map();
   if (scriptFile !== undefined) fsStore.set(scriptPath, scriptFile);
   class Color { constructor(hex, a = 1) { if (!/^#?[0-9a-f]{6}$/i.test(hex)) throw new Error('bad color ' + hex); this.hex = hex.replace(/^#?/, '#'); this.alpha = a; } static white() { return new Color('#ffffff'); } }
   class Font { constructor(w, s) { this.w = w; this.size = s; } }
@@ -48,7 +50,9 @@ export function installScriptable({ files, family = 'medium', parameter, offline
       const wt = { bold: 700, semibold: 600, heavy: 800 }[this.font.w] || 400;
       this.svg.push(`<text x="${x}" y="${r.y + this.font.size * 1.05}" font-size="${this.font.size}" font-weight="${wt}" fill="${this.tc.hex}" fill-opacity="${this.tc.alpha}" text-anchor="${this.align}">${esc(s)}</text>`);
     }
-    getImage() { return { svg: () => `<svg xmlns="http://www.w3.org/2000/svg" width="${this.size.width}" height="${this.size.height}" font-family="-apple-system, PingFang TC, sans-serif">${this.svg.join('')}</svg>` }; }
+    drawImageInRect(img, r) { this.svg.push(`<image data-src="${esc(img.src || 'img')}" x="${r.x}" y="${r.y}" width="${r.width}" height="${r.height}"/>`); }
+    drawImageAtPoint(img, p) { this.svg.push(`<image data-src="${esc(img.src || 'img')}" x="${p.x}" y="${p.y}"/>`); out.images.push({ src: img.src, x: p.x, y: p.y, size: this.size }); }
+    getImage() { return { src: 'drawing', size: this.size, svg: () => `<svg xmlns="http://www.w3.org/2000/svg" width="${this.size.width}" height="${this.size.height}" font-family="-apple-system, PingFang TC, sans-serif">${this.svg.join('')}</svg>` }; }
   }
   class WidgetText { constructor(s) { this.text = s; } }
   class WidgetDate { constructor(d) { this.date = d; this.style = null; } applyTimerStyle() { this.style = 'timer'; } leftAlignText() { this.align = 'left'; } rightAlignText() { this.align = 'right'; } }
@@ -87,7 +91,18 @@ export function installScriptable({ files, family = 'medium', parameter, offline
     cacheDirectory: () => '/cache', joinPath: (a, b) => `${a}/${b}`,
     fileExists: p => fsStore.has(p) || p === '/cache/our-time', createDirectory() {},
     writeString: (p, s) => fsStore.set(p, s), readString: p => fsStore.get(p),
+    documentsDirectory: () => '/docs', writeImage: (p, img) => fsStore.set(p, { image: img.src || 'img' }),
+    remove: p => { for (const k of [...fsStore.keys()]) if (k === p || k.startsWith(p + '/')) fsStore.delete(k); },
   });
+  const Image = { fromFile: p => (fsStore.has(p) ? { src: p } : null), fromData: d => ({ src: 'data:' + d.b64 }) };
+  const Data = { fromPNG: img => ({ toBase64String: () => 'PNG(' + (img.src || 'img') + ')' }), fromBase64String: b64 => ({ b64 }) };
+  class WebView { async loadHTML() {} async evaluateJavaScript(js) { out.js.push(js); return typeof webview === 'function' ? webview(js) : JSON.stringify(webview); } }
+  class Alert {
+    constructor() { this.actions = []; }
+    addAction(t) { this.actions.push(t); } addCancelAction(t) { this.cancel = t; }
+    async present() { out.alerts.push({ title: this.title, message: this.message, actions: this.actions }); const a = answers.shift(); return a === undefined ? -1 : a; }
+  }
+  const Photos = { fromLibrary: async () => photo };
   const FileManager = { local: fmObj, iCloud: fmObj };
   // 行事曆：calendar 是事件陣列（{start, end, isAllDay, availability, title…}）或丟錯的函式；沒給就當作沒有 CalendarEvent
   const CalendarEvent = calendar === undefined ? undefined : {
@@ -112,10 +127,10 @@ export function installScriptable({ files, family = 'medium', parameter, offline
     Notification: notifications ? Notification : undefined,
     __TEST_DEVICE_TZ: deviceTz,
     Device: { screenSize: () => new Size(screenWidth, 844) },
-    Color, Font, Size, Point, Rect, Path, DrawContext, ListWidget, Request, FileManager, CalendarEvent,
+    Color, Font, Size, Point, Rect, Path, DrawContext, ListWidget, Request, FileManager, CalendarEvent, Image, Data, WebView, Alert, Photos,
     args: { widgetParameter: parameter },
     module: { filename: scriptPath },
-    config: { runsInWidget: true, widgetFamily: family },
+    config: { runsInWidget: !inApp, runsInApp: inApp, widgetFamily: inApp ? undefined : family },
     Script: { setWidget: w => { out.widget = w; }, complete() {} },
   });
   return {

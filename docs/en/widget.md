@@ -58,6 +58,16 @@ Also save the link in Notes: you'll need it when you change phones. Keep it to y
 
 On the site, tap the timeline card to open a legend of these symbols too.
 
+## Frosted glass background (see your wallpaper)
+By default the widget has a solid background. To make it see-through like iOS glass, showing a soft blur of your wallpaper:
+1. On the Home Screen, touch and hold an empty spot to enter edit mode, swipe to the last empty page, and take a screenshot (no widgets on screen).
+2. Open Scriptable, tap “Our Time” → “Set glass background” → “Choose screenshot”, and pick that screenshot.
+3. Choose, in order: your Home Screen icon size (only some iPhones ask), the widget size (small or medium), and where the widget sits (top, middle or bottom).
+4. Go back to the Home Screen. Your wallpaper's colors show through the glass; on wallpapers where text would be hard to read, the glass gets a bit darker automatically.
+
+> If you change your wallpaper or move the widget, set it up again. To go back, choose “Turn off glass background” in the same menu.
+> Large widgets, and iPhones newer than the iPhone 16 Pro Max, aren't supported yet.
+
 ## Common questions
 - **Can the time be off?** Both clocks and the countdown use iOS's built-in timer text, which ticks every second in sync with your phone. The "now" line on the timeline, messages, statuses and busy times update only when iOS redraws the widget (usually every 5–30 minutes).
 - **Want to see the latest right away?** Tap the widget to open the site, which is always live.
