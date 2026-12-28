@@ -1,6 +1,6 @@
 {
  "lang": "zh-TW",
- "ragVersion": "a13c326c7b41",
+ "ragVersion": "3892a494556d",
  "retriever": "keyword（bigram × IDF ＋ 標題加權 ＋ 同義詞 ＋ Android 意圖路由）",
  "threshold": 2,
  "k": 5,
