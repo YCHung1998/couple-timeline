@@ -31,7 +31,7 @@ test('prototype 有「RAG 研發」分頁：評分結果、題庫、試試看都
   const html = readFileSync(new URL('../prototype.html', import.meta.url), 'utf8');
   assert.match(html, /<button data-tab="rag"[^>]*>RAG 研發<\/button>/);
   assert.match(html, /<section id="tab-rag" class="ragdev" hidden/);
-  assert.match(html, /const RAG_REPORT = \{"lang":"zh-TW","ragVersion":/);
+  assert.match(html, /const RAG_REPORT = \{"ragVersion":/);
   for (const id of ['ragq', 'ragrows', 'ragpersona']) assert.match(html, new RegExp(`id="${id}"`), id);
   assert.match(html, /\[hidden\] \{ display: none !important; \}/, '分頁切換藏得住 main');
 });
@@ -53,18 +53,3 @@ test('介紹題：這是幹嘛的、誰會用、要錢嗎，離線也答得出�
   assert.match(setup, /遠距離/); assert.match(setup, /例子/); assert.match(setup, /免費/); assert.match(setup, /data-guide="about"/);
 });
 
-// 多語言：每種語言自己的題庫（rag/questions.<語言>.mjs）只用同一種語言的說明書段落評分
-for (const lang of ['en', 'ja', 'ko']) {
-  test(`${lang} 題庫：至少 40 題（含範圍外 8、Android 5）、對得到段落、分數不低於門檻`, async t => {
-    const { BANKS, brokenExpects, runEval } = await import('../rag/eval.mjs');
-    if (!BANKS[lang].length) return t.skip('還沒有題庫');
-    const bank = BANKS[lang];
-    assert.ok(bank.length >= 40, '題數'); assert.ok(bank.filter(q => q.oos).length >= 8, '範圍外'); assert.ok(bank.filter(q => q.persona === 'android').length >= 5, 'Android');
-    assert.deepEqual(brokenExpects(lang), []);
-    const r = runEval({ lang }), o = r.overall;
-    assert.ok(r.chunks > 50 && r.rows.every(x => x.retrieved.every(c => c.id.startsWith(lang + ':'))), '只找這個語言的段落');
-    assert.ok(o.hit5 >= 0.9, `Hit@5 ${o.hit5}`); assert.ok(o.mrr >= 0.7, `MRR ${o.mrr}`);
-    assert.ok(o.oosRejected >= 0.8, `範圍外拒答 ${o.oosRejected}`); assert.ok(o.falseRejected <= 0.1, `誤拒 ${o.falseRejected}`);
-    assert.ok(r.coverage.rate >= 0.8, `涵蓋率 ${r.coverage.rate}`);
-  });
-}

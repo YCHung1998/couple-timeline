@@ -1,12 +1,7 @@
 // prototype 的「RAG 研發」分頁（瀏覽器端；build-prototype.mjs 原樣放進 prototype.html）。
 // 資料：RAG_REPORT＝rag/eval.mjs 的評分結果（建 prototype 時算好）；「試試看」用同一份 src/rag.js 當場檢索。
 (() => {
-  // 語言：上面的選單切換（記在這台電腦）；只有已經有題庫的語言才選得到
-  const { routedScores, offlineAnswer, validateAsk, kwMin, chunksFor } = __mod['rag.js'];
-  const LANG = (() => { const l = localStorage.getItem('ourtime:raglang'); return l && RAG_I18N[l] ? l : 'zh-TW'; })();
-  const R = LANG === 'zh-TW' ? RAG_REPORT : RAG_I18N[LANG], CHUNKS = chunksFor(LANG), KW_MIN = kwMin(LANG);
-  const LANG_NAMES = { 'zh-TW': '繁體中文', en: 'English', ja: '日本語', ko: '한국어' };
-  const langPick = `<select id="raglang" aria-label="評哪一種語言">${['zh-TW', ...Object.keys(RAG_I18N)].map(l => `<option value="${l}"${l === LANG ? ' selected' : ''}>${LANG_NAMES[l]}</option>`).join('')}</select>`;
+  const R = RAG_REPORT, { routedScores, offlineAnswer, validateAsk, KW_MIN } = __mod['rag.js'], { CHUNKS } = __mod['guide-chunks.js'];
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const pct = x => x == null ? '—' : Math.round(x * 100) + '%';
   const $ = id => document.getElementById(id);
@@ -35,7 +30,7 @@
 
   el.innerHTML = `
   <div class="card">
-    <h2>概要 ${langPick} <small>題庫 ${R.questions} 題（範圍內 ${o.inScope}、範圍外 ${o.outOfScope}）· 說明書 ${R.chunks} 段 · 門檻 ${R.threshold} · RAG 版本 <code>${R.ragVersion}</code></small></h2>
+    <h2>概要 <small>題庫 ${R.questions} 題（範圍內 ${o.inScope}、範圍外 ${o.outOfScope}）· 說明書 ${R.chunks} 段 · 門檻 ${R.threshold} · RAG 版本 <code>${R.ragVersion}</code></small></h2>
     <div class="metrics">
       ${metric('Hit@5', pct(o.hit5), '正確段落排進前 5 名（問問看會把前 5 段交給模型）', o.hit5 >= 0.95)}
       ${metric('Hit@3', pct(o.hit3), '排進前 3 名')}
@@ -99,14 +94,13 @@
   // ── 試試看：當場檢索 ──
   const run = () => {
     const q = $('ragq').value.trim(); if (!q) return;
-    const scored = routedScores(q, 5, LANG), top = scored[0] ? scored[0].score : 0, max = Math.max(top, KW_MIN, 1);
-    const v = validateAsk({ question: q, context: { lang: LANG } });
+    const scored = routedScores(q, 5), top = scored[0] ? scored[0].score : 0, max = Math.max(top, KW_MIN, 1);
+    const v = validateAsk({ question: q });
     $('ragout').innerHTML = (top < KW_MIN ? `<p class="no">最高分 ${top.toFixed(2)} 低於門檻 ${KW_MIN} → 當成範圍外（回「說明書沒寫到」）</p>` : '') +
       scored.map((r, i) => `<div class="hitrow"><span>${i + 1}. ${esc(r.chunk.title.split('：')[0])} › ${esc(r.chunk.heading || '開頭')}${r.routed ? ' <small>（Android 路由）</small>' : ''}</span><i style="width:${Math.round(r.score / max * 100)}%"></i><small>${r.score.toFixed(2)}</small></div>`).join('') +
       (v.ok ? `<div class="ans"><b>離線應答</b><br>${esc(offlineAnswer(v).answer).replace(/\n/g, '<br>')}</div>` : '');
   };
   $('raggo').onclick = run;
-  $('raglang').onchange = () => { localStorage.setItem('ourtime:raglang', $('raglang').value); location.reload(); };
   $('ragq').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) run(); };
 
   show(location.hash === '#rag' ? 'rag' : 'app');

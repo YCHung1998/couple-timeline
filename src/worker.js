@@ -4,6 +4,10 @@ import { DurableObject } from 'cloudflare:workers';
 import Anthropic from '@anthropic-ai/sdk';
 import { defaultState, applyPersonPatch, applySharedPatch, applyFocus, route, rateHit, BODY_MAX, ROOM_ID } from './state.js';
 import { validateAsk, answer, ASK_LIMIT } from './rag.js';
+// 介面翻譯表：問問看用英日韓回答時，按鈕名稱要跟畫面上的一樣（src/rag.js uiTerms）
+import EN_DICT from '../public/locales/en.json';
+import JA_DICT from '../public/locales/ja.json';
+import KO_DICT from '../public/locales/ko.json';
 
 export class Room extends DurableObject {
   async read() { return (await this.ctx.storage.get('state')) ?? null; }
@@ -62,7 +66,7 @@ async function ask(req, env) {
   if (env.LIMITER && !(await env.LIMITER.getByName('ask:' + ip).hit(Date.now(), ASK_LIMIT))) return json({ errors: ['問太多次了，請一小時後再試'] }, 429);
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
   try {
-    return json(await answer(env, v, params => client.beta.messages.create(params)));
+    return json(await answer(env, v, params => client.beta.messages.create(params), { en: EN_DICT, ja: JA_DICT, ko: KO_DICT }));
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError) return json({ errors: ['助理現在太忙，等一下再問'] }, 503);
     if (e instanceof Anthropic.AuthenticationError) return json({ errors: ['問問看的設定有問題（API key）'] }, 503);

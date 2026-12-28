@@ -4,7 +4,7 @@
 // 用法：npm run proto（npm test 會檢查 prototype.html 有沒有跟上）
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { runEval, BANKS } from '../rag/eval.mjs';
+import { runEval } from '../rag/eval.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = p => readFileSync(new URL(p, root), 'utf8');
@@ -336,7 +336,6 @@ load();
 <script>
 // RAG 研發分頁：評分結果在建 prototype 時算好（rag/eval.mjs），「試試看」用上面同一份 src/rag.js
 const RAG_REPORT = ${json(runEval())};
-const RAG_I18N = ${json(Object.fromEntries(['en', 'ja', 'ko'].filter(l => BANKS[l].length).map(l => [l, runEval({ lang: l })])))};
 ${read('scripts/proto-rag.js')}
 </script>
 </body>

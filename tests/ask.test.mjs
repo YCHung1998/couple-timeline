@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildChunks, CHUNK_MAX } from '../scripts/gen-guides.mjs';
-import { CHUNKS, CHUNKS_I18N, RAG_VERSION } from '../src/guide-chunks.js';
+import { CHUNKS, RAG_VERSION } from '../src/guide-chunks.js';
 import { validateAsk, keywordRank, cleanAnswer, ensureIndex, retrieve, answer, offlineAnswer, buildMessages, SYSTEM, ASK_MODEL, META_ID, EMBED_DIMS, GO_PAGES, _resetIndexed } from '../src/rag.js';
 import { appSource } from './app-source.mjs';
 
@@ -58,7 +58,7 @@ test('向量資料庫：第一次把所有段落算向量放進去；同一版�
   _resetIndexed();
   const env = fakeEnv();
   assert.equal(await ensureIndex(env), true);
-  const ALL = CHUNKS.length + Object.values(CHUNKS_I18N).flat().length;   // 每種語言的段落都放進去（各自的 namespace）
+  const ALL = CHUNKS.length;   // 只放繁中說明書（RAG 以中文版為準）
   assert.equal(env.store.size, ALL + 1, '每段一個向量＋版本標記');
   assert.equal(env.store.get(META_ID).metadata.version, RAG_VERSION);
   assert.equal(env.calls.embed, Math.ceil(ALL / 20), '一次 20 段');
@@ -145,4 +145,18 @@ test('使用者 agent 第二輪真的會問的 3 題：關鍵字檢索也要找�
   assert.ok(top('他在忙的時候我傳 LINE 他會不會被吵到？').includes('會不會吵到他？'));
   assert.ok(top('我男友在紐約，夏令時間會不會算錯？').includes('日光節約時間'));
   assert.ok(top('要怎麼放到手機桌面？').some(h => /加入主畫面/.test(h)));
+});
+
+// RAG 以中文版為準：英日韓的問題也找中文段落；Claude 用使用者的語言回答，並拿到「介面用語對照」
+test('英日韓介面：只用繁中段落，附上按鈕名稱對照，伺服器自己回的話用那個語言', async () => {
+  const { uiTerms, buildMessages, msgFor } = await import('../src/rag.js');
+  const ja = JSON.parse(readFileSync(new URL('../public/locales/ja.json', import.meta.url), 'utf8'));
+  const chunk = CHUNKS.find(c => /「分享邀請連結」/.test(c.text)) || CHUNKS.find(c => /「[^」]+」/.test(c.text));
+  const terms = uiTerms([chunk], ja);
+  assert.ok(terms.length && terms.every(t => /^「.+」→ /.test(t)), terms.join('\n'));
+  const [msg] = buildMessages({ question: '招待リンクはどこ？', history: [], context: { joined: false, contact: '', lang: 'ja' } }, [chunk], ja);
+  assert.match(msg.content, /<ui_terms>/); assert.match(msg.content, /回答語言：日本語/);
+  const [zh] = buildMessages({ question: '邀請連結在哪', history: [], context: { joined: false, contact: '' } }, [chunk], ja);
+  assert.doesNotMatch(zh.content, /<ui_terms>/, '繁中不用對照');
+  assert.match(msgFor('en', 'empty'), /guides/); assert.match(msgFor('zh-TW', 'empty'), /說明書/);
 });

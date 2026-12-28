@@ -130,13 +130,12 @@ export function chunkGuide(id, md, lang = 'zh-TW') {
 }
 export function buildChunks() {
   const chunks = DOCS.flatMap(([id, file]) => chunkGuide(id, readDoc('zh-TW', id, file)));
-  const i18n = Object.fromEntries(DOC_LANGS.map(lang => [lang, DOCS.filter(([id]) => hasDoc(lang, id)).flatMap(([id, file]) => chunkGuide(id, readDoc(lang, id, file), lang))]));
-  const version = createHash('sha1').update(JSON.stringify([chunks, i18n])).digest('hex').slice(0, 12);
+  // RAG 只用繁中說明書（Eason 2026-12-28）：譯文說明書只拿來顯示，不切段落
+  const version = createHash('sha1').update(JSON.stringify(chunks)).digest('hex').slice(0, 12);
   return '// 自動產生（node scripts/gen-guides.mjs），不要手改：說明書 docs/*.md 切成的段落（RAG 原文）\n' +
     '// RAG_VERSION 變了＝說明書改過：Worker 會自己把向量重算一次再放進 Vectorize（src/rag.js ensureIndex）\n' +
     `export const RAG_VERSION = ${JSON.stringify(version)};\n` +
-    `export const CHUNKS = ${JSON.stringify(chunks, null, 1)};\n` +
-    `export const CHUNKS_I18N = ${JSON.stringify(i18n, null, 1)};\n`;
+    `export const CHUNKS = ${JSON.stringify(chunks, null, 1)};\n`;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

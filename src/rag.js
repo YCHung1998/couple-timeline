@@ -2,7 +2,7 @@
 // 資料庫：docs/*.md 切成的段落（src/guide-chunks.js，由 scripts/gen-guides.mjs 產生）→ Workers AI 的多語言 embedding（bge-m3）→ Cloudflare Vectorize。
 // 問一題：問題轉成向量 → Vectorize 找最像的段落，再補上關鍵字最像的段落（混合檢索，「LINE」這種專有名詞比較不會漏）→ 交給 Claude 照段落回答。
 // 這個檔案不 import 任何 Cloudflare / Anthropic 的東西：env 與「呼叫模型」都由呼叫的地方傳進來，node 測試與 prototype 都能直接用。
-import { CHUNKS, CHUNKS_I18N, RAG_VERSION } from './guide-chunks.js';
+import { CHUNKS, RAG_VERSION } from './guide-chunks.js';
 import { EN } from './rag-lang/en.js';
 import { JA } from './rag-lang/ja.js';
 import { KO } from './rag-lang/ko.js';
@@ -14,13 +14,10 @@ export const META_ID = '__meta__';                // 一個特別的向量：met
 export const ASK_LIMIT = { max: 30, windowMs: 3600e3 };   // 每個 IP 一小時 30 題
 export const Q_MAX = 300, TURN_MAX = 800, HISTORY_MAX = 6;
 
-// ── 語言：每種語言一套說明書段落（繁中 CHUNKS；其他 CHUNKS_I18N[語言]，id 前面帶「en:」），檢索只找同一種語言的 ──
+// ── 語言：檢索一律用繁中說明書（Eason 2026-12-28：RAG 以中文版為準）。介面是英日韓時，Claude 照中文段落、用那個語言回答，
+//    並附上「介面用語對照」（段落裡「」括起來的按鈕名稱 → 那個語言畫面上的寫法），回答裡的按鈕名稱才會跟畫面一樣 ──
 export const ASK_LANGS = ['zh-TW', 'en', 'ja', 'ko'];
-const ALL_CHUNKS = [...CHUNKS, ...Object.values(CHUNKS_I18N).flat()];
-/** 這個語言的段落；還沒翻譯（沒有段落）就用繁中 */
-export const chunksFor = lang => (lang && lang !== 'zh-TW' && CHUNKS_I18N[lang] && CHUNKS_I18N[lang].length ? CHUNKS_I18N[lang] : CHUNKS);
-const langOf = lang => (chunksFor(lang) === CHUNKS ? 'zh-TW' : lang);
-const BY_ID = new Map(ALL_CHUNKS.map(c => [c.id, c]));
+const BY_ID = new Map(CHUNKS.map(c => [c.id, c]));
 const GUIDE_IDS = new Set(CHUNKS.map(c => c.guide));
 // 助理可以附「帶我去」按鈕的地方：設定裡的子頁（data-go 的名字），以及首頁的分享邀請連結
 export const GO_PAGES = {
@@ -56,55 +53,42 @@ const grams = s => {
   for (const seg of han.split(' ')) for (let i = 0; i + 1 < seg.length; i++) out.add(seg.slice(i, i + 2));
   return out;
 };
-// 每種語言各自一份索引（第一次用到才建）：越少段落有的詞越重要（IDF）；長段落稍微打折，免得什麼都對到一點的長段落排前面
-const INDEX = new Map();
-function kwIndex(lang) {
-  const L = langOf(lang);
-  if (INDEX.has(L)) return INDEX.get(L);
-  const chunks = chunksFor(L);
-  const GRAMS = new Map(chunks.map(c => [c.id, grams(`${c.title} ${c.heading} ${c.text}`)]));
-  const TITLE = new Map(chunks.map(c => [c.id, grams(`${c.title} ${c.heading}`)]));   // 標題、小標裡的詞算兩倍
-  const DF = new Map();
-  for (const g of GRAMS.values()) for (const x of g) DF.set(x, (DF.get(x) || 0) + 1);
-  const idx = { L, chunks, GRAMS, TITLE, DF, idf: x => Math.log((chunks.length + 1) / ((DF.get(x) || 0) + 0.5)), ...LANG_CFG[L] };
-  INDEX.set(L, idx);
-  return idx;
-}
+const GRAMS = new Map(CHUNKS.map(c => [c.id, grams(`${c.title} ${c.heading} ${c.text}`)]));
+// 越少段落有的詞越重要（IDF）；長段落稍微打折，免得什麼都對到一點的長段落排前面
+const TITLE = new Map(CHUNKS.map(c => [c.id, grams(`${c.title} ${c.heading}`)]));   // 標題、小標裡的詞算兩倍
+const DF = new Map();
+for (const g of GRAMS.values()) for (const x of g) DF.set(x, (DF.get(x) || 0) + 1);
+const idf = x => Math.log((CHUNKS.length + 1) / ((DF.get(x) || 0) + 0.5));
 // 使用者常用的說法 → 說明書裡的寫法（關鍵字檢索才對得到；向量檢索本來就懂）
 const SYNONYMS = [[/這是(幹嘛|什麼)|幹嘛用|有什麼用|有啥用|用途|為什麼要用|為何要用|介紹一下|好處|差在哪|有什麼不同/, '這是什麼 解決什麼問題'], [/誰會用|誰在用|誰用|什麼人|適合誰|適合什麼/, '給誰用'], [/桌面|首頁圖示|捷徑圖示/, '加入主畫面'], [/夏令|夏天時間|冬令/, '日光節約時間'], [/吵|打擾|響/, '勿擾 通知'], [/男友|女友|另一半|老公|老婆|男朋友|女朋友/, '對方'], [/桌布|外觀|主題/, '風格 顏色'],
   [/安卓|三星|小米|samsung|pixel|oppo|vivo|華為/i, 'Android'], [/愛心|心心|想你/, '♥ 想你'], [/黃框|黃色的框|框框/, '黃色框 共同時光'],
   [/要錢|免費|收費|付費/, '免費 App'], [/小工具.*裝|裝.*小工具/, '小工具安裝 步驟 需要準備'], [/safari ?開/i, '在 LINE 裡點開 用 Safari 開啟'], [/大小|尺寸/, '小型 中型 大型'], [/壞了|跑不動|紅字|錯誤/, '紅字 錯誤 SyntaxError']];
 // 問句的功能詞（停用詞）：每個問題都有，不代表在問哪件事；不拿掉的話「LINE 要怎麼封鎖人」會因為「怎麼」對到〈通知〉的小標「怎麼開」
 const STOP = new Set(['怎麼', '要怎', '什麼', '如何', '為什', '可以', '是不', '不是', '一下']);
-// 各語言的同義詞、停用詞、範圍外門檻、伺服器自己回的話（其他語言在 src/rag-lang/<語言>.js，翻譯分支各自填）
+// 伺服器自己回的幾句話：英日韓在 src/rag-lang/<語言>.js
 const ZH_MSG = { refusal: '這題我沒辦法回答。可以看看〈疑難排解〉，或直接問對方。', empty: '說明書裡沒有寫到。可以看看〈疑難排解〉，或直接問對方。',
   offline: '（prototype 不會真的問 Claude）說明書裡沒有寫到這個。這裡只能回答「我們的時間」怎麼用；可以看看〈疑難排解〉，或直接問對方。',
   offlineHead: '（prototype 不會真的問 Claude；這是說明書裡最相關的一段）', see: t => `看〈${t}〉` };
-const LANG_CFG = {
-  'zh-TW': { SYNONYMS, STOP, KW_MIN: 2, MSG: ZH_MSG },
-  ...Object.fromEntries([['en', EN], ['ja', JA], ['ko', KO]].map(([l, c]) => [l, { SYNONYMS: c.SYNONYMS || [], STOP: new Set(c.STOP || []), KW_MIN: c.KW_MIN || 2, MSG: { ...ZH_MSG, ...(c.MSG || {}) } }])),
-};
-export const msgFor = (lang, k) => LANG_CFG[langOf(lang)].MSG[k];
-export const kwMin = lang => LANG_CFG[langOf(lang)].KW_MIN;
-export const expandQuery = (q, lang) => LANG_CFG[langOf(lang)].SYNONYMS.reduce((s, [re, add]) => re.test(q) ? `${s} ${add}` : s, q);
+const MSGS = { 'zh-TW': ZH_MSG, en: { ...ZH_MSG, ...EN.MSG }, ja: { ...ZH_MSG, ...JA.MSG }, ko: { ...ZH_MSG, ...KO.MSG } };
+export const msgFor = (lang, k) => (MSGS[lang] || ZH_MSG)[k];
+export const expandQuery = q => SYNONYMS.reduce((s, [re, add]) => re.test(q) ? `${s} ${add}` : s, q);
 /** 每段的關鍵字分數（由高到低，只回分數 > 0 的）：RAG 研發頁、評分（rag/eval.mjs）也用這個 */
-export function keywordScores(q, k = 5, lang) {
-  const I = kwIndex(lang);
-  q = expandQuery(q, I.L);
-  const g = [...grams(q)].filter(x => I.DF.has(x) && !I.STOP.has(x));
+export function keywordScores(q, k = 5) {
+  q = expandQuery(q);
+  const g = [...grams(q)].filter(x => DF.has(x) && !STOP.has(x));
   if (!g.length) return [];
-  return I.chunks.map(c => { const cg = I.GRAMS.get(c.id), tg = I.TITLE.get(c.id); let n = 0; for (const x of g) if (cg.has(x)) n += I.idf(x) * (tg.has(x) ? 2 : 1); return { chunk: c, score: n / Math.pow(cg.size, 0.25) }; })
+  return CHUNKS.map(c => { const cg = GRAMS.get(c.id), tg = TITLE.get(c.id); let n = 0; for (const x of g) if (cg.has(x)) n += idf(x) * (tg.has(x) ? 2 : 1); return { chunk: c, score: n / Math.pow(cg.size, 0.25) }; })
     .filter(r => r.score > 0).sort((a, b) => b.score - a.score).slice(0, k);
 }
 // 意圖路由：說了自己用 Android（安卓、三星…）就一定帶上〈Android 手機〉的開頭（「目前只支援 iPhone」比什麼都重要），排第一
 const ANDROID = /android|安卓|三星|小米|samsung|pixel|oppo|vivo|華為|galaxy|갤럭시|안드로이드|アンドロイド|サムスン|삼성/i;
-export function routedScores(q, k = 5, lang) {
-  const list = keywordScores(q, k, lang);
+export function routedScores(q, k = 5) {
+  const list = keywordScores(q, k);
   if (!ANDROID.test(q) || list.some(r => r.chunk.guide === 'android')) return list;
-  const intro = chunksFor(lang).find(c => c.guide === 'android');
-  return [{ chunk: intro, score: list[0] ? list[0].score : kwMin(lang), routed: true }, ...list].slice(0, k);
+  const intro = CHUNKS.find(c => c.guide === 'android');
+  return [{ chunk: intro, score: list[0] ? list[0].score : KW_MIN, routed: true }, ...list].slice(0, k);
 }
-export const keywordRank = (q, k = 3, lang) => routedScores(q, k, lang).map(r => r.chunk);
+export const keywordRank = (q, k = 3) => routedScores(q, k).map(r => r.chunk);
 // 最高分低於這個＝說明書大概沒寫到（範圍外的問題）。這個數字由 npm run rag 的評分挑出來（拒答範圍外 vs 誤拒正常問題）
 export const KW_MIN = 2;
 
@@ -123,9 +107,9 @@ export async function ensureIndex(env) {
   const [meta] = await env.GUIDES_INDEX.getByIds([META_ID]);
   if (meta && meta.metadata && meta.metadata.version === RAG_VERSION) { indexed = RAG_VERSION; return false; }
   const vectors = [];
-  for (let i = 0; i < ALL_CHUNKS.length; i += 20) {   // 每種語言放在自己的 namespace（查的時候只找同一種語言）
-    const batch = ALL_CHUNKS.slice(i, i + 20), vals = await embed(env, batch.map(embedText));
-    batch.forEach((c, j) => vectors.push({ id: c.id, values: vals[j], namespace: c.lang || 'zh-TW', metadata: { guide: c.guide, lang: c.lang || 'zh-TW' } }));
+  for (let i = 0; i < CHUNKS.length; i += 20) {
+    const batch = CHUNKS.slice(i, i + 20), vals = await embed(env, batch.map(embedText));
+    batch.forEach((c, j) => vectors.push({ id: c.id, values: vals[j], metadata: { guide: c.guide } }));
   }
   const unit = new Array(EMBED_DIMS).fill(0); unit[0] = 1;    // 版本標記用的向量（餘弦距離不能用全 0）
   vectors.push({ id: META_ID, values: unit, metadata: { version: RAG_VERSION } });
@@ -134,22 +118,21 @@ export async function ensureIndex(env) {
   return true;
 }
 /** 找跟問題最相關的段落：向量前 4 名 ＋ 關鍵字前 2 名，去掉重複，最多 5 段。Vectorize 不能用時只用關鍵字。 */
-export async function retrieve(env, query, k = 5, lang) {
-  const L = langOf(lang);
-  const kw = keywordRank(query, 2, L);
+export async function retrieve(env, query, k = 5) {
+  const kw = keywordRank(query, 2);
   let vec = [], via = 'keyword';
   try {
     if (env && env.AI && env.GUIDES_INDEX) {
       await ensureIndex(env);
       const [v] = await embed(env, [query]);
-      const r = await env.GUIDES_INDEX.query(v, { topK: 5, namespace: L });
-      vec = (r.matches || []).filter(m => m.id !== META_ID && BY_ID.has(m.id) && (BY_ID.get(m.id).lang || 'zh-TW') === L).slice(0, 4).map(m => BY_ID.get(m.id));
+      const r = await env.GUIDES_INDEX.query(v, { topK: 5 });   // bge-m3 是多語言的：英日韓的問題也找得到中文段落
+      vec = (r.matches || []).filter(m => m.id !== META_ID && BY_ID.has(m.id)).slice(0, 4).map(m => BY_ID.get(m.id));
       via = 'vector';
     }
   } catch { vec = []; via = 'keyword'; }
   const seen = new Set(), out = [];
   for (const c of [...vec, ...kw]) if (!seen.has(c.id) && out.length < k) { seen.add(c.id); out.push(c); }
-  if (!out.length) out.push(...chunksFor(L).filter(c => c.guide === 'about').slice(0, 2));   // 完全沒對到：至少給「這是什麼」
+  if (!out.length) out.push(...CHUNKS.filter(c => c.guide === 'about').slice(0, 2));   // 完全沒對到：至少給「這是什麼」
   return { chunks: out, via };
 }
 
@@ -163,14 +146,28 @@ export const SYSTEM = `你是「我們的時間」網站裡的指引助理。這
 4. 想讓他看完整說明時，附 [說明書名稱](guide:id)，id 只能用 <guides> 段落上標的 guide。
 5. 你看不到他們的資料，只知道 <context> 裡的幾個狀態；不要叫使用者把連結、號碼或密碼貼給你。
 6. 問題跟這個網站無關時，一句話說你只能回答這個網站怎麼用。
-7. 用 <context> 裡「回答語言」寫回答（說明書段落也是那個語言）。上面的規則是繁中寫的，換成那個語言照做；按鈕連結的格式不變。`;
+7. 用 <context> 裡「回答語言」寫回答。說明書段落是繁中的：照它的內容回答，但提到畫面上的按鈕、頁面名稱時，用 <ui_terms> 對照表裡那個語言的寫法（表裡沒有的，照意思翻、加上引號）。按鈕連結的格式不變，[ ] 裡的字也用回答語言。`;
 
-export function buildMessages({ question, history, context }, chunks) {
+/** 介面用語對照：段落裡「」括起來的字，在使用者語言的畫面上怎麼寫（dict＝public/locales/<語言>.json） */
+export function uiTerms(chunks, dict) {
+  if (!dict) return [];
+  const seen = new Set(), out = [];
+  for (const c of chunks) for (const m of c.text.matchAll(/「([^「」\n]{1,30})」/g)) {
+    const zh = m[1];
+    if (!seen.has(zh) && dict[zh]) { seen.add(zh); out.push(`「${zh}」→ ${dict[zh]}`); }
+  }
+  for (const zh of ['設定', '聯絡', '我', '主畫面小工具', '我的連結', '進階', '行事曆', '專注模式', '通知', '使用說明', '問問看', '分享邀請連結', '共同時光'])
+    if (!seen.has(zh) && dict[zh]) { seen.add(zh); out.push(`「${zh}」→ ${dict[zh]}`); }
+  return out;
+}
+export function buildMessages({ question, history, context }, chunks, dict) {
   const ctx = [`對方已加入：${context.joined ? '是' : '還沒'}`, `「聯絡」設定：${context.contact || '還沒設定'}`, `回答語言：${{ 'zh-TW': '繁體中文', en: 'English', ja: '日本語', ko: '한국어' }[context.lang || 'zh-TW']}`];
   const guides = chunks.map(c => `<guide id="${c.guide}" title="${c.title}" section="${c.heading || '開頭'}">\n${c.text}\n</guide>`).join('\n');
+  const terms = context.lang && context.lang !== 'zh-TW' ? uiTerms(chunks, dict) : [];
+  const termsBlock = terms.length ? `<ui_terms>\n${terms.join('\n')}\n</ui_terms>\n` : '';
   return [
     ...history.map(t => ({ role: t.role, content: t.text })),
-    { role: 'user', content: `<guides>\n${guides}\n</guides>\n<context>\n${ctx.join('\n')}\n</context>\n\n問題：${question}` },
+    { role: 'user', content: `<guides>\n${guides}\n</guides>\n${termsBlock}<context>\n${ctx.join('\n')}\n</context>\n\n問題：${question}` },
   ];
 }
 /** 模型回答裡的連結只留白名單：(guide:已知的說明書)、(go:GO_PAGES)，其他連結只留字 */
@@ -182,10 +179,10 @@ export function cleanAnswer(text) {
   });
 }
 /** 回答一題。createMessage(params) → Messages API 的回應（worker 傳 Anthropic SDK；測試傳假的） */
-export async function answer(env, req, createMessage) {
+export async function answer(env, req, createMessage, dicts = {}) {
   const query = [...req.history.filter(t => t.role === 'user').slice(-1).map(t => t.text), req.question].join('\n');
   const lang = req.context && req.context.lang;
-  const { chunks, via } = await retrieve(env, query, 5, lang);
+  const { chunks, via } = await retrieve(env, query, 5);
   const res = await createMessage({
     model: ASK_MODEL,
     max_tokens: 16000,
@@ -193,7 +190,7 @@ export async function answer(env, req, createMessage) {
     fallbacks: 'default',
     output_config: { effort: 'low' },              // 照說明書回答的問答，不需要想很久
     system: SYSTEM,
-    messages: buildMessages(req, chunks),
+    messages: buildMessages(req, chunks, dicts[lang]),
   });
   const sources = [...new Set(chunks.map(c => c.guide))];
   if (res.stop_reason === 'refusal') return { answer: msgFor(lang, 'refusal'), sources, via };
@@ -203,8 +200,8 @@ export async function answer(env, req, createMessage) {
 /** prototype 用：不呼叫模型，直接把最相關的一段說明書整理成回答（看得出檢索有沒有找對） */
 export function offlineAnswer(req) {
   const lang = req.context && req.context.lang;
-  const [top] = routedScores(req.question, 1, lang);
-  if (!top || top.score < kwMin(lang)) return { answer: msgFor(lang, 'offline'), sources: [], via: 'keyword' };
+  const [top] = routedScores(req.question, 1);
+  if (!top || top.score < KW_MIN) return { answer: msgFor(lang, 'offline'), sources: [], via: 'keyword' };
   const pick = top.chunk;
   const body = pick.text.replace(/^\|.*\|$/gm, l => l.replace(/^\||\|$/g, '').replace(/\s*\|\s*/g, '：')).replace(/^：?-{3}.*$/gm, '').replace(/^(- |> |\d+\. )/gm, '· ').replace(/`/g, '').replace(/\*\*/g, '').replace(/\n{2,}/g, '\n').trim();
   return { answer: `${msgFor(lang, 'offlineHead')}\n${body.slice(0, 220)}${body.length > 220 ? '…' : ''}\n[${msgFor(lang, 'see')(pick.title.split(/[:：]/)[0])}](guide:${pick.guide})`, sources: [pick.guide], via: 'keyword' };
