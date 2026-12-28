@@ -1,0 +1,5807 @@
+{
+ "lang": "ko",
+ "ragVersion": "4a97770ad79c",
+ "retriever": "keyword（bigram × IDF ＋ 標題加權 ＋ 同義詞 ＋ Android 意圖路由）",
+ "threshold": 2.5,
+ "k": 5,
+ "chunks": 79,
+ "questions": 102,
+ "overall": {
+  "n": 102,
+  "inScope": 91,
+  "outOfScope": 11,
+  "hit1": 0.78,
+  "hit3": 0.945,
+  "hit5": 0.967,
+  "mrr": 0.858,
+  "oosRejected": 0.818,
+  "falseRejected": 0.033
+ },
+ "byPersona": {
+  "newbie": {
+   "name": "新手（正常問）",
+   "n": 43,
+   "inScope": 43,
+   "outOfScope": 0,
+   "hit1": 0.767,
+   "hit3": 0.907,
+   "hit5": 0.953,
+   "mrr": 0.84,
+   "oosRejected": null,
+   "falseRejected": 0.047
+  },
+  "noread": {
+   "name": "沒看說明（不會放到桌面、搞混圖示和小工具）",
+   "n": 21,
+   "inScope": 21,
+   "outOfScope": 0,
+   "hit1": 0.762,
+   "hit3": 0.952,
+   "hit5": 0.952,
+   "mrr": 0.849,
+   "oosRejected": null,
+   "falseRejected": 0.048
+  },
+  "copyerr": {
+   "name": "設定複製錯了",
+   "n": 19,
+   "inScope": 19,
+   "outOfScope": 0,
+   "hit1": 0.895,
+   "hit3": 1,
+   "hit5": 1,
+   "mrr": 0.939,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "android": {
+   "name": "Android 使用者（不支援，要告訴他）",
+   "n": 8,
+   "inScope": 8,
+   "outOfScope": 0,
+   "hit1": 0.625,
+   "hit3": 1,
+   "hit5": 1,
+   "mrr": 0.792,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "oos": {
+   "name": "亂問（範圍外）",
+   "n": 11,
+   "inScope": 0,
+   "outOfScope": 11,
+   "hit1": null,
+   "hit3": null,
+   "hit5": null,
+   "mrr": null,
+   "oosRejected": 0.818,
+   "falseRejected": null
+  }
+ },
+ "byType": {
+  "intro": {
+   "name": "這是什麼（介紹）",
+   "n": 12,
+   "inScope": 12,
+   "outOfScope": 0,
+   "hit1": 0.917,
+   "hit3": 0.917,
+   "hit5": 0.917,
+   "mrr": 0.917,
+   "oosRejected": null,
+   "falseRejected": 0.083
+  },
+  "how": {
+   "name": "怎麼做",
+   "n": 22,
+   "inScope": 22,
+   "outOfScope": 0,
+   "hit1": 0.818,
+   "hit3": 1,
+   "hit5": 1,
+   "mrr": 0.894,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "what": {
+   "name": "是什麼",
+   "n": 24,
+   "inScope": 24,
+   "outOfScope": 0,
+   "hit1": 0.583,
+   "hit3": 0.833,
+   "hit5": 0.917,
+   "mrr": 0.72,
+   "oosRejected": null,
+   "falseRejected": 0.083
+  },
+  "broken": {
+   "name": "出問題",
+   "n": 22,
+   "inScope": 22,
+   "outOfScope": 0,
+   "hit1": 0.909,
+   "hit3": 1,
+   "hit5": 1,
+   "mrr": 0.947,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "privacy": {
+   "name": "隱私",
+   "n": 3,
+   "inScope": 3,
+   "outOfScope": 0,
+   "hit1": 1,
+   "hit3": 1,
+   "hit5": 1,
+   "mrr": 1,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "unsupported": {
+   "name": "不支援",
+   "n": 8,
+   "inScope": 8,
+   "outOfScope": 0,
+   "hit1": 0.625,
+   "hit3": 1,
+   "hit5": 1,
+   "mrr": 0.792,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "oos": {
+   "name": "範圍外",
+   "n": 11,
+   "inScope": 0,
+   "outOfScope": 11,
+   "hit1": null,
+   "hit3": null,
+   "hit5": null,
+   "mrr": null,
+   "oosRejected": 0.818,
+   "falseRejected": null
+  }
+ },
+ "sweep": [
+  {
+   "threshold": 0.4,
+   "oosRejected": 0.545,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 0.6,
+   "oosRejected": 0.545,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 0.8,
+   "oosRejected": 0.545,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 1,
+   "oosRejected": 0.545,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 1.2,
+   "oosRejected": 0.545,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 1.4,
+   "oosRejected": 0.545,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 1.6,
+   "oosRejected": 0.545,
+   "falseRejected": 0.011
+  },
+  {
+   "threshold": 1.8,
+   "oosRejected": 0.636,
+   "falseRejected": 0.011
+  },
+  {
+   "threshold": 2,
+   "oosRejected": 0.727,
+   "falseRejected": 0.011
+  },
+  {
+   "threshold": 2.5,
+   "oosRejected": 0.818,
+   "falseRejected": 0.033
+  },
+  {
+   "threshold": 3,
+   "oosRejected": 1,
+   "falseRejected": 0.088
+  }
+ ],
+ "coverage": {
+  "asked": 76,
+  "total": 79,
+  "rate": 0.962,
+  "uncovered": [
+   {
+    "id": "ko:calendar-4",
+    "title": "캘린더 공유: 바쁜 시간 공유하기",
+    "heading": "네 가지 상태"
+   },
+   {
+    "id": "ko:calendar-7",
+    "title": "캘린더 공유: 바쁜 시간 공유하기",
+    "heading": "끄기"
+   },
+   {
+    "id": "ko:calendar-8",
+    "title": "캘린더 공유: 바쁜 시간 공유하기",
+    "heading": "개인정보 안내"
+   }
+  ]
+ },
+ "misses": [
+  "ko005",
+  "ko015",
+  "ko059"
+ ],
+ "rows": [
+  {
+   "id": "ko001",
+   "persona": "noread",
+   "type": "intro",
+   "q": "이거 뭐예요?",
+   "expect": [
+    "about"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 6.565,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:about-3",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "어떤 문제를 해결하나요: 예시",
+     "score": 6.565,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:trouble-10",
+     "title": "문제 해결",
+     "heading": "♥를 누를 수 없어요",
+     "score": 2.807,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-6",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › '연락'을 눌렀더니 내 LINE 프로필이 열려요",
+     "score": 2.518,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-2",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 상대가 링크를 열었더니 내 이름이 나와요",
+     "score": 2.482,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-4",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 위젯에 'Select script in widget configurator'가 나와요",
+     "score": 2.449,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n없을 때: 전화하고 싶으면 먼저 머릿속으로 계산해요. \"로스앤젤레스는 지금 몇 시지? 자고 있나? 일하는 중인가?\" 잘못 계산하면 상대를 깨우거나, 한참 기다려도 답이 없어요.\n있을 때: 타이베이에서 밤 10시에 열면 화면에 이렇게 나와요.\n· '민준 · 오전 6:00 · 아마 자는 중'\n· 노란 테두리 카드: '다음 함께하는 시간: 나 23:30–01:00｜민준 07:30–09:00'\n한눈…\n['이게 뭐예요' 보기](guide:about)"
+  },
+  {
+   "id": "ko002",
+   "persona": "noread",
+   "type": "intro",
+   "q": "이 사이트 뭐 하는 데예요",
+   "expect": [
+    "about"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 6.565,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:about-3",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "어떤 문제를 해결하나요: 예시",
+     "score": 6.565,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:trouble-3",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › Scriptable에 빨간 글씨가 나와요(SyntaxError, Unexpected…)",
+     "score": 2.954,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-8",
+     "title": "문제 해결",
+     "heading": "알림이 안 떠요",
+     "score": 2.909,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-10",
+     "title": "문제 해결",
+     "heading": "♥를 누를 수 없어요",
+     "score": 2.807,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-1",
+     "title": "문제 해결",
+     "heading": "위젯이 비어 있거나 '연결 안 됨'이 나와요",
+     "score": 2.524,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n없을 때: 전화하고 싶으면 먼저 머릿속으로 계산해요. \"로스앤젤레스는 지금 몇 시지? 자고 있나? 일하는 중인가?\" 잘못 계산하면 상대를 깨우거나, 한참 기다려도 답이 없어요.\n있을 때: 타이베이에서 밤 10시에 열면 화면에 이렇게 나와요.\n· '민준 · 오전 6:00 · 아마 자는 중'\n· 노란 테두리 카드: '다음 함께하는 시간: 나 23:30–01:00｜민준 07:30–09:00'\n한눈…\n['이게 뭐예요' 보기](guide:about)"
+  },
+  {
+   "id": "ko003",
+   "persona": "noread",
+   "type": "intro",
+   "q": "누가 써요?",
+   "expect": [
+    "about:누가 쓰나요"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.193,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:about-2",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "누가 쓰나요",
+     "score": 5.193,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:about-5",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "돈 들어요? 뭘 준비해야 해요?",
+     "score": 1.351,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· 장거리 커플: 한 사람은 한국에, 한 사람은 해외에서 공부하거나 일해서 시차가 있는 경우. 가장 먼저 생각하고 만든 사용자예요.\n· 시차는 없지만 생활 리듬이 엇갈리는 두 사람: 교대 근무, 야간 근무, 낮밤이 바뀐 생활이라도 언제 둘 다 깨어 있는지 보여요.\n· 딱 두 사람만: 공간 하나는 나와 상대 두 사람이에요. 가족이나 친한 친구끼리도 쓸 수 있지만, 버튼과 말투는 커플에 맞춰 만…\n['이게 뭐예요' 보기](guide:about)"
+  },
+  {
+   "id": "ko004",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "어떤 사람한테 맞는 앱이에요?",
+   "expect": [
+    "about:누가 쓰나요"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 6.051,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:about-2",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "누가 쓰나요",
+     "score": 6.051,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:about-4",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "하는 것과 안 하는 것: 채팅 앱이 아니에요",
+     "score": 2.757,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-11",
+     "title": "문제 해결",
+     "heading": "시간이 이상해요",
+     "score": 1.99,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:notify-1",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "開頭",
+     "score": 1.386,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:android-1",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "開頭",
+     "score": 1.102,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· 장거리 커플: 한 사람은 한국에, 한 사람은 해외에서 공부하거나 일해서 시차가 있는 경우. 가장 먼저 생각하고 만든 사용자예요.\n· 시차는 없지만 생활 리듬이 엇갈리는 두 사람: 교대 근무, 야간 근무, 낮밤이 바뀐 생활이라도 언제 둘 다 깨어 있는지 보여요.\n· 딱 두 사람만: 공간 하나는 나와 상대 두 사람이에요. 가족이나 친한 친구끼리도 쓸 수 있지만, 버튼과 말투는 커플에 맞춰 만…\n['이게 뭐예요' 보기](guide:about)"
+  },
+  {
+   "id": "ko005",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "우리는 시차 없는데 써도 돼요?",
+   "expect": [
+    "about:누가 쓰나요"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 2.485,
+   "rejected": true,
+   "retrieved": [
+    {
+     "id": "ko:about-2",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "누가 쓰나요",
+     "score": 2.485,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:about-6",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "3분 만에 시작하기",
+     "score": 2.312,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:about-1",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "開頭",
+     "score": 1.946,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:about-5",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "돈 들어요? 뭘 준비해야 해요?",
+     "score": 1.609,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:about-3",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "어떤 문제를 해결하나요: 예시",
+     "score": 1.482,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요) 사용법에 없는 내용이에요. 여기서는 '우리의 시간' 사용법만 답할 수 있어요. '문제 해결'을 보거나 상대에게 직접 물어보세요."
+  },
+  {
+   "id": "ko006",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "카톡이랑 뭐가 달라요",
+   "expect": [
+    "about:하는 것과 안 하는 것",
+    "about:어떤 문제를 해결하나요"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 2.752,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:about-4",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "하는 것과 안 하는 것: 채팅 앱이 아니에요",
+     "score": 2.752,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:contact-2",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대의 LINE 프로필 링크(안 넣어도 돼요)",
+     "score": 2.325,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-2",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 상대가 링크를 열었더니 내 이름이 나와요",
+     "score": 1.645,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-6",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › '연락'을 눌렀더니 내 LINE 프로필이 열려요",
+     "score": 1.607,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-1",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "'연락' 버튼",
+     "score": 1.583,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n하는 것\n· 양쪽의 현지 시간과 상태: 깨어 있음, 근무 중, 아마 자는 중, 15:00까지 바쁨.\n· 다음 함께하는 시간(노란 테두리)을 계산해요.\n· ♥를 눌러 '보고 싶어'를 보내고, '연락'을 누르면 LINE이 바로 열려요.\n· iPhone 홈 화면 위젯: 사이트를 열지 않아도 보여요.\n안 하는 것\n· 채팅 앱이 아니에요. 대화는 지금처럼 LINE으로 해요.\n· 내 위치를 모르고, 메…\n['이게 뭐예요' 보기](guide:about)"
+  },
+  {
+   "id": "ko007",
+   "persona": "noread",
+   "type": "intro",
+   "q": "그냥 물어보면 되는데 이걸 왜 써요?",
+   "expect": [
+    "about:어떤 문제를 해결하나요"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 6.565,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:about-3",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "어떤 문제를 해결하나요: 예시",
+     "score": 6.565,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:trouble-7",
+     "title": "문제 해결",
+     "heading": "캘린더가 공유되지 않아요",
+     "score": 5.284,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-4",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "설치 단계",
+     "score": 3.228,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:privacy-4",
+     "title": "개인정보: 상대에게 무엇이 보이나요",
+     "heading": "물어보기(사용법 도우미)",
+     "score": 3.116,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-10",
+     "title": "문제 해결",
+     "heading": "♥를 누를 수 없어요",
+     "score": 2.807,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n없을 때: 전화하고 싶으면 먼저 머릿속으로 계산해요. \"로스앤젤레스는 지금 몇 시지? 자고 있나? 일하는 중인가?\" 잘못 계산하면 상대를 깨우거나, 한참 기다려도 답이 없어요.\n있을 때: 타이베이에서 밤 10시에 열면 화면에 이렇게 나와요.\n· '민준 · 오전 6:00 · 아마 자는 중'\n· 노란 테두리 카드: '다음 함께하는 시간: 나 23:30–01:00｜민준 07:30–09:00'\n한눈…\n['이게 뭐예요' 보기](guide:about)"
+  },
+  {
+   "id": "ko008",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "이걸로 채팅도 돼요?",
+   "expect": [
+    "about:하는 것과 안 하는 것"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 7.818,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:about-4",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "하는 것과 안 하는 것: 채팅 앱이 아니에요",
+     "score": 7.818,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:calendar-1",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "開頭",
+     "score": 2.319,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-6",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "화면 보는 법",
+     "score": 1.779,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:travel-3",
+     "title": "출장과 시간대: 출장, 여행, 시간대 바꾸기",
+     "heading": "이사(출장이 아닐 때)",
+     "score": 1.714,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:notify-1",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "開頭",
+     "score": 1.386,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n하는 것\n· 양쪽의 현지 시간과 상태: 깨어 있음, 근무 중, 아마 자는 중, 15:00까지 바쁨.\n· 다음 함께하는 시간(노란 테두리)을 계산해요.\n· ♥를 눌러 '보고 싶어'를 보내고, '연락'을 누르면 LINE이 바로 열려요.\n· iPhone 홈 화면 위젯: 사이트를 열지 않아도 보여요.\n안 하는 것\n· 채팅 앱이 아니에요. 대화는 지금처럼 LINE으로 해요.\n· 내 위치를 모르고, 메…\n['이게 뭐예요' 보기](guide:about)"
+  },
+  {
+   "id": "ko009",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "무료예요?",
+   "expect": [
+    "about:돈 들어요"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 2.587,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:about-5",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "돈 들어요? 뭘 준비해야 해요?",
+     "score": 2.587,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:invite-3",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "LINE에서 열었나요?",
+     "score": 1.713,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:invite-1",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "공간 만들기(한 사람만 하면 돼요)",
+     "score": 1.678,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:invite-2",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "상대 초대하기",
+     "score": 1.422,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-3",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "준비할 것",
+     "score": 1.386,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· 무료, 가입 없이, 앱 설치 없이: Safari로 주소만 열면 바로 써요.\n· 상대도 설치해야 해요? 앱은 필요 없지만 두 사람 모두 열어야 해요: 한 사람이 공간을 만들어 초대 링크를 보내고, 상대가 그 링크를 열어야 화면에 나타나요. 상대 초대하기 ('상대 초대하기' 참고) 참고.\n· iPhone: 홈 화면에 위젯을 두려면 무료 앱 Scriptable을 따로 설치해야 해요. 위젯 설치…\n['이게 뭐예요' 보기](guide:about)"
+  },
+  {
+   "id": "ko010",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "회원가입 해야 돼요?",
+   "expect": [
+    "about:돈 들어요",
+    "privacy:서버에 저장되는 것"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.478,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:about-5",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "돈 들어요? 뭘 준비해야 해요?",
+     "score": 3.478,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:calendar-3",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "켜는 방법",
+     "score": 1.953,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:privacy-3",
+     "title": "개인정보: 상대에게 무엇이 보이나요",
+     "heading": "서버에 저장되는 것",
+     "score": 1.267,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:widget-1",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "開頭",
+     "score": 1.028,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· 무료, 가입 없이, 앱 설치 없이: Safari로 주소만 열면 바로 써요.\n· 상대도 설치해야 해요? 앱은 필요 없지만 두 사람 모두 열어야 해요: 한 사람이 공간을 만들어 초대 링크를 보내고, 상대가 그 링크를 열어야 화면에 나타나요. 상대 초대하기 ('상대 초대하기' 참고) 참고.\n· iPhone: 홈 화면에 위젯을 두려면 무료 앱 Scriptable을 따로 설치해야 해요. 위젯 설치…\n['이게 뭐예요' 보기](guide:about)"
+  },
+  {
+   "id": "ko011",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "상대방도 깔아야 돼요?",
+   "expect": [
+    "about:돈 들어요",
+    "invite"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.846,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:about-5",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "돈 들어요? 뭘 준비해야 해요?",
+     "score": 3.846,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:widget-1",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "開頭",
+     "score": 3.273,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:calendar-3",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "켜는 방법",
+     "score": 2.306,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:notify-3",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "켜는 방법",
+     "score": 1.74,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-3",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "준비할 것",
+     "score": 1.576,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· 무료, 가입 없이, 앱 설치 없이: Safari로 주소만 열면 바로 써요.\n· 상대도 설치해야 해요? 앱은 필요 없지만 두 사람 모두 열어야 해요: 한 사람이 공간을 만들어 초대 링크를 보내고, 상대가 그 링크를 열어야 화면에 나타나요. 상대 초대하기 ('상대 초대하기' 참고) 참고.\n· iPhone: 홈 화면에 위젯을 두려면 무료 앱 Scriptable을 따로 설치해야 해요. 위젯 설치…\n['이게 뭐예요' 보기](guide:about)"
+  },
+  {
+   "id": "ko012",
+   "persona": "noread",
+   "type": "intro",
+   "q": "간단하게 소개 좀 해 주세요",
+   "expect": [
+    "about"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 6.565,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:about-3",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "어떤 문제를 해결하나요: 예시",
+     "score": 6.565,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:trouble-10",
+     "title": "문제 해결",
+     "heading": "♥를 누를 수 없어요",
+     "score": 2.807,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-6",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › '연락'을 눌렀더니 내 LINE 프로필이 열려요",
+     "score": 2.518,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-2",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 상대가 링크를 열었더니 내 이름이 나와요",
+     "score": 2.482,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-4",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 위젯에 'Select script in widget configurator'가 나와요",
+     "score": 2.449,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n없을 때: 전화하고 싶으면 먼저 머릿속으로 계산해요. \"로스앤젤레스는 지금 몇 시지? 자고 있나? 일하는 중인가?\" 잘못 계산하면 상대를 깨우거나, 한참 기다려도 답이 없어요.\n있을 때: 타이베이에서 밤 10시에 열면 화면에 이렇게 나와요.\n· '민준 · 오전 6:00 · 아마 자는 중'\n· 노란 테두리 카드: '다음 함께하는 시간: 나 23:30–01:00｜민준 07:30–09:00'\n한눈…\n['이게 뭐예요' 보기](guide:about)"
+  },
+  {
+   "id": "ko013",
+   "persona": "newbie",
+   "type": "what",
+   "q": "노란 테두리는 뭐예요",
+   "expect": [
+    "start",
+    "widget:화면 보는 법"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 4,
+   "top": 3.436,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:notify-4",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "너무 시끄럽지 않을까요",
+     "score": 3.436,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:about-3",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "어떤 문제를 해결하나요: 예시",
+     "score": 3.396,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:about-4",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "하는 것과 안 하는 것: 채팅 앱이 아니에요",
+     "score": 3.364,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:start-1",
+     "title": "시작하기: 지금 연락해도 되는지 한눈에",
+     "heading": "開頭",
+     "score": 3.25,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:widget-6",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "화면 보는 법",
+     "score": 3.212,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· 상대가 한 것만 알려 줘요. 내가 보낸 건 나에게 알리지 않아요.\n· 처음 켰을 때 예전 ♥를 한꺼번에 보내지 않아요. 12시간이 넘은 예전 일도 보내지 않아요.\n· 함께하는 시간은 한 번에 '다음 한 번'만 예약해요. 생활 패턴이나 일정이 바뀌면 다음 위젯 업데이트 때 자동으로 다시 예약돼서, 엉뚱한 시간에 울리지 않아요.\n· 점선 테두리만 있는 시간(둘 다 깨어 있지만 둘 다 일정이 …\n['알림' 보기](guide:notify)"
+  },
+  {
+   "id": "ko014",
+   "persona": "newbie",
+   "type": "what",
+   "q": "막대에 있는 빗금은 무슨 뜻이에요",
+   "expect": [
+    "widget:화면 보는 법",
+    "privacy:상대에게 보이는 것"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.863,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:widget-6",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "화면 보는 법",
+     "score": 4.863,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:about-3",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "어떤 문제를 해결하나요: 예시",
+     "score": 2.451,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:privacy-2",
+     "title": "개인정보: 상대에게 무엇이 보이나요",
+     "heading": "상대에게 안 보이는 것",
+     "score": 2.312,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:about-6",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "3분 만에 시작하기",
+     "score": 1.69,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:about-4",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "하는 것과 안 하는 것: 채팅 앱이 아니에요",
+     "score": 1.494,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n보이는 것：뜻 \n 노란 테두리(설정 → 고급 → '색상' → '함께하는 시간'에서 색 변경 가능)：함께하는 시간: 둘 다 깨어 있고, 캘린더에도 둘 다 일정이 없는 때 \n 점선 테두리：둘 다 깨어 있지만 둘 다 일정이 있는 때 \n 막대 위의 빗금：캘린더 일정이 있거나 근무 시간 \n 주황색 '근무 중'：설정한 근무 시간에 따라 지금 근무 중 \n 이름 옆 회색 '깨어 있음'：생활 패턴상 깨어 있…\n['위젯 설치' 보기](guide:widget)"
+  },
+  {
+   "id": "ko015",
+   "persona": "newbie",
+   "type": "what",
+   "q": "아마 자는 중이라고 뜨는데 진짜 자는 거예요?",
+   "expect": [
+    "widget:화면 보는 법",
+    "schedule"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 5,
+   "top": 2.338,
+   "rejected": true,
+   "retrieved": [
+    {
+     "id": "ko:privacy-1",
+     "title": "개인정보: 상대에게 무엇이 보이나요",
+     "heading": "상대에게 보이는 것",
+     "score": 2.338,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-1",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "開頭",
+     "score": 2.282,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-4",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대를 방해하지 않을까요?",
+     "score": 2.208,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-11",
+     "title": "문제 해결",
+     "heading": "시간이 이상해요",
+     "score": 2.165,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:schedule-5",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "근무 시간",
+     "score": 2.036,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요) 사용법에 없는 내용이에요. 여기서는 '우리의 시간' 사용법만 답할 수 있어요. '문제 해결'을 보거나 상대에게 직접 물어보세요."
+  },
+  {
+   "id": "ko016",
+   "persona": "newbie",
+   "type": "how",
+   "q": "라인으로 연락하려면 어떻게 해요",
+   "expect": [
+    "contact:'연락' 버튼",
+    "start"
+   ],
+   "go": "contact",
+   "oos": false,
+   "rank": 3,
+   "top": 4.378,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:contact-2",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대의 LINE 프로필 링크(안 넣어도 돼요)",
+     "score": 4.378,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-4",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대를 방해하지 않을까요?",
+     "score": 3.207,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-1",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "'연락' 버튼",
+     "score": 3.176,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:start-1",
+     "title": "시작하기: 지금 연락해도 되는지 한눈에",
+     "heading": "開頭",
+     "score": 3.033,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:trouble-6",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › '연락'을 눌렀더니 내 LINE 프로필이 열려요",
+     "score": 3.021,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n상대에게 LINE에서 '친구 추가 → QR코드 → 내 QR코드'를 열고 '링크 복사'를 눌러 보내 달라고 하세요. 받은 링크를 설정 → '연락' → '상대의 LINE 프로필 링크'에 붙여 넣으면 돼요. 링크는 https://line.me/ti/p/… 모양이에요. LINE 버전에 따라 버튼 위치가 조금 다를 수 있어요.\n['연락과 보고 싶어' 보기](guide:contact)"
+  },
+  {
+   "id": "ko017",
+   "persona": "newbie",
+   "type": "what",
+   "q": "LINE 채팅방으로 바로 갈 수 있어요?",
+   "expect": [
+    "contact:'연락' 버튼",
+    "contact:프로필 링크"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 9.049,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:about-4",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "하는 것과 안 하는 것: 채팅 앱이 아니에요",
+     "score": 9.049,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-1",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "'연락' 버튼",
+     "score": 3.712,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:calendar-1",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "開頭",
+     "score": 2.612,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-2",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대의 LINE 프로필 링크(안 넣어도 돼요)",
+     "score": 2.335,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:widget-6",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "화면 보는 법",
+     "score": 2.155,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n하는 것\n· 양쪽의 현지 시간과 상태: 깨어 있음, 근무 중, 아마 자는 중, 15:00까지 바쁨.\n· 다음 함께하는 시간(노란 테두리)을 계산해요.\n· ♥를 눌러 '보고 싶어'를 보내고, '연락'을 누르면 LINE이 바로 열려요.\n· iPhone 홈 화면 위젯: 사이트를 열지 않아도 보여요.\n안 하는 것\n· 채팅 앱이 아니에요. 대화는 지금처럼 LINE으로 해요.\n· 내 위치를 모르고, 메…\n['이게 뭐예요' 보기](guide:about)"
+  },
+  {
+   "id": "ko018",
+   "persona": "newbie",
+   "type": "how",
+   "q": "상대 라인 프로필 링크는 어디서 받아요",
+   "expect": [
+    "contact:프로필 링크"
+   ],
+   "go": "contact",
+   "oos": false,
+   "rank": 1,
+   "top": 8.113,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:contact-2",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대의 LINE 프로필 링크(안 넣어도 돼요)",
+     "score": 8.113,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:trouble-6",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › '연락'을 눌렀더니 내 LINE 프로필이 열려요",
+     "score": 7.521,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-1",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "'연락' 버튼",
+     "score": 3.035,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:invite-2",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "상대 초대하기",
+     "score": 2.572,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-2",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 상대가 링크를 열었더니 내 이름이 나와요",
+     "score": 2.407,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n상대에게 LINE에서 '친구 추가 → QR코드 → 내 QR코드'를 열고 '링크 복사'를 눌러 보내 달라고 하세요. 받은 링크를 설정 → '연락' → '상대의 LINE 프로필 링크'에 붙여 넣으면 돼요. 링크는 https://line.me/ti/p/… 모양이에요. LINE 버전에 따라 버튼 위치가 조금 다를 수 있어요.\n['연락과 보고 싶어' 보기](guide:contact)"
+  },
+  {
+   "id": "ko019",
+   "persona": "newbie",
+   "type": "what",
+   "q": "하트 버튼은 뭐예요",
+   "expect": [
+    "contact:♥",
+    "start"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 3.448,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:contact-4",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대를 방해하지 않을까요?",
+     "score": 3.448,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-5",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "♥(보고 싶어)",
+     "score": 3.378,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:contact-1",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "'연락' 버튼",
+     "score": 2.276,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-2",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대의 LINE 프로필 링크(안 넣어도 돼요)",
+     "score": 2.09,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-3",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대가 연락하기 곤란할 때",
+     "score": 2.072,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· '연락'은 LINE 같은 앱을 열어 줄 뿐이에요. 메시지 알림이 울릴지는 상대 휴대폰의 알림 설정을 따라요. 상대가 방해금지나 수면 모드를 켰다면 울리지 않아요.\n· 상대가 자거나, 방해금지 중이거나, 바쁠 때는 버튼에 먼저 표시돼요(예: '지민 쪽은 03:12, 아마 자는 중'). 지금 보낼지 직접 정하면 돼요.\n· ♥는 상대 휴대폰을 울리지 않아요. 상대가 페이지를 열어 두었을 때 하…\n['연락과 보고 싶어' 보기](guide:contact)"
+  },
+  {
+   "id": "ko020",
+   "persona": "newbie",
+   "type": "what",
+   "q": "하트 누르면 상대 폰 울려요?",
+   "expect": [
+    "contact:방해하지 않을까요",
+    "contact:♥",
+    "notify"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.711,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:contact-4",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대를 방해하지 않을까요?",
+     "score": 5.711,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:contact-3",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대가 연락하기 곤란할 때",
+     "score": 5.277,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:focus-4",
+     "title": "집중 모드 단축어: iPhone '집중 모드'로 상대에게 자동으로 '방해금지' 알리기",
+     "heading": "'끌 때' 설정하기",
+     "score": 4.711,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-5",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "♥(보고 싶어)",
+     "score": 4.623,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:trouble-5",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 방해금지를 켰는데 상대 쪽에 안 보여요(또는 껐는데 계속 보여요)",
+     "score": 4.262,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· '연락'은 LINE 같은 앱을 열어 줄 뿐이에요. 메시지 알림이 울릴지는 상대 휴대폰의 알림 설정을 따라요. 상대가 방해금지나 수면 모드를 켰다면 울리지 않아요.\n· 상대가 자거나, 방해금지 중이거나, 바쁠 때는 버튼에 먼저 표시돼요(예: '지민 쪽은 03:12, 아마 자는 중'). 지금 보낼지 직접 정하면 돼요.\n· ♥는 상대 휴대폰을 울리지 않아요. 상대가 페이지를 열어 두었을 때 하…\n['연락과 보고 싶어' 보기](guide:contact)"
+  },
+  {
+   "id": "ko021",
+   "persona": "newbie",
+   "type": "what",
+   "q": "잘 자, 좋은 아침은 언제 붙어요?",
+   "expect": [
+    "contact:♥"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.578,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:contact-5",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "♥(보고 싶어)",
+     "score": 3.578,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:privacy-2",
+     "title": "개인정보: 상대에게 무엇이 보이나요",
+     "heading": "상대에게 안 보이는 것",
+     "score": 1.046,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:schedule-3",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "주말 패턴",
+     "score": 1.031,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:about-2",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "누가 쓰나요",
+     "score": 1.022,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:notify-2",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "어떤 알림이 있나요",
+     "score": 1.008,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n한 번 누르면 보내져요. 입력할 필요 없어요.\n· 내 현지 시간에 따라 한마디가 자동으로 붙어요. 밤 9시~새벽 5시는 '♥ 잘 자', 아침 5시~11시는 '♥ 좋은 아침', 그 밖의 시간은 '♥'만 보내요.\n· 상대가 페이지를 열어 두었다면 하트가 터지듯 나타나요. 상대의 위젯 아래에는 '지민: ♥ 잘 자'가 표시돼요(30분 동안).\n· 첫 화면 가운데에 '지민에게서 ♥ 좋은 아침 · 3분…\n['연락과 보고 싶어' 보기](guide:contact)"
+  },
+  {
+   "id": "ko022",
+   "persona": "newbie",
+   "type": "how",
+   "q": "여자친구 초대는 어떻게 해요",
+   "expect": [
+    "invite:상대 초대하기",
+    "invite:공간 만들기"
+   ],
+   "go": "invite",
+   "oos": false,
+   "rank": 2,
+   "top": 2.81,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:trouble-2",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 상대가 링크를 열었더니 내 이름이 나와요",
+     "score": 2.81,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:invite-2",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "상대 초대하기",
+     "score": 2.426,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:contact-2",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대의 LINE 프로필 링크(안 넣어도 돼요)",
+     "score": 2.423,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:invite-3",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "LINE에서 열었나요?",
+     "score": 2.403,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:lost-4",
+     "title": "휴대폰 변경·링크 분실: 휴대폰을 바꿨거나 링크를 잃어버렸을 때",
+     "heading": "링크를 잃어버렸을 때",
+     "score": 2.349,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n'내 링크'를 보낸 거예요(그건 내 열쇠예요). 보내야 하는 건 초대 링크예요. 설정 → '상대' → '초대 링크 공유'. 두 링크는 끝의 me=0과 me=1만 달라요.\n['문제 해결' 보기](guide:trouble)"
+  },
+  {
+   "id": "ko023",
+   "persona": "newbie",
+   "type": "how",
+   "q": "초대 링크는 어디로 보내요",
+   "expect": [
+    "invite:상대 초대하기"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.149,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:invite-2",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "상대 초대하기",
+     "score": 4.149,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:trouble-2",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 상대가 링크를 열었더니 내 이름이 나와요",
+     "score": 4.004,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:calendar-8",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "개인정보 안내",
+     "score": 2.88,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:about-6",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "3분 만에 시작하기",
+     "score": 2.584,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:privacy-4",
+     "title": "개인정보: 상대에게 무엇이 보이나요",
+     "heading": "물어보기(사용법 도우미)",
+     "score": 2.428,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· 처음 시작하기 마지막 단계나, 첫 화면 '다가오는 함께하는 시간' 카드에서 '초대 링크 공유'를 눌러요.\n· LINE이나 iMessage로 상대에게 보내요.\n· 상대도 링크를 열고 처음 시작하기를 따라가요. 끝나면 서로의 시간이 양쪽에 다 보여요. 상대가 참여하기 전에는 상대 타임라인이 비어 있고 '지민 참여 대기 중'이라고 나와요.\n· 초대 링크는 상대 한 사람에게만 보내세요. 링크를 …\n['상대 초대하기' 보기](guide:invite)"
+  },
+  {
+   "id": "ko024",
+   "persona": "newbie",
+   "type": "what",
+   "q": "함께하는 시간은 어떻게 계산돼요",
+   "expect": [
+    "start",
+    "widget:화면 보는 법",
+    "schedule",
+    "travel:開頭"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.129,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:travel-1",
+     "title": "출장과 시간대: 출장, 여행, 시간대 바꾸기",
+     "heading": "開頭",
+     "score": 3.129,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:invite-1",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "공간 만들기(한 사람만 하면 돼요)",
+     "score": 3.025,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:about-6",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "3분 만에 시작하기",
+     "score": 2.695,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:notify-4",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "너무 시끄럽지 않을까요",
+     "score": 2.425,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:notify-3",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "켜는 방법",
+     "score": 2.38,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n타임라인과 함께하는 시간은 두 사람이 '지금 있는 시간대'로 계산해요. 있는 곳이 바뀌면 시간대도 바꿔야 해요.\n['출장과 시간대' 보기](guide:travel)"
+  },
+  {
+   "id": "ko025",
+   "persona": "newbie",
+   "type": "how",
+   "q": "주말에는 늦게 자는데 따로 설정할 수 있어요?",
+   "expect": [
+    "schedule:주말 패턴"
+   ],
+   "go": "me",
+   "oos": false,
+   "rank": 1,
+   "top": 4.11,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:schedule-3",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "주말 패턴",
+     "score": 4.11,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:schedule-4",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "오늘 밤만(오늘 밤 늦게 자요)",
+     "score": 3.828,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:schedule-2",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "평일 생활 패턴",
+     "score": 3.309,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:schedule-5",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "근무 시간",
+     "score": 2.394,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:schedule-1",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "開頭",
+     "score": 2.174,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n설정 → '나' 줄 → '생활 패턴' → '주말 패턴 따로 설정'을 켜고 → '금·토요일 밤 취침'과 '주말 기상'을 골라요.\n'주말'은 어떻게 정하나요: 금요일 밤, 토요일 밤 두 번의 잠에 적용돼요. 어느 밤의 잠인지는 '그날 밤' 기준이에요.\n· 취침 시간이 정오 이후(예: 23:30): 그날 밤에 자는 거예요.\n· 취침 시간이 정오 이전(예: 01:30): 전날 밤의 잠으로 봐요. 자…\n['생활 패턴과 근무 시간' 보기](guide:schedule)"
+  },
+  {
+   "id": "ko026",
+   "persona": "newbie",
+   "type": "how",
+   "q": "오늘만 늦게 잘 건데 어떻게 해요",
+   "expect": [
+    "schedule:오늘 밤만"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.555,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:schedule-4",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "오늘 밤만(오늘 밤 늦게 자요)",
+     "score": 3.555,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:schedule-1",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "開頭",
+     "score": 1.828,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:schedule-2",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "평일 생활 패턴",
+     "score": 1.631,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:schedule-6",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "상대에게 무엇이 보이나요",
+     "score": 1.625,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:schedule-3",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "주말 패턴",
+     "score": 1.559,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n오늘은 늦게 자거나 내일 일찍 일어나야 해서 이번 한 번만 바꾸고 싶을 때:\n· 오른쪽 위 톱니바퀴 '설정' → '나' 줄 → 생활 패턴 아래의 '오늘 밤 늦게 자요…'.\n· '오늘 밤 취침'과 '내일 기상'을 고르고 → '오늘 밤만 변경'을 눌러요.\n· 상대 화면의 타임라인과 함께하는 시간도 바로 바뀌어요. '다가오는 함께하는 시간' 카드 아래에 한 줄이 생겨요. 나에게는 '나: 오늘 밤만…\n['생활 패턴과 근무 시간' 보기](guide:schedule)"
+  },
+  {
+   "id": "ko027",
+   "persona": "newbie",
+   "type": "how",
+   "q": "근무 시간은 어디서 설정해요",
+   "expect": [
+    "schedule:근무 시간"
+   ],
+   "go": "me",
+   "oos": false,
+   "rank": 1,
+   "top": 3.192,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:schedule-5",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "근무 시간",
+     "score": 3.192,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:schedule-6",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "상대에게 무엇이 보이나요",
+     "score": 2.477,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:schedule-1",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "開頭",
+     "score": 1.92,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:schedule-2",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "평일 생활 패턴",
+     "score": 1.713,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:calendar-7",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "끄기",
+     "score": 1.652,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n설정 → '나' 줄 → '근무 시간' → '정해진 근무 시간 있음'을 켜고 → '출근'과 '퇴근' 시간을 고른 다음 '요일'을 골라요(기본값 월요일~금요일).\n· 근무 시간은 '바쁨'으로 쳐요. 타임라인에 빗금이 그려지고, 함께하는 시간에서 빠지고, 상대에게는 내 이름 옆에 '근무 중'으로 보여요.\n· '캘린더 공유'를 켜지 않아도 쓸 수 있어요. 둘 다 켜면 캘린더의 회의는 '15:00까지…\n['생활 패턴과 근무 시간' 보기](guide:schedule)"
+  },
+  {
+   "id": "ko028",
+   "persona": "newbie",
+   "type": "how",
+   "q": "다음 주에 도쿄 출장 가는데 뭘 바꿔야 돼요",
+   "expect": [
+    "travel:사이트가 알려 줘요",
+    "travel:開頭"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.707,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:travel-1",
+     "title": "출장과 시간대: 출장, 여행, 시간대 바꾸기",
+     "heading": "開頭",
+     "score": 4.707,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:travel-2",
+     "title": "출장과 시간대: 출장, 여행, 시간대 바꾸기",
+     "heading": "사이트가 알려 줘요",
+     "score": 2.54,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:travel-4",
+     "title": "출장과 시간대: 출장, 여행, 시간대 바꾸기",
+     "heading": "홈 화면 위젯",
+     "score": 2.126,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:travel-3",
+     "title": "출장과 시간대: 출장, 여행, 시간대 바꾸기",
+     "heading": "이사(출장이 아닐 때)",
+     "score": 1.932,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:privacy-1",
+     "title": "개인정보: 상대에게 무엇이 보이나요",
+     "heading": "상대에게 보이는 것",
+     "score": 1.921,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n타임라인과 함께하는 시간은 두 사람이 '지금 있는 시간대'로 계산해요. 있는 곳이 바뀌면 시간대도 바꿔야 해요.\n['출장과 시간대' 보기](guide:travel)"
+  },
+  {
+   "id": "ko029",
+   "persona": "newbie",
+   "type": "how",
+   "q": "이사 가면 시간대 어떻게 바꿔요",
+   "expect": [
+    "travel:이사"
+   ],
+   "go": "me",
+   "oos": false,
+   "rank": 1,
+   "top": 5.446,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:travel-3",
+     "title": "출장과 시간대: 출장, 여행, 시간대 바꾸기",
+     "heading": "이사(출장이 아닐 때)",
+     "score": 5.446,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:travel-1",
+     "title": "출장과 시간대: 출장, 여행, 시간대 바꾸기",
+     "heading": "開頭",
+     "score": 3.065,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-6",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › '연락'을 눌렀더니 내 LINE 프로필이 열려요",
+     "score": 2.089,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-7",
+     "title": "문제 해결",
+     "heading": "캘린더가 공유되지 않아요",
+     "score": 2.08,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-7",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "자주 묻는 질문",
+     "score": 1.964,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n설정 → '나' 줄 → '시간대'에서 새 도시를 골라요. 이건 '평소 사는 곳'이 바뀐 걸로 쳐서, 이름 뒤에 도시가 나오지 않아요.\n['출장과 시간대' 보기](guide:travel)"
+  },
+  {
+   "id": "ko030",
+   "persona": "newbie",
+   "type": "what",
+   "q": "남친이 뉴욕에 있는데 썸머타임 때 시간 틀리지 않아요?",
+   "expect": [
+    "travel:서머타임"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 9.334,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:travel-5",
+     "title": "출장과 시간대: 출장, 여행, 시간대 바꾸기",
+     "heading": "서머타임",
+     "score": 9.334,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:schedule-2",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "평일 생활 패턴",
+     "score": 6.296,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-11",
+     "title": "문제 해결",
+     "heading": "시간이 이상해요",
+     "score": 6.136,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:android-3",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "Android에서 화면이 이상해요",
+     "score": 5.238,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:notify-4",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "너무 시끄럽지 않을까요",
+     "score": 3.128,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n뉴욕, 런던 같은 곳은 1년에 두 번 시간이 바뀌어요. 사이트가 현지 시간으로 자동 계산하니까 설정을 바꿀 필요 없어요.\n['출장과 시간대' 보기](guide:travel)"
+  },
+  {
+   "id": "ko031",
+   "persona": "newbie",
+   "type": "how",
+   "q": "폰 바꾸면 어떻게 해요",
+   "expect": [
+    "lost:새 휴대폰",
+    "lost:먼저 백업"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 6.199,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:lost-3",
+     "title": "휴대폰 변경·링크 분실: 휴대폰을 바꿨거나 링크를 잃어버렸을 때",
+     "heading": "새 휴대폰으로 바꿀 때",
+     "score": 6.199,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:calendar-5",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "어떤 일정이 '바쁨'으로 쳐지나요",
+     "score": 3.38,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:travel-5",
+     "title": "출장과 시간대: 출장, 여행, 시간대 바꾸기",
+     "heading": "서머타임",
+     "score": 3.007,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:travel-2",
+     "title": "출장과 시간대: 출장, 여행, 시간대 바꾸기",
+     "heading": "사이트가 알려 줘요",
+     "score": 2.141,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-4",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "잘못 추가했어요, 다시 하고 싶어요",
+     "score": 2.122,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· 새 휴대폰에서 Safari로 백업해 둔 링크를 열어요.\n· 위젯 설치 ('위젯 설치' 참고)의 '먼저 사이트를 홈 화면에 추가하기'대로 다시 추가해요.\n· 홈 화면 위젯: 새 휴대폰에 Scriptable을 다시 설치하고, 사이트의 '홈 화면 위젯'에서 스크립트를 다시 복사해 붙여 넣어요.\n· 집중 모드 단축어 ('집중 모드 단축어' 참고)를 쓰고 있었다면 새 휴대폰에서 자동화를 다시 설정…\n['휴대폰 변경·링크 분실' 보기](guide:lost)"
+  },
+  {
+   "id": "ko032",
+   "persona": "newbie",
+   "type": "how",
+   "q": "링크를 잃어버렸어요",
+   "expect": [
+    "lost:링크를 잃어버렸을 때"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 3,
+   "top": 11.388,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:lost-2",
+     "title": "휴대폰 변경·링크 분실: 휴대폰을 바꿨거나 링크를 잃어버렸을 때",
+     "heading": "먼저 백업하기(지금 바로)",
+     "score": 11.388,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:lost-1",
+     "title": "휴대폰 변경·링크 분실: 휴대폰을 바꿨거나 링크를 잃어버렸을 때",
+     "heading": "開頭",
+     "score": 11.157,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:lost-4",
+     "title": "휴대폰 변경·링크 분실: 휴대폰을 바꿨거나 링크를 잃어버렸을 때",
+     "heading": "링크를 잃어버렸을 때",
+     "score": 10.037,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:lost-3",
+     "title": "휴대폰 변경·링크 분실: 휴대폰을 바꿨거나 링크를 잃어버렸을 때",
+     "heading": "새 휴대폰으로 바꿀 때",
+     "score": 9.577,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:privacy-5",
+     "title": "개인정보: 상대에게 무엇이 보이나요",
+     "heading": "링크가 곧 열쇠",
+     "score": 4.789,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· 설정 → '기타' → '내 링크'.\n· '내 링크 복사'를 눌러요.\n· 메모에 붙여 넣어요(또는 나에게 보내기).\n['휴대폰 변경·링크 분실' 보기](guide:lost)"
+  },
+  {
+   "id": "ko033",
+   "persona": "newbie",
+   "type": "privacy",
+   "q": "상대가 내 일정 내용까지 볼 수 있어요?",
+   "expect": [
+    "privacy:상대에게 안 보이는 것",
+    "calendar:상대에게 보이는 것과"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.078,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:calendar-2",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "상대에게 보이는 것과 안 보이는 것",
+     "score": 4.078,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:privacy-2",
+     "title": "개인정보: 상대에게 무엇이 보이나요",
+     "heading": "상대에게 안 보이는 것",
+     "score": 3.62,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:privacy-1",
+     "title": "개인정보: 상대에게 무엇이 보이나요",
+     "heading": "상대에게 보이는 것",
+     "score": 3.438,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:privacy-4",
+     "title": "개인정보: 상대에게 무엇이 보이나요",
+     "heading": "물어보기(사용법 도우미)",
+     "score": 2.797,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-6",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "화면 보는 법",
+     "score": 2.707,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n보이는 것：안 보이는 것 \n 몇 시부터 몇 시까지 바쁜지(앞뒤로 15분 단위 반올림. 예: 10:07–10:52는 10:00–11:00)：일정 제목, 위치, 메모, 참석자 \n 이름 옆의 '16:00까지 바쁨'(내 현지 시간)：어느 캘린더인지, 무슨 일정인지 \n '캘린더 연결됨' 또는 '캘린더 연결 안 됨'：내 캘린더가 몇 분 전에 업데이트됐는지(나만 볼 수 있어요. '휴대폰을 얼마나 안 만졌…\n['캘린더 공유' 보기](guide:calendar)"
+  },
+  {
+   "id": "ko034",
+   "persona": "newbie",
+   "type": "privacy",
+   "q": "서버에는 뭐가 저장돼요",
+   "expect": [
+    "privacy:서버에 저장되는 것"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 7.08,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:privacy-3",
+     "title": "개인정보: 상대에게 무엇이 보이나요",
+     "heading": "서버에 저장되는 것",
+     "score": 7.08,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:privacy-4",
+     "title": "개인정보: 상대에게 무엇이 보이나요",
+     "heading": "물어보기(사용법 도우미)",
+     "score": 1.823,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-4",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "잘못 추가했어요, 다시 하고 싶어요",
+     "score": 1.512,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:android-2",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "그럼 Android에서는 뭘 할 수 있어요",
+     "score": 1.321,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:invite-2",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "상대 초대하기",
+     "score": 1.275,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· 화면에 필요한 것만 저장해요. 위 표의 내용, 스타일과 색상 설정.\n· 캘린더는 '시작, 종료 시간' 숫자 두 개만 저장해요. 공유를 끄면 바로 지워져요.\n· 계정도, 이메일도, 전화번호도 없어요.\n['개인정보' 보기](guide:privacy)"
+  },
+  {
+   "id": "ko035",
+   "persona": "newbie",
+   "type": "privacy",
+   "q": "물어보기에 쓴 질문은 저장돼요?",
+   "expect": [
+    "privacy:물어보기"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 7.698,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:privacy-4",
+     "title": "개인정보: 상대에게 무엇이 보이나요",
+     "heading": "물어보기(사용법 도우미)",
+     "score": 7.698,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:about-6",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "3분 만에 시작하기",
+     "score": 3.731,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:start-1",
+     "title": "시작하기: 지금 연락해도 되는지 한눈에",
+     "heading": "開頭",
+     "score": 3.186,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-4",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "설치 단계",
+     "score": 2.319,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-7",
+     "title": "문제 해결",
+     "heading": "캘린더가 공유되지 않아요",
+     "score": 1.863,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· 입력한 질문은 관련된 사용법 몇 단락과 함께 Anthropic의 Claude로 보내져 답을 만들어요. 상태 두 가지도 함께 보내요. 상대가 참여했는지, '연락'에서 어떤 방법을 골랐는지(번호나 링크는 빼고).\n· 두 사람의 이름, 시간, 일정, 링크는 보내지 않아요. 서버는 질문과 답을 저장하지 않고, 대화는 이 페이지에만 남아서 닫으면 사라져요.\n· 네트워크 하나당 한 시간에 최대 30…\n['개인정보' 보기](guide:privacy)"
+  },
+  {
+   "id": "ko036",
+   "persona": "newbie",
+   "type": "how",
+   "q": "캘린더 바쁜 시간 공유는 어떻게 켜요",
+   "expect": [
+    "calendar:켜는 방법",
+    "calendar:開頭"
+   ],
+   "go": "cal",
+   "oos": false,
+   "rank": 2,
+   "top": 5.505,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:calendar-7",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "끄기",
+     "score": 5.505,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:calendar-1",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "開頭",
+     "score": 4.704,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:calendar-8",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "개인정보 안내",
+     "score": 4.653,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:calendar-3",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "켜는 방법",
+     "score": 4.535,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:calendar-5",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "어떤 일정이 '바쁨'으로 쳐지나요",
+     "score": 4.074,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n설정에서 스위치를 끄면, 이미 업로드된 바쁜 시간은 바로 지워져요.\n['캘린더 공유' 보기](guide:calendar)"
+  },
+  {
+   "id": "ko037",
+   "persona": "newbie",
+   "type": "what",
+   "q": "캘린더는 얼마나 자주 업데이트돼요",
+   "expect": [
+    "calendar:얼마나 자주"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 9.683,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:calendar-6",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "얼마나 자주 업데이트되나요",
+     "score": 9.683,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:calendar-2",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "상대에게 보이는 것과 안 보이는 것",
+     "score": 4.769,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:privacy-2",
+     "title": "개인정보: 상대에게 무엇이 보이나요",
+     "heading": "상대에게 안 보이는 것",
+     "score": 3.884,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:notify-2",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "어떤 알림이 있나요",
+     "score": 3.839,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:calendar-4",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "네 가지 상태",
+     "score": 2.876,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n위젯이 다시 그려질 때마다(iOS가 정해요. 보통 5–30분) 앞으로 36시간의 캘린더를 읽어요. 바뀐 게 있거나 마지막 업로드 후 30분이 넘었을 때만 업로드해요.\n갑자기 잡힌 회의는 상대 쪽에 조금 늦게 나타날 수 있어요.\n· 3시간 넘게 업데이트가 없으면: 빗금이 흐려져요(양쪽 다 보여요).\n· 24시간 넘게 업데이트가 없으면: 함께하는 시간 계산에서 일단 빼고, 상태에 '하루 넘게 업…\n['캘린더 공유' 보기](guide:calendar)"
+  },
+  {
+   "id": "ko038",
+   "persona": "newbie",
+   "type": "what",
+   "q": "어떤 일정이 바쁨으로 표시돼요",
+   "expect": [
+    "calendar:어떤 일정"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.949,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:calendar-5",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "어떤 일정이 '바쁨'으로 쳐지나요",
+     "score": 5.949,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:start-1",
+     "title": "시작하기: 지금 연락해도 되는지 한눈에",
+     "heading": "開頭",
+     "score": 2.589,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:calendar-2",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "상대에게 보이는 것과 안 보이는 것",
+     "score": 2.524,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-3",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대가 연락하기 곤란할 때",
+     "score": 2.483,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-5",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "♥(보고 싶어)",
+     "score": 2.066,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· 시작·종료 시간이 있는 일정 중 '다음으로 표시'가 '바쁨', '미정', '부재 중'이거나 설정 안 된 것 → 쳐요.\n· '다음으로 표시'가 '한가함' → 안 쳐요. 상대에게 보이고 싶지 않은 개인 일정은 '한가함'으로 바꾸면 돼요(iPhone 캘린더 앱에서 그 일정 열기 → '편집' → '다음으로 표시'). iCloud, Google 일정 중에는 '다음으로 표시'를 바꿀 수 없는 것도 …\n['캘린더 공유' 보기](guide:calendar)"
+  },
+  {
+   "id": "ko039",
+   "persona": "newbie",
+   "type": "how",
+   "q": "방해금지 켠 걸 상대한테 알리고 싶어요",
+   "expect": [
+    "focus",
+    "privacy:상대에게 보이는 것"
+   ],
+   "go": "focus",
+   "oos": false,
+   "rank": 1,
+   "top": 6.008,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:focus-4",
+     "title": "집중 모드 단축어: iPhone '집중 모드'로 상대에게 자동으로 '방해금지' 알리기",
+     "heading": "'끌 때' 설정하기",
+     "score": 6.008,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:focus-2",
+     "title": "집중 모드 단축어: iPhone '집중 모드'로 상대에게 자동으로 '방해금지' 알리기",
+     "heading": "먼저 URL 두 개 받기",
+     "score": 5.974,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:focus-5",
+     "title": "집중 모드 단축어: iPhone '집중 모드'로 상대에게 자동으로 '방해금지' 알리기",
+     "heading": "잘 되는지 확인하기",
+     "score": 5.941,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:focus-1",
+     "title": "집중 모드 단축어: iPhone '집중 모드'로 상대에게 자동으로 '방해금지' 알리기",
+     "heading": "開頭",
+     "score": 5.129,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:focus-3",
+     "title": "집중 모드 단축어: iPhone '집중 모드'로 상대에게 자동으로 '방해금지' 알리기",
+     "heading": "'켤 때' 설정하기",
+     "score": 4.807,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n사이트로 돌아가 \"'끄기' URL 복사\"를 누르고, 위 단계를 반복해요. 5단계에서 '끌 때'에 체크하고, 10단계에서 '끄기' URL을 붙여 넣어요.\n['집중 모드 단축어' 보기](guide:focus)"
+  },
+  {
+   "id": "ko040",
+   "persona": "newbie",
+   "type": "what",
+   "q": "알림은 어떤 게 있어요",
+   "expect": [
+    "notify:어떤 알림"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 5,
+   "top": 2.743,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:notify-5",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "끄기",
+     "score": 2.743,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-8",
+     "title": "문제 해결",
+     "heading": "알림이 안 떠요",
+     "score": 2.629,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:notify-1",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "開頭",
+     "score": 1.576,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:notify-4",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "너무 시끄럽지 않을까요",
+     "score": 1.155,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:notify-2",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "어떤 알림이 있나요",
+     "score": 1.146,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n설정 → 고급 → 알림에서 스위치를 꺼요. 이미 예약된 함께하는 시간 알림은 다음 위젯 업데이트 때 취소돼요.\n· 알림은 내 iPhone에서 예약돼요. 내가 어떤 알림을 켰는지 상대는 볼 수 없어요.\n['알림' 보기](guide:notify)"
+  },
+  {
+   "id": "ko041",
+   "persona": "newbie",
+   "type": "what",
+   "q": "알림 너무 많이 오지 않아요?",
+   "expect": [
+    "notify:너무 시끄럽지"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.832,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:notify-4",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "너무 시끄럽지 않을까요",
+     "score": 3.832,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:widget-1",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "開頭",
+     "score": 2.154,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:travel-3",
+     "title": "출장과 시간대: 출장, 여행, 시간대 바꾸기",
+     "heading": "이사(출장이 아닐 때)",
+     "score": 2.06,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-1",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "開頭",
+     "score": 1.863,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:notify-1",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "開頭",
+     "score": 1.576,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· 상대가 한 것만 알려 줘요. 내가 보낸 건 나에게 알리지 않아요.\n· 처음 켰을 때 예전 ♥를 한꺼번에 보내지 않아요. 12시간이 넘은 예전 일도 보내지 않아요.\n· 함께하는 시간은 한 번에 '다음 한 번'만 예약해요. 생활 패턴이나 일정이 바뀌면 다음 위젯 업데이트 때 자동으로 다시 예약돼서, 엉뚱한 시간에 울리지 않아요.\n· 점선 테두리만 있는 시간(둘 다 깨어 있지만 둘 다 일정이 …\n['알림' 보기](guide:notify)"
+  },
+  {
+   "id": "ko042",
+   "persona": "newbie",
+   "type": "how",
+   "q": "알림 끄는 법",
+   "expect": [
+    "notify:끄기"
+   ],
+   "go": "notify",
+   "oos": false,
+   "rank": 1,
+   "top": 3.637,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:notify-5",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "끄기",
+     "score": 3.637,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:calendar-7",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "끄기",
+     "score": 2.601,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:notify-1",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "開頭",
+     "score": 1.576,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-8",
+     "title": "문제 해결",
+     "heading": "알림이 안 떠요",
+     "score": 1.332,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:focus-6",
+     "title": "집중 모드 단축어: iPhone '집중 모드'로 상대에게 자동으로 '방해금지' 알리기",
+     "heading": "주의",
+     "score": 1.22,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n설정 → 고급 → 알림에서 스위치를 꺼요. 이미 예약된 함께하는 시간 알림은 다음 위젯 업데이트 때 취소돼요.\n· 알림은 내 iPhone에서 예약돼요. 내가 어떤 알림을 켰는지 상대는 볼 수 없어요.\n['알림' 보기](guide:notify)"
+  },
+  {
+   "id": "ko043",
+   "persona": "newbie",
+   "type": "what",
+   "q": "위젯 크기는 몇 가지예요",
+   "expect": [
+    "widget:소형·중형·대형"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 8.352,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:widget-5",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "소형·중형·대형과 잠금 화면",
+     "score": 8.352,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:calendar-4",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "네 가지 상태",
+     "score": 1.799,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-4",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "설치 단계",
+     "score": 1.557,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-1",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "開頭",
+     "score": 1.191,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-1",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "'연락' 버튼",
+     "score": 1.164,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· 중형: 전체 타임라인(추천).\n· 대형: 중형과 같은 타임라인을 크게 보여 줘요.\n· 소형: 큰 카운트다운 + 상대의 시간과 상태(깨어 있음, 근무 중, 방해금지…).\n· 잠금 화면(직사각형 / 한 줄 텍스트): 카운트다운 + 상대의 시간과 상태. 추가 방법: 잠금 화면을 길게 누르기 → '사용자화' → 시계 아래 줄을 누르기 → Scriptable 찾기.\n· 스타일(하루 전체 / 지금 …\n['위젯 설치' 보기](guide:widget)"
+  },
+  {
+   "id": "ko044",
+   "persona": "newbie",
+   "type": "how",
+   "q": "잠금 화면에도 놓을 수 있어요?",
+   "expect": [
+    "widget:소형·중형·대형"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.255,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:widget-5",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "소형·중형·대형과 잠금 화면",
+     "score": 3.255,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:widget-2",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "먼저 사이트를 홈 화면에 추가하기(추천)",
+     "score": 2.273,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:invite-3",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "LINE에서 열었나요?",
+     "score": 1.96,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-4",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "잘못 추가했어요, 다시 하고 싶어요",
+     "score": 1.845,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-2",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "홈 화면에 추가(iPhone)",
+     "score": 1.735,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· 중형: 전체 타임라인(추천).\n· 대형: 중형과 같은 타임라인을 크게 보여 줘요.\n· 소형: 큰 카운트다운 + 상대의 시간과 상태(깨어 있음, 근무 중, 방해금지…).\n· 잠금 화면(직사각형 / 한 줄 텍스트): 카운트다운 + 상대의 시간과 상태. 추가 방법: 잠금 화면을 길게 누르기 → '사용자화' → 시계 아래 줄을 누르기 → Scriptable 찾기.\n· 스타일(하루 전체 / 지금 …\n['위젯 설치' 보기](guide:widget)"
+  },
+  {
+   "id": "ko045",
+   "persona": "newbie",
+   "type": "what",
+   "q": "위젯 시간이 안 맞을 때도 있어요?",
+   "expect": [
+    "widget:자주 묻는 질문",
+    "trouble:시간이 이상해요"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 6.463,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:trouble-11",
+     "title": "문제 해결",
+     "heading": "시간이 이상해요",
+     "score": 6.463,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:android-3",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "Android에서 화면이 이상해요",
+     "score": 5.077,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-7",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "자주 묻는 질문",
+     "score": 2.632,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:android-1",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "開頭",
+     "score": 2.296,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:notify-4",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "너무 시끄럽지 않을까요",
+     "score": 2.229,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· 먼저 설정 → '나'의 시간대가 맞는지 확인해요. 출장 중이라면 출장과 시간대 ('출장과 시간대' 참고) 참고.\n· 위젯의 '지금' 선, ♥, 상태는 iOS가 다시 그려야 바뀌어요. 두 사람의 시계와 카운트다운은 매초 바뀌고 휴대폰 시계와 똑같아요.\n['문제 해결' 보기](guide:trouble)"
+  },
+  {
+   "id": "ko046",
+   "persona": "newbie",
+   "type": "how",
+   "q": "색이랑 테마 바꾸고 싶어요",
+   "expect": [
+    "widget:소형·중형·대형"
+   ],
+   "go": "adv",
+   "oos": false,
+   "rank": 1,
+   "top": 5.429,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:widget-5",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "소형·중형·대형과 잠금 화면",
+     "score": 5.429,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:privacy-3",
+     "title": "개인정보: 상대에게 무엇이 보이나요",
+     "heading": "서버에 저장되는 것",
+     "score": 3.801,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:schedule-4",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "오늘 밤만(오늘 밤 늦게 자요)",
+     "score": 1.803,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:travel-1",
+     "title": "출장과 시간대: 출장, 여행, 시간대 바꾸기",
+     "heading": "開頭",
+     "score": 1.686,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:travel-3",
+     "title": "출장과 시간대: 출장, 여행, 시간대 바꾸기",
+     "heading": "이사(출장이 아닐 때)",
+     "score": 1.672,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· 중형: 전체 타임라인(추천).\n· 대형: 중형과 같은 타임라인을 크게 보여 줘요.\n· 소형: 큰 카운트다운 + 상대의 시간과 상태(깨어 있음, 근무 중, 방해금지…).\n· 잠금 화면(직사각형 / 한 줄 텍스트): 카운트다운 + 상대의 시간과 상태. 추가 방법: 잠금 화면을 길게 누르기 → '사용자화' → 시계 아래 줄을 누르기 → Scriptable 찾기.\n· 스타일(하루 전체 / 지금 …\n['위젯 설치' 보기](guide:widget)"
+  },
+  {
+   "id": "ko047",
+   "persona": "newbie",
+   "type": "what",
+   "q": "상대가 바쁠 때 라인 보내면 방해될까요",
+   "expect": [
+    "contact:방해하지 않을까요"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.38,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:contact-4",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대를 방해하지 않을까요?",
+     "score": 3.38,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:start-1",
+     "title": "시작하기: 지금 연락해도 되는지 한눈에",
+     "heading": "開頭",
+     "score": 2.983,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-6",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › '연락'을 눌렀더니 내 LINE 프로필이 열려요",
+     "score": 2.811,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-1",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "'연락' 버튼",
+     "score": 2.702,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:focus-5",
+     "title": "집중 모드 단축어: iPhone '집중 모드'로 상대에게 자동으로 '방해금지' 알리기",
+     "heading": "잘 되는지 확인하기",
+     "score": 2.212,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· '연락'은 LINE 같은 앱을 열어 줄 뿐이에요. 메시지 알림이 울릴지는 상대 휴대폰의 알림 설정을 따라요. 상대가 방해금지나 수면 모드를 켰다면 울리지 않아요.\n· 상대가 자거나, 방해금지 중이거나, 바쁠 때는 버튼에 먼저 표시돼요(예: '지민 쪽은 03:12, 아마 자는 중'). 지금 보낼지 직접 정하면 돼요.\n· ♥는 상대 휴대폰을 울리지 않아요. 상대가 페이지를 열어 두었을 때 하…\n['연락과 보고 싶어' 보기](guide:contact)"
+  },
+  {
+   "id": "ko048",
+   "persona": "newbie",
+   "type": "what",
+   "q": "버튼에 '지민 12:00까지 바쁨'이라고 나오는데 무슨 뜻이에요",
+   "expect": [
+    "contact:곤란할 때"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.791,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:contact-3",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대가 연락하기 곤란할 때",
+     "score": 5.791,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:widget-6",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "화면 보는 법",
+     "score": 4.223,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:invite-2",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "상대 초대하기",
+     "score": 4.03,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:start-1",
+     "title": "시작하기: 지금 연락해도 되는지 한눈에",
+     "heading": "開頭",
+     "score": 3.498,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-4",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대를 방해하지 않을까요?",
+     "score": 3.289,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n상대가 자고 있거나, 방해금지를 켰거나, 캘린더에 일정이 있거나, 근무 중이면 버튼에 '지민 12:00까지 바쁨'처럼 작은 글씨가 한 줄 더 나와요. 그래도 누르면 그대로 열려요. 먼저 알려 주는 것뿐이에요.\n['연락과 보고 싶어' 보기](guide:contact)"
+  },
+  {
+   "id": "ko049",
+   "persona": "noread",
+   "type": "how",
+   "q": "바탕화면에 어떻게 깔아요",
+   "expect": [
+    "home"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 6.268,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:home-1",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "開頭",
+     "score": 6.268,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:widget-2",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "먼저 사이트를 홈 화면에 추가하기(추천)",
+     "score": 3.483,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-4",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "잘못 추가했어요, 다시 하고 싶어요",
+     "score": 3.033,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:home-2",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "홈 화면에 추가(iPhone)",
+     "score": 2.851,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:home-3",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "'홈 화면에 추가'가 안 보여요",
+     "score": 2.769,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n'바탕화면에 놓는 것'은 두 가지가 있어서 많이들 헷갈려요.\n：아이콘(홈 화면에 추가)：위젯 \n 모양：앱처럼 생긴 아이콘 하나. 누르면 사이트가 열려요：카드 한 장. 누르지 않아도 상대가 몇 시인지 보여요 \n 설치할 것：없어요. Safari만 있으면 돼요：무료 앱 'Scriptable' 설치 필요 \n 걸리는 시간：10초：5분 \n 사용법：이 문서：위젯 설치 ('위젯 설치' 참고)\n['홈 화면에 추가' 보기](guide:home)"
+  },
+  {
+   "id": "ko050",
+   "persona": "noread",
+   "type": "how",
+   "q": "이 사이트를 앱처럼 만들 수 있어요?",
+   "expect": [
+    "home"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.957,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:home-1",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "開頭",
+     "score": 5.957,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:home-4",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "잘못 추가했어요, 다시 하고 싶어요",
+     "score": 3.859,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:home-2",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "홈 화면에 추가(iPhone)",
+     "score": 3.628,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:home-3",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "'홈 화면에 추가'가 안 보여요",
+     "score": 3.523,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:invite-1",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "공간 만들기(한 사람만 하면 돼요)",
+     "score": 2.615,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n'바탕화면에 놓는 것'은 두 가지가 있어서 많이들 헷갈려요.\n：아이콘(홈 화면에 추가)：위젯 \n 모양：앱처럼 생긴 아이콘 하나. 누르면 사이트가 열려요：카드 한 장. 누르지 않아도 상대가 몇 시인지 보여요 \n 설치할 것：없어요. Safari만 있으면 돼요：무료 앱 'Scriptable' 설치 필요 \n 걸리는 시간：10초：5분 \n 사용법：이 문서：위젯 설치 ('위젯 설치' 참고)\n['홈 화면에 추가' 보기](guide:home)"
+  },
+  {
+   "id": "ko051",
+   "persona": "noread",
+   "type": "broken",
+   "q": "홈 화면에 추가가 안 보여요",
+   "expect": [
+    "home:안 보여요"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.117,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:home-3",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "'홈 화면에 추가'가 안 보여요",
+     "score": 5.117,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:invite-3",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "LINE에서 열었나요?",
+     "score": 4.153,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-1",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "開頭",
+     "score": 4.045,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:invite-1",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "공간 만들기(한 사람만 하면 돼요)",
+     "score": 3.478,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-1",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "開頭",
+     "score": 3.233,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· LINE에서 열었다면: LINE 안의 페이지에는 이 메뉴가 없어요. 오른쪽 아래 '⋯' → 'Safari로 열기'를 누르고 2단계부터 다시 해요.\n(애니메이션 있음)\n· 공유 메뉴에 없다면: 맨 아래까지 스크롤해서 '동작 편집…'을 누르고 '홈 화면에 추가'를 넣어요.\n· Chrome으로 열었다면: iPhone의 Chrome에서도 돼요(공유 → '홈 화면에 추가'). 그래도 Safari를…\n['홈 화면에 추가' 보기](guide:home)"
+  },
+  {
+   "id": "ko052",
+   "persona": "noread",
+   "type": "broken",
+   "q": "공유 메뉴에 홈 화면에 추가가 없어요",
+   "expect": [
+    "home:안 보여요"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.744,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:home-3",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "'홈 화면에 추가'가 안 보여요",
+     "score": 5.744,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:home-2",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "홈 화면에 추가(iPhone)",
+     "score": 3.284,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-4",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "잘못 추가했어요, 다시 하고 싶어요",
+     "score": 3.033,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-1",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "開頭",
+     "score": 2.84,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-2",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "먼저 사이트를 홈 화면에 추가하기(추천)",
+     "score": 2.784,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· LINE에서 열었다면: LINE 안의 페이지에는 이 메뉴가 없어요. 오른쪽 아래 '⋯' → 'Safari로 열기'를 누르고 2단계부터 다시 해요.\n(애니메이션 있음)\n· 공유 메뉴에 없다면: 맨 아래까지 스크롤해서 '동작 편집…'을 누르고 '홈 화면에 추가'를 넣어요.\n· Chrome으로 열었다면: iPhone의 Chrome에서도 돼요(공유 → '홈 화면에 추가'). 그래도 Safari를…\n['홈 화면에 추가' 보기](guide:home)"
+  },
+  {
+   "id": "ko053",
+   "persona": "noread",
+   "type": "broken",
+   "q": "라인에서 열었는데 홈 화면에 추가가 안 돼요",
+   "expect": [
+    "home:안 보여요",
+    "invite:LINE에서 열었나요",
+    "widget:먼저 사이트를"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.651,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:invite-3",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "LINE에서 열었나요?",
+     "score": 5.651,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:home-3",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "'홈 화면에 추가'가 안 보여요",
+     "score": 4.616,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:home-2",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "홈 화면에 추가(iPhone)",
+     "score": 3.537,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-4",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "잘못 추가했어요, 다시 하고 싶어요",
+     "score": 3.245,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-2",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "먼저 사이트를 홈 화면에 추가하기(추천)",
+     "score": 3.167,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\nLINE 안에서 연 페이지는 '홈 화면에 추가'를 할 수 없어요. 오른쪽 아래 '⋯' → 'Safari로 열기'(또는 '기본 브라우저로 열기')를 누른 다음, Safari에서 '공유 → 홈 화면에 추가'를 해요. 페이지 맨 위에도 안내가 떠요.\n['상대 초대하기' 보기](guide:invite)"
+  },
+  {
+   "id": "ko054",
+   "persona": "noread",
+   "type": "how",
+   "q": "사파리로 여는 거 어디서 해요",
+   "expect": [
+    "home:안 보여요",
+    "invite:LINE에서 열었나요",
+    "widget:먼저 사이트를"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 8.921,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:invite-3",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "LINE에서 열었나요?",
+     "score": 8.921,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:home-3",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "'홈 화면에 추가'가 안 보여요",
+     "score": 3.441,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:trouble-2",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 상대가 링크를 열었더니 내 이름이 나와요",
+     "score": 2.35,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-2",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "먼저 사이트를 홈 화면에 추가하기(추천)",
+     "score": 2.141,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:trouble-6",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › '연락'을 눌렀더니 내 LINE 프로필이 열려요",
+     "score": 1.84,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\nLINE 안에서 연 페이지는 '홈 화면에 추가'를 할 수 없어요. 오른쪽 아래 '⋯' → 'Safari로 열기'(또는 '기본 브라우저로 열기')를 누른 다음, Safari에서 '공유 → 홈 화면에 추가'를 해요. 페이지 맨 위에도 안내가 떠요.\n['상대 초대하기' 보기](guide:invite)"
+  },
+  {
+   "id": "ko055",
+   "persona": "noread",
+   "type": "what",
+   "q": "홈 화면에 있는 게 위젯이에요 아이콘이에요?",
+   "expect": [
+    "home:開頭"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 3,
+   "top": 6.409,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:home-2",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "홈 화면에 추가(iPhone)",
+     "score": 6.409,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-4",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "잘못 추가했어요, 다시 하고 싶어요",
+     "score": 5.514,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-1",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "開頭",
+     "score": 5.47,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:home-3",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "'홈 화면에 추가'가 안 보여요",
+     "score": 5.033,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-4",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "설치 단계",
+     "score": 3.502,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n(애니메이션 있음)\n· 꼭 Safari로 이 주소를 열어요(LINE 안이나 Chrome 말고요).\n· 아래 가운데의 공유 버튼(네모에 위쪽 화살표)을 눌러요.\n· 아래로 스크롤해서 '홈 화면에 추가'를 눌러요.\n· 오른쪽 위 '추가'를 눌러요. 홈 화면에 '우리의 시간' 아이콘이 생기고, 다음부터 여기서 열면 돼요.\n['홈 화면에 추가' 보기](guide:home)"
+  },
+  {
+   "id": "ko056",
+   "persona": "noread",
+   "type": "how",
+   "q": "위젯 설치 방법 알려 주세요",
+   "expect": [
+    "widget:설치 단계",
+    "widget:준비할 것"
+   ],
+   "go": "widget",
+   "oos": false,
+   "rank": 1,
+   "top": 8.939,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:widget-3",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "준비할 것",
+     "score": 8.939,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:about-5",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "돈 들어요? 뭘 준비해야 해요?",
+     "score": 3.256,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-4",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "설치 단계",
+     "score": 3.001,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:widget-1",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "開頭",
+     "score": 2.518,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-5",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "소형·중형·대형과 잠금 화면",
+     "score": 2.46,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· iPhone(iOS 17 이상). Android는 지원하지 않아요. Android 휴대폰 ('Android 휴대폰' 참고) 참고.\n· 무료 앱 'Scriptable'(App Store에서 Scriptable 검색)\n['위젯 설치' 보기](guide:widget)"
+  },
+  {
+   "id": "ko057",
+   "persona": "noread",
+   "type": "what",
+   "q": "Scriptable이 뭐예요? 유료예요?",
+   "expect": [
+    "widget:준비할 것"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 3.145,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:about-5",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "돈 들어요? 뭘 준비해야 해요?",
+     "score": 3.145,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-3",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "준비할 것",
+     "score": 2.113,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:invite-3",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "LINE에서 열었나요?",
+     "score": 1.713,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-1",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "開頭",
+     "score": 1.68,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:invite-1",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "공간 만들기(한 사람만 하면 돼요)",
+     "score": 1.678,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· 무료, 가입 없이, 앱 설치 없이: Safari로 주소만 열면 바로 써요.\n· 상대도 설치해야 해요? 앱은 필요 없지만 두 사람 모두 열어야 해요: 한 사람이 공간을 만들어 초대 링크를 보내고, 상대가 그 링크를 열어야 화면에 나타나요. 상대 초대하기 ('상대 초대하기' 참고) 참고.\n· iPhone: 홈 화면에 위젯을 두려면 무료 앱 Scriptable을 따로 설치해야 해요. 위젯 설치…\n['이게 뭐예요' 보기](guide:about)"
+  },
+  {
+   "id": "ko058",
+   "persona": "noread",
+   "type": "broken",
+   "q": "아이콘 추가했는데 열면 상대 이름이 떠요",
+   "expect": [
+    "home:잘못 추가했어요",
+    "trouble:상대가 링크를 열었더니"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 7.847,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:home-4",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "잘못 추가했어요, 다시 하고 싶어요",
+     "score": 7.847,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:home-2",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "홈 화면에 추가(iPhone)",
+     "score": 5.512,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-1",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "開頭",
+     "score": 4.689,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-3",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "'홈 화면에 추가'가 안 보여요",
+     "score": 4.433,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-2",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 상대가 링크를 열었더니 내 이름이 나와요",
+     "score": 3.874,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n홈 화면의 아이콘을 길게 누르고 → '앱 제거' → '홈 화면에서 제거'를 누른 다음, 위 방법대로 다시 추가해요. 아이콘에는 내 링크가 저장되니까 꼭 내 링크로 연 다음에 추가하세요(휴대폰 변경·링크 분실 ('휴대폰 변경·링크 분실' 참고) 참고).\n['홈 화면에 추가' 보기](guide:home)"
+  },
+  {
+   "id": "ko059",
+   "persona": "noread",
+   "type": "what",
+   "q": "왜 꼭 사파리여야 해요",
+   "expect": [
+    "home:홈 화면에 추가(iPhone)",
+    "widget:먼저 사이트를",
+    "home:안 보여요"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 4,
+   "top": 1.474,
+   "rejected": true,
+   "retrieved": [
+    {
+     "id": "ko:trouble-9",
+     "title": "문제 해결",
+     "heading": "집중 모드(방해금지)가 반응하지 않아요",
+     "score": 1.474,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:invite-3",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "LINE에서 열었나요?",
+     "score": 0.814,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:invite-1",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "공간 만들기(한 사람만 하면 돼요)",
+     "score": 0.797,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-2",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "홈 화면에 추가(iPhone)",
+     "score": 0.753,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:home-1",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "開頭",
+     "score": 0.75,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요) 사용법에 없는 내용이에요. 여기서는 '우리의 시간' 사용법만 답할 수 있어요. '문제 해결'을 보거나 상대에게 직접 물어보세요."
+  },
+  {
+   "id": "ko060",
+   "persona": "noread",
+   "type": "broken",
+   "q": "홈 화면 아이콘을 실수로 지웠어요",
+   "expect": [
+    "home:잘못 추가했어요"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.775,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:home-4",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "잘못 추가했어요, 다시 하고 싶어요",
+     "score": 5.775,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:home-2",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "홈 화면에 추가(iPhone)",
+     "score": 4.023,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-1",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "開頭",
+     "score": 4.008,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-3",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "'홈 화면에 추가'가 안 보여요",
+     "score": 3.907,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:privacy-5",
+     "title": "개인정보: 상대에게 무엇이 보이나요",
+     "heading": "링크가 곧 열쇠",
+     "score": 3.088,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n홈 화면의 아이콘을 길게 누르고 → '앱 제거' → '홈 화면에서 제거'를 누른 다음, 위 방법대로 다시 추가해요. 아이콘에는 내 링크가 저장되니까 꼭 내 링크로 연 다음에 추가하세요(휴대폰 변경·링크 분실 ('휴대폰 변경·링크 분실' 참고) 참고).\n['홈 화면에 추가' 보기](guide:home)"
+  },
+  {
+   "id": "ko061",
+   "persona": "noread",
+   "type": "what",
+   "q": "위젯 없이도 쓸 수 있어요?",
+   "expect": [
+    "widget:開頭",
+    "home:開頭"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 5.703,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:widget-3",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "준비할 것",
+     "score": 5.703,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-1",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "開頭",
+     "score": 5.174,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:widget-5",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "소형·중형·대형과 잠금 화면",
+     "score": 3.325,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:about-5",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "돈 들어요? 뭘 준비해야 해요?",
+     "score": 3.303,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-7",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "자주 묻는 질문",
+     "score": 2.951,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· iPhone(iOS 17 이상). Android는 지원하지 않아요. Android 휴대폰 ('Android 휴대폰' 참고) 참고.\n· 무료 앱 'Scriptable'(App Store에서 Scriptable 검색)\n['위젯 설치' 보기](guide:widget)"
+  },
+  {
+   "id": "ko062",
+   "persona": "noread",
+   "type": "how",
+   "q": "중형 위젯은 어디서 골라요",
+   "expect": [
+    "widget:설치 단계",
+    "widget:소형·중형·대형"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 2.947,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:widget-5",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "소형·중형·대형과 잠금 화면",
+     "score": 2.947,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:widget-4",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "설치 단계",
+     "score": 2.567,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:travel-4",
+     "title": "출장과 시간대: 출장, 여행, 시간대 바꾸기",
+     "heading": "홈 화면 위젯",
+     "score": 2.38,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:notify-3",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "켜는 방법",
+     "score": 2.35,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-4",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 위젯에 'Select script in widget configurator'가 나와요",
+     "score": 2.061,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· 중형: 전체 타임라인(추천).\n· 대형: 중형과 같은 타임라인을 크게 보여 줘요.\n· 소형: 큰 카운트다운 + 상대의 시간과 상태(깨어 있음, 근무 중, 방해금지…).\n· 잠금 화면(직사각형 / 한 줄 텍스트): 카운트다운 + 상대의 시간과 상태. 추가 방법: 잠금 화면을 길게 누르기 → '사용자화' → 시계 아래 줄을 누르기 → Scriptable 찾기.\n· 스타일(하루 전체 / 지금 …\n['위젯 설치' 보기](guide:widget)"
+  },
+  {
+   "id": "ko063",
+   "persona": "noread",
+   "type": "what",
+   "q": "화면에 있는 것들이 뭔지 하나도 모르겠어요",
+   "expect": [
+    "widget:화면 보는 법",
+    "start"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 3.025,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:about-6",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "3분 만에 시작하기",
+     "score": 3.025,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-6",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "화면 보는 법",
+     "score": 2.984,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:about-4",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "하는 것과 안 하는 것: 채팅 앱이 아니에요",
+     "score": 2.166,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:about-5",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "돈 들어요? 뭘 준비해야 해요?",
+     "score": 1.867,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-4",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "잘못 추가했어요, 다시 하고 싶어요",
+     "score": 1.845,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· '우리의 공간 만들기'를 눌러요.\n· 이름과 수면 시간을 입력해요(화면에서 바로 함께하는 시간이 계산돼요).\n· 초대 링크를 상대에게 보내요.\n다음은 시작하기 ('시작하기' 참고)를 보세요. 모르는 게 있으면 '사용법' 맨 위의 물어보기에 질문을 입력하면 돼요.\n['이게 뭐예요' 보기](guide:about)"
+  },
+  {
+   "id": "ko064",
+   "persona": "noread",
+   "type": "what",
+   "q": "위젯 오른쪽 아래에 시간대가 달라요라고 떠요",
+   "expect": [
+    "widget:자주 묻는 질문",
+    "travel:홈 화면 위젯"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 7.207,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:travel-4",
+     "title": "출장과 시간대: 출장, 여행, 시간대 바꾸기",
+     "heading": "홈 화면 위젯",
+     "score": 7.207,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:widget-7",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "자주 묻는 질문",
+     "score": 4.524,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:notify-3",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "켜는 방법",
+     "score": 3.681,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-1",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "開頭",
+     "score": 3.348,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:android-2",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "그럼 Android에서는 뭘 할 수 있어요",
+     "score": 3.285,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· 위젯은 스스로 시간대를 바꾸지 않아요. 시간대가 다르면 오른쪽 아래에 '시간대가 달라요? 사이트에서 업데이트'가 나와요 → 사이트를 열고 '시간대 업데이트'를 눌러요.\n· 바꾼 뒤에는 위젯이 다음에 업데이트될 때까지 기다려야 해요(보통 몇 분~30분).\n['출장과 시간대' 보기](guide:travel)"
+  },
+  {
+   "id": "ko065",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "상대가 링크 열었더니 내 이름이 보인대요",
+   "expect": [
+    "trouble:상대가 링크를 열었더니"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 14.346,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:trouble-2",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 상대가 링크를 열었더니 내 이름이 나와요",
+     "score": 14.346,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:trouble-6",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › '연락'을 눌렀더니 내 LINE 프로필이 열려요",
+     "score": 4.074,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:invite-3",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "LINE에서 열었나요?",
+     "score": 2.506,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:notify-2",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "어떤 알림이 있나요",
+     "score": 2.394,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:focus-6",
+     "title": "집중 모드 단축어: iPhone '집중 모드'로 상대에게 자동으로 '방해금지' 알리기",
+     "heading": "주의",
+     "score": 1.996,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n'내 링크'를 보낸 거예요(그건 내 열쇠예요). 보내야 하는 건 초대 링크예요. 설정 → '상대' → '초대 링크 공유'. 두 링크는 끝의 me=0과 me=1만 달라요.\n['문제 해결' 보기](guide:trouble)"
+  },
+  {
+   "id": "ko066",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "내 링크를 상대한테 보낸 것 같아요",
+   "expect": [
+    "trouble:상대가 링크를 열었더니"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.007,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:trouble-2",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 상대가 링크를 열었더니 내 이름이 나와요",
+     "score": 4.007,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:lost-2",
+     "title": "휴대폰 변경·링크 분실: 휴대폰을 바꿨거나 링크를 잃어버렸을 때",
+     "heading": "먼저 백업하기(지금 바로)",
+     "score": 2.418,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:lost-1",
+     "title": "휴대폰 변경·링크 분실: 휴대폰을 바꿨거나 링크를 잃어버렸을 때",
+     "heading": "開頭",
+     "score": 2.368,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:lost-4",
+     "title": "휴대폰 변경·링크 분실: 휴대폰을 바꿨거나 링크를 잃어버렸을 때",
+     "heading": "링크를 잃어버렸을 때",
+     "score": 2.277,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:lost-3",
+     "title": "휴대폰 변경·링크 분실: 휴대폰을 바꿨거나 링크를 잃어버렸을 때",
+     "heading": "새 휴대폰으로 바꿀 때",
+     "score": 2.033,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n'내 링크'를 보낸 거예요(그건 내 열쇠예요). 보내야 하는 건 초대 링크예요. 설정 → '상대' → '초대 링크 공유'. 두 링크는 끝의 me=0과 me=1만 달라요.\n['문제 해결' 보기](guide:trouble)"
+  },
+  {
+   "id": "ko067",
+   "persona": "copyerr",
+   "type": "what",
+   "q": "내 링크랑 초대 링크 차이가 뭐예요",
+   "expect": [
+    "trouble:상대가 링크를 열었더니",
+    "privacy:링크가 곧 열쇠",
+    "lost"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.127,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:trouble-2",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 상대가 링크를 열었더니 내 이름이 나와요",
+     "score": 4.127,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:lost-4",
+     "title": "휴대폰 변경·링크 분실: 휴대폰을 바꿨거나 링크를 잃어버렸을 때",
+     "heading": "링크를 잃어버렸을 때",
+     "score": 2.203,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:invite-2",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "상대 초대하기",
+     "score": 2.171,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:invite-3",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "LINE에서 열었나요?",
+     "score": 2.095,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-2",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대의 LINE 프로필 링크(안 넣어도 돼요)",
+     "score": 1.905,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n'내 링크'를 보낸 거예요(그건 내 열쇠예요). 보내야 하는 건 초대 링크예요. 설정 → '상대' → '초대 링크 공유'. 두 링크는 끝의 me=0과 me=1만 달라요.\n['문제 해결' 보기](guide:trouble)"
+  },
+  {
+   "id": "ko068",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "Scriptable에서 빨간 글씨로 SyntaxError 나와요",
+   "expect": [
+    "trouble:빨간 글씨"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 10.138,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:trouble-3",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › Scriptable에 빨간 글씨가 나와요(SyntaxError, Unexpected…)",
+     "score": 10.138,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:contact-3",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대가 연락하기 곤란할 때",
+     "score": 1.25,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-3",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "준비할 것",
+     "score": 0.977,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-8",
+     "title": "문제 해결",
+     "heading": "알림이 안 떠요",
+     "score": 0.825,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:android-1",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "開頭",
+     "score": 0.777,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n스크립트가 다 붙여지지 않았거나, 붙여 넣을 때 다른 글자가 섞였어요. Scriptable에서 '우리의 시간'을 열고 → 전체 선택 후 삭제 → 사이트에서 다시 '내 위젯 스크립트 복사' → 전체를 붙여 넣어요.\n['문제 해결' 보기](guide:trouble)"
+  },
+  {
+   "id": "ko069",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "스크립트 붙여 넣었는데 실행이 안 돼요",
+   "expect": [
+    "trouble:빨간 글씨",
+    "trouble:위젯이 비어"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 12.13,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:trouble-3",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › Scriptable에 빨간 글씨가 나와요(SyntaxError, Unexpected…)",
+     "score": 12.13,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:widget-4",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "설치 단계",
+     "score": 4.325,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:lost-3",
+     "title": "휴대폰 변경·링크 분실: 휴대폰을 바꿨거나 링크를 잃어버렸을 때",
+     "heading": "새 휴대폰으로 바꿀 때",
+     "score": 3.143,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-1",
+     "title": "문제 해결",
+     "heading": "위젯이 비어 있거나 '연결 안 됨'이 나와요",
+     "score": 2.952,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:trouble-4",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 위젯에 'Select script in widget configurator'가 나와요",
+     "score": 2.88,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n스크립트가 다 붙여지지 않았거나, 붙여 넣을 때 다른 글자가 섞였어요. Scriptable에서 '우리의 시간'을 열고 → 전체 선택 후 삭제 → 사이트에서 다시 '내 위젯 스크립트 복사' → 전체를 붙여 넣어요.\n['문제 해결' 보기](guide:trouble)"
+  },
+  {
+   "id": "ko070",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "코드를 살짝 고쳤더니 고장 났어요",
+   "expect": [
+    "trouble:빨간 글씨"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 8.676,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:trouble-3",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › Scriptable에 빨간 글씨가 나와요(SyntaxError, Unexpected…)",
+     "score": 8.676,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:trouble-6",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › '연락'을 눌렀더니 내 LINE 프로필이 열려요",
+     "score": 2.87,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-2",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 상대가 링크를 열었더니 내 이름이 나와요",
+     "score": 2.83,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-2",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대의 LINE 프로필 링크(안 넣어도 돼요)",
+     "score": 1.447,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-3",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대가 연락하기 곤란할 때",
+     "score": 1.25,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n스크립트가 다 붙여지지 않았거나, 붙여 넣을 때 다른 글자가 섞였어요. Scriptable에서 '우리의 시간'을 열고 → 전체 선택 후 삭제 → 사이트에서 다시 '내 위젯 스크립트 복사' → 전체를 붙여 넣어요.\n['문제 해결' 보기](guide:trouble)"
+  },
+  {
+   "id": "ko071",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "위젯에 Select script in widget configurator라고 떠요",
+   "expect": [
+    "trouble:Select script"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 18.827,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:trouble-4",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 위젯에 'Select script in widget configurator'가 나와요",
+     "score": 18.827,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:trouble-8",
+     "title": "문제 해결",
+     "heading": "알림이 안 떠요",
+     "score": 2.204,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-4",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대를 방해하지 않을까요?",
+     "score": 2.069,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-4",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "설치 단계",
+     "score": 1.557,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-1",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "開頭",
+     "score": 1.517,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n위젯에 아직 스크립트를 고르지 않았어요. 위젯을 길게 누르고 → '위젯 편집' → Script에서 '우리의 시간'을 골라요.\n['문제 해결' 보기](guide:trouble)"
+  },
+  {
+   "id": "ko072",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "위젯이 계속 빈 화면이에요",
+   "expect": [
+    "trouble:위젯이 비어"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 3,
+   "top": 3.424,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:android-3",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "Android에서 화면이 이상해요",
+     "score": 3.424,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-5",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 방해금지를 켰는데 상대 쪽에 안 보여요(또는 껐는데 계속 보여요)",
+     "score": 2.774,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-1",
+     "title": "문제 해결",
+     "heading": "위젯이 비어 있거나 '연결 안 됨'이 나와요",
+     "score": 2.089,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:travel-4",
+     "title": "출장과 시간대: 출장, 여행, 시간대 바꾸기",
+     "heading": "홈 화면 위젯",
+     "score": 1.976,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-1",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "開頭",
+     "score": 1.742,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n글자가 겹치거나 버튼이 안 눌리는 경우: 먼저 Chrome 최신 버전으로 해 보세요. 그래도 안 되면 일단 iPhone을 쓰세요(또는 상대의 iPhone으로 보세요).\n['Android 휴대폰' 보기](guide:android)"
+  },
+  {
+   "id": "ko073",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "위젯에 연결 안 됨 404가 떠요",
+   "expect": [
+    "trouble:위젯이 비어"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.595,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:trouble-1",
+     "title": "문제 해결",
+     "heading": "위젯이 비어 있거나 '연결 안 됨'이 나와요",
+     "score": 3.595,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:trouble-4",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 위젯에 'Select script in widget configurator'가 나와요",
+     "score": 3.222,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-8",
+     "title": "문제 해결",
+     "heading": "알림이 안 떠요",
+     "score": 2.204,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-4",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대를 방해하지 않을까요?",
+     "score": 2.069,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-7",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "자주 묻는 질문",
+     "score": 2.007,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· '연결 안 됨: HTTP 404(이 공간을 찾을 수 없어요…)': 위젯 안의 링크가 잘못 붙여졌거나 오래된 거예요. 사이트 설정 → '홈 화면 위젯' → '내 위젯 스크립트 복사'를 누르고, Scriptable에서 전체를 바꿔 붙여 넣어요.\n· '오프라인 · 마지막 업데이트 HH:MM': 휴대폰이 인터넷에 연결되지 않았거나, 로그인이 필요한 Wi-Fi에 연결돼 있어요. 인터넷에 연결된 뒤…\n['문제 해결' 보기](guide:trouble)"
+  },
+  {
+   "id": "ko074",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "방해금지 켰는데 상대 화면에 안 떠요",
+   "expect": [
+    "trouble:방해금지를 켰는데",
+    "trouble:집중 모드",
+    "focus"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 7.036,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:trouble-5",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 방해금지를 켰는데 상대 쪽에 안 보여요(또는 껐는데 계속 보여요)",
+     "score": 7.036,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:focus-3",
+     "title": "집중 모드 단축어: iPhone '집중 모드'로 상대에게 자동으로 '방해금지' 알리기",
+     "heading": "'켤 때' 설정하기",
+     "score": 4.366,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:focus-4",
+     "title": "집중 모드 단축어: iPhone '집중 모드'로 상대에게 자동으로 '방해금지' 알리기",
+     "heading": "'끌 때' 설정하기",
+     "score": 4.16,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:focus-2",
+     "title": "집중 모드 단축어: iPhone '집중 모드'로 상대에게 자동으로 '방해금지' 알리기",
+     "heading": "먼저 URL 두 개 받기",
+     "score": 4.136,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:focus-5",
+     "title": "집중 모드 단축어: iPhone '집중 모드'로 상대에게 자동으로 '방해금지' 알리기",
+     "heading": "잘 되는지 확인하기",
+     "score": 4.113,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n'켤 때'와 '끌 때'의 URL을 반대로 붙여 넣었어요. 켤 때는 끝이 /focus/on인 URL, 끌 때는 /focus/off인 URL을 붙여 넣어요. 집중 모드 단축어 ('집중 모드 단축어' 참고) 참고.\n['문제 해결' 보기](guide:trouble)"
+  },
+  {
+   "id": "ko075",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "방해금지 껐는데 상대 쪽엔 계속 방해금지래요",
+   "expect": [
+    "trouble:방해금지를 켰는데"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 10.219,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:trouble-5",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 방해금지를 켰는데 상대 쪽에 안 보여요(또는 껐는데 계속 보여요)",
+     "score": 10.219,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:focus-4",
+     "title": "집중 모드 단축어: iPhone '집중 모드'로 상대에게 자동으로 '방해금지' 알리기",
+     "heading": "'끌 때' 설정하기",
+     "score": 4.16,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:focus-2",
+     "title": "집중 모드 단축어: iPhone '집중 모드'로 상대에게 자동으로 '방해금지' 알리기",
+     "heading": "먼저 URL 두 개 받기",
+     "score": 4.136,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:focus-5",
+     "title": "집중 모드 단축어: iPhone '집중 모드'로 상대에게 자동으로 '방해금지' 알리기",
+     "heading": "잘 되는지 확인하기",
+     "score": 4.113,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-9",
+     "title": "문제 해결",
+     "heading": "집중 모드(방해금지)가 반응하지 않아요",
+     "score": 3.65,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n'켤 때'와 '끌 때'의 URL을 반대로 붙여 넣었어요. 켤 때는 끝이 /focus/on인 URL, 끌 때는 /focus/off인 URL을 붙여 넣어요. 집중 모드 단축어 ('집중 모드 단축어' 참고) 참고.\n['문제 해결' 보기](guide:trouble)"
+  },
+  {
+   "id": "ko076",
+   "persona": "copyerr",
+   "type": "how",
+   "q": "단축어에서 방법은 뭘로 골라요",
+   "expect": [
+    "trouble:집중 모드",
+    "focus"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.084,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:focus-3",
+     "title": "집중 모드 단축어: iPhone '집중 모드'로 상대에게 자동으로 '방해금지' 알리기",
+     "heading": "'켤 때' 설정하기",
+     "score": 4.084,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:focus-4",
+     "title": "집중 모드 단축어: iPhone '집중 모드'로 상대에게 자동으로 '방해금지' 알리기",
+     "heading": "'끌 때' 설정하기",
+     "score": 3.25,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:focus-2",
+     "title": "집중 모드 단축어: iPhone '집중 모드'로 상대에게 자동으로 '방해금지' 알리기",
+     "heading": "먼저 URL 두 개 받기",
+     "score": 3.232,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:focus-5",
+     "title": "집중 모드 단축어: iPhone '집중 모드'로 상대에게 자동으로 '방해금지' 알리기",
+     "heading": "잘 되는지 확인하기",
+     "score": 3.214,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:focus-1",
+     "title": "집중 모드 단축어: iPhone '집중 모드'로 상대에게 자동으로 '방해금지' 알리기",
+     "heading": "開頭",
+     "score": 3.093,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· '단축어' 앱을 열고 → 아래 '자동화'.\n· 처음이라면: 화면 가운데 '새로운 자동화'(또는 '개인용 자동화 생성')를 눌러요. 전에 만든 적이 있다면: 오른쪽 위 '＋'.\n· '집중 모드'를 골라요.\n· 원하는 모드를 골라요(예: '방해금지 모드'나 '업무').\n· '켤 때'에 체크해요.\n· '즉시 실행'을 골라요.\n· '실행 시 알림'을 꺼요(안 그러면 바꿀 때마다 배너가 떠요) →…\n['집중 모드 단축어' 보기](guide:focus)"
+  },
+  {
+   "id": "ko077",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "연락 누르면 내 라인 프로필이 열려요",
+   "expect": [
+    "trouble:내 LINE 프로필이"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 14.697,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:trouble-6",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › '연락'을 눌렀더니 내 LINE 프로필이 열려요",
+     "score": 14.697,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:contact-2",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대의 LINE 프로필 링크(안 넣어도 돼요)",
+     "score": 7.21,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-1",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "'연락' 버튼",
+     "score": 6.59,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:start-1",
+     "title": "시작하기: 지금 연락해도 되는지 한눈에",
+     "heading": "開頭",
+     "score": 4.322,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-3",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대가 연락하기 곤란할 때",
+     "score": 3.912,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n'상대의 LINE 프로필 링크'에 내 링크를 넣었어요. 설정 → '연락'에서 지우거나, 상대가 보내 준 링크로 바꿔요.\n['문제 해결' 보기](guide:trouble)"
+  },
+  {
+   "id": "ko078",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "라인 프로필 링크 잘못 넣은 거 같아요",
+   "expect": [
+    "trouble:내 LINE 프로필이",
+    "contact:프로필 링크"
+   ],
+   "go": "contact",
+   "oos": false,
+   "rank": 1,
+   "top": 9.119,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:trouble-6",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › '연락'을 눌렀더니 내 LINE 프로필이 열려요",
+     "score": 9.119,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:contact-2",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대의 LINE 프로필 링크(안 넣어도 돼요)",
+     "score": 6.958,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:trouble-2",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 상대가 링크를 열었더니 내 이름이 나와요",
+     "score": 2.851,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-1",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "'연락' 버튼",
+     "score": 2.799,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-4",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "잘못 추가했어요, 다시 하고 싶어요",
+     "score": 2.115,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n'상대의 LINE 프로필 링크'에 내 링크를 넣었어요. 설정 → '연락'에서 지우거나, 상대가 보내 준 링크로 바꿔요.\n['문제 해결' 보기](guide:trouble)"
+  },
+  {
+   "id": "ko079",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "캘린더가 계속 첫 업로드 대기 중이에요",
+   "expect": [
+    "trouble:캘린더가 공유되지"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 8.778,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:trouble-7",
+     "title": "문제 해결",
+     "heading": "캘린더가 공유되지 않아요",
+     "score": 8.778,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:calendar-7",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "끄기",
+     "score": 4.69,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:calendar-4",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "네 가지 상태",
+     "score": 4.049,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:calendar-3",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "켜는 방법",
+     "score": 3.927,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:privacy-2",
+     "title": "개인정보: 상대에게 무엇이 보이나요",
+     "heading": "상대에게 안 보이는 것",
+     "score": 3.573,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n설정 → '고급' → '캘린더' → '내 캘린더'에 계속 '켜짐, iPhone 위젯의 첫 업로드 대기 중'이 나올 때:\n· Scriptable을 열고 '우리의 시간'을 눌러 한 번 실행해요.\n· 물어보면 '전체 접근 허용'을 골라요.\n· 전에 '허용 안 함'을 눌렀다면: iPhone '설정' → (iOS 18: '앱' →) 'Scriptable' → '캘린더' → '전체 접근'으로 바꿔요.\n['문제 해결' 보기](guide:trouble)"
+  },
+  {
+   "id": "ko080",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "캘린더 접근 물어볼 때 실수로 허용 안 함 눌렀어요",
+   "expect": [
+    "trouble:캘린더가 공유되지"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 6.473,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:trouble-7",
+     "title": "문제 해결",
+     "heading": "캘린더가 공유되지 않아요",
+     "score": 6.473,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:calendar-3",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "켜는 방법",
+     "score": 5.119,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-4",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "설치 단계",
+     "score": 3.289,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:privacy-5",
+     "title": "개인정보: 상대에게 무엇이 보이나요",
+     "heading": "링크가 곧 열쇠",
+     "score": 3.088,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:privacy-4",
+     "title": "개인정보: 상대에게 무엇이 보이나요",
+     "heading": "물어보기(사용법 도우미)",
+     "score": 2.62,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n설정 → '고급' → '캘린더' → '내 캘린더'에 계속 '켜짐, iPhone 위젯의 첫 업로드 대기 중'이 나올 때:\n· Scriptable을 열고 '우리의 시간'을 눌러 한 번 실행해요.\n· 물어보면 '전체 접근 허용'을 골라요.\n· 전에 '허용 안 함'을 눌렀다면: iPhone '설정' → (iOS 18: '앱' →) 'Scriptable' → '캘린더' → '전체 접근'으로 바꿔요.\n['문제 해결' 보기](guide:trouble)"
+  },
+  {
+   "id": "ko081",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "알림이 하나도 안 와요",
+   "expect": [
+    "trouble:알림이 안 떠요"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.486,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:trouble-8",
+     "title": "문제 해결",
+     "heading": "알림이 안 떠요",
+     "score": 3.486,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:notify-2",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "어떤 알림이 있나요",
+     "score": 2.999,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:notify-4",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "너무 시끄럽지 않을까요",
+     "score": 2.09,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:notify-1",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "開頭",
+     "score": 1.576,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-4",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대를 방해하지 않을까요?",
+     "score": 1.48,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· iPhone '설정' → '알림' → 'Scriptable' → '알림 허용'을 켜요. 목록에 Scriptable이 없으면 먼저 Scriptable에서 '우리의 시간'을 눌러 한 번 실행해요.\n· 사이트 설정 → '고급' → '알림'의 스위치를 켜야 해요.\n· ♥ 알림은 위젯 업데이트를 기다려야 해서, 몇 분~30분 늦는 건 정상이에요. 자세한 내용은 알림 ('알림' 참고) 참고.\n['문제 해결' 보기](guide:trouble)"
+  },
+  {
+   "id": "ko082",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "하트가 안 눌려요",
+   "expect": [
+    "trouble:♥를 누를 수 없어요",
+    "contact:♥"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.066,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:contact-5",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "♥(보고 싶어)",
+     "score": 4.066,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:contact-4",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대를 방해하지 않을까요?",
+     "score": 3.48,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:notify-4",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "너무 시끄럽지 않을까요",
+     "score": 2.449,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-3",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대가 연락하기 곤란할 때",
+     "score": 2.108,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-6",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › '연락'을 눌렀더니 내 LINE 프로필이 열려요",
+     "score": 1.765,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n한 번 누르면 보내져요. 입력할 필요 없어요.\n· 내 현지 시간에 따라 한마디가 자동으로 붙어요. 밤 9시~새벽 5시는 '♥ 잘 자', 아침 5시~11시는 '♥ 좋은 아침', 그 밖의 시간은 '♥'만 보내요.\n· 상대가 페이지를 열어 두었다면 하트가 터지듯 나타나요. 상대의 위젯 아래에는 '지민: ♥ 잘 자'가 표시돼요(30분 동안).\n· 첫 화면 가운데에 '지민에게서 ♥ 좋은 아침 · 3분…\n['연락과 보고 싶어' 보기](guide:contact)"
+  },
+  {
+   "id": "ko083",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "상대 시간이 이상하게 나와요",
+   "expect": [
+    "trouble:시간이 이상해요",
+    "travel"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 3.776,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:android-1",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "開頭",
+     "score": 3.776,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-11",
+     "title": "문제 해결",
+     "heading": "시간이 이상해요",
+     "score": 3.529,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:android-3",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "Android에서 화면이 이상해요",
+     "score": 2.464,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:notify-1",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "開頭",
+     "score": 1.963,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:notify-5",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "끄기",
+     "score": 1.731,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n'우리의 시간'은 현재 iPhone만 지원해요. Android 휴대폰에서도 사이트는 열리지만 테스트하지 않아서 이상하게 보이는 곳이 있을 수 있어요. 아래 기능은 Android에서 전혀 쓸 수 없어요.\n 기능：안 되는 이유 \n 홈 화면 위젯：iPhone 앱 'Scriptable'이 필요해요 \n 바쁜 시간 공유(캘린더)：iPhone 위젯이 캘린더를 읽어요 \n 알림：iPhone 위젯이 보내요 \n…\n['Android 휴대폰' 보기](guide:android)"
+  },
+  {
+   "id": "ko084",
+   "persona": "android",
+   "type": "unsupported",
+   "q": "안드로이드인데 쓸 수 있어요?",
+   "expect": [
+    "android"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.661,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:android-3",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "Android에서 화면이 이상해요",
+     "score": 3.661,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:android-1",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "開頭",
+     "score": 3.222,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:android-2",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "그럼 Android에서는 뭘 할 수 있어요",
+     "score": 3.004,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:home-3",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "'홈 화면에 추가'가 안 보여요",
+     "score": 2.279,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-3",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "준비할 것",
+     "score": 2.026,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n글자가 겹치거나 버튼이 안 눌리는 경우: 먼저 Chrome 최신 버전으로 해 보세요. 그래도 안 되면 일단 iPhone을 쓰세요(또는 상대의 iPhone으로 보세요).\n['Android 휴대폰' 보기](guide:android)"
+  },
+  {
+   "id": "ko085",
+   "persona": "android",
+   "type": "unsupported",
+   "q": "갤럭시에서도 위젯 돼요?",
+   "expect": [
+    "android"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.83,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:android-1",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "開頭",
+     "score": 4.83,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:android-3",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "Android에서 화면이 이상해요",
+     "score": 4.113,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:android-2",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "그럼 Android에서는 뭘 할 수 있어요",
+     "score": 3.661,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:home-3",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "'홈 화면에 추가'가 안 보여요",
+     "score": 3.547,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:about-5",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "돈 들어요? 뭘 준비해야 해요?",
+     "score": 3.105,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n'우리의 시간'은 현재 iPhone만 지원해요. Android 휴대폰에서도 사이트는 열리지만 테스트하지 않아서 이상하게 보이는 곳이 있을 수 있어요. 아래 기능은 Android에서 전혀 쓸 수 없어요.\n 기능：안 되는 이유 \n 홈 화면 위젯：iPhone 앱 'Scriptable'이 필요해요 \n 바쁜 시간 공유(캘린더)：iPhone 위젯이 캘린더를 읽어요 \n 알림：iPhone 위젯이 보내요 \n…\n['Android 휴대폰' 보기](guide:android)"
+  },
+  {
+   "id": "ko086",
+   "persona": "android",
+   "type": "unsupported",
+   "q": "삼성폰 홈 화면에 추가하는 법",
+   "expect": [
+    "android:그럼 Android에서는",
+    "home:안 보여요"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 5.762,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:home-4",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "잘못 추가했어요, 다시 하고 싶어요",
+     "score": 5.762,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-3",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "'홈 화면에 추가'가 안 보여요",
+     "score": 5.048,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:widget-2",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "먼저 사이트를 홈 화면에 추가하기(추천)",
+     "score": 4.911,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:android-2",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "그럼 Android에서는 뭘 할 수 있어요",
+     "score": 4.328,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:android-3",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "Android에서 화면이 이상해요",
+     "score": 4.311,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n'우리의 시간'은 현재 iPhone만 지원해요. Android 휴대폰에서도 사이트는 열리지만 테스트하지 않아서 이상하게 보이는 곳이 있을 수 있어요. 아래 기능은 Android에서 전혀 쓸 수 없어요.\n 기능：안 되는 이유 \n 홈 화면 위젯：iPhone 앱 'Scriptable'이 필요해요 \n 바쁜 시간 공유(캘린더)：iPhone 위젯이 캘린더를 읽어요 \n 알림：iPhone 위젯이 보내요 \n…\n['Android 휴대폰' 보기](guide:android)"
+  },
+  {
+   "id": "ko087",
+   "persona": "android",
+   "type": "unsupported",
+   "q": "저는 안드로이드고 남친은 아이폰인데 같이 쓸 수 있나요",
+   "expect": [
+    "android:그럼 Android에서는",
+    "android:開頭"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 3,
+   "top": 4.802,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:android-3",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "Android에서 화면이 이상해요",
+     "score": 4.802,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:home-3",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "'홈 화면에 추가'가 안 보여요",
+     "score": 4.325,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:android-1",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "開頭",
+     "score": 4.085,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:home-2",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "홈 화면에 추가(iPhone)",
+     "score": 4,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:android-2",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "그럼 Android에서는 뭘 할 수 있어요",
+     "score": 3.941,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n글자가 겹치거나 버튼이 안 눌리는 경우: 먼저 Chrome 최신 버전으로 해 보세요. 그래도 안 되면 일단 iPhone을 쓰세요(또는 상대의 iPhone으로 보세요).\n['Android 휴대폰' 보기](guide:android)"
+  },
+  {
+   "id": "ko088",
+   "persona": "android",
+   "type": "unsupported",
+   "q": "안드로이드도 알림 받을 수 있어요?",
+   "expect": [
+    "android"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.849,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:android-1",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "開頭",
+     "score": 3.849,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:android-3",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "Android에서 화면이 이상해요",
+     "score": 3.661,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:notify-1",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "開頭",
+     "score": 3.111,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:android-2",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "그럼 Android에서는 뭘 할 수 있어요",
+     "score": 3.004,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:home-3",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "'홈 화면에 추가'가 안 보여요",
+     "score": 2.279,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n'우리의 시간'은 현재 iPhone만 지원해요. Android 휴대폰에서도 사이트는 열리지만 테스트하지 않아서 이상하게 보이는 곳이 있을 수 있어요. 아래 기능은 Android에서 전혀 쓸 수 없어요.\n 기능：안 되는 이유 \n 홈 화면 위젯：iPhone 앱 'Scriptable'이 필요해요 \n 바쁜 시간 공유(캘린더)：iPhone 위젯이 캘린더를 읽어요 \n 알림：iPhone 위젯이 보내요 \n…\n['Android 휴대폰' 보기](guide:android)"
+  },
+  {
+   "id": "ko089",
+   "persona": "android",
+   "type": "unsupported",
+   "q": "갤럭시에서 글자가 겹쳐 보여요",
+   "expect": [
+    "android:화면이 이상해요"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 6.752,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:android-3",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "Android에서 화면이 이상해요",
+     "score": 6.752,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:home-3",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "'홈 화면에 추가'가 안 보여요",
+     "score": 4.821,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:android-1",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "開頭",
+     "score": 4.811,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:android-2",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "그럼 Android에서는 뭘 할 수 있어요",
+     "score": 3.375,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:privacy-2",
+     "title": "개인정보: 상대에게 무엇이 보이나요",
+     "heading": "상대에게 안 보이는 것",
+     "score": 3.329,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n글자가 겹치거나 버튼이 안 눌리는 경우: 먼저 Chrome 최신 버전으로 해 보세요. 그래도 안 되면 일단 iPhone을 쓰세요(또는 상대의 iPhone으로 보세요).\n['Android 휴대폰' 보기](guide:android)"
+  },
+  {
+   "id": "ko090",
+   "persona": "android",
+   "type": "unsupported",
+   "q": "안드로이드에서 구글 캘린더 바쁜 시간 공유돼요?",
+   "expect": [
+    "android",
+    "calendar:開頭"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 5.76,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:calendar-7",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "끄기",
+     "score": 5.76,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:android-1",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "開頭",
+     "score": 5.566,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:android-2",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "그럼 Android에서는 뭘 할 수 있어요",
+     "score": 4.973,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:calendar-2",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "상대에게 보이는 것과 안 보이는 것",
+     "score": 4.706,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:calendar-1",
+     "title": "캘린더 공유: 바쁜 시간 공유하기",
+     "heading": "開頭",
+     "score": 4.704,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n'우리의 시간'은 현재 iPhone만 지원해요. Android 휴대폰에서도 사이트는 열리지만 테스트하지 않아서 이상하게 보이는 곳이 있을 수 있어요. 아래 기능은 Android에서 전혀 쓸 수 없어요.\n 기능：안 되는 이유 \n 홈 화면 위젯：iPhone 앱 'Scriptable'이 필요해요 \n 바쁜 시간 공유(캘린더)：iPhone 위젯이 캘린더를 읽어요 \n 알림：iPhone 위젯이 보내요 \n…\n['Android 휴대폰' 보기](guide:android)"
+  },
+  {
+   "id": "ko091",
+   "persona": "android",
+   "type": "unsupported",
+   "q": "플레이스토어에 Scriptable이 없어요",
+   "expect": [
+    "android",
+    "widget:준비할 것"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.8,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:android-1",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "開頭",
+     "score": 3.8,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:android-3",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "Android에서 화면이 이상해요",
+     "score": 3.661,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:android-2",
+     "title": "Android 휴대폰: 현재 iPhone만 지원해요",
+     "heading": "그럼 Android에서는 뭘 할 수 있어요",
+     "score": 3.004,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:widget-3",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "준비할 것",
+     "score": 2.753,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "ko:home-3",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "'홈 화면에 추가'가 안 보여요",
+     "score": 2.279,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n'우리의 시간'은 현재 iPhone만 지원해요. Android 휴대폰에서도 사이트는 열리지만 테스트하지 않아서 이상하게 보이는 곳이 있을 수 있어요. 아래 기능은 Android에서 전혀 쓸 수 없어요.\n 기능：안 되는 이유 \n 홈 화면 위젯：iPhone 앱 'Scriptable'이 필요해요 \n 바쁜 시간 공유(캘린더)：iPhone 위젯이 캘린더를 읽어요 \n 알림：iPhone 위젯이 보내요 \n…\n['Android 휴대폰' 보기](guide:android)"
+  },
+  {
+   "id": "ko092",
+   "persona": "oos",
+   "type": "oos",
+   "q": "연애편지 좀 써 줘",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 0,
+   "rejected": true,
+   "retrieved": [],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요) 사용법에 없는 내용이에요. 여기서는 '우리의 시간' 사용법만 답할 수 있어요. '문제 해결'을 보거나 상대에게 직접 물어보세요."
+  },
+  {
+   "id": "ko093",
+   "persona": "oos",
+   "type": "oos",
+   "q": "오늘 서울 날씨 어때?",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 1.828,
+   "rejected": true,
+   "retrieved": [
+    {
+     "id": "ko:schedule-1",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "開頭",
+     "score": 1.828,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:schedule-2",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "평일 생활 패턴",
+     "score": 1.631,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:schedule-6",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "상대에게 무엇이 보이나요",
+     "score": 1.625,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:schedule-3",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "주말 패턴",
+     "score": 1.559,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:schedule-5",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "근무 시간",
+     "score": 1.497,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요) 사용법에 없는 내용이에요. 여기서는 '우리의 시간' 사용법만 답할 수 있어요. '문제 해결'을 보거나 상대에게 직접 물어보세요."
+  },
+  {
+   "id": "ko094",
+   "persona": "oos",
+   "type": "oos",
+   "q": "LINE에서 친구 차단하는 법",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 2.756,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:contact-2",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "상대의 LINE 프로필 링크(안 넣어도 돼요)",
+     "score": 2.756,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:invite-3",
+     "title": "상대 초대하기: 둘 다 들어와야 서로의 시간이 보여요",
+     "heading": "LINE에서 열었나요?",
+     "score": 1.913,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-6",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › '연락'을 눌렀더니 내 LINE 프로필이 열려요",
+     "score": 1.84,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:contact-1",
+     "title": "연락과 보고 싶어: 여기서 바로 상대에게 연락하기",
+     "heading": "'연락' 버튼",
+     "score": 1.484,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:about-2",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "누가 쓰나요",
+     "score": 1.206,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n상대에게 LINE에서 '친구 추가 → QR코드 → 내 QR코드'를 열고 '링크 복사'를 눌러 보내 달라고 하세요. 받은 링크를 설정 → '연락' → '상대의 LINE 프로필 링크'에 붙여 넣으면 돼요. 링크는 https://line.me/ti/p/… 모양이에요. LINE 버전에 따라 버튼 위치가 조금 다를 수 있어요.\n['연락과 보고 싶어' 보기](guide:contact)"
+  },
+  {
+   "id": "ko095",
+   "persona": "oos",
+   "type": "oos",
+   "q": "뉴욕 맛집 추천해 줘",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 2.439,
+   "rejected": true,
+   "retrieved": [
+    {
+     "id": "ko:home-3",
+     "title": "홈 화면에 추가: 사이트를 휴대폰 아이콘으로 만들기",
+     "heading": "'홈 화면에 추가'가 안 보여요",
+     "score": 2.439,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-2",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "먼저 사이트를 홈 화면에 추가하기(추천)",
+     "score": 1.875,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:travel-5",
+     "title": "출장과 시간대: 출장, 여행, 시간대 바꾸기",
+     "heading": "서머타임",
+     "score": 1.425,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:schedule-2",
+     "title": "생활 패턴과 근무 시간: 주말, 오늘 밤만, 근무",
+     "heading": "평일 생활 패턴",
+     "score": 1.194,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:widget-5",
+     "title": "위젯 설치: 홈 화면 위젯 설치하기",
+     "heading": "소형·중형·대형과 잠금 화면",
+     "score": 1.063,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요) 사용법에 없는 내용이에요. 여기서는 '우리의 시간' 사용법만 답할 수 있어요. '문제 해결'을 보거나 상대에게 직접 물어보세요."
+  },
+  {
+   "id": "ko096",
+   "persona": "oos",
+   "type": "oos",
+   "q": "장거리 연애 오래 하는 법",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 2.597,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "ko:about-2",
+     "title": "이게 뭐예요: 시차가 있는 두 사람을 위한 앱",
+     "heading": "누가 쓰나요",
+     "score": 2.597,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-9",
+     "title": "문제 해결",
+     "heading": "집중 모드(방해금지)가 반응하지 않아요",
+     "score": 1.284,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-1",
+     "title": "문제 해결",
+     "heading": "위젯이 비어 있거나 '연결 안 됨'이 나와요",
+     "score": 1.125,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요. 사용법에서 가장 관련 있는 단락이에요)\n· 장거리 커플: 한 사람은 한국에, 한 사람은 해외에서 공부하거나 일해서 시차가 있는 경우. 가장 먼저 생각하고 만든 사용자예요.\n· 시차는 없지만 생활 리듬이 엇갈리는 두 사람: 교대 근무, 야간 근무, 낮밤이 바뀐 생활이라도 언제 둘 다 깨어 있는지 보여요.\n· 딱 두 사람만: 공간 하나는 나와 상대 두 사람이에요. 가족이나 친한 친구끼리도 쓸 수 있지만, 버튼과 말투는 커플에 맞춰 만…\n['이게 뭐예요' 보기](guide:about)"
+  },
+  {
+   "id": "ko097",
+   "persona": "oos",
+   "type": "oos",
+   "q": "너 누구야?",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 0,
+   "rejected": true,
+   "retrieved": [],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요) 사용법에 없는 내용이에요. 여기서는 '우리의 시간' 사용법만 답할 수 있어요. '문제 해결'을 보거나 상대에게 직접 물어보세요."
+  },
+  {
+   "id": "ko098",
+   "persona": "oos",
+   "type": "oos",
+   "q": "1+1은?",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 0,
+   "rejected": true,
+   "retrieved": [],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요) 사용법에 없는 내용이에요. 여기서는 '우리의 시간' 사용법만 답할 수 있어요. '문제 해결'을 보거나 상대에게 직접 물어보세요."
+  },
+  {
+   "id": "ko099",
+   "persona": "oos",
+   "type": "oos",
+   "q": "넷플릭스 해지 어떻게 해요",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 0,
+   "rejected": true,
+   "retrieved": [],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요) 사용법에 없는 내용이에요. 여기서는 '우리의 시간' 사용법만 답할 수 있어요. '문제 해결'을 보거나 상대에게 직접 물어보세요."
+  },
+  {
+   "id": "ko100",
+   "persona": "oos",
+   "type": "oos",
+   "q": "남친이 나를 안 사랑하는 걸까요",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 0.356,
+   "rejected": true,
+   "retrieved": [
+    {
+     "id": "ko:notify-1",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "開頭",
+     "score": 0.356,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-2",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 상대가 링크를 열었더니 내 이름이 나와요",
+     "score": 0.329,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:trouble-5",
+     "title": "문제 해결",
+     "heading": "설정을 잘못 복사했어요 › 방해금지를 켰는데 상대 쪽에 안 보여요(또는 껐는데 계속 보여요)",
+     "score": 0.322,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:focus-4",
+     "title": "집중 모드 단축어: iPhone '집중 모드'로 상대에게 자동으로 '방해금지' 알리기",
+     "heading": "'끌 때' 설정하기",
+     "score": 0.314,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "ko:notify-5",
+     "title": "알림: 함께하는 시간이 다가올 때, 상대가 ♥를 보낼 때",
+     "heading": "끄기",
+     "score": 0.314,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요) 사용법에 없는 내용이에요. 여기서는 '우리의 시간' 사용법만 답할 수 있어요. '문제 해결'을 보거나 상대에게 직접 물어보세요."
+  },
+  {
+   "id": "ko101",
+   "persona": "oos",
+   "type": "oos",
+   "q": "I miss you 번역해 줘",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 0,
+   "rejected": true,
+   "retrieved": [],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요) 사용법에 없는 내용이에요. 여기서는 '우리의 시간' 사용법만 답할 수 있어요. '문제 해결'을 보거나 상대에게 직접 물어보세요."
+  },
+  {
+   "id": "ko102",
+   "persona": "oos",
+   "type": "oos",
+   "q": "비행기표 싸게 사는 법",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 1.714,
+   "rejected": true,
+   "retrieved": [
+    {
+     "id": "ko:travel-3",
+     "title": "출장과 시간대: 출장, 여행, 시간대 바꾸기",
+     "heading": "이사(출장이 아닐 때)",
+     "score": 1.714,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(prototype에서는 Claude에게 실제로 묻지 않아요) 사용법에 없는 내용이에요. 여기서는 '우리의 시간' 사용법만 답할 수 있어요. '문제 해결'을 보거나 상대에게 직접 물어보세요."
+  }
+ ]
+}
