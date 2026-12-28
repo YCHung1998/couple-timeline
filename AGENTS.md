@@ -1,0 +1,101 @@
+# AGENTS.md：給在這個專案工作的 agent
+
+「我們的時間」：遠距離情侶的雙時區時間軸。架構、API、指令見 [README.md](README.md)；這份只寫**怎麼在這裡工作**。
+正式站：https://couple-timeline.yicheng-self.workers.dev（Cloudflare Worker＋Durable Objects；免費方案）。
+
+## 最重要的一條：主畫面小工具才是最終目標
+
+- 畫面上的東西，**網頁做出來不算完成**，要在 iPhone 主畫面小工具（Scriptable）上也成立。
+- iOS 小工具的限制，動手前就要先講：
+  - 每次只畫一張圖，iOS 大約 5–30 分鐘才重畫一次。
+  - 不能播動畫、不能跑 JS；只有 iOS 的計時文字（時鐘、倒數）會每秒跳。
+  - 所以「要動的就跟著時間動」：位置、顏色跟著 `t` 算，每次重畫就前進一段（例：光效亮頭跟著現在線，見 `barFxOver`）。
+- 驗證要走小工具那條路：
+  - `tests/scriptable-mock.mjs` 跑 `public/widget/main.js`。
+  - 或用沒有 `sheen`／`begin` 的 painter 跑 `renderWith`。
+  - 不能只看網頁或 prototype。
+- 版面以中型小工具 338×158pt 為準：
+  - 文字守 16pt 邊距；圖形可用 Apple 的 11pt 窄邊距（`tests/layout.test.mjs`）。
+  - Eason 對對齊要求「完美無缺」；底列整排交給 iOS stack 排（`footerRow`），不要用估算的字寬。
+- 真機上的行為（WebView 模糊、Photos、清透模式、字型）模擬不出來：說清楚哪些沒驗過，請 Eason 截圖。
+
+## 每次改動都要做
+
+1. **CHANGELOG.md**：在最上面加一段，格式「## 日期 · v版本 · 標題」，寫原因（Eason 說了什麼）、改了什麼、測試檔。
+2. **版本號**：
+   - `package.json` 和 `public/version.mjs` 一起改（`tests/version.test.mjs` 會檢查）。
+   - 開發中用 `1.2.0-dev.N`。
+3. **`npm run proto`**：
+   - 會重新產生 `public/guides.mjs` 和 `prototype.html`，`npm test` 會檢查有沒有跟上。
+   - 封版時再 `cp prototype.html releases/prototype-v<版本>.html`。
+4. **新增或改了介面文字**：
+   - 原文用繁中、包 `tr()`（模組層常數用 `N_()`）。
+   - 跑 `npm run i18n`，把 `public/locales/{en,ja,ko}.json` 補到「缺 0、多 0」。
+   - locale 檔用 1 格縮排（`JSON.stringify(d, null, 1)`），不然 diff 會整份重排。
+   - 小工具字串改了跑 `node scripts/i18n-widget-check.mjs en|ja|ko` 查截字。
+5. **複雜功能**：
+   - 附中文說明書 `docs/<名稱>.md`（app 內「使用說明」看得到）。
+   - 英日韓版在 `docs/{en,ja,ko}/`，要跟著改。
+6. **`npm test` 全過**才算完成。
+7. 更新工作區的 `../TASKS.md`（couple-timeline 那一行）。
+
+## 回報給 Eason
+
+- 繁體中文、簡短：先講結果，再講原因。
+- 附上實際跑過的指令和測試檔路徑。
+- 能出圖就出圖，用 puppeteer-core＋本機 Chrome，截圖放 session 的 scratchpad，給完整絕對路徑。
+- 需要他決定的事（部署、刪資源），放在最後單獨一段、一句問句。
+
+## 需要 Eason 同意才能做
+
+- **部署**：`npx wrangler deploy`。每次都要問，上一次的同意不算。部署後要做：
+  - 抓 `/version.mjs` 確認版本。剛部署的幾秒可能拿到舊版，帶 `?q=亂數` 再抓幾次。
+  - 跑 `BASE=https://couple-timeline.yicheng-self.workers.dev node tests/api.smoke.mjs`（會在正式站開一間測試房間）。
+  - 打 tag `v<版本>`。
+- **刪 Cloudflare 資源**、改 secret。
+- **ANTHROPIC_API_KEY**：Eason 自己跑 `npx wrangler secret put ANTHROPIC_API_KEY`。絕對不要從對話裡拿 key。
+
+## Git
+
+- 只有 `main`，沒有遠端（不用 push）。
+- commit 訊息用繁中，格式「v版本：做了什麼」。
+- **不要加 `Co-Authored-By` 或任何 AI／Claude 署名**，只用 repo 設定的作者。
+- 不要 commit `.env`、`.dev.vars`、任何金鑰。
+- 這個專案**不走 openspec**。
+- 翻譯分支 `i18n`、`i18n-en`、`i18n-ja`、`i18n-ko`、`instruction-agent` 已併入 main，只是保留著。
+
+## 目前的決定（為什麼這樣）
+
+- **問問看（RAG）不上線**：
+  - Eason 說現在是固定的罐頭對談、沒盤點清楚，不值得推出。
+  - `/api/ask` 只有在 `ASK_ENABLED === 'true'` 時才回應，網頁的問問看框藏起來，`wrangler.jsonc` 沒有 AI／Vectorize 綁定。
+  - Vectorize 索引 `couple-guides` 已刪。
+  - 程式（`src/rag.js`）、題庫（`rag/questions.mjs`，`npm run rag`）、prototype 的「RAG 研發」分頁留著繼續研究，方法論在 `rag/METHODOLOGY.md`。
+- **毛玻璃**：
+  - 現有做法是 Scriptable 裡「設定玻璃背景」：截圖 → 裁切 → WebView 模糊 → `core.glassTint`。
+  - Eason 覺得太繁冗：換桌布就要重截、還要選大小和位置。不要再推這個做法，只留在設定頁當備案。
+  - 下一步研究 iOS 26 主畫面「自訂 → 清透」的原生玻璃，等 Eason 的真機截圖。
+  - 卡點：中型小工具的時間軸畫在 `w.backgroundImage`，清透模式可能被系統換掉。
+  - iPhone 16 Pro Max 以後的機型，截圖法還不支援。
+- **時間軸光效** `barFx`：關／流動（預設）／光劍／極光，網頁和小工具共用同一套 `P.rect` 疊法。網頁另外有 CSS 動畫，小工具跟著時間變。
+- **語言**：
+  - 介面有繁中、英、日、韓。小工具從複製的連結帶 `&lang=`，沒帶就看 `Device.preferredLanguages()`。
+  - RAG 一律用中文說明書檢索。
+- **共同時光框**：四角圓角，跟長條圓頭同心（半徑＝長條半高＋間距）；被時間窗切到的那一側往外包住圓頭。
+
+## 程式上容易踩到的
+
+- `public/core.mjs`：
+  - 網頁、node 測試、Scriptable 三邊共用，**不能有 import**。
+  - 改了對外介面要動 `CORE_API`，也要對 `public/widget/main.js` 的 `NEED_CORE`。
+  - 畫圖一律經過 painter 介面（`rect`／`text`／`bar`／`hatch`…）。SVG 和 DrawContext 各有一份，加新的畫法兩邊都要有。
+- **小工具更新**：
+  - `loader.js` 貼一次就好，會自己更新，每次從網站抓 `main.js`＋`core.mjs`。
+  - 改了 `main.js` 不用請使用者重貼，但要等 iOS 重畫。
+- **點小工具打開的網址**：
+  - 會帶 `sn`（Scriptable 程式名稱）、`glass`；`public/ui/ctx.js` 記到 localStorage 後從網址拿掉。
+  - 網頁的「設定玻璃背景」用 `scriptable:///run/<名稱>?glass=1` 叫回 Scriptable。
+- **prototype**：
+  - Chrome 的語言是 zh-TW；要看其他語言，先設 `localStorage['ourtime:lang']`。
+  - 打開時會先播特效，截圖前要等幾秒。
+- Python 一律用 uv；zip 用 `bzip`（工作區規則）。

@@ -8,6 +8,6 @@
     "bindings": [{ "name": "ROOM", "class_name": "Room" }, { "name": "LIMITER", "class_name": "Limiter" }]
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }, { "tag": "v2", "new_sqlite_classes": ["Limiter"] }],
-  // 指引助理（POST /api/ask）：說明書段落的向量放 Vectorize，embedding 用 Workers AI；回答用 Claude（secret：ANTHROPIC_API_KEY）
+  // 問問看（POST /api/ask）目前不上線：沒有 AI／Vectorize 綁定，worker 也要 ASK_ENABLED='true' 才回應（見 AGENTS.md）
   "observability": { "enabled": true }
 }
