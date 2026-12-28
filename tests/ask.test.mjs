@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildChunks, CHUNK_MAX } from '../scripts/gen-guides.mjs';
-import { CHUNKS, RAG_VERSION } from '../src/guide-chunks.js';
+import { CHUNKS, CHUNKS_I18N, RAG_VERSION } from '../src/guide-chunks.js';
 import { validateAsk, keywordRank, cleanAnswer, ensureIndex, retrieve, answer, offlineAnswer, buildMessages, SYSTEM, ASK_MODEL, META_ID, EMBED_DIMS, GO_PAGES, _resetIndexed } from '../src/rag.js';
 import { appSource } from './app-source.mjs';
 
@@ -58,9 +58,10 @@ test('向量資料庫：第一次把所有段落算向量放進去；同一版�
   _resetIndexed();
   const env = fakeEnv();
   assert.equal(await ensureIndex(env), true);
-  assert.equal(env.store.size, CHUNKS.length + 1, '每段一個向量＋版本標記');
+  const ALL = CHUNKS.length + Object.values(CHUNKS_I18N).flat().length;   // 每種語言的段落都放進去（各自的 namespace）
+  assert.equal(env.store.size, ALL + 1, '每段一個向量＋版本標記');
   assert.equal(env.store.get(META_ID).metadata.version, RAG_VERSION);
-  assert.equal(env.calls.embed, Math.ceil(CHUNKS.length / 20), '一次 20 段');
+  assert.equal(env.calls.embed, Math.ceil(ALL / 20), '一次 20 段');
   assert.equal(await ensureIndex(env), false, '同一個 Worker 不再問');
   _resetIndexed();
   assert.equal(await ensureIndex(env), false, '新的 Worker：看到版本標記一樣，就不重算');

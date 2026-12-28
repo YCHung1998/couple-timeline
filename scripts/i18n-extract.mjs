@@ -48,8 +48,7 @@ export async function tableStrings() {
   const { ZH } = await import(new URL('public/tzpick.mjs', root));
   const WD = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
   return [...Object.values(core.STATUS_TEXT), ...Object.values(core.CITY_ZH), ...Object.values(core.THEMES).map(t => t.name),
-    ...Object.values(core.VARIANTS).map(v => v.name), ...Object.values(core.CONTACT_KINDS), ...WD,
-    '日', '一', '二', '三', '四', '五', '六', ...Object.values(ZH).map(s => s.split(' ')[0])].filter(s => CJK.test(s));
+    ...Object.values(core.VARIANTS).map(v => v.name), ...Object.values(core.CONTACT_KINDS), ...WD, ...Object.values(ZH).map(s => s.split(' ')[0])].filter(s => CJK.test(s));
 }
 export async function extract() {
   const where = new Map();

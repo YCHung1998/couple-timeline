@@ -719,3 +719,5 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .setup-eg-h, .setup-eg-f { color: var(--label2); font-size: .85rem !important; }
 .setup-facts { margin: 0 0 22px; padding-left: 1.2em; color: var(--label2); font-size: .9rem; line-height: 1.7; text-align: left; }
 #setup .link { display: block; margin: 14px auto 0; }
+/* 韓文：詞跟詞之間有空白，不要在一個詞的中間斷行（「근/무 중」） */
+:lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }

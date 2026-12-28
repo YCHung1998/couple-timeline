@@ -6,7 +6,7 @@
 export const CORE_API = 5;   // 3：planNotifications、tzMoved（第 7 輪）；4：pingWord、widgetMsg、travelCity、cjkSpace（第 8 輪）；5：setLocale、tr（多語言）
 
 // ───────────────────────── 多語言（gettext 式） ─────────────────────────
-// 程式裡直接寫繁體中文原文，tr('原文', {變數}) 查翻譯表（public/locales/<語言>.json：原文 → 譯文）；沒翻到就用原文。
+// 程式裡直接寫繁體中文原文，用 tr(原文, {變數}) 查翻譯表（public/locales/<語言>.json：原文 → 譯文）；沒翻到就用原文。
 // 原文裡的 {name} 是變數，譯文要保留同樣的 {…}（tests/i18n.test.mjs 檢查）。翻譯表由 npm run i18n 列出要翻的字（public/locales/messages.json）。
 export const LANGS = { 'zh-TW': '繁體中文', en: 'English', ja: '日本語', ko: '한국어' };
 let LANG = 'zh-TW', DICT = null;
@@ -246,7 +246,7 @@ export const pingLabel = p => ['♥', pingWord(p), p && p.pingN > 1 ? `×${p.pin
 export function pingLine(p, t) {
   if (!p.pingAt || t - p.pingAt >= PING_MS || !happened(p.pingAt, t)) return '';
   if (p.msg && p.msgAt > p.pingAt) return '';
-  return `${p.name}：${pingLabel(p)}`;
+  return tr('{name}：{status}', { name: p.name, status: pingLabel(p) });
 }
 /** 小工具上要不要顯示這則留言：6 小時內的才顯示（昨天的「在開會」不會看起來像現在）；回傳留言或空字串 */
 export const widgetMsg = (p, t) => p.msg && p.msgAt && t - p.msgAt <= MSG_OLD ? p.msg : '';
@@ -646,7 +646,7 @@ export function contactNudge(p, t) {
   const st = personStatus(p, t), at = hhmm(local(tzOf(p), t));
   if (st.k === 'sleep') return tr('{name}那邊 {time}，通常在睡', { name: p.name, time: at });
   if (st.k === 'focus') return tr('{name}開了勿擾', { name: p.name });
-  if (st.k === 'busy') return tr('{name}{status}', { name: p.name, status: st.text });
+  if (st.k === 'busy') return tr('{name}忙到 {time}', { name: p.name, time: hhmm(local(tzOf(p), st.until)) });
   if (st.k === 'work') return tr('{name}上班中（那邊 {time}）', { name: p.name, time: at });
   if (st.k === 'quick' && st.key !== 'call') return tr('{name}：{status}', { name: p.name, status: st.text });
   return null;
@@ -805,7 +805,7 @@ function kit(P, state, t, opts) {
   const pingTag = (x, base, p, maxW, size, anchor) => {
     // ♥ 的字寬比估計的寬（約 0.9em），前後各留 3pt，不黏在冒號和「晚安」上
     const word = pingLabel(p).replace(/^♥ ?/, ''), heartW = size * .9 + 3 + (word ? 4 : 0), ww = word ? textW(word, size, 'semibold') : 0;
-    const name = fit(`${p.name}：`, Math.max(0, maxW - heartW - ww), size, 'semibold'), nw = textW(name, size, 'semibold');
+    const name = fit(tr('{name}：', { name: p.name }), Math.max(0, maxW - heartW - ww), size, 'semibold'), nw = textW(name, size, 'semibold');
     let left = anchor === 'end' ? x - (nw + heartW + ww) : x;
     P.text(left, base, name, { size, fill: TH.label, weight: 'semibold' }); left += nw + 3;
     P.text(left, base, '♥', { size, fill: TH.heart }); left += heartW - 3;

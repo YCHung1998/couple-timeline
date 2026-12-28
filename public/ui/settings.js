@@ -70,7 +70,8 @@ function fillMain() {
   $('focusSummary').textContent = focusOn(p, now) ? tr('勿擾中') : p.focus ? tr('已設定') : tr('未設定');
 }
 // 週末作息、上班時間：開關＋時間；關著的時候先填好建議值（週末晚 1 小時睡、晚 2 小時起；上班 09:00–18:00 週一到週五）
-const WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];   // 按鈕上的一個字（tr 時當原文）；讀給螢幕閱讀器的是「週日」…
+const WEEKDAYS = [N_('日'), N_('一'), N_('二'), N_('三'), N_('四'), N_('五'), N_('六')];   // 按鈕上的一個字
+const WEEKDAY_FULL = [N_('星期日'), N_('星期一'), N_('星期二'), N_('星期三'), N_('星期四'), N_('星期五'), N_('星期六')];   // 讀給螢幕閱讀器（「週一」留給時間軸刻度，可以翻得很短）
 const setVal = (id, v) => { const el = $(id); if (document.activeElement !== el) el.value = v; };
 function fillSchedule() {
   const p = ctx.state.people[me], wk = p.sleepWeekend, wo = p.work;
@@ -94,7 +95,7 @@ function wireSchedule() {
   };
   $('f-weekendOn').onchange = () => { $('wkRows').hidden = !$('f-weekendOn').checked; save('sleepWeekend', weekend(), weekend() ? tr('週五、週六晚上改用週末作息') : tr('週末跟平日一樣'), 'err-sleep'); };
   for (const id of ['f-wkStart', 'f-wkEnd']) $(id).onchange = () => { if ($('f-weekendOn').checked) save('sleepWeekend', weekend(), tr('已更新週末作息'), 'err-sleep'); };
-  $('workDays').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<button type="button" data-d="${d}" aria-pressed="false" aria-label="${tr('週' + WEEKDAYS[d])}">${tr(WEEKDAYS[d])}</button>`).join('');
+  $('workDays').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<button type="button" data-d="${d}" aria-pressed="false" aria-label="${tr(WEEKDAY_FULL[d])}">${tr(WEEKDAYS[d])}</button>`).join('');
   $('workDays').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
