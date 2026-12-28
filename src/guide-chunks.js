@@ -1,6 +1,6 @@
 // 自動產生（node scripts/gen-guides.mjs），不要手改：說明書 docs/*.md 切成的段落（RAG 原文）
 // RAG_VERSION 變了＝說明書改過：Worker 會自己把向量重算一次再放進 Vectorize（src/rag.js ensureIndex）
-export const RAG_VERSION = "a13c326c7b41";
+export const RAG_VERSION = "846830d7dcf4";
 export const CHUNKS = [
  {
   "id": "about-1",
@@ -557,7 +557,704 @@ export const CHUNKS = [
  }
 ];
 export const CHUNKS_I18N = {
- "en": [],
+ "en": [
+  {
+   "id": "en:about-1",
+   "guide": "about",
+   "lang": "en",
+   "title": "What is this: for two people in different time zones",
+   "heading": "",
+   "text": "Open it and you instantly see **what time it is for them, and whether they're asleep or busy**, plus **the next time you're both awake and free** (we call it \"together time\")."
+  },
+  {
+   "id": "en:about-2",
+   "guide": "about",
+   "lang": "en",
+   "title": "What is this: for two people in different time zones",
+   "heading": "Who it's for",
+   "text": "- **Long-distance couples**: one of you at home, the other studying or working abroad, with a time difference in between. This is who we mainly build for.\n- **Two people on different schedules, same time zone**: shift work, night shifts, flipped sleep schedules. You can still see when you're both awake.\n- **Just the two of you**: one space is you and them. Family or close friends can use it too, but the buttons and wording are made for couples."
+  },
+  {
+   "id": "en:about-3",
+   "guide": "about",
+   "lang": "en",
+   "title": "What is this: for two people in different time zones",
+   "heading": "The problem it solves: an example",
+   "text": "Without it: you want to call, so first you do the math. \"What time is it in Los Angeles? Are they asleep? At work?\" Get it wrong and you wake them up, or wait ages for a reply.\nWith it: you open it at 10 PM in Taipei and the screen says:\n- \"Ming · 6:00 AM · Sleep time\"\n- Yellow frame card: \"Next together time: you 23:30–01:00｜them 07:30–09:00\"\nOne glance tells you: don't call now, try again at 11:30."
+  },
+  {
+   "id": "en:about-4",
+   "guide": "about",
+   "lang": "en",
+   "title": "What is this: for two people in different time zones",
+   "heading": "What it does and doesn't do: not a chat app",
+   "text": "**It does**\n- Shows both local times and statuses: Awake, At work, Sleep time, Busy until 15:00.\n- Works out your next together time (the yellow frame).\n- Tap ♥ to send a Miss you; tap \"Contact\" to open LINE and reach them.\n- iPhone home screen widget: see it all without opening the site.\n**It doesn't**\n- It's not a chat app: keep chatting in LINE.\n- It doesn't know where you are or read your messages: they only see the schedule and time zone you enter. See Privacy (see “Privacy”).\n- It can't tell when they actually fall asleep: \"Sleep time\" comes from the bedtime they entered."
+  },
+  {
+   "id": "en:about-5",
+   "guide": "about",
+   "lang": "en",
+   "title": "What is this: for two people in different time zones",
+   "heading": "Does it cost anything? What do I need?",
+   "text": "- **Free, no account, no app to download**: open the link in Safari and you're in.\n- **Do they need to install anything? No app, but you both need to open it**: one of you creates the space and sends the invite link; they show up once they open it. See Inviting your partner (see “Inviting your partner”).\n- **iPhone**: for the home screen widget you also need the free Scriptable app. See Widget setup (see “Widget setup”). Android can open the site but isn't supported. See Android (see “Android”)."
+  },
+  {
+   "id": "en:about-6",
+   "guide": "about",
+   "lang": "en",
+   "title": "What is this: for two people in different time zones",
+   "heading": "Get started in three minutes",
+   "text": "1. Tap \"Create our space\".\n2. Enter your name and sleep times (together time is worked out right on the screen).\n3. Send them the invite link.\nNext, read Getting started (see “Getting started”). Stuck? Type your question in **Ask** at the top of \"Help\"."
+  },
+  {
+   "id": "en:start-1",
+   "guide": "start",
+   "lang": "en",
+   "title": "Getting started: see if now's a good time to reach them",
+   "heading": "",
+   "text": "1. **See if now's a good time**: the two timelines at the top of the home page show their status next to their name: \"Awake\", \"At work\", \"Sleep time\" or \"Busy until 15:00\".\n2. **Yellow frame = you're both awake and free**: the card below shows your next together time, in both local times.\n3. **Tap ♥ to send a Miss you**: one tap sends it. No typing.\n4. **Tap \"Contact\" to reach them on LINE**: the message is typed out for you, and if they're asleep or busy, the button tells you first.\n5. **Add to Home Screen**: open this link in Safari → Share → \"Add to Home Screen\", and it's one tap away from then on."
+  },
+  {
+   "id": "en:start-2",
+   "guide": "start",
+   "lang": "en",
+   "title": "Getting started: see if now's a good time to reach them",
+   "heading": "",
+   "text": "Anything unclear? Type your question in **Ask** at the top of \"Help\".\nMore: Contact & Miss you (see “Contact & Miss you”), Inviting your partner (see “Inviting your partner”), Widget setup (see “Widget setup”)."
+  },
+  {
+   "id": "en:contact-1",
+   "guide": "contact",
+   "lang": "en",
+   "title": "Contact & Miss you: reach them right from here",
+   "heading": "The \"Contact\" button",
+   "text": "The big button at the bottom of the home page. The first time you tap it, you pick a method; to change it later: gear icon at the top right \"Settings\" → \"Contact\". Your contact method is **saved only on this phone** and never uploaded."
+  },
+  {
+   "id": "en:contact-2",
+   "guide": "contact",
+   "lang": "en",
+   "title": "Contact & Miss you: reach them right from here",
+   "heading": "The \"Contact\" button",
+   "text": "| Method | Tapping it |\n|---|---|\n| LINE | Opens LINE's \"Share to…\" with the message typed out (like \"You there? I see it's 21:24 for you\"). Tap them, then Send |\n| LINE + their profile link | Opens their LINE profile directly. Then tap \"Chat\" |\n| WhatsApp | Opens a chat with that number directly (include the country code, e.g. +886912345678) |\n| FaceTime | Starts a FaceTime call (enter a phone number or Apple ID email) |\n| Phone | Dials the number directly |\n> LINE doesn't let a link open a specific friend's chat, so the fastest options are \"Share to…\" (they're usually at the top of the list) or adding their profile link."
+  },
+  {
+   "id": "en:contact-3",
+   "guide": "contact",
+   "lang": "en",
+   "title": "Contact & Miss you: reach them right from here",
+   "heading": "Their LINE profile link (optional)",
+   "text": "Ask them to open LINE → \"Add friends\" → \"QR code\" → \"My QR code\", tap \"Copy link\" and send it to you. Then paste it in Settings → \"Contact\" → \"Their LINE profile link\". It looks like `https://line.me/ti/p/…`. Button names may differ a bit between LINE versions."
+  },
+  {
+   "id": "en:contact-4",
+   "guide": "contact",
+   "lang": "en",
+   "title": "Contact & Miss you: reach them right from here",
+   "heading": "When it's not a good time",
+   "text": "When they're asleep, have Do Not Disturb on, have a calendar event, or are at work, the button shows a small extra line, like \"It's 03:12 for Mei, usually asleep\". Tap it anyway and it still opens; it just gives you a heads-up."
+  },
+  {
+   "id": "en:contact-5",
+   "guide": "contact",
+   "lang": "en",
+   "title": "Contact & Miss you: reach them right from here",
+   "heading": "Will it bother them?",
+   "text": "- \"Contact\" only opens LINE or another app for you. Whether your message makes a sound depends on **their phone's notification settings**: if they have Do Not Disturb or Sleep on, it stays silent.\n- When they're asleep, on Do Not Disturb or busy, the button tells you first (like \"It's 03:12 for Mei, usually asleep\"), so you can decide whether to send now.\n- ♥ never makes their phone ring: they see hearts only if the site is open, and the widget shows it at its next update. They get a notification only if they turned on Notifications (see “Notifications”) themselves."
+  },
+  {
+   "id": "en:contact-6",
+   "guide": "contact",
+   "lang": "en",
+   "title": "Contact & Miss you: reach them right from here",
+   "heading": "♥ (Miss you)",
+   "text": "One tap sends it. No typing.\n- It adds a word based on your local time: 9 PM to 5 AM is \"♥ Night\", 5 AM to 11 AM is \"♥ Morning\", and any other time it's just \"♥\".\n- If they have the site open, they see hearts burst on screen; the bottom of their widget shows \"Mei: ♥ Night\" (for 30 minutes).\n- The middle of the home page shows a line like \"Mei sent ♥ Morning · 3 min ago\".\n- Until they join, ♥ is disabled, since they couldn't receive it anyway. \"Contact\" works as usual."
+  },
+  {
+   "id": "en:invite-1",
+   "guide": "invite",
+   "lang": "en",
+   "title": "Inviting your partner: you both need to join",
+   "heading": "Create (only one of you does this)",
+   "text": "1. Open the site in Safari and tap \"Create our space\".\n2. Follow the four setup steps: name, sleep schedule (your together time is worked out right on the screen), contact method, invite them."
+  },
+  {
+   "id": "en:invite-2",
+   "guide": "invite",
+   "lang": "en",
+   "title": "Inviting your partner: you both need to join",
+   "heading": "Invite them",
+   "text": "1. On the last setup step, or in the \"Upcoming together time\" card on the home page, tap \"Share invite link\".\n2. Send it to them via LINE or iMessage.\n3. They open it and go through the same setup; once done, you can both see each other's time. Until they join, their timeline is hollow and says \"Waiting for Mei\".\n> Send the invite link to them and no one else. Anyone with the link can view and change your data.\n> You should both save your own link in Notes: you'll need it if you change phones or lose your link (see “Lost link”)."
+  },
+  {
+   "id": "en:invite-3",
+   "guide": "invite",
+   "lang": "en",
+   "title": "Inviting your partner: you both need to join",
+   "heading": "Opened it in LINE?",
+   "text": "Pages opened inside LINE can't use \"Add to Home Screen\". Tap \"⋯\" at the bottom right → \"Open in Safari\" (or \"Open in default browser\"), then in Safari use Share → \"Add to Home Screen\". The site also reminds you at the top."
+  },
+  {
+   "id": "en:home-1",
+   "guide": "home",
+   "lang": "en",
+   "title": "Home Screen icon: turn the site into an icon on your phone",
+   "heading": "",
+   "text": "There are two ways to \"put it on your home screen\", and lots of people mix them up:\n| | Icon (Add to Home Screen) | Widget |\n|---|---|---|\n| What it looks like | An icon just like an app; tap it to open the site | A card that shows their time without tapping anything |\n| What you need | Nothing, Safari can do it | The free app \"Scriptable\" |\n| How long | 10 seconds | 5 minutes |\n| Guide | This one | Widget setup (see “Widget setup”) |"
+  },
+  {
+   "id": "en:home-2",
+   "guide": "home",
+   "lang": "en",
+   "title": "Home Screen icon: turn the site into an icon on your phone",
+   "heading": "Add to Home Screen (iPhone)",
+   "text": "(animated demo)\n1. Open this link in **Safari** (not inside LINE, not Chrome).\n2. Tap the Share button at the bottom center (a square with an arrow pointing up).\n3. Scroll down and tap \"Add to Home Screen\".\n4. Tap \"Add\" at the top right. An \"Our Time\" icon appears on your Home Screen; open it from there from now on."
+  },
+  {
+   "id": "en:home-3",
+   "guide": "home",
+   "lang": "en",
+   "title": "Home Screen icon: turn the site into an icon on your phone",
+   "heading": "Can't find \"Add to Home Screen\"",
+   "text": "- **Opened inside LINE**: pages in LINE don't have this option. Tap \"⋯\" at the bottom right → \"Open in Safari\", then start again from step 2.\n(animated demo)\n- **Not in the Share menu**: scroll all the way down, tap \"Edit Actions…\" and add \"Add to Home Screen\".\n- **Opened in Chrome**: Chrome on iPhone works too (Share → \"Add to Home Screen\"), but Safari is recommended.\n- **Android phone**: only iPhone is supported for now. See Android (see “Android”)."
+  },
+  {
+   "id": "en:home-4",
+   "guide": "home",
+   "lang": "en",
+   "title": "Home Screen icon: turn the site into an icon on your phone",
+   "heading": "Added the wrong one? Start over",
+   "text": "Touch and hold the icon on your Home Screen → \"Remove App\" → \"Remove from Home Screen\", then add it again as above. The icon stores your link, so open **your own link** before adding it (see Lost link (see “Lost link”))."
+  },
+  {
+   "id": "en:widget-1",
+   "guide": "widget",
+   "lang": "en",
+   "title": "Widget setup: the home screen widget",
+   "heading": "",
+   "text": "The widget lets you see it all from your Home Screen without opening the site: what time it is for them, whether they're awake or in their sleep time, whether their calendar is busy, and how long until together time.\n> Don't want the widget? No problem: the site works on its own, and you can still add the site to your Home Screen (see the first section below). \"Share busy times\" and \"Notifications\" both need the widget.\n>\n> Too many steps? Ask your partner to set it up on your phone. It only takes 5 minutes."
+  },
+  {
+   "id": "en:widget-2",
+   "guide": "widget",
+   "lang": "en",
+   "title": "Widget setup: the home screen widget",
+   "heading": "Add the site to your Home Screen first (recommended)",
+   "text": "Links opened from LINE, Messenger or Instagram open inside that app, and **can't be added to the Home Screen**. Switch to Safari first:\n1. Tap \"⋯\" at the top right (bottom right in LINE) → \"Open in Safari\" (or \"Open in default browser\"). If a blue banner at the top says \"Open in Safari to add to Home Screen\", you haven't switched yet.\n2. In Safari, tap the Share button at the bottom center (a square with an arrow pointing up).\n3. Scroll down, tap \"Add to Home Screen\" → \"Add\" at the top right.\n4. From now on, open it from the \"Our Time\" icon on your Home Screen: full screen, no hunting for the link."
+  },
+  {
+   "id": "en:widget-3",
+   "guide": "widget",
+   "lang": "en",
+   "title": "Widget setup: the home screen widget",
+   "heading": "Add the site to your Home Screen first (recommended)",
+   "text": "Also save the link in Notes: you'll need it when you change phones. Keep it to yourself and don't pass it on. For an animated demo, see Home Screen icon (see “Home Screen icon”)."
+  },
+  {
+   "id": "en:widget-4",
+   "guide": "widget",
+   "lang": "en",
+   "title": "Widget setup: the home screen widget",
+   "heading": "What you need",
+   "text": "- An iPhone (iOS 17 or later). Android isn't supported, see Android (see “Android”).\n- The free app \"Scriptable\" (search for Scriptable in the App Store)"
+  },
+  {
+   "id": "en:widget-5",
+   "guide": "widget",
+   "lang": "en",
+   "title": "Widget setup: the home screen widget",
+   "heading": "Steps",
+   "text": "1. Open the site → gear icon at the top right, \"Settings\".\n2. \"More\" → \"Home screen widget\" → tap \"Copy my widget script\".\n3. Open Scriptable and tap \"+\" at the top right.\n4. Touch and hold the empty area → \"Paste\". Paste the **whole thing** and don't edit it; if you pasted the wrong thing, see \"Copied a setting wrong\" in Troubleshooting (see “Troubleshooting”).\n(animated demo)\n5. Tap \"Untitled Script\" at the top and rename it \"Our Time\".\n6. Tap \"Done\" at the top left.\n7. **Tap \"Our Time\" once to run it.** A preview appears.\n8. If you're asked about access to \"Calendars\" or \"Notifications\" → choose \"Allow Full Access\" / \"Allow\".\n9. Go back to the Home Screen and touch and hold an empty spot until the icons start to jiggle.\n10. iOS 17: tap \"+\" at the top left. iOS 18: tap \"Edit\" at the top left → \"Add Widget\".\n11. Search for \"Scriptable\" → swipe to Medium (the wide one) → \"Add Widget\".\n12. Touch and hold the new widget → \"Edit Widget\" → for Script, choose \"Our Time\".\n13. Tap an empty spot next to it. Done."
+  },
+  {
+   "id": "en:widget-6",
+   "guide": "widget",
+   "lang": "en",
+   "title": "Widget setup: the home screen widget",
+   "heading": "Small, medium, large and Lock Screen",
+   "text": "- **Medium**: the full timeline (recommended).\n- **Large**: the same timeline as medium, bigger.\n- **Small**: a big countdown plus their time and status (Awake, At work, DND…).\n- **Lock Screen** (rectangular / one line of text): the countdown plus their time and status. To add one: touch and hold the Lock Screen → \"Customize\" → tap the row below the time → find Scriptable.\n- To change the layout (Full day / Centered on now / Big countdown) or the style: on the site, Settings → \"Advanced\" → \"Appearance\". The widget follows."
+  },
+  {
+   "id": "en:widget-7",
+   "guide": "widget",
+   "lang": "en",
+   "title": "Widget setup: the home screen widget",
+   "heading": "Reading the widget",
+   "text": "| What you see | What it means |\n|---|---|\n| Yellow frame (change the color in Settings → Advanced → \"Colors\" → \"Together time\") | Together time: you're both awake and neither of you has anything on your calendar |\n| Dashed frame | You're both awake, but both have plans |\n| Stripes on the bar | A calendar event, or work hours |\n| Orange \"At work\" | According to the work hours you set, they're at work now |\n| Gray \"Awake\" next to the name | Awake according to their schedule, nothing on their calendar (doesn't guarantee they can reply right away) |\n| Gray \"Sleep time\" | According to their schedule, they're usually asleep now (it's not actually detecting sleep) |\n| Orange \"Busy until 16:00\" | Busy on their calendar until then (in that person's local time) |\n| Purple \"DND\" | They have a Focus (Do Not Disturb) on |\n| Sun / moon in the circle | Whether it's day or night for that person |\n| Green \"Free to talk · ends in 1:54:09\" | You're in together time now, and this is how long is left |"
+  },
+  {
+   "id": "en:widget-8",
+   "guide": "widget",
+   "lang": "en",
+   "title": "Widget setup: the home screen widget",
+   "heading": "Reading the widget",
+   "text": "On the site, tap the timeline card to open a legend of these symbols too."
+  },
+  {
+   "id": "en:widget-9",
+   "guide": "widget",
+   "lang": "en",
+   "title": "Widget setup: the home screen widget",
+   "heading": "Common questions",
+   "text": "- **Can the time be off?** Both clocks and the countdown use iOS's built-in timer text, which ticks every second in sync with your phone. The \"now\" line on the timeline, messages, statuses and busy times update only when iOS redraws the widget (usually every 5–30 minutes).\n- **Want to see the latest right away?** Tap the widget to open the site, which is always live.\n- **Do I need to paste the script again?** No. The layout follows updates to the site, and the widget script checks for a new version once a day and updates itself.\n- **No internet**: it shows the last data it got, with \"Offline · updated HH:MM\" at the bottom right. Wi-Fi that needs a login first (hotels, cafés) is handled the same way and won't break the widget.\n- **Want notifications?** The widget can also remind you before together time starts and tell you when they tap ♥. See Notifications (see “Notifications”).\n- **Bottom right says \"New time zone? Open the site to update\"**: your phone's current time zone is different from the one in your settings (business trip, travel). Open the site and tap \"Update time zone\" under the title; the widget won't change it by itself. See Travel & time zones (see “Travel & time zones”).\n- **Widget problems**: see Troubleshooting (see “Troubleshooting”).\n- **The time after the countdown**: e.g. \"to go · starts 19:30\". If iOS hasn't redrawn the widget for a long time, the countdown counts up after reaching 0; the clock time after it (your local time) keeps things clear."
+  },
+  {
+   "id": "en:schedule-1",
+   "guide": "schedule",
+   "lang": "en",
+   "title": "Schedule & work hours: weekends, late nights, work",
+   "heading": "",
+   "text": "Together time is worked out from both of your schedules. The closer your schedule is to real life, the more accurate \"can I reach them now?\" gets.\nThis page covers three settings: weekend schedule, just tonight, and work hours."
+  },
+  {
+   "id": "en:schedule-2",
+   "guide": "schedule",
+   "lang": "en",
+   "title": "Schedule & work hours: weekends, late nights, work",
+   "heading": "Weekday schedule",
+   "text": "Site → gear icon at the top right, \"Settings\" → the row with your name under \"Me\" → \"Bedtime\" and \"Wake-up\" under \"Sleep schedule\" (pick the hour and minute, 24-hour clock).\n- Bedtime and wake-up can't be the same time.\n- Times are exact to the minute: set wake-up to 07:07 and together time starts at 07:07.\n- On the day daylight saving time switches, it still follows local time (e.g. 08:00 wake-up in New York on that March day means 08:00 local)."
+  },
+  {
+   "id": "en:schedule-3",
+   "guide": "schedule",
+   "lang": "en",
+   "title": "Schedule & work hours: weekends, late nights, work",
+   "heading": "Weekend schedule",
+   "text": "Settings → your row under \"Me\" → \"Sleep schedule\" → turn on \"Different on weekends\" → set \"Fri & Sat bedtime\" and \"Weekend wake-up\".\n**What counts as the weekend:** it applies to Friday night and Saturday night. Which night a sleep belongs to depends on \"that evening\":\n- Bedtime after noon (e.g. 23:30): you go to bed that same evening.\n- Bedtime before noon (e.g. 01:30): it counts as the previous evening's sleep, you just go to bed after midnight.\nSo on Friday night, whenever you go to bed (23:30, or 01:30 the next morning), the weekend schedule applies; Sunday night goes back to the weekday schedule (work the next day)."
+  },
+  {
+   "id": "en:schedule-4",
+   "guide": "schedule",
+   "lang": "en",
+   "title": "Schedule & work hours: weekends, late nights, work",
+   "heading": "Weekend schedule",
+   "text": "| Example (weekend: sleep 01:30, up 10:00) | Which schedule |\n|---|---|\n| Friday night → Saturday morning | Weekend |\n| Saturday night → Sunday morning | Weekend |\n| Sunday night → Monday morning | Weekday |"
+  },
+  {
+   "id": "en:schedule-5",
+   "guide": "schedule",
+   "lang": "en",
+   "title": "Schedule & work hours: weekends, late nights, work",
+   "heading": "Just tonight (staying up late)",
+   "text": "Going to bed late today, or getting up early tomorrow, and only want to change it once:\n1. Gear icon at the top right, \"Settings\" → your row under \"Me\" → \"Staying up late tonight…\" below your sleep schedule.\n2. Set \"Bedtime tonight\" and \"Wake-up tomorrow\" → tap \"Just tonight\".\n3. Your partner's timeline and together time update right away. A line appears below the \"Upcoming together time\" card: you see \"You: tonight asleep 01:30–09:00 (usually 00:30–08:00)\", and your partner sees \"Eason: tonight asleep…\"."
+  },
+  {
+   "id": "en:schedule-6",
+   "guide": "schedule",
+   "lang": "en",
+   "title": "Schedule & work hours: weekends, late nights, work",
+   "heading": "Just tonight (staying up late)",
+   "text": "- Tomorrow it goes back to your usual schedule by itself, so you don't have to remember to change it back. To cancel early: tap \"Back to usual schedule\" in the same place.\n- What \"tonight\" means: before 5 AM, it's the night you're in right now (e.g. saying \"staying up late\" at 1 AM); after 5 AM, it's this coming evening.\n- Priority: tonight's setting > weekend schedule > weekday schedule."
+  },
+  {
+   "id": "en:schedule-7",
+   "guide": "schedule",
+   "lang": "en",
+   "title": "Schedule & work hours: weekends, late nights, work",
+   "heading": "Work hours",
+   "text": "Settings → your row under \"Me\" → \"Work hours\" → turn on \"Regular work hours\" → set \"Start\" and \"End\", then choose the \"Days\" (Monday to Friday by default).\n- Work hours count as busy: they're striped on the timeline, left out of together time, and your partner sees \"At work\" next to your name.\n- Works without \"Calendar sharing\"; if you turn on both, meetings on your calendar show as \"Busy until 15:00\" and the rest of your work hours as \"At work\".\n- Night shifts: if the end time is earlier than the start time (e.g. start 22:00, end 06:00), you finish the next morning; the \"Days\" you pick are the days your shift starts (the evening you go in).\n- Status priority next to your name: DND > Busy until… (calendar) > At work > Sleep time > Awake."
+  },
+  {
+   "id": "en:schedule-8",
+   "guide": "schedule",
+   "lang": "en",
+   "title": "Schedule & work hours: weekends, late nights, work",
+   "heading": "What your partner can see",
+   "text": "- They can see: your bedtime and wake-up time (the sleep part of the timeline), your work hours, and tonight's exception.\n- Never sent: where you are or what you're doing. Work hours are just times you entered, with nothing about your company or location.\n> The home screen widget follows these settings too, but only after iOS redraws it (usually a few minutes to half an hour)."
+  },
+  {
+   "id": "en:travel-1",
+   "guide": "travel",
+   "lang": "en",
+   "title": "Travel & time zones: business trips, travel and time zones",
+   "heading": "",
+   "text": "The timelines and together time are based on where each of you is \"right now\". When one of you moves, the time zone has to move too."
+  },
+  {
+   "id": "en:travel-2",
+   "guide": "travel",
+   "lang": "en",
+   "title": "Travel & time zones: business trips, travel and time zones",
+   "heading": "The site will remind you",
+   "text": "When your phone's time zone differs from your settings (say you flew to Tokyo), this shows up below the title on the home page:\n\"Looks like you're in 🇯🇵 Tokyo (UTC+9)?　Update time zone　Not now\"\n- **Update time zone**: fixes it in one tap. This counts as a \"trip\": your partner sees \"· Tokyo\" after your name, and the middle of the home page shows \"Eason is on Tokyo time\". When you get home, tap \"Update time zone\" again to switch back.\n- **Not now**: the reminder won't show again for 7 days (e.g. you're just on a layover).\nIf you're in a different city with the same time difference (e.g. Taipei and Shanghai), there's no reminder."
+  },
+  {
+   "id": "en:travel-3",
+   "guide": "travel",
+   "lang": "en",
+   "title": "Travel & time zones: business trips, travel and time zones",
+   "heading": "Moving (not a trip)",
+   "text": "Go to Settings → your row under \"Me\" → \"Time zone\" and choose your new city. This changes where you \"usually live\", so no city appears after your name."
+  },
+  {
+   "id": "en:travel-4",
+   "guide": "travel",
+   "lang": "en",
+   "title": "Travel & time zones: business trips, travel and time zones",
+   "heading": "Home screen widget",
+   "text": "- The widget **doesn't change the time zone by itself**. When it notices a different time zone, the bottom right says \"New time zone? Open the site to update\" → open the site and tap \"Update time zone\".\n- After that, wait for the widget's next update (usually a few minutes to half an hour)."
+  },
+  {
+   "id": "en:travel-5",
+   "guide": "travel",
+   "lang": "en",
+   "title": "Travel & time zones: business trips, travel and time zones",
+   "heading": "Daylight saving time",
+   "text": "Places like New York and London change their clocks twice a year. The site follows local time automatically, so there's nothing to change."
+  },
+  {
+   "id": "en:lost-1",
+   "guide": "lost",
+   "lang": "en",
+   "title": "Lost link: changing phones or losing your link",
+   "heading": "",
+   "text": "This site has no account or password: **your link is your key**. So always keep a copy of it."
+  },
+  {
+   "id": "en:lost-2",
+   "guide": "lost",
+   "lang": "en",
+   "title": "Lost link: changing phones or losing your link",
+   "heading": "Back it up first (do it now)",
+   "text": "1. Settings → \"More\" → \"My link\".\n2. Tap \"Copy my link\".\n3. Paste it into Notes (or send it to yourself)."
+  },
+  {
+   "id": "en:lost-3",
+   "guide": "lost",
+   "lang": "en",
+   "title": "Lost link: changing phones or losing your link",
+   "heading": "Getting a new phone",
+   "text": "1. On the new phone, open the link you backed up in Safari.\n2. Add it to the Home Screen again, following \"Add the site to your Home Screen first\" in Widget setup (see “Widget setup”).\n3. Home screen widget: install Scriptable again on the new phone, go back to \"Home screen widget\" on the site, copy the script again and paste it.\n4. If you use the Focus shortcut (see “Focus shortcut”), set up the automations again on the new phone (you can copy the URLs from Settings again)."
+  },
+  {
+   "id": "en:lost-4",
+   "guide": "lost",
+   "lang": "en",
+   "title": "Lost link: changing phones or losing your link",
+   "heading": "Lost your link",
+   "text": "- Ask your partner: in their Settings → \"Your partner\" → \"Share invite link again\". That's your link.\n- If you've both lost your links, the only option is to create a new space.\n> Don't post your link anywhere public. Anyone who has it can see and change your data."
+  },
+  {
+   "id": "en:privacy-1",
+   "guide": "privacy",
+   "lang": "en",
+   "title": "Privacy: what your partner can see",
+   "heading": "What your partner can see",
+   "text": "| Item | What they see |\n|---|---|\n| Name, time zone | Your name and what time it is for you; on a trip, \"· Tokyo\" after your name |\n| Sleep schedule, work hours | The sleep part and work stripes on the timeline; \"Sleep time\", \"At work\" |\n| Calendar (only if turned on) | When you're busy (rounded to 15 minutes), \"Busy until 16:00\", \"Calendar connected\" |\n| Do Not Disturb (only if you set up the shortcut) | \"DND\" next to your name, gone when you turn it off |\n| ♥ | When you last sent ♥, and how many times today |"
+  },
+  {
+   "id": "en:privacy-2",
+   "guide": "privacy",
+   "lang": "en",
+   "title": "Privacy: what your partner can see",
+   "heading": "What your partner can't see",
+   "text": "- Event titles, locations, notes, attendees, or which calendar it's on. These **never leave your phone**.\n- How long ago your calendar last updated (only you see that, so it can't be read as \"how long since they touched their phone\").\n- Where you are (only your time zone), when you're online, or how often you open it.\n- The \"Contact\" method and number you set: **saved only on your phone**, never uploaded.\n- Which notifications you turned on."
+  },
+  {
+   "id": "en:privacy-3",
+   "guide": "privacy",
+   "lang": "en",
+   "title": "Privacy: what your partner can see",
+   "heading": "What the server stores",
+   "text": "- Only what the screens need: the table above, plus your style and color settings.\n- For your calendar, just two numbers per event: start and end time. Turn off sharing and they're deleted right away.\n- No account, no email, no phone number."
+  },
+  {
+   "id": "en:privacy-4",
+   "guide": "privacy",
+   "lang": "en",
+   "title": "Privacy: what your partner can see",
+   "heading": "Ask (the help assistant)",
+   "text": "- Your question is sent, along with a few related parts of the guides, to Anthropic's Claude to write an answer, plus two bits of status: whether your partner has joined, and which \"Contact\" method you picked (no number or link).\n- Your names, times, plans and links are never sent. The server doesn't store questions or answers; the conversation stays on this page and is gone when you close it.\n- Up to 30 questions per hour per network."
+  },
+  {
+   "id": "en:privacy-5",
+   "guide": "privacy",
+   "lang": "en",
+   "title": "Privacy: what your partner can see",
+   "heading": "Your link is the key",
+   "text": "Anyone who has your link can see and change your data. Only send it to your partner; if you lose it or it leaks, see Lost link (see “Lost link”)."
+  },
+  {
+   "id": "en:android-1",
+   "guide": "android",
+   "lang": "en",
+   "title": "Android: iPhone only for now",
+   "heading": "",
+   "text": "\"Our Time\" **only supports iPhone for now**. Android phones can open the site, but it hasn't been tested, so some things may look off. These features **don't work at all** on Android:\n| Feature | Why it doesn't work |\n|---|---|\n| Home screen widget | Needs the iPhone app \"Scriptable\" |\n| Share busy times (calendar) | Relies on the iPhone widget reading your calendar |\n| Notifications | Rely on the iPhone widget |\n| Focus (Do Not Disturb) shortcut | Needs the iPhone \"Shortcuts\" app |"
+  },
+  {
+   "id": "en:android-2",
+   "guide": "android",
+   "lang": "en",
+   "title": "Android: iPhone only for now",
+   "heading": "So what works on Android",
+   "text": "- Open the link in Chrome: see what time it is for them, whether it's a good time, the next together time, and tap ♥ and \"Contact\". Most of this works, but no promises.\n- To put it on your home screen: in Chrome, tap \"⋮\" at the top right → \"Add to Home screen\". Menus look different on different phones; if you can't find it, a bookmark works too.\n- If they use an iPhone, everything on their side works as usual; you just won't have a widget, and they won't see your calendar busy times."
+  },
+  {
+   "id": "en:android-3",
+   "guide": "android",
+   "lang": "en",
+   "title": "Android: iPhone only for now",
+   "heading": "Something looks off on Android",
+   "text": "For example overlapping text or buttons you can't tap: try updating to the latest Chrome first. If that doesn't help, use an iPhone for now (or check it on their iPhone)."
+  },
+  {
+   "id": "en:trouble-1",
+   "guide": "trouble",
+   "lang": "en",
+   "title": "Troubleshooting",
+   "heading": "Widget is blank or says \"Can't connect\"",
+   "text": "- **\"Can't connect: HTTP 404 (Room not found…)\"**: the link in the widget was pasted wrong or is out of date. On the site go to Settings → \"Home screen widget\" → \"Copy my widget script\", then replace the whole thing in Scriptable.\n- **\"Offline · updated HH:MM\"**: your phone has no internet, or is on Wi-Fi that needs a login first. Once you're back online, wait for the next update.\n- **Want it to update now**: touch and hold the widget → \"Edit Widget\" → tap an empty spot next to it."
+  },
+  {
+   "id": "en:trouble-2",
+   "guide": "trouble",
+   "lang": "en",
+   "title": "Troubleshooting",
+   "heading": "Copied a setting wrong › They opened it and see my name",
+   "text": "You sent \"My link\" by mistake (that's your own key). What you should send is the **invite link**: Settings → \"Your partner\" → \"Share invite link\". The two links only differ at the end: `me=0` vs `me=1`."
+  },
+  {
+   "id": "en:trouble-3",
+   "guide": "trouble",
+   "lang": "en",
+   "title": "Troubleshooting",
+   "heading": "Copied a setting wrong › Scriptable shows red text (SyntaxError, Unexpected…)",
+   "text": "The script wasn't pasted completely, or something extra got pasted in. Open \"Our Time\" in Scriptable → select all, delete → on the site tap \"Copy my widget script\" again → paste the whole thing."
+  },
+  {
+   "id": "en:trouble-4",
+   "guide": "trouble",
+   "lang": "en",
+   "title": "Troubleshooting",
+   "heading": "Copied a setting wrong › Widget says \"Select script in widget configurator\"",
+   "text": "The widget doesn't have a script chosen yet: touch and hold the widget → \"Edit Widget\" → for Script, choose \"Our Time\"."
+  },
+  {
+   "id": "en:trouble-5",
+   "guide": "trouble",
+   "lang": "en",
+   "title": "Troubleshooting",
+   "heading": "Copied a setting wrong › Do Not Disturb is on, but they don't see it (or it stays after turning it off)",
+   "text": "The \"When Turning On\" and \"When Turning Off\" URLs are swapped: turning on should use the one ending in `/focus/on`, turning off the one ending in `/focus/off`. See Focus shortcut (see “Focus shortcut”)."
+  },
+  {
+   "id": "en:trouble-6",
+   "guide": "trouble",
+   "lang": "en",
+   "title": "Troubleshooting",
+   "heading": "Copied a setting wrong › \"Contact\" opens my own LINE profile",
+   "text": "You pasted your own link into \"Their LINE profile link\". Go to Settings → \"Contact\" and clear it, or replace it with the link they sent you."
+  },
+  {
+   "id": "en:trouble-7",
+   "guide": "trouble",
+   "lang": "en",
+   "title": "Troubleshooting",
+   "heading": "Calendar isn't being shared",
+   "text": "Settings → \"Advanced\" → \"Calendar\" → \"Mine\" keeps saying \"On, waiting for the iPhone widget's first upload\":\n1. Open Scriptable and tap \"Our Time\" to run it once.\n2. When asked, choose \"Allow Full Access\".\n3. If you tapped \"Don't Allow\" before: iPhone \"Settings\" → (iOS 18: \"Apps\" →) \"Scriptable\" → \"Calendars\" → change to \"Full Access\"."
+  },
+  {
+   "id": "en:trouble-8",
+   "guide": "trouble",
+   "lang": "en",
+   "title": "Troubleshooting",
+   "heading": "Notifications don't show up",
+   "text": "1. iPhone \"Settings\" → \"Notifications\" → \"Scriptable\" → turn on \"Allow Notifications\". If Scriptable isn't in the list, first tap \"Our Time\" in Scriptable to run it once.\n2. On the site, the switches in Settings → \"Advanced\" → \"Notifications\" need to be on.\n3. ♥ notifications wait for the widget to update, so a delay of a few minutes to half an hour is normal. See Notifications (see “Notifications”)."
+  },
+  {
+   "id": "en:trouble-9",
+   "guide": "trouble",
+   "lang": "en",
+   "title": "Troubleshooting",
+   "heading": "Focus (Do Not Disturb) does nothing",
+   "text": "- The URL is old (you changed your link or phone): go to Settings → \"Advanced\" → \"Focus\", copy it again and paste it back into the Shortcuts automation.\n- In the automation, the \"Method\" of \"Get Contents of URL\" must be **POST**.\n- See Focus shortcut (see “Focus shortcut”)."
+  },
+  {
+   "id": "en:trouble-10",
+   "guide": "trouble",
+   "lang": "en",
+   "title": "Troubleshooting",
+   "heading": "Can't tap ♥",
+   "text": "Your partner hasn't joined with the invite link yet. It appears once they join. See Inviting your partner (see “Inviting your partner”)."
+  },
+  {
+   "id": "en:trouble-11",
+   "guide": "trouble",
+   "lang": "en",
+   "title": "Troubleshooting",
+   "heading": "The time is wrong",
+   "text": "- First check that the time zone in Settings → \"Me\" is right; for trips, see Travel & time zones (see “Travel & time zones”).\n- On the widget, the \"now\" line, ♥ and statuses update only when iOS redraws it; both clocks and the countdown tick every second, in sync with your phone."
+  },
+  {
+   "id": "en:calendar-1",
+   "guide": "calendar",
+   "lang": "en",
+   "title": "Calendar sharing: share your busy times",
+   "heading": "",
+   "text": "Awake doesn't mean free. With this on, the times your calendar says you're busy show up as **stripes** on your partner's timeline,\nand together time becomes the time when you're **both awake and neither of you is busy**."
+  },
+  {
+   "id": "en:calendar-2",
+   "guide": "calendar",
+   "lang": "en",
+   "title": "Calendar sharing: share your busy times",
+   "heading": "What your partner sees and doesn't see",
+   "text": "| They see | They don't see |\n|---|---|\n| When you're busy, from–to (rounded out to 15 minutes, e.g. 10:07–10:52 becomes 10:00–11:00) | Event titles, locations, notes, attendees |\n| \"Busy until 16:00\" next to your name (your local time) | Which calendar, or what kind of event |\n| \"Calendar connected\" or \"No calendar connected\" | How many minutes ago your calendar updated (only you see that, so it can't be read as \"how long since they touched their phone\") |\n| | Events you marked as \"Free\", all-day events |\nOnly those two numbers, start and end, ever leave your phone."
+  },
+  {
+   "id": "en:calendar-3",
+   "guide": "calendar",
+   "lang": "en",
+   "title": "Calendar sharing: share your busy times",
+   "heading": "How to turn it on",
+   "text": "1. Site → Settings → \"Advanced\" → \"Calendar\" → turn on \"Share busy times\".\n2. **Sharing only starts once the home screen widget is set up**: set it up with Widget setup (see “Widget setup”).\n3. **You must tap \"Our Time\" in Scriptable to run it once by hand**, so your iPhone asks for calendar access → choose \"Allow Full Access\". (The widget can't show that question while running in the background. If you tapped Don't Allow before, see Troubleshooting (see “Troubleshooting”).)\n4. Back in the site's settings, the \"Mine\" cell under \"Calendar\" changes from \"On, waiting for the iPhone widget's first upload\" to \"Shared · updated just now\"."
+  },
+  {
+   "id": "en:calendar-4",
+   "guide": "calendar",
+   "lang": "en",
+   "title": "Calendar sharing: share your busy times",
+   "heading": "How to turn it on",
+   "text": "Google and Outlook calendars count too, as long as they're added to your iPhone (iOS 17: \"Settings\" → \"Calendar\" → \"Accounts\"; iOS 18: \"Settings\" → \"Apps\" → \"Calendar\" → \"Calendar Accounts\").\n**Note: it reads every calendar on your iPhone**, including family-shared and subscribed ones (like public holidays or sports games). Events other people share with you become your stripes too; to leave a calendar out, open the iPhone Calendar app, tap \"Calendars\" at the bottom and uncheck it."
+  },
+  {
+   "id": "en:calendar-5",
+   "guide": "calendar",
+   "lang": "en",
+   "title": "Calendar sharing: share your busy times",
+   "heading": "Four states",
+   "text": "What you see (Settings → \"Advanced\" → \"Calendar\" → \"Mine\"):\n| State | Meaning |\n|---|---|\n| Not shared | Off; no stripes on the timeline |\n| On, waiting for the iPhone widget's first upload | On, but the widget hasn't read your calendar yet (usually because you haven't run it once by hand in Scriptable) |\n| Shared · updated N min ago | Working normally |\n| Not updated in over a day (N d ago), left out of together time for now | The widget hasn't run in a long time (phone off, widget removed) |"
+  },
+  {
+   "id": "en:calendar-6",
+   "guide": "calendar",
+   "lang": "en",
+   "title": "Calendar sharing: share your busy times",
+   "heading": "Four states",
+   "text": "What your partner sees about you: only \"Calendar connected\" or \"No calendar connected\", never how many minutes ago.\nIf someone hasn't connected a calendar, their name only says \"Awake\" or \"Sleep time\"; turning off sharing doesn't make you look \"free\"."
+  },
+  {
+   "id": "en:calendar-7",
+   "guide": "calendar",
+   "lang": "en",
+   "title": "Calendar sharing: share your busy times",
+   "heading": "Which events count as busy",
+   "text": "- Events with a start and end time whose \"Show As\" is \"Busy\", \"Tentative\", \"Out of Office\" or not set → count.\n- \"Show As\" set to \"Free\" → doesn't count. **For a private event you don't want them to see, just set it to \"Free\"** (in the iPhone Calendar app, open the event → \"Edit\" → \"Show As\"). Some iCloud and Google events don't have \"Show As\": put private events in a separate calendar and uncheck it as described above.\n- All-day events (birthdays, holidays) → don't count.\n- \"Together time · \" events added with \"Add to Calendar\" → don't count."
+  },
+  {
+   "id": "en:calendar-8",
+   "guide": "calendar",
+   "lang": "en",
+   "title": "Calendar sharing: share your busy times",
+   "heading": "How often it updates",
+   "text": "Each time the widget redraws (iOS decides when, usually every 5–30 minutes), it reads the next 36 hours of your calendar; it uploads only if something changed or it's been more than 30 minutes since the last upload.\nA meeting added at the last minute may show up on their side a little later.\n- Not updated for more than 3 hours: the stripes fade (both of you see this).\n- Not updated for more than 24 hours: it's left out of together time for now, and the state says \"Not updated in over a day\"."
+  },
+  {
+   "id": "en:calendar-9",
+   "guide": "calendar",
+   "lang": "en",
+   "title": "Calendar sharing: share your busy times",
+   "heading": "Turning it off",
+   "text": "Turn the switch off in Settings, and any busy times already uploaded are deleted right away."
+  },
+  {
+   "id": "en:calendar-10",
+   "guide": "calendar",
+   "lang": "en",
+   "title": "Calendar sharing: share your busy times",
+   "heading": "Privacy reminder",
+   "text": "Your room link is the key: anyone with it can see both of your timelines. Only send the link to your partner, and never post it anywhere public. For the full picture, see Privacy (see “Privacy”)."
+  },
+  {
+   "id": "en:focus-1",
+   "guide": "focus",
+   "lang": "en",
+   "title": "Focus shortcut: tell your partner \"Do Not Disturb\" automatically with iPhone Focus",
+   "heading": "",
+   "text": "Turn on the \"Do Not Disturb\" or \"Work\" Focus during a meeting, class or drive, and your partner's screen **instantly** shows a purple \"DND\" next to your name; turn it off and it clears by itself.\nIt's built with the iPhone's built-in \"Shortcuts\" app. Set it up once, and it's automatic from then on.\n> Why you need it: the widget only updates when iOS redraws it (a few minutes to half an hour), while the shortcut sends the change the moment you switch Focus. It's the fastest way."
+  },
+  {
+   "id": "en:focus-2",
+   "guide": "focus",
+   "lang": "en",
+   "title": "Focus shortcut: tell your partner \"Do Not Disturb\" automatically with iPhone Focus",
+   "heading": "Get the two URLs first",
+   "text": "Site → Settings → \"Advanced\" → \"Focus\" → tap \"Copy “On” URL\" and paste it in step 10 below; come back for the \"Off\" URL when you set up the second automation."
+  },
+  {
+   "id": "en:focus-3",
+   "guide": "focus",
+   "lang": "en",
+   "title": "Focus shortcut: tell your partner \"Do Not Disturb\" automatically with iPhone Focus",
+   "heading": "Set up \"When Turning On\"",
+   "text": "1. Open the \"Shortcuts\" app → \"Automation\" at the bottom.\n2. First time: tap \"New Automation\" in the middle of the screen (or \"Create Personal Automation\"); if you've made one before: tap \"+\" at the top right.\n3. Choose \"Focus\".\n4. Choose the Focus you want (e.g. \"Do Not Disturb\" or \"Work\").\n5. Check \"When Turning On\".\n6. Choose \"Run Immediately\".\n7. Turn off \"Notify When Run\" (otherwise you get a banner every time you switch) → \"Next\".\n8. Choose \"New Blank Automation\".\n9. Search for the action \"Get Contents of URL\" and tap it to add it.\n10. Replace \"URL\" with the \"On\" URL you just copied.\n11. Tap the arrow (>) on the right of the action to expand it → change \"Method\" to **POST**. Leave Headers and Request Body as they are.\n12. Tap \"Done\" at the top right."
+  },
+  {
+   "id": "en:focus-4",
+   "guide": "focus",
+   "lang": "en",
+   "title": "Focus shortcut: tell your partner \"Do Not Disturb\" automatically with iPhone Focus",
+   "heading": "Set up \"When Turning Off\"",
+   "text": "Go back to the site, tap \"Copy “Off” URL\", then repeat the steps above: in step 5 check \"When Turning Off\" instead, and in step 10 paste the \"Off\" URL."
+  },
+  {
+   "id": "en:focus-5",
+   "guide": "focus",
+   "lang": "en",
+   "title": "Focus shortcut: tell your partner \"Do Not Disturb\" automatically with iPhone Focus",
+   "heading": "Check that it works",
+   "text": "Turn on Do Not Disturb for a moment and check that the \"Status\" cell under \"Focus\" in the site's settings changes to \"DND on · just now\"; on your partner's timeline, \"DND\" appears next to your name."
+  },
+  {
+   "id": "en:focus-6",
+   "guide": "focus",
+   "lang": "en",
+   "title": "Focus shortcut: tell your partner \"Do Not Disturb\" automatically with iPhone Focus",
+   "heading": "Notes",
+   "text": "- It only sends \"on/off\", never which Focus it is or where you are.\n- Do Not Disturb counts for 12 hours at most, so it expires even if you forget to turn it off.\n- Each Focus needs its own automations (if you want \"Sleep\" to count too, set up another pair).\n- The URLs contain your room's key, so don't share them. If you change your link or phone, copy the URLs again and update the automations.\n- Nothing happens? See Troubleshooting (see “Troubleshooting”).\n> Button names may differ slightly between iOS versions (e.g. \"Run Immediately\" only exists from iOS 17; on older versions, turn off \"Ask Before Running\" instead)."
+  },
+  {
+   "id": "en:notify-1",
+   "guide": "notify",
+   "lang": "en",
+   "title": "Notifications: together time is coming, they sent ♥",
+   "heading": "",
+   "text": "You can get notifications without an app: the iPhone home screen widget (Scriptable) schedules iPhone notifications for you."
+  },
+  {
+   "id": "en:notify-2",
+   "guide": "notify",
+   "lang": "en",
+   "title": "Notifications: together time is coming, they sent ♥",
+   "heading": "What kinds there are",
+   "text": "| Notification | When it shows up | On time? |\n|---|---|---|\n| Before together time | Before your next together time starts (on time, 10 min before or 30 min before, your choice) | **On time**: scheduled in advance |\n| Partner sends ♥ (the switch shows their name, e.g. \"Mei sends ♥\") | When they tap ♥ | A bit late: waits for the widget's next update |\nHow late is \"a bit late\"? Your iPhone decides how often the widget updates, usually every 5–30 minutes. To know right away, open the site, which is always live."
+  },
+  {
+   "id": "en:notify-3",
+   "guide": "notify",
+   "lang": "en",
+   "title": "Notifications: together time is coming, they sent ♥",
+   "heading": "How to turn them on",
+   "text": "1. First set up the widget with Widget setup (see “Widget setup”).\n2. Open Scriptable and tap \"Our Time\" to run it once; when asked about notifications, choose \"Allow\".\n3. Site → gear icon at the top right, \"Settings\" → \"Advanced\" → \"Notifications\" → turn on the switches you want; for together time you can pick \"On time / 10 min before / 30 min before\".\n4. **Make sure Scriptable can send notifications**: iPhone \"Settings\" → \"Notifications\" → \"Scriptable\" → turn on \"Allow Notifications\". (If it's off, the widget still works; it just won't send notifications.)\n5. Wait for the widget's next update (or touch and hold the widget → \"Edit Widget\" → tap an empty spot next to it, which usually updates it right away), and you're all set."
+  },
+  {
+   "id": "en:notify-4",
+   "guide": "notify",
+   "lang": "en",
+   "title": "Notifications: together time is coming, they sent ♥",
+   "heading": "Will it be noisy?",
+   "text": "- You only get notified about things **your partner** does, never what you send.\n- When you first turn it on, it won't dump all the old ♥ on you at once; events older than 12 hours aren't sent either.\n- Only the \"next\" together time is scheduled at a time; if your schedules or plans change, it's rescheduled at the widget's next update, so it won't go off at the wrong time.\n- Dashed-frame times (both awake, but both have plans) don't get together time reminders.\n- Not getting notifications? See Troubleshooting (see “Troubleshooting”).\n- Tapping a notification opens the site."
+  },
+  {
+   "id": "en:notify-5",
+   "guide": "notify",
+   "lang": "en",
+   "title": "Notifications: together time is coming, they sent ♥",
+   "heading": "Turning them off",
+   "text": "Settings → Advanced → Notifications, turn the switches off; together time reminders already scheduled are canceled at the widget's next update.\n> Notifications are scheduled on **your own** iPhone, so your partner can't see which ones you turned on."
+  }
+ ],
  "ja": [],
  "ko": []
 };

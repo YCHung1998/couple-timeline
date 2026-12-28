@@ -1,0 +1,4936 @@
+{
+ "lang": "en",
+ "ragVersion": "846830d7dcf4",
+ "retriever": "keyword（bigram × IDF ＋ 標題加權 ＋ 同義詞 ＋ Android 意圖路由）",
+ "threshold": 1.9,
+ "k": 5,
+ "chunks": 87,
+ "questions": 85,
+ "overall": {
+  "n": 85,
+  "inScope": 75,
+  "outOfScope": 10,
+  "hit1": 0.733,
+  "hit3": 0.907,
+  "hit5": 0.987,
+  "mrr": 0.83,
+  "oosRejected": 0.8,
+  "falseRejected": 0
+ },
+ "byPersona": {
+  "newbie": {
+   "name": "新手（正常問）",
+   "n": 37,
+   "inScope": 37,
+   "outOfScope": 0,
+   "hit1": 0.757,
+   "hit3": 0.865,
+   "hit5": 0.973,
+   "mrr": 0.838,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "noread": {
+   "name": "沒看說明（不會放到桌面、搞混圖示和小工具）",
+   "n": 16,
+   "inScope": 16,
+   "outOfScope": 0,
+   "hit1": 0.813,
+   "hit3": 1,
+   "hit5": 1,
+   "mrr": 0.885,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "copyerr": {
+   "name": "設定複製錯了",
+   "n": 15,
+   "inScope": 15,
+   "outOfScope": 0,
+   "hit1": 0.667,
+   "hit3": 0.933,
+   "hit5": 1,
+   "mrr": 0.806,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "android": {
+   "name": "Android 使用者（不支援，要告訴他）",
+   "n": 7,
+   "inScope": 7,
+   "outOfScope": 0,
+   "hit1": 0.571,
+   "hit3": 0.857,
+   "hit5": 1,
+   "mrr": 0.719,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "oos": {
+   "name": "亂問（範圍外）",
+   "n": 10,
+   "inScope": 0,
+   "outOfScope": 10,
+   "hit1": null,
+   "hit3": null,
+   "hit5": null,
+   "mrr": null,
+   "oosRejected": 0.8,
+   "falseRejected": null
+  }
+ },
+ "byType": {
+  "intro": {
+   "name": "這是什麼（介紹）",
+   "n": 10,
+   "inScope": 10,
+   "outOfScope": 0,
+   "hit1": 0.9,
+   "hit3": 1,
+   "hit5": 1,
+   "mrr": 0.95,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "how": {
+   "name": "怎麼做",
+   "n": 19,
+   "inScope": 19,
+   "outOfScope": 0,
+   "hit1": 0.789,
+   "hit3": 0.895,
+   "hit5": 0.947,
+   "mrr": 0.855,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "what": {
+   "name": "是什麼",
+   "n": 19,
+   "inScope": 19,
+   "outOfScope": 0,
+   "hit1": 0.526,
+   "hit3": 0.789,
+   "hit5": 1,
+   "mrr": 0.693,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "broken": {
+   "name": "出問題",
+   "n": 17,
+   "inScope": 17,
+   "outOfScope": 0,
+   "hit1": 0.824,
+   "hit3": 1,
+   "hit5": 1,
+   "mrr": 0.902,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "privacy": {
+   "name": "隱私",
+   "n": 3,
+   "inScope": 3,
+   "outOfScope": 0,
+   "hit1": 1,
+   "hit3": 1,
+   "hit5": 1,
+   "mrr": 1,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "unsupported": {
+   "name": "不支援",
+   "n": 7,
+   "inScope": 7,
+   "outOfScope": 0,
+   "hit1": 0.571,
+   "hit3": 0.857,
+   "hit5": 1,
+   "mrr": 0.719,
+   "oosRejected": null,
+   "falseRejected": 0
+  },
+  "oos": {
+   "name": "範圍外",
+   "n": 10,
+   "inScope": 0,
+   "outOfScope": 10,
+   "hit1": null,
+   "hit3": null,
+   "hit5": null,
+   "mrr": null,
+   "oosRejected": 0.8,
+   "falseRejected": null
+  }
+ },
+ "sweep": [
+  {
+   "threshold": 0.4,
+   "oosRejected": 0.2,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 0.6,
+   "oosRejected": 0.2,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 0.8,
+   "oosRejected": 0.2,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 1,
+   "oosRejected": 0.2,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 1.2,
+   "oosRejected": 0.3,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 1.4,
+   "oosRejected": 0.4,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 1.6,
+   "oosRejected": 0.7,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 1.8,
+   "oosRejected": 0.8,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 2,
+   "oosRejected": 0.8,
+   "falseRejected": 0
+  },
+  {
+   "threshold": 2.5,
+   "oosRejected": 0.9,
+   "falseRejected": 0.133
+  },
+  {
+   "threshold": 3,
+   "oosRejected": 1,
+   "falseRejected": 0.227
+  }
+ ],
+ "coverage": {
+  "asked": 83,
+  "total": 87,
+  "rate": 0.954,
+  "uncovered": [
+   {
+    "id": "en:calendar-5",
+    "title": "Calendar sharing: share your busy times",
+    "heading": "Four states"
+   },
+   {
+    "id": "en:calendar-6",
+    "title": "Calendar sharing: share your busy times",
+    "heading": "Four states"
+   },
+   {
+    "id": "en:calendar-9",
+    "title": "Calendar sharing: share your busy times",
+    "heading": "Turning it off"
+   },
+   {
+    "id": "en:calendar-10",
+    "title": "Calendar sharing: share your busy times",
+    "heading": "Privacy reminder"
+   }
+  ]
+ },
+ "misses": [
+  "en022"
+ ],
+ "rows": [
+  {
+   "id": "en001",
+   "persona": "noread",
+   "type": "intro",
+   "q": "what is this",
+   "expect": [
+    "about"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 10.383,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:about-3",
+     "title": "What is this: for two people in different time zones",
+     "heading": "The problem it solves: an example",
+     "score": 10.383,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:about-1",
+     "title": "What is this: for two people in different time zones",
+     "heading": "開頭",
+     "score": 3.542,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:about-6",
+     "title": "What is this: for two people in different time zones",
+     "heading": "Get started in three minutes",
+     "score": 3.217,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:about-5",
+     "title": "What is this: for two people in different time zones",
+     "heading": "Does it cost anything? What do I need?",
+     "score": 3.052,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:about-2",
+     "title": "What is this: for two people in different time zones",
+     "heading": "Who it's for",
+     "score": 2.99,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nWithout it: you want to call, so first you do the math. \"What time is it in Los Angeles? Are they asleep? At work?\" Get it wrong and you wake them up, or wait ages for a reply.\nWith it: you open it at 10 PM in Taipei and…\n[See “What is this”](guide:about)"
+  },
+  {
+   "id": "en002",
+   "persona": "noread",
+   "type": "intro",
+   "q": "what does this app even do",
+   "expect": [
+    "about"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 10.383,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:about-3",
+     "title": "What is this: for two people in different time zones",
+     "heading": "The problem it solves: an example",
+     "score": 10.383,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:about-4",
+     "title": "What is this: for two people in different time zones",
+     "heading": "What it does and doesn't do: not a chat app",
+     "score": 4.033,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:about-5",
+     "title": "What is this: for two people in different time zones",
+     "heading": "Does it cost anything? What do I need?",
+     "score": 3.732,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:about-1",
+     "title": "What is this: for two people in different time zones",
+     "heading": "開頭",
+     "score": 3.542,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:about-6",
+     "title": "What is this: for two people in different time zones",
+     "heading": "Get started in three minutes",
+     "score": 3.217,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nWithout it: you want to call, so first you do the math. \"What time is it in Los Angeles? Are they asleep? At work?\" Get it wrong and you wake them up, or wait ages for a reply.\nWith it: you open it at 10 PM in Taipei and…\n[See “What is this”](guide:about)"
+  },
+  {
+   "id": "en003",
+   "persona": "noread",
+   "type": "intro",
+   "q": "who is this for?",
+   "expect": [
+    "about:Who"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.945,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:about-2",
+     "title": "What is this: for two people in different time zones",
+     "heading": "Who it's for",
+     "score": 4.945,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:schedule-7",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "Work hours",
+     "score": 1.198,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:privacy-2",
+     "title": "Privacy: what your partner can see",
+     "heading": "What your partner can't see",
+     "score": 0.817,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:calendar-4",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "How to turn it on",
+     "score": 0.803,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:home-1",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "開頭",
+     "score": 0.8,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· Long-distance couples: one of you at home, the other studying or working abroad, with a time difference in between. This is who we mainly build for.\n· Two people on different schedules, same time zone: shift work, nigh…\n[See “What is this”](guide:about)"
+  },
+  {
+   "id": "en004",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "is this only for couples",
+   "expect": [
+    "about:Who"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.945,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:about-2",
+     "title": "What is this: for two people in different time zones",
+     "heading": "Who it's for",
+     "score": 4.945,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:privacy-2",
+     "title": "Privacy: what your partner can see",
+     "heading": "What your partner can't see",
+     "score": 1.245,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:schedule-7",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "Work hours",
+     "score": 1.198,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-1",
+     "title": "Widget setup: the home screen widget",
+     "heading": "開頭",
+     "score": 1.189,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:calendar-2",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "What your partner sees and doesn't see",
+     "score": 1.152,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· Long-distance couples: one of you at home, the other studying or working abroad, with a time difference in between. This is who we mainly build for.\n· Two people on different schedules, same time zone: shift work, nigh…\n[See “What is this”](guide:about)"
+  },
+  {
+   "id": "en005",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "we live in the same city but work different shifts, can we use it",
+   "expect": [
+    "about:Who"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.947,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:about-2",
+     "title": "What is this: for two people in different time zones",
+     "heading": "Who it's for",
+     "score": 4.947,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:widget-9",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Common questions",
+     "score": 2.93,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:travel-3",
+     "title": "Travel & time zones: business trips, travel and time zones",
+     "heading": "Moving (not a trip)",
+     "score": 2.876,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:travel-2",
+     "title": "Travel & time zones: business trips, travel and time zones",
+     "heading": "The site will remind you",
+     "score": 2.705,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:schedule-3",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "Weekend schedule",
+     "score": 2.643,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· Long-distance couples: one of you at home, the other studying or working abroad, with a time difference in between. This is who we mainly build for.\n· Two people on different schedules, same time zone: shift work, nigh…\n[See “What is this”](guide:about)"
+  },
+  {
+   "id": "en006",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "is it free",
+   "expect": [
+    "about:cost"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.721,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:about-5",
+     "title": "What is this: for two people in different time zones",
+     "heading": "Does it cost anything? What do I need?",
+     "score": 3.721,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:widget-4",
+     "title": "Widget setup: the home screen widget",
+     "heading": "What you need",
+     "score": 0.951,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:about-1",
+     "title": "What is this: for two people in different time zones",
+     "heading": "開頭",
+     "score": 0.894,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:calendar-1",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "開頭",
+     "score": 0.894,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:calendar-6",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "Four states",
+     "score": 0.862,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· Free, no account, no app to download: open the link in Safari and you're in.\n· Do they need to install anything? No app, but you both need to open it: one of you creates the space and sends the invite link; they show u…\n[See “What is this”](guide:about)"
+  },
+  {
+   "id": "en007",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "do i need to make an account",
+   "expect": [
+    "about:cost",
+    "privacy:server"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 2.306,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:calendar-6",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "Four states",
+     "score": 2.306,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:about-5",
+     "title": "What is this: for two people in different time zones",
+     "heading": "Does it cost anything? What do I need?",
+     "score": 1.939,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:lost-1",
+     "title": "Lost link: changing phones or losing your link",
+     "heading": "開頭",
+     "score": 1.506,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:privacy-3",
+     "title": "Privacy: what your partner can see",
+     "heading": "What the server stores",
+     "score": 1.267,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:notify-3",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "How to turn them on",
+     "score": 1.198,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nWhat your partner sees about you: only \"Calendar connected\" or \"No calendar connected\", never how many minutes ago.\nIf someone hasn't connected a calendar, their name only says \"Awake\" or \"Sleep time\"; turning off sharin…\n[See “Calendar sharing”](guide:calendar)"
+  },
+  {
+   "id": "en008",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "does my bf need to download it too",
+   "expect": [
+    "about:cost",
+    "invite"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 2.155,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:about-5",
+     "title": "What is this: for two people in different time zones",
+     "heading": "Does it cost anything? What do I need?",
+     "score": 2.155,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:about-4",
+     "title": "What is this: for two people in different time zones",
+     "heading": "What it does and doesn't do: not a chat app",
+     "score": 1.242,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:notify-1",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "開頭",
+     "score": 0.866,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-4",
+     "title": "Widget setup: the home screen widget",
+     "heading": "What you need",
+     "score": 0.838,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:home-4",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "Added the wrong one? Start over",
+     "score": 0.76,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· Free, no account, no app to download: open the link in Safari and you're in.\n· Do they need to install anything? No app, but you both need to open it: one of you creates the space and sends the invite link; they show u…\n[See “What is this”](guide:about)"
+  },
+  {
+   "id": "en009",
+   "persona": "noread",
+   "type": "intro",
+   "q": "why would i use this instead of just texting on LINE",
+   "expect": [
+    "about:problem",
+    "about:not a chat app"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.609,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:about-4",
+     "title": "What is this: for two people in different time zones",
+     "heading": "What it does and doesn't do: not a chat app",
+     "score": 5.609,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:about-3",
+     "title": "What is this: for two people in different time zones",
+     "heading": "The problem it solves: an example",
+     "score": 5.259,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:contact-2",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "The \"Contact\" button",
+     "score": 4.592,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-4",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "When it's not a good time",
+     "score": 3.853,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-5",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "Will it bother them?",
+     "score": 3.604,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nIt does\n· Shows both local times and statuses: Awake, At work, Sleep time, Busy until 15:00.\n· Works out your next together time (the yellow frame).\n· Tap ♥ to send a Miss you; tap \"Contact\" to open LINE and reach them.\n…\n[See “What is this”](guide:about)"
+  },
+  {
+   "id": "en010",
+   "persona": "newbie",
+   "type": "intro",
+   "q": "can we chat in here",
+   "expect": [
+    "about:not a chat app"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 2.36,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:about-4",
+     "title": "What is this: for two people in different time zones",
+     "heading": "What it does and doesn't do: not a chat app",
+     "score": 2.36,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:contact-2",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "The \"Contact\" button",
+     "score": 1.236,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nIt does\n· Shows both local times and statuses: Awake, At work, Sleep time, Busy until 15:00.\n· Works out your next together time (the yellow frame).\n· Tap ♥ to send a Miss you; tap \"Contact\" to open LINE and reach them.\n…\n[See “What is this”](guide:about)"
+  },
+  {
+   "id": "en011",
+   "persona": "newbie",
+   "type": "what",
+   "q": "what does the yellow box mean",
+   "expect": [
+    "start",
+    "widget:Reading"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 2.736,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:about-3",
+     "title": "What is this: for two people in different time zones",
+     "heading": "The problem it solves: an example",
+     "score": 2.736,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:start-1",
+     "title": "Getting started: see if now's a good time to reach them",
+     "heading": "開頭",
+     "score": 2.673,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:about-4",
+     "title": "What is this: for two people in different time zones",
+     "heading": "What it does and doesn't do: not a chat app",
+     "score": 2.631,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:calendar-1",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "開頭",
+     "score": 2.434,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-7",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Reading the widget",
+     "score": 2.372,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nWithout it: you want to call, so first you do the math. \"What time is it in Los Angeles? Are they asleep? At work?\" Get it wrong and you wake them up, or wait ages for a reply.\nWith it: you open it at 10 PM in Taipei and…\n[See “What is this”](guide:about)"
+  },
+  {
+   "id": "en012",
+   "persona": "newbie",
+   "type": "what",
+   "q": "what are the diagonal lines on the bar",
+   "expect": [
+    "widget:Reading",
+    "privacy:can see"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 2.122,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:widget-7",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Reading the widget",
+     "score": 2.122,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:calendar-1",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "開頭",
+     "score": 1.095,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:calendar-4",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "How to turn it on",
+     "score": 0.94,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:calendar-5",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "Four states",
+     "score": 0.936,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:privacy-1",
+     "title": "Privacy: what your partner can see",
+     "heading": "What your partner can see",
+     "score": 0.929,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nWhat you see：What it means \n Yellow frame (change the color in Settings → Advanced → \"Colors\" → \"Together time\")：Together time: you're both awake and neither of you has anything on your calendar \n Dashed frame：You're bot…\n[See “Widget setup”](guide:widget)"
+  },
+  {
+   "id": "en013",
+   "persona": "newbie",
+   "type": "what",
+   "q": "it says sleep time next to her name, is she actually asleep?",
+   "expect": [
+    "widget:Reading",
+    "schedule",
+    "about:does"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 4,
+   "top": 2.86,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:about-3",
+     "title": "What is this: for two people in different time zones",
+     "heading": "The problem it solves: an example",
+     "score": 2.86,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:start-1",
+     "title": "Getting started: see if now's a good time to reach them",
+     "heading": "開頭",
+     "score": 2.662,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:calendar-6",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "Four states",
+     "score": 2.393,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-7",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Reading the widget",
+     "score": 2.362,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:trouble-4",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › Widget says \"Select script in widget configurator\"",
+     "score": 2.16,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nWithout it: you want to call, so first you do the math. \"What time is it in Los Angeles? Are they asleep? At work?\" Get it wrong and you wake them up, or wait ages for a reply.\nWith it: you open it at 10 PM in Taipei and…\n[See “What is this”](guide:about)"
+  },
+  {
+   "id": "en014",
+   "persona": "newbie",
+   "type": "how",
+   "q": "how do i message him on line from here",
+   "expect": [
+    "contact:button",
+    "start"
+   ],
+   "go": "contact",
+   "oos": false,
+   "rank": 1,
+   "top": 4.475,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:contact-2",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "The \"Contact\" button",
+     "score": 4.475,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:contact-5",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "Will it bother them?",
+     "score": 3.614,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-3",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "Their LINE profile link (optional)",
+     "score": 3.56,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-1",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "The \"Contact\" button",
+     "score": 3.225,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:start-1",
+     "title": "Getting started: see if now's a good time to reach them",
+     "heading": "開頭",
+     "score": 2.984,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nMethod：Tapping it \n LINE：Opens LINE's \"Share to…\" with the message typed out (like \"You there? I see it's 21:24 for you\"). Tap them, then Send \n LINE + their profile link：Opens their LINE profile directly. Then tap \"Chat…\n[See “Contact & Miss you”](guide:contact)"
+  },
+  {
+   "id": "en015",
+   "persona": "newbie",
+   "type": "how",
+   "q": "where do i get their line profile link",
+   "expect": [
+    "contact:profile link"
+   ],
+   "go": "contact",
+   "oos": false,
+   "rank": 1,
+   "top": 4.807,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:contact-3",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "Their LINE profile link (optional)",
+     "score": 4.807,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:trouble-6",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › \"Contact\" opens my own LINE profile",
+     "score": 4.764,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-2",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "The \"Contact\" button",
+     "score": 2.123,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:invite-3",
+     "title": "Inviting your partner: you both need to join",
+     "heading": "Opened it in LINE?",
+     "score": 1.328,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:lost-1",
+     "title": "Lost link: changing phones or losing your link",
+     "heading": "開頭",
+     "score": 1.195,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nAsk them to open LINE → \"Add friends\" → \"QR code\" → \"My QR code\", tap \"Copy link\" and send it to you. Then paste it in Settings → \"Contact\" → \"Their LINE profile link\". It looks like https://line.me/ti/p/…. Button names …\n[See “Contact & Miss you”](guide:contact)"
+  },
+  {
+   "id": "en016",
+   "persona": "newbie",
+   "type": "what",
+   "q": "what does the heart button do",
+   "expect": [
+    "contact:♥",
+    "start"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 4,
+   "top": 3.563,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:contact-1",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "The \"Contact\" button",
+     "score": 3.563,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-2",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "The \"Contact\" button",
+     "score": 3.089,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-5",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "Will it bother them?",
+     "score": 2.85,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-6",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "♥ (Miss you)",
+     "score": 2.74,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:contact-3",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "Their LINE profile link (optional)",
+     "score": 2.623,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nThe big button at the bottom of the home page. The first time you tap it, you pick a method; to change it later: gear icon at the top right \"Settings\" → \"Contact\". Your contact method is saved only on this phone and neve…\n[See “Contact & Miss you”](guide:contact)"
+  },
+  {
+   "id": "en017",
+   "persona": "newbie",
+   "type": "what",
+   "q": "will tapping the heart wake her up",
+   "expect": [
+    "contact:bother",
+    "contact:♥",
+    "notify"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.854,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:contact-5",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "Will it bother them?",
+     "score": 4.854,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:contact-6",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "♥ (Miss you)",
+     "score": 2.74,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:contact-2",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "The \"Contact\" button",
+     "score": 2.664,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:notify-4",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "Will it be noisy?",
+     "score": 2.291,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:contact-1",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "The \"Contact\" button",
+     "score": 1.782,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· \"Contact\" only opens LINE or another app for you. Whether your message makes a sound depends on their phone's notification settings: if they have Do Not Disturb or Sleep on, it stays silent.\n· When they're asleep, on D…\n[See “Contact & Miss you”](guide:contact)"
+  },
+  {
+   "id": "en018",
+   "persona": "newbie",
+   "type": "how",
+   "q": "how do i invite my girlfriend",
+   "expect": [
+    "invite:Invite them",
+    "invite:Create"
+   ],
+   "go": "invite",
+   "oos": false,
+   "rank": 1,
+   "top": 2.152,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:invite-2",
+     "title": "Inviting your partner: you both need to join",
+     "heading": "Invite them",
+     "score": 2.152,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:lost-4",
+     "title": "Lost link: changing phones or losing your link",
+     "heading": "Lost your link",
+     "score": 1.972,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:trouble-10",
+     "title": "Troubleshooting",
+     "heading": "Can't tap ♥",
+     "score": 1.769,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:trouble-2",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › They opened it and see my name",
+     "score": 1.517,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:about-6",
+     "title": "What is this: for two people in different time zones",
+     "heading": "Get started in three minutes",
+     "score": 1.429,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· On the last setup step, or in the \"Upcoming together time\" card on the home page, tap \"Share invite link\".\n· Send it to them via LINE or iMessage.\n· They open it and go through the same setup; once done, you can both s…\n[See “Inviting your partner”](guide:invite)"
+  },
+  {
+   "id": "en019",
+   "persona": "newbie",
+   "type": "what",
+   "q": "how is together time calculated",
+   "expect": [
+    "start",
+    "widget:Reading",
+    "schedule"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 2.071,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:about-6",
+     "title": "What is this: for two people in different time zones",
+     "heading": "Get started in three minutes",
+     "score": 2.071,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:schedule-1",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "開頭",
+     "score": 2.004,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:invite-1",
+     "title": "Inviting your partner: you both need to join",
+     "heading": "Create (only one of you does this)",
+     "score": 1.941,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:notify-1",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "開頭",
+     "score": 1.586,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:notify-5",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "Turning them off",
+     "score": 1.393,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· Tap \"Create our space\".\n· Enter your name and sleep times (together time is worked out right on the screen).\n· Send them the invite link.\nNext, read Getting started (see “Getting started”). Stuck? Type your question in…\n[See “What is this”](guide:about)"
+  },
+  {
+   "id": "en020",
+   "persona": "newbie",
+   "type": "how",
+   "q": "i sleep in on weekends, how do i set that",
+   "expect": [
+    "schedule:Weekend"
+   ],
+   "go": "me",
+   "oos": false,
+   "rank": 1,
+   "top": 7.426,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:schedule-4",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "Weekend schedule",
+     "score": 7.426,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:schedule-3",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "Weekend schedule",
+     "score": 6.333,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:schedule-1",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "開頭",
+     "score": 4.683,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:schedule-6",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "Just tonight (staying up late)",
+     "score": 4.344,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:schedule-2",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "Weekday schedule",
+     "score": 4.223,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nExample (weekend: sleep 01:30, up 10:00)：Which schedule \n Friday night → Saturday morning：Weekend \n Saturday night → Sunday morning：Weekend \n Sunday night → Monday morning：Weekday\n[See “Schedule & work hours”](guide:schedule)"
+  },
+  {
+   "id": "en021",
+   "persona": "newbie",
+   "type": "how",
+   "q": "staying up late tonight, can i change it just for today",
+   "expect": [
+    "schedule:tonight"
+   ],
+   "go": "me",
+   "oos": false,
+   "rank": 1,
+   "top": 8.089,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:schedule-5",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "Just tonight (staying up late)",
+     "score": 8.089,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:schedule-6",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "Just tonight (staying up late)",
+     "score": 7.196,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:schedule-1",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "開頭",
+     "score": 3.011,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:schedule-8",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "What your partner can see",
+     "score": 2.668,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:schedule-4",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "Weekend schedule",
+     "score": 2.056,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nGoing to bed late today, or getting up early tomorrow, and only want to change it once:\n· Gear icon at the top right, \"Settings\" → your row under \"Me\" → \"Staying up late tonight…\" below your sleep schedule.\n· Set \"Bedtim…\n[See “Schedule & work hours”](guide:schedule)"
+  },
+  {
+   "id": "en022",
+   "persona": "newbie",
+   "type": "how",
+   "q": "where do i put my work hours",
+   "expect": [
+    "schedule:Work hours"
+   ],
+   "go": "me",
+   "oos": false,
+   "rank": null,
+   "top": 3.123,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:schedule-4",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "Weekend schedule",
+     "score": 3.123,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:schedule-1",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "開頭",
+     "score": 2.742,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:schedule-6",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "Just tonight (staying up late)",
+     "score": 2.543,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:schedule-2",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "Weekday schedule",
+     "score": 2.43,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:schedule-8",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "What your partner can see",
+     "score": 2.43,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nExample (weekend: sleep 01:30, up 10:00)：Which schedule \n Friday night → Saturday morning：Weekend \n Saturday night → Sunday morning：Weekend \n Sunday night → Monday morning：Weekday\n[See “Schedule & work hours”](guide:schedule)"
+  },
+  {
+   "id": "en023",
+   "persona": "newbie",
+   "type": "how",
+   "q": "going to tokyo for a work trip next week, what do i need to change",
+   "expect": [
+    "travel:remind",
+    "travel:開頭"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 4,
+   "top": 3.336,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:privacy-1",
+     "title": "Privacy: what your partner can see",
+     "heading": "What your partner can see",
+     "score": 3.336,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:schedule-5",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "Just tonight (staying up late)",
+     "score": 3.101,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:travel-3",
+     "title": "Travel & time zones: business trips, travel and time zones",
+     "heading": "Moving (not a trip)",
+     "score": 2.52,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:travel-2",
+     "title": "Travel & time zones: business trips, travel and time zones",
+     "heading": "The site will remind you",
+     "score": 2.228,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:schedule-6",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "Just tonight (staying up late)",
+     "score": 1.741,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nItem：What they see \n Name, time zone：Your name and what time it is for you; on a trip, \"· Tokyo\" after your name \n Sleep schedule, work hours：The sleep part and work stripes on the timeline; \"Sleep time\", \"At work\" \n Cal…\n[See “Privacy”](guide:privacy)"
+  },
+  {
+   "id": "en024",
+   "persona": "newbie",
+   "type": "how",
+   "q": "we moved to a new city, how to change timezone",
+   "expect": [
+    "travel:Moving"
+   ],
+   "go": "me",
+   "oos": false,
+   "rank": 1,
+   "top": 7.211,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:travel-3",
+     "title": "Travel & time zones: business trips, travel and time zones",
+     "heading": "Moving (not a trip)",
+     "score": 7.211,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:travel-4",
+     "title": "Travel & time zones: business trips, travel and time zones",
+     "heading": "Home screen widget",
+     "score": 2.771,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:travel-2",
+     "title": "Travel & time zones: business trips, travel and time zones",
+     "heading": "The site will remind you",
+     "score": 2.266,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:travel-5",
+     "title": "Travel & time zones: business trips, travel and time zones",
+     "heading": "Daylight saving time",
+     "score": 2.105,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-9",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Common questions",
+     "score": 1.877,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nGo to Settings → your row under \"Me\" → \"Time zone\" and choose your new city. This changes where you \"usually live\", so no city appears after your name.\n[See “Travel & time zones”](guide:travel)"
+  },
+  {
+   "id": "en025",
+   "persona": "newbie",
+   "type": "what",
+   "q": "will daylight savings mess it up? hes in new york",
+   "expect": [
+    "travel:Daylight"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 9.208,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:travel-5",
+     "title": "Travel & time zones: business trips, travel and time zones",
+     "heading": "Daylight saving time",
+     "score": 9.208,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:schedule-2",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "Weekday schedule",
+     "score": 4.81,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:lost-3",
+     "title": "Lost link: changing phones or losing your link",
+     "heading": "Getting a new phone",
+     "score": 1.691,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:travel-3",
+     "title": "Travel & time zones: business trips, travel and time zones",
+     "heading": "Moving (not a trip)",
+     "score": 1.35,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:travel-4",
+     "title": "Travel & time zones: business trips, travel and time zones",
+     "heading": "Home screen widget",
+     "score": 1.274,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nPlaces like New York and London change their clocks twice a year. The site follows local time automatically, so there's nothing to change.\n[See “Travel & time zones”](guide:travel)"
+  },
+  {
+   "id": "en026",
+   "persona": "newbie",
+   "type": "how",
+   "q": "got a new iphone, what now",
+   "expect": [
+    "lost:new phone",
+    "lost:Back it up"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 2.836,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:lost-3",
+     "title": "Lost link: changing phones or losing your link",
+     "heading": "Getting a new phone",
+     "score": 2.836,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:home-2",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "Add to Home Screen (iPhone)",
+     "score": 2.117,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:focus-3",
+     "title": "Focus shortcut: tell your partner \"Do Not Disturb\" automatically with iPhone Focus",
+     "heading": "Set up \"When Turning On\"",
+     "score": 1.571,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:home-3",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "Can't find \"Add to Home Screen\"",
+     "score": 1.542,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:focus-6",
+     "title": "Focus shortcut: tell your partner \"Do Not Disturb\" automatically with iPhone Focus",
+     "heading": "Notes",
+     "score": 1.331,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· On the new phone, open the link you backed up in Safari.\n· Add it to the Home Screen again, following \"Add the site to your Home Screen first\" in Widget setup (see “Widget setup”).\n· Home screen widget: install Scripta…\n[See “Lost link”](guide:lost)"
+  },
+  {
+   "id": "en027",
+   "persona": "newbie",
+   "type": "privacy",
+   "q": "can she see what my meetings are called",
+   "expect": [
+    "privacy:can't see",
+    "calendar:sees and doesn"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.644,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:calendar-2",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "What your partner sees and doesn't see",
+     "score": 3.644,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:calendar-7",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "Which events count as busy",
+     "score": 3.413,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:privacy-2",
+     "title": "Privacy: what your partner can see",
+     "heading": "What your partner can't see",
+     "score": 2.311,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:calendar-4",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "How to turn it on",
+     "score": 2.124,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:schedule-7",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "Work hours",
+     "score": 1.86,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nThey see：They don't see \n When you're busy, from–to (rounded out to 15 minutes, e.g. 10:07–10:52 becomes 10:00–11:00)：Event titles, locations, notes, attendees \n \"Busy until 16:00\" next to your name (your local time)：Whi…\n[See “Calendar sharing”](guide:calendar)"
+  },
+  {
+   "id": "en028",
+   "persona": "newbie",
+   "type": "privacy",
+   "q": "what do you store on your servers",
+   "expect": [
+    "privacy:server"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.595,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:privacy-3",
+     "title": "Privacy: what your partner can see",
+     "heading": "What the server stores",
+     "score": 5.595,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:privacy-4",
+     "title": "Privacy: what your partner can see",
+     "heading": "Ask (the help assistant)",
+     "score": 2.48,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-4",
+     "title": "Widget setup: the home screen widget",
+     "heading": "What you need",
+     "score": 1.593,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:home-4",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "Added the wrong one? Start over",
+     "score": 1.444,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· Only what the screens need: the table above, plus your style and color settings.\n· For your calendar, just two numbers per event: start and end time. Turn off sharing and they're deleted right away.\n· No account, no em…\n[See “Privacy”](guide:privacy)"
+  },
+  {
+   "id": "en029",
+   "persona": "newbie",
+   "type": "privacy",
+   "q": "does the ask thing save my questions",
+   "expect": [
+    "privacy:Ask"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 2.955,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:privacy-4",
+     "title": "Privacy: what your partner can see",
+     "heading": "Ask (the help assistant)",
+     "score": 2.955,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:widget-9",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Common questions",
+     "score": 2.074,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-3",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Add the site to your Home Screen first (recommended)",
+     "score": 1.464,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:invite-2",
+     "title": "Inviting your partner: you both need to join",
+     "heading": "Invite them",
+     "score": 1.236,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:start-2",
+     "title": "Getting started: see if now's a good time to reach them",
+     "heading": "開頭",
+     "score": 1.052,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· Your question is sent, along with a few related parts of the guides, to Anthropic's Claude to write an answer, plus two bits of status: whether your partner has joined, and which \"Contact\" method you picked (no number …\n[See “Privacy”](guide:privacy)"
+  },
+  {
+   "id": "en030",
+   "persona": "newbie",
+   "type": "how",
+   "q": "how do i share my calendar",
+   "expect": [
+    "calendar:turn it on",
+    "calendar:開頭"
+   ],
+   "go": "cal",
+   "oos": false,
+   "rank": 2,
+   "top": 2.605,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:calendar-9",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "Turning it off",
+     "score": 2.605,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:calendar-1",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "開頭",
+     "score": 2.372,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:calendar-10",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "Privacy reminder",
+     "score": 2.354,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:calendar-6",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "Four states",
+     "score": 2.287,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:calendar-4",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "How to turn it on",
+     "score": 2.036,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nTurn the switch off in Settings, and any busy times already uploaded are deleted right away.\n[See “Calendar sharing”](guide:calendar)"
+  },
+  {
+   "id": "en031",
+   "persona": "newbie",
+   "type": "what",
+   "q": "how often does the calendar sync",
+   "expect": [
+    "calendar:How often"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.136,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:calendar-8",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "How often it updates",
+     "score": 5.136,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:notify-2",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "What kinds there are",
+     "score": 2.817,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-9",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Common questions",
+     "score": 2.391,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:trouble-11",
+     "title": "Troubleshooting",
+     "heading": "The time is wrong",
+     "score": 2.148,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:privacy-2",
+     "title": "Privacy: what your partner can see",
+     "heading": "What your partner can't see",
+     "score": 1.719,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nEach time the widget redraws (iOS decides when, usually every 5–30 minutes), it reads the next 36 hours of your calendar; it uploads only if something changed or it's been more than 30 minutes since the last upload.\nA me…\n[See “Calendar sharing”](guide:calendar)"
+  },
+  {
+   "id": "en032",
+   "persona": "newbie",
+   "type": "what",
+   "q": "do all day events count as busy",
+   "expect": [
+    "calendar:Which events"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 9.28,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:calendar-7",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "Which events count as busy",
+     "score": 9.28,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:calendar-2",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "What your partner sees and doesn't see",
+     "score": 5.108,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:calendar-4",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "How to turn it on",
+     "score": 4.89,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:calendar-1",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "開頭",
+     "score": 3.198,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:calendar-5",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "Four states",
+     "score": 2.859,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· Events with a start and end time whose \"Show As\" is \"Busy\", \"Tentative\", \"Out of Office\" or not set → count.\n· \"Show As\" set to \"Free\" → doesn't count. For a private event you don't want them to see, just set it to \"Fr…\n[See “Calendar sharing”](guide:calendar)"
+  },
+  {
+   "id": "en033",
+   "persona": "newbie",
+   "type": "how",
+   "q": "how can he tell im on do not disturb",
+   "expect": [
+    "focus",
+    "privacy:can see"
+   ],
+   "go": "focus",
+   "oos": false,
+   "rank": 1,
+   "top": 7.242,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:focus-5",
+     "title": "Focus shortcut: tell your partner \"Do Not Disturb\" automatically with iPhone Focus",
+     "heading": "Check that it works",
+     "score": 7.242,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:focus-1",
+     "title": "Focus shortcut: tell your partner \"Do Not Disturb\" automatically with iPhone Focus",
+     "heading": "開頭",
+     "score": 6.248,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:focus-4",
+     "title": "Focus shortcut: tell your partner \"Do Not Disturb\" automatically with iPhone Focus",
+     "heading": "Set up \"When Turning Off\"",
+     "score": 6.222,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:focus-2",
+     "title": "Focus shortcut: tell your partner \"Do Not Disturb\" automatically with iPhone Focus",
+     "heading": "Get the two URLs first",
+     "score": 6.018,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:focus-3",
+     "title": "Focus shortcut: tell your partner \"Do Not Disturb\" automatically with iPhone Focus",
+     "heading": "Set up \"When Turning On\"",
+     "score": 4.97,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nTurn on Do Not Disturb for a moment and check that the \"Status\" cell under \"Focus\" in the site's settings changes to \"DND on · just now\"; on your partner's timeline, \"DND\" appears next to your name.\n[See “Focus shortcut”](guide:focus)"
+  },
+  {
+   "id": "en034",
+   "persona": "newbie",
+   "type": "what",
+   "q": "what notifications can i get",
+   "expect": [
+    "notify:kinds"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.311,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:notify-2",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "What kinds there are",
+     "score": 4.311,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:notify-1",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "開頭",
+     "score": 1.802,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:notify-5",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "Turning them off",
+     "score": 1.583,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:trouble-8",
+     "title": "Troubleshooting",
+     "heading": "Notifications don't show up",
+     "score": 1.507,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:notify-4",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "Will it be noisy?",
+     "score": 1.335,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nNotification：When it shows up：On time? \n Before together time：Before your next together time starts (on time, 10 min before or 30 min before, your choice)：On time: scheduled in advance \n Partner sends ♥ (the switch shows…\n[See “Notifications”](guide:notify)"
+  },
+  {
+   "id": "en035",
+   "persona": "newbie",
+   "type": "what",
+   "q": "will i get spammed with notifs",
+   "expect": [
+    "notify:noisy"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.121,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:notify-4",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "Will it be noisy?",
+     "score": 4.121,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:notify-1",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "開頭",
+     "score": 1.802,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:notify-5",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "Turning them off",
+     "score": 1.583,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:trouble-8",
+     "title": "Troubleshooting",
+     "heading": "Notifications don't show up",
+     "score": 1.507,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:notify-2",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "What kinds there are",
+     "score": 1.397,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· You only get notified about things your partner does, never what you send.\n· When you first turn it on, it won't dump all the old ♥ on you at once; events older than 12 hours aren't sent either.\n· Only the \"next\" toget…\n[See “Notifications”](guide:notify)"
+  },
+  {
+   "id": "en036",
+   "persona": "newbie",
+   "type": "how",
+   "q": "how to turn off notifications",
+   "expect": [
+    "notify:Turning them off"
+   ],
+   "go": "notify",
+   "oos": false,
+   "rank": 1,
+   "top": 3.503,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:notify-5",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "Turning them off",
+     "score": 3.503,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:notify-3",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "How to turn them on",
+     "score": 2.871,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:notify-4",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "Will it be noisy?",
+     "score": 2.403,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:calendar-9",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "Turning it off",
+     "score": 2.187,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:trouble-8",
+     "title": "Troubleshooting",
+     "heading": "Notifications don't show up",
+     "score": 2.089,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nSettings → Advanced → Notifications, turn the switches off; together time reminders already scheduled are canceled at the widget's next update.\n· Notifications are scheduled on your own iPhone, so your partner can't see …\n[See “Notifications”](guide:notify)"
+  },
+  {
+   "id": "en037",
+   "persona": "newbie",
+   "type": "what",
+   "q": "what widget sizes are there",
+   "expect": [
+    "widget:Small, medium"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 8.929,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:widget-6",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Small, medium, large and Lock Screen",
+     "score": 8.929,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:widget-5",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Steps",
+     "score": 1.76,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-4",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "When it's not a good time",
+     "score": 1.36,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-8",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Reading the widget",
+     "score": 0.881,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:trouble-4",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › Widget says \"Select script in widget configurator\"",
+     "score": 0.829,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· Medium: the full timeline (recommended).\n· Large: the same timeline as medium, bigger.\n· Small: a big countdown plus their time and status (Awake, At work, DND…).\n· Lock Screen (rectangular / one line of text): the cou…\n[See “Widget setup”](guide:widget)"
+  },
+  {
+   "id": "en038",
+   "persona": "newbie",
+   "type": "how",
+   "q": "can i put it on my lock screen",
+   "expect": [
+    "widget:Small, medium"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.762,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:widget-6",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Small, medium, large and Lock Screen",
+     "score": 3.762,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:home-1",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "開頭",
+     "score": 1.897,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:android-2",
+     "title": "Android: iPhone only for now",
+     "heading": "So what works on Android",
+     "score": 1.486,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:calendar-7",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "Which events count as busy",
+     "score": 1.159,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-8",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Reading the widget",
+     "score": 0.998,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· Medium: the full timeline (recommended).\n· Large: the same timeline as medium, bigger.\n· Small: a big countdown plus their time and status (Awake, At work, DND…).\n· Lock Screen (rectangular / one line of text): the cou…\n[See “Widget setup”](guide:widget)"
+  },
+  {
+   "id": "en039",
+   "persona": "newbie",
+   "type": "what",
+   "q": "is the time on the widget accurate",
+   "expect": [
+    "widget:Common",
+    "trouble:time is wrong"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 2.078,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:widget-9",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Common questions",
+     "score": 2.078,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:notify-5",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "Turning them off",
+     "score": 2.066,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:trouble-11",
+     "title": "Troubleshooting",
+     "heading": "The time is wrong",
+     "score": 2.012,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:schedule-1",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "開頭",
+     "score": 1.845,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:travel-5",
+     "title": "Travel & time zones: business trips, travel and time zones",
+     "heading": "Daylight saving time",
+     "score": 1.835,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· Can the time be off? Both clocks and the countdown use iOS's built-in timer text, which ticks every second in sync with your phone. The \"now\" line on the timeline, messages, statuses and busy times update only when iOS…\n[See “Widget setup”](guide:widget)"
+  },
+  {
+   "id": "en040",
+   "persona": "newbie",
+   "type": "how",
+   "q": "how do i change the theme / colors",
+   "expect": [
+    "widget:Small, medium",
+    "widget:Reading"
+   ],
+   "go": "adv",
+   "oos": false,
+   "rank": 1,
+   "top": 3.412,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:widget-6",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Small, medium, large and Lock Screen",
+     "score": 3.412,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:widget-7",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Reading the widget",
+     "score": 1.807,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:privacy-3",
+     "title": "Privacy: what your partner can see",
+     "heading": "What the server stores",
+     "score": 1.399,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:privacy-5",
+     "title": "Privacy: what your partner can see",
+     "heading": "Your link is the key",
+     "score": 0.715,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:travel-5",
+     "title": "Travel & time zones: business trips, travel and time zones",
+     "heading": "Daylight saving time",
+     "score": 0.709,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· Medium: the full timeline (recommended).\n· Large: the same timeline as medium, bigger.\n· Small: a big countdown plus their time and status (Awake, At work, DND…).\n· Lock Screen (rectangular / one line of text): the cou…\n[See “Widget setup”](guide:widget)"
+  },
+  {
+   "id": "en041",
+   "persona": "newbie",
+   "type": "what",
+   "q": "the contact button says she is busy until 12, what does that mean",
+   "expect": [
+    "contact:not a good time"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 4,
+   "top": 3.791,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:calendar-1",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "開頭",
+     "score": 3.791,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-5",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "Will it bother them?",
+     "score": 3.335,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-1",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "The \"Contact\" button",
+     "score": 3.225,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-4",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "When it's not a good time",
+     "score": 3.223,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:contact-2",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "The \"Contact\" button",
+     "score": 2.796,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nAwake doesn't mean free. With this on, the times your calendar says you're busy show up as stripes on your partner's timeline,\nand together time becomes the time when you're both awake and neither of you is busy.\n[See “Calendar sharing”](guide:calendar)"
+  },
+  {
+   "id": "en042",
+   "persona": "noread",
+   "type": "how",
+   "q": "how do i put this on my home screen",
+   "expect": [
+    "home"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 2.658,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:home-1",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "開頭",
+     "score": 2.658,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:widget-8",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Reading the widget",
+     "score": 2.026,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-4",
+     "title": "Widget setup: the home screen widget",
+     "heading": "What you need",
+     "score": 1.867,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:android-2",
+     "title": "Android: iPhone only for now",
+     "heading": "So what works on Android",
+     "score": 1.857,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-3",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Add the site to your Home Screen first (recommended)",
+     "score": 1.716,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nThere are two ways to \"put it on your home screen\", and lots of people mix them up:\n：Icon (Add to Home Screen)：Widget \n What it looks like：An icon just like an app; tap it to open the site：A card that shows their time wi…\n[See “Home Screen icon”](guide:home)"
+  },
+  {
+   "id": "en043",
+   "persona": "noread",
+   "type": "how",
+   "q": "can i turn this website into an app",
+   "expect": [
+    "home"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 6.003,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:home-4",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "Added the wrong one? Start over",
+     "score": 6.003,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:home-2",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "Add to Home Screen (iPhone)",
+     "score": 5.549,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:home-1",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "開頭",
+     "score": 5.32,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:home-3",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "Can't find \"Add to Home Screen\"",
+     "score": 5.248,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:widget-2",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Add the site to your Home Screen first (recommended)",
+     "score": 4.011,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nTouch and hold the icon on your Home Screen → \"Remove App\" → \"Remove from Home Screen\", then add it again as above. The icon stores your link, so open your own link before adding it (see Lost link (see “Lost link”)).\n[See “Home Screen icon”](guide:home)"
+  },
+  {
+   "id": "en044",
+   "persona": "noread",
+   "type": "broken",
+   "q": "cant find add to home screen",
+   "expect": [
+    "home:Can't find"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.02,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:home-3",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "Can't find \"Add to Home Screen\"",
+     "score": 5.02,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:widget-6",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Small, medium, large and Lock Screen",
+     "score": 3.347,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-3",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Add the site to your Home Screen first (recommended)",
+     "score": 3.092,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:home-2",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "Add to Home Screen (iPhone)",
+     "score": 2.858,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-2",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Add the site to your Home Screen first (recommended)",
+     "score": 2.639,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· Opened inside LINE: pages in LINE don't have this option. Tap \"⋯\" at the bottom right → \"Open in Safari\", then start again from step 2.\n(animated demo)\n· Not in the Share menu: scroll all the way down, tap \"Edit Action…\n[See “Home Screen icon”](guide:home)"
+  },
+  {
+   "id": "en045",
+   "persona": "noread",
+   "type": "broken",
+   "q": "i opened it in line and theres no option to add it",
+   "expect": [
+    "home:Can't find",
+    "invite:LINE",
+    "widget:Add the site"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.461,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:invite-3",
+     "title": "Inviting your partner: you both need to join",
+     "heading": "Opened it in LINE?",
+     "score": 4.461,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:home-3",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "Can't find \"Add to Home Screen\"",
+     "score": 4.131,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:widget-2",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Add the site to your Home Screen first (recommended)",
+     "score": 3.351,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:trouble-2",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › They opened it and see my name",
+     "score": 2.411,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-3",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "Their LINE profile link (optional)",
+     "score": 1.926,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nPages opened inside LINE can't use \"Add to Home Screen\". Tap \"⋯\" at the bottom right → \"Open in Safari\" (or \"Open in default browser\"), then in Safari use Share → \"Add to Home Screen\". The site also reminds you at the to…\n[See “Inviting your partner”](guide:invite)"
+  },
+  {
+   "id": "en046",
+   "persona": "noread",
+   "type": "how",
+   "q": "where is open in safari??",
+   "expect": [
+    "home:Can't find",
+    "invite:LINE",
+    "widget:Add the site"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.098,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:invite-3",
+     "title": "Inviting your partner: you both need to join",
+     "heading": "Opened it in LINE?",
+     "score": 5.098,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:home-3",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "Can't find \"Add to Home Screen\"",
+     "score": 2.806,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:widget-2",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Add the site to your Home Screen first (recommended)",
+     "score": 2.74,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:trouble-2",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › They opened it and see my name",
+     "score": 2.411,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:home-2",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "Add to Home Screen (iPhone)",
+     "score": 1.838,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nPages opened inside LINE can't use \"Add to Home Screen\". Tap \"⋯\" at the bottom right → \"Open in Safari\" (or \"Open in default browser\"), then in Safari use Share → \"Add to Home Screen\". The site also reminds you at the to…\n[See “Inviting your partner”](guide:invite)"
+  },
+  {
+   "id": "en047",
+   "persona": "noread",
+   "type": "what",
+   "q": "is the thing on my home screen a widget or an icon",
+   "expect": [
+    "home:開頭"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 3,
+   "top": 3.343,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:home-4",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "Added the wrong one? Start over",
+     "score": 3.343,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-3",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Add the site to your Home Screen first (recommended)",
+     "score": 3.299,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:home-1",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "開頭",
+     "score": 3.288,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:home-2",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "Add to Home Screen (iPhone)",
+     "score": 3.132,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:home-3",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "Can't find \"Add to Home Screen\"",
+     "score": 2.962,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nTouch and hold the icon on your Home Screen → \"Remove App\" → \"Remove from Home Screen\", then add it again as above. The icon stores your link, so open your own link before adding it (see Lost link (see “Lost link”)).\n[See “Home Screen icon”](guide:home)"
+  },
+  {
+   "id": "en048",
+   "persona": "noread",
+   "type": "how",
+   "q": "how do i install the widget",
+   "expect": [
+    "widget:Steps",
+    "widget:What you need"
+   ],
+   "go": "widget",
+   "oos": false,
+   "rank": 1,
+   "top": 3.599,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:widget-5",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Steps",
+     "score": 3.599,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:widget-1",
+     "title": "Widget setup: the home screen widget",
+     "heading": "開頭",
+     "score": 2.813,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-8",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Reading the widget",
+     "score": 2.45,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:lost-3",
+     "title": "Lost link: changing phones or losing your link",
+     "heading": "Getting a new phone",
+     "score": 2.311,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-4",
+     "title": "Widget setup: the home screen widget",
+     "heading": "What you need",
+     "score": 2.257,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· Open the site → gear icon at the top right, \"Settings\".\n· \"More\" → \"Home screen widget\" → tap \"Copy my widget script\".\n· Open Scriptable and tap \"+\" at the top right.\n· Touch and hold the empty area → \"Paste\". Paste th…\n[See “Widget setup”](guide:widget)"
+  },
+  {
+   "id": "en049",
+   "persona": "noread",
+   "type": "what",
+   "q": "whats scriptable? do i have to pay for it",
+   "expect": [
+    "widget:What you need"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 4.351,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:about-5",
+     "title": "What is this: for two people in different time zones",
+     "heading": "Does it cost anything? What do I need?",
+     "score": 4.351,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-4",
+     "title": "Widget setup: the home screen widget",
+     "heading": "What you need",
+     "score": 1.727,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:trouble-3",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › Scriptable shows red text (SyntaxError, Unexpected…)",
+     "score": 1.418,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:home-1",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "開頭",
+     "score": 1.388,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:about-1",
+     "title": "What is this: for two people in different time zones",
+     "heading": "開頭",
+     "score": 0.894,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· Free, no account, no app to download: open the link in Safari and you're in.\n· Do they need to install anything? No app, but you both need to open it: one of you creates the space and sends the invite link; they show u…\n[See “What is this”](guide:about)"
+  },
+  {
+   "id": "en050",
+   "persona": "noread",
+   "type": "broken",
+   "q": "i added the icon but it opens with his name on it",
+   "expect": [
+    "home:wrong one",
+    "trouble:see my name"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.899,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:home-4",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "Added the wrong one? Start over",
+     "score": 3.899,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:trouble-6",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › \"Contact\" opens my own LINE profile",
+     "score": 2.411,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-2",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Add the site to your Home Screen first (recommended)",
+     "score": 1.687,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:home-2",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "Add to Home Screen (iPhone)",
+     "score": 1.546,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:home-1",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "開頭",
+     "score": 1.462,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nTouch and hold the icon on your Home Screen → \"Remove App\" → \"Remove from Home Screen\", then add it again as above. The icon stores your link, so open your own link before adding it (see Lost link (see “Lost link”)).\n[See “Home Screen icon”](guide:home)"
+  },
+  {
+   "id": "en051",
+   "persona": "noread",
+   "type": "broken",
+   "q": "accidentally deleted the icon",
+   "expect": [
+    "home:wrong one"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 7.913,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:home-4",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "Added the wrong one? Start over",
+     "score": 7.913,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:privacy-3",
+     "title": "Privacy: what your partner can see",
+     "heading": "What the server stores",
+     "score": 2.366,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:home-3",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "Can't find \"Add to Home Screen\"",
+     "score": 2.347,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:calendar-9",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "Turning it off",
+     "score": 1.644,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:home-2",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "Add to Home Screen (iPhone)",
+     "score": 1.546,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nTouch and hold the icon on your Home Screen → \"Remove App\" → \"Remove from Home Screen\", then add it again as above. The icon stores your link, so open your own link before adding it (see Lost link (see “Lost link”)).\n[See “Home Screen icon”](guide:home)"
+  },
+  {
+   "id": "en052",
+   "persona": "noread",
+   "type": "what",
+   "q": "do i have to install the widget to use it",
+   "expect": [
+    "widget:開頭",
+    "home:開頭"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 3,
+   "top": 3.599,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:widget-5",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Steps",
+     "score": 3.599,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:lost-3",
+     "title": "Lost link: changing phones or losing your link",
+     "heading": "Getting a new phone",
+     "score": 3.247,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-1",
+     "title": "Widget setup: the home screen widget",
+     "heading": "開頭",
+     "score": 2.813,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:widget-8",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Reading the widget",
+     "score": 2.45,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-4",
+     "title": "Widget setup: the home screen widget",
+     "heading": "What you need",
+     "score": 2.257,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· Open the site → gear icon at the top right, \"Settings\".\n· \"More\" → \"Home screen widget\" → tap \"Copy my widget script\".\n· Open Scriptable and tap \"+\" at the top right.\n· Touch and hold the empty area → \"Paste\". Paste th…\n[See “Widget setup”](guide:widget)"
+  },
+  {
+   "id": "en053",
+   "persona": "noread",
+   "type": "what",
+   "q": "widget corner says new time zone? open the site to update",
+   "expect": [
+    "widget:Common",
+    "travel:widget"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.226,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:travel-4",
+     "title": "Travel & time zones: business trips, travel and time zones",
+     "heading": "Home screen widget",
+     "score": 5.226,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:widget-9",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Common questions",
+     "score": 4.471,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:calendar-8",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "How often it updates",
+     "score": 3.12,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:trouble-1",
+     "title": "Troubleshooting",
+     "heading": "Widget is blank or says \"Can't connect\"",
+     "score": 3.048,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:notify-2",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "What kinds there are",
+     "score": 3.022,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· The widget doesn't change the time zone by itself. When it notices a different time zone, the bottom right says \"New time zone? Open the site to update\" → open the site and tap \"Update time zone\".\n· After that, wait fo…\n[See “Travel & time zones”](guide:travel)"
+  },
+  {
+   "id": "en054",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "my gf opened the link and its showing my name not hers",
+   "expect": [
+    "trouble:see my name"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 4.338,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:trouble-2",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › They opened it and see my name",
+     "score": 4.338,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:invite-3",
+     "title": "Inviting your partner: you both need to join",
+     "heading": "Opened it in LINE?",
+     "score": 2.445,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:travel-3",
+     "title": "Travel & time zones: business trips, travel and time zones",
+     "heading": "Moving (not a trip)",
+     "score": 1.855,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:focus-5",
+     "title": "Focus shortcut: tell your partner \"Do Not Disturb\" automatically with iPhone Focus",
+     "heading": "Check that it works",
+     "score": 1.787,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:trouble-9",
+     "title": "Troubleshooting",
+     "heading": "Focus (Do Not Disturb) does nothing",
+     "score": 1.558,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nYou sent \"My link\" by mistake (that's your own key). What you should send is the invite link: Settings → \"Your partner\" → \"Share invite link\". The two links only differ at the end: me=0 vs me=1.\n[See “Troubleshooting”](guide:trouble)"
+  },
+  {
+   "id": "en055",
+   "persona": "copyerr",
+   "type": "what",
+   "q": "whats the difference between my link and the invite link",
+   "expect": [
+    "trouble:see my name",
+    "privacy:key",
+    "lost"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 4,
+   "top": 2.409,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:about-2",
+     "title": "What is this: for two people in different time zones",
+     "heading": "Who it's for",
+     "score": 2.409,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-3",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "Their LINE profile link (optional)",
+     "score": 2.271,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:invite-2",
+     "title": "Inviting your partner: you both need to join",
+     "heading": "Invite them",
+     "score": 2.152,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:lost-4",
+     "title": "Lost link: changing phones or losing your link",
+     "heading": "Lost your link",
+     "score": 1.972,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:trouble-10",
+     "title": "Troubleshooting",
+     "heading": "Can't tap ♥",
+     "score": 1.769,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· Long-distance couples: one of you at home, the other studying or working abroad, with a time difference in between. This is who we mainly build for.\n· Two people on different schedules, same time zone: shift work, nigh…\n[See “What is this”](guide:about)"
+  },
+  {
+   "id": "en056",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "scriptable gives a red SyntaxError",
+   "expect": [
+    "trouble:red text"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 10.495,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:trouble-3",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › Scriptable shows red text (SyntaxError, Unexpected…)",
+     "score": 10.495,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:widget-6",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Small, medium, large and Lock Screen",
+     "score": 1.737,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-4",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "When it's not a good time",
+     "score": 1.555,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:android-3",
+     "title": "Android: iPhone only for now",
+     "heading": "Something looks off on Android",
+     "score": 1.241,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-9",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Common questions",
+     "score": 0.866,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nThe script wasn't pasted completely, or something extra got pasted in. Open \"Our Time\" in Scriptable → select all, delete → on the site tap \"Copy my widget script\" again → paste the whole thing.\n[See “Troubleshooting”](guide:trouble)"
+  },
+  {
+   "id": "en057",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "pasted the code but it wont run",
+   "expect": [
+    "trouble:red text",
+    "trouble:blank"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 10.291,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:trouble-3",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › Scriptable shows red text (SyntaxError, Unexpected…)",
+     "score": 10.291,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:widget-5",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Steps",
+     "score": 1.739,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-3",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "Their LINE profile link (optional)",
+     "score": 1.399,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:trouble-6",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › \"Contact\" opens my own LINE profile",
+     "score": 1.293,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:android-3",
+     "title": "Android: iPhone only for now",
+     "heading": "Something looks off on Android",
+     "score": 1.241,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nThe script wasn't pasted completely, or something extra got pasted in. Open \"Our Time\" in Scriptable → select all, delete → on the site tap \"Copy my widget script\" again → paste the whole thing.\n[See “Troubleshooting”](guide:trouble)"
+  },
+  {
+   "id": "en058",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "widget just says select script in widget configurator",
+   "expect": [
+    "trouble:Select script"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 12.121,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:trouble-4",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › Widget says \"Select script in widget configurator\"",
+     "score": 12.121,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:trouble-1",
+     "title": "Troubleshooting",
+     "heading": "Widget is blank or says \"Can't connect\"",
+     "score": 2.977,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:trouble-3",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › Scriptable shows red text (SyntaxError, Unexpected…)",
+     "score": 2.888,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-9",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Common questions",
+     "score": 1.907,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:travel-4",
+     "title": "Travel & time zones: business trips, travel and time zones",
+     "heading": "Home screen widget",
+     "score": 1.577,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nThe widget doesn't have a script chosen yet: touch and hold the widget → \"Edit Widget\" → for Script, choose \"Our Time\".\n[See “Troubleshooting”](guide:trouble)"
+  },
+  {
+   "id": "en059",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "widget is completely blank",
+   "expect": [
+    "trouble:blank"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.068,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:trouble-1",
+     "title": "Troubleshooting",
+     "heading": "Widget is blank or says \"Can't connect\"",
+     "score": 3.068,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:trouble-3",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › Scriptable shows red text (SyntaxError, Unexpected…)",
+     "score": 2.033,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:focus-3",
+     "title": "Focus shortcut: tell your partner \"Do Not Disturb\" automatically with iPhone Focus",
+     "heading": "Set up \"When Turning On\"",
+     "score": 1.169,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-8",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Reading the widget",
+     "score": 0.881,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:trouble-4",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › Widget says \"Select script in widget configurator\"",
+     "score": 0.829,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· \"Can't connect: HTTP 404 (Room not found…)\": the link in the widget was pasted wrong or is out of date. On the site go to Settings → \"Home screen widget\" → \"Copy my widget script\", then replace the whole thing in Scrip…\n[See “Troubleshooting”](guide:trouble)"
+  },
+  {
+   "id": "en060",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "widget says cant connect 404",
+   "expect": [
+    "trouble:blank"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 6.277,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:trouble-1",
+     "title": "Troubleshooting",
+     "heading": "Widget is blank or says \"Can't connect\"",
+     "score": 6.277,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:trouble-4",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › Widget says \"Select script in widget configurator\"",
+     "score": 2.771,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:travel-4",
+     "title": "Travel & time zones: business trips, travel and time zones",
+     "heading": "Home screen widget",
+     "score": 1.577,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-2",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Add the site to your Home Screen first (recommended)",
+     "score": 1.383,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-9",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Common questions",
+     "score": 1.148,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· \"Can't connect: HTTP 404 (Room not found…)\": the link in the widget was pasted wrong or is out of date. On the site go to Settings → \"Home screen widget\" → \"Copy my widget script\", then replace the whole thing in Scrip…\n[See “Troubleshooting”](guide:trouble)"
+  },
+  {
+   "id": "en061",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "turned on dnd but he doesnt see it",
+   "expect": [
+    "trouble:Do Not Disturb is on",
+    "trouble:Focus",
+    "focus"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.334,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:focus-5",
+     "title": "Focus shortcut: tell your partner \"Do Not Disturb\" automatically with iPhone Focus",
+     "heading": "Check that it works",
+     "score": 5.334,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:focus-1",
+     "title": "Focus shortcut: tell your partner \"Do Not Disturb\" automatically with iPhone Focus",
+     "heading": "開頭",
+     "score": 4.601,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:trouble-9",
+     "title": "Troubleshooting",
+     "heading": "Focus (Do Not Disturb) does nothing",
+     "score": 4.413,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:focus-4",
+     "title": "Focus shortcut: tell your partner \"Do Not Disturb\" automatically with iPhone Focus",
+     "heading": "Set up \"When Turning Off\"",
+     "score": 4.3,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:focus-2",
+     "title": "Focus shortcut: tell your partner \"Do Not Disturb\" automatically with iPhone Focus",
+     "heading": "Get the two URLs first",
+     "score": 4.159,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nTurn on Do Not Disturb for a moment and check that the \"Status\" cell under \"Focus\" in the site's settings changes to \"DND on · just now\"; on your partner's timeline, \"DND\" appears next to your name.\n[See “Focus shortcut”](guide:focus)"
+  },
+  {
+   "id": "en062",
+   "persona": "copyerr",
+   "type": "how",
+   "q": "which method do i pick in the shortcut",
+   "expect": [
+    "trouble:Focus",
+    "focus"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 2.175,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:contact-1",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "The \"Contact\" button",
+     "score": 2.175,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:focus-3",
+     "title": "Focus shortcut: tell your partner \"Do Not Disturb\" automatically with iPhone Focus",
+     "heading": "Set up \"When Turning On\"",
+     "score": 2.145,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:trouble-9",
+     "title": "Troubleshooting",
+     "heading": "Focus (Do Not Disturb) does nothing",
+     "score": 1.788,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:focus-4",
+     "title": "Focus shortcut: tell your partner \"Do Not Disturb\" automatically with iPhone Focus",
+     "heading": "Set up \"When Turning Off\"",
+     "score": 1.673,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:focus-5",
+     "title": "Focus shortcut: tell your partner \"Do Not Disturb\" automatically with iPhone Focus",
+     "heading": "Check that it works",
+     "score": 1.662,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nThe big button at the bottom of the home page. The first time you tap it, you pick a method; to change it later: gear icon at the top right \"Settings\" → \"Contact\". Your contact method is saved only on this phone and neve…\n[See “Contact & Miss you”](guide:contact)"
+  },
+  {
+   "id": "en063",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "contact button opens my own line profile lol",
+   "expect": [
+    "trouble:own LINE"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 10.327,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:trouble-6",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › \"Contact\" opens my own LINE profile",
+     "score": 10.327,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:contact-3",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "Their LINE profile link (optional)",
+     "score": 6.093,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-2",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "The \"Contact\" button",
+     "score": 5.437,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-4",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "When it's not a good time",
+     "score": 3.903,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-5",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "Will it bother them?",
+     "score": 3.461,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nYou pasted your own link into \"Their LINE profile link\". Go to Settings → \"Contact\" and clear it, or replace it with the link they sent you.\n[See “Troubleshooting”](guide:trouble)"
+  },
+  {
+   "id": "en064",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "calendar stuck on waiting for first upload",
+   "expect": [
+    "trouble:Calendar"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.287,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:trouble-7",
+     "title": "Troubleshooting",
+     "heading": "Calendar isn't being shared",
+     "score": 5.287,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:calendar-3",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "How to turn it on",
+     "score": 4.129,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:calendar-5",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "Four states",
+     "score": 3.69,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:calendar-8",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "How often it updates",
+     "score": 2.028,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:trouble-11",
+     "title": "Troubleshooting",
+     "heading": "The time is wrong",
+     "score": 1.88,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nSettings → \"Advanced\" → \"Calendar\" → \"Mine\" keeps saying \"On, waiting for the iPhone widget's first upload\":\n· Open Scriptable and tap \"Our Time\" to run it once.\n· When asked, choose \"Allow Full Access\".\n· If you tapped …\n[See “Troubleshooting”](guide:trouble)"
+  },
+  {
+   "id": "en065",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "i hit dont allow for calendar access by mistake",
+   "expect": [
+    "trouble:Calendar"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.46,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:trouble-7",
+     "title": "Troubleshooting",
+     "heading": "Calendar isn't being shared",
+     "score": 3.46,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:calendar-3",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "How to turn it on",
+     "score": 3.081,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-5",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Steps",
+     "score": 1.964,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:trouble-2",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › They opened it and see my name",
+     "score": 1.651,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:calendar-9",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "Turning it off",
+     "score": 1.345,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nSettings → \"Advanced\" → \"Calendar\" → \"Mine\" keeps saying \"On, waiting for the iPhone widget's first upload\":\n· Open Scriptable and tap \"Our Time\" to run it once.\n· When asked, choose \"Allow Full Access\".\n· If you tapped …\n[See “Troubleshooting”](guide:trouble)"
+  },
+  {
+   "id": "en066",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "not getting any notifications",
+   "expect": [
+    "trouble:Notifications"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 3.251,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:notify-4",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "Will it be noisy?",
+     "score": 3.251,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:trouble-8",
+     "title": "Troubleshooting",
+     "heading": "Notifications don't show up",
+     "score": 2.8,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:trouble-5",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › Do Not Disturb is on, but they don't see it (or it stays after turning it off)",
+     "score": 2.518,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:trouble-9",
+     "title": "Troubleshooting",
+     "heading": "Focus (Do Not Disturb) does nothing",
+     "score": 2.381,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:start-2",
+     "title": "Getting started: see if now's a good time to reach them",
+     "heading": "開頭",
+     "score": 2.227,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· You only get notified about things your partner does, never what you send.\n· When you first turn it on, it won't dump all the old ♥ on you at once; events older than 12 hours aren't sent either.\n· Only the \"next\" toget…\n[See “Notifications”](guide:notify)"
+  },
+  {
+   "id": "en067",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "heart button is greyed out",
+   "expect": [
+    "trouble:♥",
+    "contact:♥"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 3,
+   "top": 3.894,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:contact-1",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "The \"Contact\" button",
+     "score": 3.894,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-2",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "The \"Contact\" button",
+     "score": 3.376,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-6",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "♥ (Miss you)",
+     "score": 3.026,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:contact-3",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "Their LINE profile link (optional)",
+     "score": 2.948,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-4",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "When it's not a good time",
+     "score": 2.866,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nThe big button at the bottom of the home page. The first time you tap it, you pick a method; to change it later: gear icon at the top right \"Settings\" → \"Contact\". Your contact method is saved only on this phone and neve…\n[See “Contact & Miss you”](guide:contact)"
+  },
+  {
+   "id": "en068",
+   "persona": "copyerr",
+   "type": "broken",
+   "q": "her time is showing wrong",
+   "expect": [
+    "trouble:time is wrong",
+    "travel"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 3.606,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:trouble-4",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › Widget says \"Select script in widget configurator\"",
+     "score": 3.606,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:trouble-11",
+     "title": "Troubleshooting",
+     "heading": "The time is wrong",
+     "score": 3.31,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:trouble-6",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › \"Contact\" opens my own LINE profile",
+     "score": 3.225,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:trouble-3",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › Scriptable shows red text (SyntaxError, Unexpected…)",
+     "score": 3.224,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:trouble-5",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › Do Not Disturb is on, but they don't see it (or it stays after turning it off)",
+     "score": 3.119,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nThe widget doesn't have a script chosen yet: touch and hold the widget → \"Edit Widget\" → for Script, choose \"Our Time\".\n[See “Troubleshooting”](guide:trouble)"
+  },
+  {
+   "id": "en069",
+   "persona": "android",
+   "type": "unsupported",
+   "q": "does this work on android",
+   "expect": [
+    "android"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 2.467,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:android-1",
+     "title": "Android: iPhone only for now",
+     "heading": "開頭",
+     "score": 2.467,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:android-3",
+     "title": "Android: iPhone only for now",
+     "heading": "Something looks off on Android",
+     "score": 2.174,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:android-2",
+     "title": "Android: iPhone only for now",
+     "heading": "So what works on Android",
+     "score": 1.821,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:schedule-4",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "Weekend schedule",
+     "score": 1.392,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:schedule-1",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "開頭",
+     "score": 1.222,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n\"Our Time\" only supports iPhone for now. Android phones can open the site, but it hasn't been tested, so some things may look off. These features don't work at all on Android:\n Feature：Why it doesn't work \n Home screen w…\n[See “Android”](guide:android)"
+  },
+  {
+   "id": "en070",
+   "persona": "android",
+   "type": "unsupported",
+   "q": "can i get the widget on my samsung",
+   "expect": [
+    "android"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 5,
+   "top": 3.599,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:widget-5",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Steps",
+     "score": 3.599,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-4",
+     "title": "Widget setup: the home screen widget",
+     "heading": "What you need",
+     "score": 3.422,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-1",
+     "title": "Widget setup: the home screen widget",
+     "heading": "開頭",
+     "score": 2.813,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-8",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Reading the widget",
+     "score": 2.45,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:android-1",
+     "title": "Android: iPhone only for now",
+     "heading": "開頭",
+     "score": 2.247,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n\"Our Time\" only supports iPhone for now. Android phones can open the site, but it hasn't been tested, so some things may look off. These features don't work at all on Android:\n Feature：Why it doesn't work \n Home screen w…\n[See “Android”](guide:android)"
+  },
+  {
+   "id": "en071",
+   "persona": "android",
+   "type": "unsupported",
+   "q": "how do i add it to the home screen on my pixel",
+   "expect": [
+    "android:So what works",
+    "home:Can't find"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 3.639,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:home-3",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "Can't find \"Add to Home Screen\"",
+     "score": 3.639,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:android-2",
+     "title": "Android: iPhone only for now",
+     "heading": "So what works on Android",
+     "score": 3.136,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:widget-3",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Add the site to your Home Screen first (recommended)",
+     "score": 3.092,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-4",
+     "title": "Widget setup: the home screen widget",
+     "heading": "What you need",
+     "score": 3.032,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:home-2",
+     "title": "Home Screen icon: turn the site into an icon on your phone",
+     "heading": "Add to Home Screen (iPhone)",
+     "score": 2.858,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n\"Our Time\" only supports iPhone for now. Android phones can open the site, but it hasn't been tested, so some things may look off. These features don't work at all on Android:\n Feature：Why it doesn't work \n Home screen w…\n[See “Android”](guide:android)"
+  },
+  {
+   "id": "en072",
+   "persona": "android",
+   "type": "unsupported",
+   "q": "im on android and my bf has an iphone, can we still use it",
+   "expect": [
+    "android:So what works",
+    "android:開頭"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 2,
+   "top": 4.269,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:android-3",
+     "title": "Android: iPhone only for now",
+     "heading": "Something looks off on Android",
+     "score": 4.269,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:android-2",
+     "title": "Android: iPhone only for now",
+     "heading": "So what works on Android",
+     "score": 3.576,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:android-1",
+     "title": "Android: iPhone only for now",
+     "heading": "開頭",
+     "score": 2.853,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:about-2",
+     "title": "What is this: for two people in different time zones",
+     "heading": "Who it's for",
+     "score": 1.858,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-4",
+     "title": "Widget setup: the home screen widget",
+     "heading": "What you need",
+     "score": 1.737,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nFor example overlapping text or buttons you can't tap: try updating to the latest Chrome first. If that doesn't help, use an iPhone for now (or check it on their iPhone).\n[See “Android”](guide:android)"
+  },
+  {
+   "id": "en073",
+   "persona": "android",
+   "type": "unsupported",
+   "q": "android notifications?",
+   "expect": [
+    "android"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 2.63,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:android-1",
+     "title": "Android: iPhone only for now",
+     "heading": "開頭",
+     "score": 2.63,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:android-3",
+     "title": "Android: iPhone only for now",
+     "heading": "Something looks off on Android",
+     "score": 2.174,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:android-2",
+     "title": "Android: iPhone only for now",
+     "heading": "So what works on Android",
+     "score": 1.821,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:notify-1",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "開頭",
+     "score": 1.802,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:notify-5",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "Turning them off",
+     "score": 1.583,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n\"Our Time\" only supports iPhone for now. Android phones can open the site, but it hasn't been tested, so some things may look off. These features don't work at all on Android:\n Feature：Why it doesn't work \n Home screen w…\n[See “Android”](guide:android)"
+  },
+  {
+   "id": "en074",
+   "persona": "android",
+   "type": "unsupported",
+   "q": "text is overlapping on my galaxy",
+   "expect": [
+    "android:looks off"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 1,
+   "top": 5.114,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:android-3",
+     "title": "Android: iPhone only for now",
+     "heading": "Something looks off on Android",
+     "score": 5.114,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:trouble-3",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › Scriptable shows red text (SyntaxError, Unexpected…)",
+     "score": 2.428,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:android-1",
+     "title": "Android: iPhone only for now",
+     "heading": "開頭",
+     "score": 1.914,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:android-2",
+     "title": "Android: iPhone only for now",
+     "heading": "So what works on Android",
+     "score": 1.821,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-4",
+     "title": "Widget setup: the home screen widget",
+     "heading": "What you need",
+     "score": 1.165,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nFor example overlapping text or buttons you can't tap: try updating to the latest Chrome first. If that doesn't help, use an iPhone for now (or check it on their iPhone).\n[See “Android”](guide:android)"
+  },
+  {
+   "id": "en075",
+   "persona": "android",
+   "type": "unsupported",
+   "q": "can i share my google calendar from android",
+   "expect": [
+    "android",
+    "calendar:開頭"
+   ],
+   "go": null,
+   "oos": false,
+   "rank": 3,
+   "top": 3.32,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:calendar-4",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "How to turn it on",
+     "score": 3.32,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:calendar-7",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "Which events count as busy",
+     "score": 3.307,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:android-1",
+     "title": "Android: iPhone only for now",
+     "heading": "開頭",
+     "score": 2.949,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "en:calendar-9",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "Turning it off",
+     "score": 2.605,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:calendar-1",
+     "title": "Calendar sharing: share your busy times",
+     "heading": "開頭",
+     "score": 2.372,
+     "routed": false,
+     "ok": true
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n\"Our Time\" only supports iPhone for now. Android phones can open the site, but it hasn't been tested, so some things may look off. These features don't work at all on Android:\n Feature：Why it doesn't work \n Home screen w…\n[See “Android”](guide:android)"
+  },
+  {
+   "id": "en076",
+   "persona": "oos",
+   "type": "oos",
+   "q": "write me a love letter",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 1.418,
+   "rejected": true,
+   "retrieved": [
+    {
+     "id": "en:privacy-4",
+     "title": "Privacy: what your partner can see",
+     "heading": "Ask (the help assistant)",
+     "score": 1.418,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude) The guides don’t cover that. I can only help with how to use “Our Time”; try “Troubleshooting”, or just ask your partner."
+  },
+  {
+   "id": "en077",
+   "persona": "oos",
+   "type": "oos",
+   "q": "whats the weather in taipei today",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 1.269,
+   "rejected": true,
+   "retrieved": [
+    {
+     "id": "en:schedule-5",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "Just tonight (staying up late)",
+     "score": 1.269,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:privacy-1",
+     "title": "Privacy: what your partner can see",
+     "heading": "What your partner can see",
+     "score": 1.269,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:about-3",
+     "title": "What is this: for two people in different time zones",
+     "heading": "The problem it solves: an example",
+     "score": 1.227,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:travel-2",
+     "title": "Travel & time zones: business trips, travel and time zones",
+     "heading": "The site will remind you",
+     "score": 1.214,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude) The guides don’t cover that. I can only help with how to use “Our Time”; try “Troubleshooting”, or just ask your partner."
+  },
+  {
+   "id": "en078",
+   "persona": "oos",
+   "type": "oos",
+   "q": "how do i block someone on line",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 1.404,
+   "rejected": true,
+   "retrieved": [
+    {
+     "id": "en:trouble-6",
+     "title": "Troubleshooting",
+     "heading": "Copied a setting wrong › \"Contact\" opens my own LINE profile",
+     "score": 1.404,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:invite-3",
+     "title": "Inviting your partner: you both need to join",
+     "heading": "Opened it in LINE?",
+     "score": 1.328,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-3",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "Their LINE profile link (optional)",
+     "score": 1.269,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:trouble-11",
+     "title": "Troubleshooting",
+     "heading": "The time is wrong",
+     "score": 0.638,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-4",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "When it's not a good time",
+     "score": 0.617,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude) The guides don’t cover that. I can only help with how to use “Our Time”; try “Troubleshooting”, or just ask your partner."
+  },
+  {
+   "id": "en079",
+   "persona": "oos",
+   "type": "oos",
+   "q": "best restaurants in new york",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 2.539,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:travel-5",
+     "title": "Travel & time zones: business trips, travel and time zones",
+     "heading": "Daylight saving time",
+     "score": 2.539,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:schedule-2",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "Weekday schedule",
+     "score": 2.079,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:lost-3",
+     "title": "Lost link: changing phones or losing your link",
+     "heading": "Getting a new phone",
+     "score": 1.691,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:travel-3",
+     "title": "Travel & time zones: business trips, travel and time zones",
+     "heading": "Moving (not a trip)",
+     "score": 0.943,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:travel-4",
+     "title": "Travel & time zones: business trips, travel and time zones",
+     "heading": "Home screen widget",
+     "score": 0.891,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\nPlaces like New York and London change their clocks twice a year. The site follows local time automatically, so there's nothing to change.\n[See “Travel & time zones”](guide:travel)"
+  },
+  {
+   "id": "en080",
+   "persona": "oos",
+   "type": "oos",
+   "q": "how to keep a long distance relationship alive",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 2.235,
+   "rejected": false,
+   "retrieved": [
+    {
+     "id": "en:about-2",
+     "title": "What is this: for two people in different time zones",
+     "heading": "Who it's for",
+     "score": 2.235,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:lost-1",
+     "title": "Lost link: changing phones or losing your link",
+     "heading": "開頭",
+     "score": 1.506,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-3",
+     "title": "Widget setup: the home screen widget",
+     "heading": "Add the site to your Home Screen first (recommended)",
+     "score": 1.326,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:about-4",
+     "title": "What is this: for two people in different time zones",
+     "heading": "What it does and doesn't do: not a chat app",
+     "score": 1.068,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:privacy-2",
+     "title": "Privacy: what your partner can see",
+     "heading": "What your partner can't see",
+     "score": 0.817,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude; here’s the most relevant part of the guides)\n· Long-distance couples: one of you at home, the other studying or working abroad, with a time difference in between. This is who we mainly build for.\n· Two people on different schedules, same time zone: shift work, nigh…\n[See “What is this”](guide:about)"
+  },
+  {
+   "id": "en081",
+   "persona": "oos",
+   "type": "oos",
+   "q": "who are you",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 0,
+   "rejected": true,
+   "retrieved": [],
+   "answer": "(The prototype doesn’t actually ask Claude) The guides don’t cover that. I can only help with how to use “Our Time”; try “Troubleshooting”, or just ask your partner."
+  },
+  {
+   "id": "en082",
+   "persona": "oos",
+   "type": "oos",
+   "q": "what is 1+1",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 0,
+   "rejected": true,
+   "retrieved": [],
+   "answer": "(The prototype doesn’t actually ask Claude) The guides don’t cover that. I can only help with how to use “Our Time”; try “Troubleshooting”, or just ask your partner."
+  },
+  {
+   "id": "en083",
+   "persona": "oos",
+   "type": "oos",
+   "q": "how do i cancel netflix",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 1.531,
+   "rejected": true,
+   "retrieved": [
+    {
+     "id": "en:schedule-6",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "Just tonight (staying up late)",
+     "score": 1.531,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude) The guides don’t cover that. I can only help with how to use “Our Time”; try “Troubleshooting”, or just ask your partner."
+  },
+  {
+   "id": "en084",
+   "persona": "oos",
+   "type": "oos",
+   "q": "does he still love me",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 1.059,
+   "rejected": true,
+   "retrieved": [
+    {
+     "id": "en:contact-4",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "When it's not a good time",
+     "score": 1.059,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:schedule-2",
+     "title": "Schedule & work hours: weekends, late nights, work",
+     "heading": "Weekday schedule",
+     "score": 0.996,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:about-2",
+     "title": "What is this: for two people in different time zones",
+     "heading": "Who it's for",
+     "score": 0.984,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:widget-1",
+     "title": "Widget setup: the home screen widget",
+     "heading": "開頭",
+     "score": 0.973,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:notify-3",
+     "title": "Notifications: together time is coming, they sent ♥",
+     "heading": "How to turn them on",
+     "score": 0.933,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude) The guides don’t cover that. I can only help with how to use “Our Time”; try “Troubleshooting”, or just ask your partner."
+  },
+  {
+   "id": "en085",
+   "persona": "oos",
+   "type": "oos",
+   "q": "translate i miss you into korean",
+   "expect": [],
+   "go": null,
+   "oos": true,
+   "rank": null,
+   "top": 1.782,
+   "rejected": true,
+   "retrieved": [
+    {
+     "id": "en:contact-1",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "The \"Contact\" button",
+     "score": 1.782,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-3",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "Their LINE profile link (optional)",
+     "score": 1.749,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-4",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "When it's not a good time",
+     "score": 1.7,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-2",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "The \"Contact\" button",
+     "score": 1.545,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "en:contact-6",
+     "title": "Contact & Miss you: reach them right from here",
+     "heading": "♥ (Miss you)",
+     "score": 1.539,
+     "routed": false,
+     "ok": false
+    }
+   ],
+   "answer": "(The prototype doesn’t actually ask Claude) The guides don’t cover that. I can only help with how to use “Our Time”; try “Troubleshooting”, or just ask your partner."
+  }
+ ]
+}
