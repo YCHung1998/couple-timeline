@@ -21,10 +21,5 @@
 - For your calendar, just two numbers per event: start and end time. Turn off sharing and they're deleted right away.
 - No account, no email, no phone number.
 
-## Ask (the help assistant)
-- Your question is sent, along with a few related parts of the guides, to Anthropic's Claude to write an answer, plus two bits of status: whether your partner has joined, and which "Contact" method you picked (no number or link).
-- Your names, times, plans and links are never sent. The server doesn't store questions or answers; the conversation stays on this page and is gone when you close it.
-- Up to 30 questions per hour per network.
-
 ## Your link is the key
 Anyone who has your link can see and change your data. Only send it to your partner; if you lose it or it leaks, see [Lost link](guide:lost).

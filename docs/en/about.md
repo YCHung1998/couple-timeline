@@ -38,4 +38,4 @@ One glance tells you: don't call now, try again at 11:30.
 2. Enter your name and sleep times (together time is worked out right on the screen).
 3. Send them the invite link.
 
-Next, read [Getting started](guide:start). Stuck? Type your question in **Ask** at the top of "Help".
+Next, read [Getting started](guide:start).

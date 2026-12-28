@@ -122,7 +122,7 @@ test('prototype 的離線回答：用同一份段落，帶說明書連結', () =
 });
 test('Worker：/api/ask 要 JSON、要存在的房間、每個 IP 限次；沒設 API key 回 503；SDK 錯誤分開處理', () => {
   const w = read('src/worker.js');
-  assert.match(w, /url\.pathname === '\/api\/ask'/);
+  assert.match(w, /url\.pathname === '\/api\/ask' && env\.ASK_ENABLED === 'true'/, '還沒上線：沒設 ASK_ENABLED 就當作沒有這條路（404）');
   assert.match(w, /ROOM_ID\.test\(body\.room\).*\.read\(\)/);
   assert.match(w, /getByName\('ask:' \+ ip\)\.hit\(Date\.now\(\), ASK_LIMIT\)/);
   assert.match(w, /!env\.ANTHROPIC_API_KEY\) return json\(.*503/);
@@ -130,12 +130,14 @@ test('Worker：/api/ask 要 JSON、要存在的房間、每個 IP 限次；沒�
   assert.match(w, /client\.beta\.messages\.create\(params\)/);
   for (const e of ['RateLimitError', 'AuthenticationError', 'APIError']) assert.match(w, new RegExp(`instanceof Anthropic\\.${e}`), e);
   const cfg = read('wrangler.jsonc');
-  assert.match(cfg, /"ai": \{ "binding": "AI" \}/); assert.match(cfg, /"binding": "GUIDES_INDEX", "index_name": "couple-guides"/);
+  assert.doesNotMatch(cfg, /"ai"|"vectorize"|ASK_ENABLED/, 'Eason 2026-12-28：RAG 不開通部署（題庫與回答盤點清楚之前）');
 });
 test('網頁：問問看在說明頁最上面；回答裡的連結變成按鈕、其他都跳脫；對話不存', () => {
   const html = read('public/index.html'), app = appSource();
   const help = html.slice(html.indexOf('<div id="helpsheet"'), html.indexOf('<div id="onboard"'));
   assert.ok(help.indexOf('id="askbox"') < help.indexOf('id="helplist"'), '問問看在清單上面');
+  assert.match(help, /id="askbox"[^>]*hidden/, '還沒上線：預設藏起來');
+  assert.match(app, /export const ASK_ENABLED = false;/);
   assert.match(app, /api\('POST', '\/api\/ask', \{ room, question: q, history: prior, context:/);
   assert.match(app, /return escHtml\(text\)\.replace/, '先跳脫再轉連結');
   assert.doesNotMatch(app.slice(app.indexOf('// ── 問問看'), app.indexOf('function wireAsk')), /localStorage/, '對話不存');

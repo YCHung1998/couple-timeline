@@ -17,6 +17,8 @@ export function askHtml(text) {
       : `<button type="button" class="ask-go" data-askgo="${id}">${label} ›</button>`)
     .replace(/\n/g, '<br>');
 }
+// 問問看還沒上線（Eason 2026-12-28）：網頁上不顯示；prototype 的「RAG 研發」分頁照樣可以研究
+export const ASK_ENABLED = false;
 const ASK_CHIPS = [N_('這是幹嘛的？'), N_('怎麼用 LINE 直接找他？'), N_('黃框是什麼意思？'), N_('小工具怎麼裝？'), N_('他那邊時間不對')];
 const history = [];      // 只留在這個頁面（不存、不上傳），關掉網頁就沒了
 function drawThread(pending) {
@@ -63,7 +65,7 @@ const GUIDE_ICON = {
 export function wireHelp() {
   const show = id => {
     const g = guides().find(x => x.id === id);
-    $('helplist').hidden = !!g; $('askbox').hidden = !!g; $('helpdoc').hidden = !g; $('helpback').hidden = !g;
+    $('helplist').hidden = !!g; $('askbox').hidden = !ASK_ENABLED || !!g; $('helpdoc').hidden = !g; $('helpback').hidden = !g;
     $('helptitle').textContent = g ? g.short : tr('使用說明');
     if (g) $('helpdoc').innerHTML = `<h1>${escHtml(g.title)}</h1>${g.html}`;
     $('helpsheet').scrollTop = 0;
@@ -80,7 +82,7 @@ export function wireHelp() {
   $('helplist').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) show(b.dataset.open); });
   document.addEventListener('click', e => { const b = e.target.closest('[data-guide]'); if (b) open(true, b.dataset.guide); });
   $('helpback').onclick = () => show('');
-  wireAsk(() => open(false));
+  if (ASK_ENABLED) wireAsk(() => open(false));
   $('helpclose').onclick = () => open(false);
   CLOSERS.set($('helpsheet'), () => { if (!$('helpback').hidden) show(''); else open(false); });
 }

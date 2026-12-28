@@ -201,6 +201,8 @@ function dcPainter(W, Hh, lives) {
       return t;
     },
     image() { return dc.getImage(); },
+    // 底列：core 記下的每一段，交給 overlayLives 排成 iOS 的橫向 stack（只有中型會疊計時文字）
+    ...(lives ? { row(items, geo) { lives.push({ row: items, ...geo }); } } : {}),
   };
 }
 
@@ -328,8 +330,55 @@ const widgetScale = () => {
 // 把記下的 live 文字依位置疊在背景圖上。Scriptable 沒有絕對定位，只能用 spacer 推：
 // 垂直方向重疊的項目放同一列（例如「倒數」樣式的大字倒數與右邊第二人的時鐘），
 // 列裡每個項目是一個直向小堆疊，用頂端 spacer 推到自己的基準線；水平用 spacer 推到 x。
+// 底列整排（core footer 記下來的）：左邊一組（圓點、字、倒數、「· 20:00」）照順序排、間距照 core 算的；
+// 右邊一組（「今天共…」、♥、訊息）放在固定寬度的框裡靠右，太長由 iOS 依真的寬度截。整排靠底對齊，基準線就是 iOS 自己的。
+// 底列的字型：整排用同一個字型（數字也是），每段的行高一樣，靠底對齊＝基準線對齊。
+// 系統字（SF）沒有中日韓字，中文會換成蘋方，行高比 SF 的數字高，兩個靠底對齊時數字會低一截（Chrome 模擬看得到）。
+const ROW_FONT = { 'zh-TW': ['PingFangTC-Regular', 'PingFangTC-Semibold'], ja: ['HiraginoSans-W3', 'HiraginoSans-W6'], ko: ['AppleSDGothicNeo-Regular', 'AppleSDGothicNeo-SemiBold'] };
+const rowFont = (weight, size) => {
+  const f = ROW_FONT[lang];
+  if (!f) return weight === 'bold' || weight === 'semibold' ? Font.semiboldSystemFont(size) : Font.systemFont(size);
+  return new Font(f[weight === 'bold' || weight === 'semibold' ? 1 : 0], size);
+};
+function footerRow(w, row, k, ASC, LINE) {
+  const est = i => i.k === 'dot' ? i.r * 2 : i.o.live ? core.textW(i.s, i.o.size, i.o.weight) + i.o.size * 0.6 : core.textW(i.s, i.o.size, i.o.weight);
+  const startX = i => i.k === 'dot' ? i.cx - i.r : i.o.anchor === 'end' ? i.x - est(i) : i.x;
+  const addItem = (st, i, shrink) => {
+    if (i.k === 'dot') {                                  // 圓點：畫成一張跟一行字一樣高的小圖，圓心在基準線上方原本的位置
+      const H = 13 * LINE, desc = 13 * (LINE - ASC), d = new DrawContext();
+      d.size = new Size(i.r * 2, H); d.opaque = false; d.respectScreenScale = true;
+      d.setFillColor(new Color(i.o.fill)); d.fillEllipse(new Rect(0, H - desc - (row.base - i.cy) - i.r, i.r * 2, i.r * 2));
+      const im = st.addImage(d.getImage()); im.imageSize = new Size(i.r * 2 * k, H * k);
+      return;
+    }
+    if (i.o.live) {                                       // 會跳秒的倒數：固定寬的框（數字變寬變窄時旁邊的字不會跟著動）
+      const box = st.addStack(); box.size = new Size(est(i) * k, 0); box.bottomAlignContent();   // 高度 0＝跟內容一樣高
+      timerText(box, i.o.live, i.o.size * k, i.o.fill, i.o.weight).font = rowFont(i.o.weight, i.o.size * k);
+      return;
+    }
+    const t = st.addText(i.s);
+    t.font = rowFont(i.o.weight, i.o.size * k);
+    t.textColor = new Color(i.o.fill, i.o.opacity ?? 1); t.lineLimit = 1; t.minimumScaleFactor = shrink;
+  };
+  const group = (st, list, shrink) => list.forEach((it, j) => {
+    if (j) { const prev = list[j - 1], gap = startX(it) - (startX(prev) + est(prev)); if (gap > 0.5) st.addSpacer(gap * k); }
+    addItem(st, it, shrink);
+  });
+  const left = row.row.filter(i => i.side === 'left'), right = row.row.filter(i => i.side === 'right');
+  const r = w.addStack(); r.layoutHorizontally(); r.bottomAlignContent();
+  if (left.length) { r.addSpacer(startX(left[0]) * k); group(r, left, 0.9); }
+  r.addSpacer();
+  if (right.length) {
+    const box = r.addStack(); box.layoutHorizontally(); box.bottomAlignContent(); box.size = new Size(Math.max(0, row.avail) * k, 0);
+    box.addSpacer(); group(box, right, 0.85);
+  }
+  r.addSpacer((338 - row.right) * k);
+  w.addSpacer((158 - row.base - 13 * (LINE - ASC)) * k);   // 底下留到基準線：整排的底＝基準線＋字的下緣
+}
 function overlayLives(w, lives) {
   const k = widgetScale(), ASC = 0.952, LINE = 1.19;      // 系統字型：基準線距行頂 0.952em、行高 1.19em
+  const rowItem = lives.find(o => o.row);
+  lives = lives.filter(o => !o.row);
   const items = lives.map(o => {
     const bw = core.textW(o.s, o.size, o.weight) + o.size * 0.6;   // 多留一位數的寬度（9:59:59 → 10:00:00）
     const left = o.anchor === 'end' ? o.x - bw : o.x;
@@ -364,6 +413,7 @@ function overlayLives(w, lives) {
     cur = r.bottom;
   }
   w.addSpacer();
+  if (rowItem) footerRow(w, rowItem, k, ASC, LINE);
 }
 
 // ── 組 widget ──

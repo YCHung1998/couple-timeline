@@ -26,10 +26,10 @@ test('說明書寫到關鍵步驟（避免改了功能忘了改說明）', () =>
   assert.match(g.focus, /POST/); assert.match(g.focus, /取得 URL 內容/); assert.match(g.focus, /12 小時/);
   assert.match(g.calendar, /15 分鐘/); assert.match(g.calendar, /3 小時/); assert.match(g.calendar, /24 小時/); assert.match(g.calendar, /允許完整取用/);
   assert.match(g.widget, /Scriptable/);
-  assert.match(g.start, /想你/); assert.match(g.start, /問問看/); assert.match(g.start, /加入主畫面/);
+  assert.match(g.start, /想你/); assert.doesNotMatch(g.start, /問問看/, '問問看還沒上線'); assert.match(g.start, /加入主畫面/);
   assert.match(g.contact, /分享給…/); assert.match(g.contact, /只存在這支手機/); assert.match(g.contact, /個人連結/); assert.doesNotMatch(g.contact, /再按一次/);   // v1.2：不再要按兩次
   assert.match(g.invite, /用 Safari 開啟/);
-  assert.match(g.privacy, /Anthropic/);
+  assert.doesNotMatch(g.privacy, /Anthropic/, '問問看還沒上線：隱私總覽不寫它');
   assert.match(g.android, /目前只支援 iPhone/); assert.match(g.home, /<img src="\/guides\/add-home\.gif"/); assert.match(g.widget, /widget-paste\.gif/);
   assert.match(g.trouble, /他打開後，畫面上是我的名字/); assert.match(g.trouble, /SyntaxError/);
   assert.match(g.notify, /允許通知/); assert.match(g.notify, /提前 10 分/); assert.match(g.notify, /12 小時/); assert.match(g.notify, /5–30 分鐘/);

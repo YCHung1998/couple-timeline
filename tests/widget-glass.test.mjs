@@ -49,13 +49,13 @@ test('在 Scriptable App 裡設定：選截圖 → 圖示大小 → 中型 → �
   assert.deepEqual(store.get('/docs/our-time-glass/medium.png'), { image: 'data:BLURRED' });
   assert.equal(JSON.parse(store.get('/docs/our-time-glass/glass.json')).medium.avg, '#3A6EA5');
   // 設定完的預覽（loader 在 App 裡會 presentMedium）就已經是玻璃
-  assert.match(env.out.drawings.at(-1).getImage().svg(), /data-src="\/docs\/our-time-glass\/medium.png"/);
+  assert.match(env.out.drawings.find(d => d.size.width === 338).getImage().svg(), /data-src="\/docs\/our-time-glass\/medium.png"/);
 });
 test('有玻璃：中型先畫模糊桌布、再疊玻璃色、亮邊，最後才畫內容；沒有整片實心底色', async () => {
   const store = new Map([['/docs/our-time-glass/medium.png', { image: 'x' }], ['/docs/our-time-glass/glass.json', JSON.stringify({ medium: { avg: '#3A6EA5', at: 1 } })]]);
   const env = installScriptable({ files, parameter: LINK, store });
   await env.run();
-  const svg = env.out.drawings.at(-1).getImage().svg();
+  const svg = env.out.drawings.find(d => d.size.width === 338).getImage().svg();
   const img = svg.indexOf('<image'), tint = glassTint('#3A6EA5', false);
   assert.ok(img >= 0 && img < svg.indexOf('<text'), '桌布在最底下');
   assert.match(svg, new RegExp(`width="338" height="158" fill="#000000" fill-opacity="${tint.alpha}"`), '玻璃色');
@@ -67,7 +67,7 @@ test('沒設定玻璃、或在小工具裡（不是 App）：照舊實心底色�
   const env = installScriptable({ files, parameter: LINK });
   await env.run();
   assert.equal(env.out.alerts.length, 0);
-  assert.match(env.out.drawings.at(-1).getImage().svg(), /<rect x="0" y="0" width="338" height="158" rx="0" fill="#1C1C1E"/);
+  assert.match(env.out.drawings.find(d => d.size.width === 338).getImage().svg(), /<rect x="0" y="0" width="338" height="158" rx="0" fill="#1C1C1E"/);
 });
 test('在 App 裡選「關掉玻璃背景」：檔案清掉，回到實心底色', async () => {
   const store = new Map([['/docs/our-time-glass/medium.png', { image: 'x' }], ['/docs/our-time-glass/glass.json', JSON.stringify({ medium: { avg: '#3A6EA5' } })]]);
@@ -75,5 +75,5 @@ test('在 App 裡選「關掉玻璃背景」：檔案清掉，回到實心底色
   await env.run();
   assert.deepEqual(env.out.alerts[0].actions, ['預覽小工具', '設定玻璃背景', '關掉玻璃背景']);
   assert.equal(store.has('/docs/our-time-glass/glass.json'), false);
-  assert.match(env.out.drawings.at(-1).getImage().svg(), /fill="#1C1C1E"/);
+  assert.match(env.out.drawings.find(d => d.size.width === 338).getImage().svg(), /fill="#1C1C1E"/);
 });

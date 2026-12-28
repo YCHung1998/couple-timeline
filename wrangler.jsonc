@@ -9,7 +9,5 @@
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }, { "tag": "v2", "new_sqlite_classes": ["Limiter"] }],
   // 指引助理（POST /api/ask）：說明書段落的向量放 Vectorize，embedding 用 Workers AI；回答用 Claude（secret：ANTHROPIC_API_KEY）
-  "ai": { "binding": "AI" },
-  "vectorize": [{ "binding": "GUIDES_INDEX", "index_name": "couple-guides" }],
   "observability": { "enabled": true }
 }

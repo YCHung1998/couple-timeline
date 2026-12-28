@@ -57,7 +57,6 @@ export const QUESTIONS = [
   Q('newbie', 'how', '連結不見了', ['lost:連結弄丟了']),
   Q('newbie', 'privacy', '他看得到我行程的內容嗎', ['privacy:對方看不到', 'calendar:對方會看到什麼']),
   Q('newbie', 'privacy', '你們伺服器存了什麼', ['privacy:伺服器存了什麼']),
-  Q('newbie', 'privacy', '問問看會把我的問題存起來嗎', ['privacy:問問看']),
   Q('newbie', 'how', '怎麼分享我的行事曆忙碌時段', ['calendar:怎麼開', 'calendar:開頭'], 'cal'),
   Q('newbie', 'what', '行事曆多久更新一次', ['calendar:多久更新']),
   Q('newbie', 'what', '哪些行程會算忙碌', ['calendar:哪些行程']),

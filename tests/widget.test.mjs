@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { installScriptable } from './scriptable-mock.mjs';
+import { installScriptable, shownText, footerOf } from './scriptable-mock.mjs';
 import { defaultState } from '../src/state.js';
 
 const read = p => readFileSync(new URL('../public/' + p, import.meta.url), 'utf8');
@@ -22,7 +22,7 @@ test('medium：畫出跟網頁相同的版面（名字、時間、訊息、掃�
   env.setFamily('medium');
   const w = await env.run();
   assert.ok(w.backgroundImage, '應該有背景圖');
-  const svg = w.backgroundImage.svg();
+  const svg = shownText(w);
   for (const s of ['Eason', '小美', '早安']) assert.ok(svg.includes(s), s);
   assert.match(svg, /共同時光|現在就能聊|後開始|後結束/, '共同時光的倒數（字樣依一天中的時段而不同）');   // 底列訊息不再重複名字（圓點顏色＝誰說的）
   assert.equal(w.url, LINK);
@@ -61,7 +61,7 @@ test('離線：用上次快取的資料，並標示「離線」', async () => {
   await e2.run();                       // 先成功一次，存快取
   e2.setOffline(true);
   const w = await e2.run();
-  assert.ok(w.backgroundImage.svg().includes('離線 · 最後更新'));
+  assert.ok(shownText(w).includes('離線 · 最後更新'));
 });
 
 test('沒有快取又沒網路、沒填 Parameter、房間不存在：顯示提示而不是當掉', async () => {
@@ -157,9 +157,11 @@ function expectedLives(variant, order) {
 test('medium：時鐘與倒數都是 iOS 計時文字，疊在網頁版面一樣的位置（三種樣式 × 兩種機型）', async () => {
   for (const v of ['A', 'B', 'C']) for (const [sw, k] of [[390, 1], [430, 364 / 338]]) {
     const w = await installScriptable({ files, parameter: `${LINK}&v=${v}`, screenWidth: sw }).run();
-    const got = placeDates(w).sort((a, b) => a.y - b.y || a.x - b.x);
-    const exp = expectedLives(v, [0, 1]).sort((a, b) => a.top - b.top || a.left - b.left);
-    assert.equal(got.length, 3, `${v}：兩個時鐘＋一個倒數`);
+    // 底列（A、B 的倒數）整排在自己的 stack 裡，由 iOS 排（下一個測試檢查）；這裡比對其他疊上去的計時文字
+    const foot = footerOf(w), inFoot = new Set(foot ? foot.allDates() : []);
+    const got = placeDates(w).filter(g => !inFoot.has(g.d)).sort((a, b) => a.y - b.y || a.x - b.x);
+    const exp = expectedLives(v, [0, 1]).filter(e => v === 'C' || e.top < 120).sort((a, b) => a.top - b.top || a.left - b.left);
+    assert.equal(got.length + inFoot.size, 3, `${v}：兩個時鐘＋一個倒數`);
     assert.equal(got.length, exp.length, `${v} 跟網頁版面的 live 文字一樣多`);
     exp.forEach((e, i) => {
       near(got[i].x, e.left * k, 0.01, `${v}@${sw} #${i} x`);
@@ -168,6 +170,28 @@ test('medium：時鐘與倒數都是 iOS 計時文字，疊在網頁版面一樣
       assert.equal(got[i].d.style, 'timer');
     });
     assert.ok(!/\d+:\d\d:\d\d/.test(w.backgroundImage.svg()), `${v}：圖裡不該再有會過期的時間`);
+  }
+});
+
+// Eason 2026-12-28 回報：iPhone 上「還剩8:39:27」數字比字高、貼在一起——底列的字畫在圖裡、倒數是疊上去的 iOS 文字，兩邊各自估字寬與行高。
+// 現在整排都是 iOS 排：同一個橫向 stack、靠底對齊；字和倒數之間的間距照 core 算的（4pt），寬度由 iOS 自己量
+test('medium 底列：圓點、字、倒數、時間在同一排 iOS stack 裡，照順序、靠底對齊、間距照設計；底下留到基準線', async () => {
+  for (const [sw, k] of [[390, 1], [430, 364 / 338]]) {
+    const w = await installScriptable({ files, parameter: LINK, screenWidth: sw }).run();
+    const foot = footerOf(w);
+    assert.ok(foot, '有底列');
+    assert.ok(!/距離共同時光|現在就能聊/.test(w.backgroundImage.svg()), '底列的字不畫在圖裡');
+    const seq = foot.items.map(i => 'spacer' in i ? (i.spacer == null ? 'flex' : `sp${Math.round(i.spacer / k * 10) / 10}`) : i.image ? 'dot' : i instanceof Object && i.text !== undefined ? `t:${i.text}` : i.dates && i.dates.length ? 'timer' : 'box');
+    const lab = seq.findIndex(x => /^t:(距離共同時光|現在就能聊)/.test(x));
+    assert.ok(lab > 0 && seq[0] === 'sp16' && seq[1] === 'dot', seq.join(' '));
+    assert.equal(seq[lab + 1], 'sp4', '字和倒數之間 4pt'); assert.equal(seq[lab + 2], 'timer', '倒數緊接在字後面');
+    assert.ok(seq.includes('flex') && seq.at(-1) === 'sp16', '右邊留 16pt 邊距');
+    assert.equal(foot.alignBottom, true, '靠底對齊（基準線一致）');
+    const timer = foot.allDates()[0];
+    assert.equal(timer.style, 'timer'); near(timer.font.size, 13 * k, 0.01, '跟字一樣 13pt');
+    const label = foot.allTexts().find(t => /距離共同時光|現在就能聊/.test(t.text));
+    near(label.font.size, 13 * k, 0.01); assert.equal(label.lineLimit, 1);
+    assert.deepEqual(w.items.at(-1), { spacer: (158 - 142 - 13 * (1.19 - 0.952)) * k }, '底列下面留到基準線：整排的底＝基準線＋字的下緣');
   }
 });
 
@@ -301,7 +325,7 @@ test('對方還沒加入：每種尺寸都寫「等對方加入」，不出現�
   const f = { ...files, [`/api/rooms/${ROOM}`]: () => JSON.stringify({ state: s0 }) };
   for (const fam of ['medium', 'small', 'accessoryRectangular', 'accessoryInline']) {
     const w = await installScriptable({ files: f, parameter: LINK, family: fam }).run();
-    const all = fam === 'medium' ? w.backgroundImage.svg() : textsOf(w);
+    const all = fam === 'medium' ? shownText(w) : textsOf(w);
     assert.match(all, /等對方/, fam);
     const future = w.allDates().filter(d => d.date.getTime() > Date.now());
     assert.equal(future.length, 0, `${fam}：沒有倒數`);
@@ -322,7 +346,7 @@ test('行事曆上傳：往外取整到 15 分鐘；剛打開分享（伺服器�
 
 test('DrawContext：共同時光是有外框的框（strokePath，1pt；進行中 1.5pt），不是疊上去的色塊', async () => {
   const w = await installScriptable({ files, parameter: LINK }).run();
-  const svg = w.backgroundImage.svg();
+  const svg = shownText(w);
   assert.match(svg, /<(rect|path) [^>]*fill="none" stroke="#FFD600" stroke-opacity="0\.(55|9)" stroke-width="1(\.5)?"/);
 });
 
@@ -331,7 +355,7 @@ test('第 3 輪：對方的勿擾／一鍵狀態寫在名字旁；30 分鐘內�
   s.people[1].focus = { on: true, at: now - 5 * 60e3 };
   Object.assign(s.people[1], { pingAt: now - 60e3, pingN: 3 });
   const f2 = { ...files, [`/api/rooms/${ROOM}`]: () => JSON.stringify({ state: s }) };
-  const svg = (await installScriptable({ files: f2, parameter: LINK }).run()).backgroundImage.svg();
+  const svg = shownText(await installScriptable({ files: f2, parameter: LINK }).run());
   assert.ok(svg.includes('勿擾') && svg.includes('小美：') && /♥/.test(svg) && svg.includes('×3'), '中型');
   for (const fam of ['small', 'accessoryRectangular']) {
     const t = textsOf(await installScriptable({ files: f2, parameter: LINK, family: fam }).run());
@@ -342,7 +366,7 @@ test('第 3 輪：對方的勿擾／一鍵狀態寫在名字旁；30 分鐘內�
   // 一鍵狀態（勿擾關掉後）
   s.people[1].focus = { on: false, at: now - 60e3 };
   s.people[1].status = { k: 'home', at: now - 60e3, until: now + 3 * 3600e3 };
-  assert.ok((await installScriptable({ files: f2, parameter: LINK }).run()).backgroundImage.svg().includes('到家了'));
+  assert.ok(shownText(await installScriptable({ files: f2, parameter: LINK }).run()).includes('到家了'));
 });
 
 test('第 8 輪：從網頁「加到行事曆」的共同時光（標題「共同時光 · 」開頭）不算忙，不會把共同時光自己扣掉', async () => {

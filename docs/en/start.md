@@ -6,5 +6,5 @@
 4. **Tap "Contact" to reach them on LINE**: the message is typed out for you, and if they're asleep or busy, the button tells you first.
 5. **Add to Home Screen**: open this link in Safari → Share → "Add to Home Screen", and it's one tap away from then on.
 
-Anything unclear? Type your question in **Ask** at the top of "Help".
+Anything unclear? Each guide in "Help" covers one thing; pick by title, or just ask your partner.
 More: [Contact & Miss you](guide:contact), [Inviting your partner](guide:invite), [Widget setup](guide:widget).

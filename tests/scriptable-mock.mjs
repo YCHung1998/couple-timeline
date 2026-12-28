@@ -3,6 +3,10 @@ import { readFileSync } from 'node:fs';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+/** 小工具上看得到的所有字：背景圖（SVG）＋疊在上面的 iOS 文字（底列整排在 stack 裡） */
+export const shownText = w => (w.backgroundImage && w.backgroundImage.svg ? w.backgroundImage.svg() : '') + '\n' + (w.allTexts ? w.allTexts().map(t => t.text).join('\n') : '');
+/** 底列那一排（overlayLives 最後加的橫向、靠底對齊的 stack） */
+export const footerOf = w => [...w.items].reverse().find(i => i.horizontal && i.alignBottom);
 export function installScriptable({ files, family = 'medium', parameter, offline = false, screenWidth = 390, calendar, deviceTz = '', notifications = true, notifyFail = false, scriptPath = '/iCloud/Mobile Documents/iCloud~dk~simonbs~Scriptable/Documents/我們的時間.js', scriptFile,
   inApp = false, answers = [], photo = null, webview = null, store }) {
   // inApp＝在 Scriptable App 裡打開；answers＝每個選單依序選第幾個（-1＝取消）；photo＝相簿選到的圖 { size }；webview＝evaluateJavaScript 的回傳
@@ -65,7 +69,8 @@ export function installScriptable({ files, family = 'medium', parameter, offline
     addSpacer(n) { this.items.push({ spacer: n ?? null }); this.spacers++; }
     layoutHorizontally() { this.horizontal = true; }
     layoutVertically() { this.horizontal = false; }
-    topAlignContent() { this.alignTop = true; }
+    topAlignContent() { this.alignTop = true; } bottomAlignContent() { this.alignBottom = true; } centerAlignContent() { this.alignCenter = true; }
+    addImage(img) { const im = { image: img }; this.items.push(im); return im; }
     setPadding() {}
     allDates() { return this.items.flatMap(i => i instanceof WidgetDate ? [i] : i instanceof WidgetStack ? i.allDates() : []); }
     allTexts() { return this.items.flatMap(i => i instanceof WidgetText ? [i] : i instanceof WidgetStack ? i.allTexts() : []); }

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { defaultState, applyPersonPatch, applySharedPatch, nextLocalTime, canonTz, validTz, cleanText, rateHit, BODY_MAX } from '../src/state.js';
 import { pingLine, activeStatus, focusOn, status, overlapWindows, local, SKEW, MIN, H } from '../public/core.mjs';
-import { installScriptable } from './scriptable-mock.mjs';
+import { installScriptable, shownText, footerOf } from './scriptable-mock.mjs';
 import { appSource } from './app-source.mjs';
 
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
@@ -137,7 +137,7 @@ test('飯店 Wi-Fi 登入頁（HTTP 200 的 HTML）不會蓋掉快取：照樣�
   for (const k of Object.keys(files)) files[k] = PORTAL;     // 之後每個網址都回登入頁
   const w = await e.run();
   assert.ok(w.backgroundImage, '還是畫得出來');
-  assert.match(w.backgroundImage.svg(), /離線 · 最後更新/);
+  assert.match(shownText(w), /離線 · 最後更新/);
 });
 
 test('畫面程式與共用程式版本對不上（新 main 配舊 core）：整對改用上一組好的', async () => {

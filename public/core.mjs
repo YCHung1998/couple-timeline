@@ -802,23 +802,32 @@ function kit(P, state, t, opts) {
     }
   };
   // 「小美：♥ 晚安 ×2」：名字＋冒號是標籤色、♥ 一律粉紅、後面的字是標籤色；anchor＝'end' 從右邊往左排，'start' 從左往右
-  const pingTag = (x, base, p, maxW, size, anchor) => {
+  const pingTag = (x, base, p, maxW, size, anchor, P2 = P) => {
     // ♥ 的字寬比估計的寬（約 0.9em），前後各留 3pt，不黏在冒號和「晚安」上
     const word = pingLabel(p).replace(/^♥ ?/, ''), heartW = size * .9 + 3 + (word ? 4 : 0), ww = word ? textW(word, size, 'semibold') : 0;
     const name = fit(tr('{name}：', { name: p.name }), Math.max(0, maxW - heartW - ww), size, 'semibold'), nw = textW(name, size, 'semibold');
     let left = anchor === 'end' ? x - (nw + heartW + ww) : x;
-    P.text(left, base, name, { size, fill: TH.label, weight: 'semibold' }); left += nw + 3;
-    P.text(left, base, '♥', { size, fill: TH.heart }); left += heartW - 3;
-    if (word) P.text(left, base, word, { size, fill: TH.label, weight: 'semibold' });
+    P2.text(left, base, name, { size, fill: TH.label, weight: 'semibold' }); left += nw + 3;
+    P2.text(left, base, '♥', { size, fill: TH.heart }); left += heartW - 3;
+    if (word) P2.text(left, base, word, { size, fill: TH.label, weight: 'semibold' });
+  };
+  // 小工具（painter 有 row）：底列不畫進圖裡，先記下每一段（字、圓點、會跳秒的倒數），整排交給 iOS 排——
+  // 字和計時文字在同一個橫向 stack，寬度由 iOS 量、間距照這裡算的，不會像疊圖那樣錯開或黏在一起（Eason 2026-12-28 回報「還剩8:39:27」）
+  const rowRecorder = () => {
+    const items = []; let side = 'left';
+    return { items, side: v => { side = v; },
+      text: (x, y, s, o) => { if (s) items.push({ k: 'text', side, x, y, s: String(s), o }); },
+      circle: (cx, cy, r, o) => items.push({ k: 'dot', side, cx, cy, r, o }) };
   };
   // 底列：左＝共同時光倒數（數字標 live：小工具會換成 iOS 自己每秒跳動的計時文字），右＝對方最新訊息（或備用文字）
   // 右邊：「● 訊息」＋ 11pt 灰色的「3 小時前」；擠的時候只截訊息，時間不截（連兩個字都放不下就整段不放）
   const footer = (order, st, tl, fallback) => {
     const them = person(order[1]), lab = { size: 13, fill: TH.secondary, weight: 'semibold' };
     const now = st.joined && st.until != null && st.inOverlap;
-    P.circle(M + 4, B - 4, 4, { fill: now ? TH.go : ov });
+    const F = P.row ? rowRecorder() : P;
+    F.circle(M + 4, B - 4, 4, { fill: now ? TH.go : ov });
     let x = M + 12, invite = false;
-    const say = (s, fill = TH.secondary) => { P.text(x, B, s, { ...lab, fill }); x += textW(s, 13, 'semibold'); };
+    const say = (s, fill = TH.secondary) => { F.text(x, B, s, { ...lab, fill }); x += textW(s, 13, 'semibold'); };
     if (!st.joined) { say(cjkSpace(tr('等{name}加入', { name: fit(them.name, 70, 13, 'semibold') }))); invite = true; }
     else if (st.until == null) {
       const hrs = Math.round(tl.awake.reduce((a, [p, q]) => a + (q - p), 0) * 24 * 2) / 2;
@@ -835,30 +844,40 @@ function kit(P, state, t, opts) {
       if (now) {
         const full = tr('現在就能聊 · 到 {time} · 還剩', { time: at }), short = tr('現在就能聊 · 還剩');
         say(x + textW(full, 13, 'semibold') + 4 + numW + need + 14 <= R ? full : short, TH.go); x += 4;
-        P.text(x, B, num, { size: 13, fill: TH.go, weight: 'semibold', tabular: true, live: t + st.until });
+        F.text(x, B, num, { size: 13, fill: TH.go, weight: 'semibold', tabular: true, live: t + st.until });
         x += numW;
       } else {
         say(tr('距離共同時光')); x += 4;
-        P.text(x, B, num, { size: 13, fill: TH.label, weight: 'semibold', tabular: true, live: t + st.until });
+        F.text(x, B, num, { size: 13, fill: TH.label, weight: 'semibold', tabular: true, live: t + st.until });
         x += numW;
         const abs = `· ${at}`, aw = textW(abs, 11) + 6;
-        if (R - x - 14 - aw >= need) { P.text(x + 6, B, abs, { size: 11, fill: TH.secondary, tabular: true }); x += aw; }
+        if (R - x - 14 - aw >= need) { F.text(x + 6, B, abs, { size: 11, fill: TH.secondary, tabular: true }); x += aw; }
       }
     }
     const avail = R - x - 14;
-    // note 可以是「長說法｜短說法」：放不下長的就用短的（共同時光中「現在就能聊 · 還剩」佔掉左邊時，不會被截成「打開網…」）
-    if (opts.note) { const alts = opts.note.split('｜'), n = alts.find(v => textW(v, 13) <= avail) || alts[alts.length - 1]; P.text(R, B, fit(n, avail, 13), { size: 13, fill: TH.secondary, anchor: 'end' }); return; }
-    if (invite) { if (opts.me === 0) P.text(R, B, fit(tr('設定 → 分享邀請連結'), avail, 13), { size: 13, fill: TH.tint, anchor: 'end' }); return; }   // 只有建立的人（me=0）有邀請連結
-    if (pingLine(them.p, t)) { pingTag(R, B, them.p, avail, 13, 'end'); return; }   // 30 分鐘內的 ♥：比訊息新就先顯示「小美：♥ 晚安」
-    const msg = widgetMsg(them.p, t);                                  // 只顯示 6 小時內的留言（昨天的「在開會」不會看起來像現在）
-    if (msg) {
-      const age = msgAge(them.p, t), aw = age ? textW(age, 11) + 6 : 0, room = avail - aw - 9;
-      if (room < 13 * 2) return;                                       // 連兩個字都放不下：不放
-      const s = fit(msg, room, 13), mr = R - aw;
-      if (age) P.text(R, B, age, { size: 11, fill: TH.secondary, anchor: 'end' });
-      P.text(mr, B, s, { size: 13, fill: TH.label, anchor: 'end' });
-      P.circle(mr - textW(s, 13) - 9, B - 4.5, 3, { fill: them.awake });   // 圓點顏色＝誰說的；跟字固定隔 6pt
-    } else { const alts = fallback.split('｜'), n = alts.find(v => textW(v, 13) <= avail) || alts[alts.length - 1]; P.text(R, B, fit(n, avail, 13), { size: 13, fill: TH.secondary, anchor: 'end' }); }   // 「今天共 1 小時 30 分」放不下就寫「共 1 小時 30 分」，不截成「今天共 1 小時 30…」
+    if (F !== P) F.side('right');
+    const fitR = F === P ? fit : s => s;                               // 小工具：不先截，交給 iOS 依真的寬度截
+    const right = () => {
+      // note 可以是「長說法｜短說法」：放不下長的就用短的（共同時光中「現在就能聊 · 還剩」佔掉左邊時，不會被截成「打開網…」）
+      if (opts.note) { const alts = opts.note.split('｜'), n = alts.find(v => textW(v, 13) <= avail) || alts[alts.length - 1]; F.text(R, B, fitR(n, avail, 13), { size: 13, fill: TH.secondary, anchor: 'end' }); return; }
+      if (invite) { if (opts.me === 0) F.text(R, B, fitR(tr('設定 → 分享邀請連結'), avail, 13), { size: 13, fill: TH.tint, anchor: 'end' }); return; }   // 只有建立的人（me=0）有邀請連結
+      if (pingLine(them.p, t)) { pingTag(R, B, them.p, avail, 13, 'end', F); return; }   // 30 分鐘內的 ♥：比訊息新就先顯示「小美：♥ 晚安」
+      const msg = widgetMsg(them.p, t);                                // 只顯示 6 小時內的留言（昨天的「在開會」不會看起來像現在）
+      if (msg) {
+        const age = msgAge(them.p, t), aw = age ? textW(age, 11) + 6 : 0, room = avail - aw - 9;
+        if (room < 13 * 2) return;                                     // 連兩個字都放不下：不放
+        const s = fitR(msg, room, 13), mr = R - aw;
+        F.circle(mr - textW(fit(msg, room, 13), 13) - 9, B - 4.5, 3, { fill: them.awake });   // 圓點顏色＝誰說的；跟字固定隔 6pt
+        F.text(mr, B, s, { size: 13, fill: TH.label, anchor: 'end' });
+        if (age) F.text(R, B, age, { size: 11, fill: TH.secondary, anchor: 'end' });
+      } else {
+        // 「今天共 1 小時 30 分」放不下就寫短的；最短的也放不下就整段不放（它最不重要，不要截成「今天共 9…」，Eason 2026-12-28）
+        const n = fallback.split('｜').find(v => textW(v, 13) <= avail);
+        if (n) F.text(R, B, n, { size: 13, fill: TH.secondary, anchor: 'end' });
+      }
+    };
+    right();
+    if (F !== P) P.row(F.items, { base: B, left: M, right: R, avail });
   };
   const todayTotal = tl => tl.overlap.reduce((a, [x, y]) => a + (y - x), 0) * DAY;
   return { person, nameTag, pingTag, statusTag, statusW, clockText, overlapFrame, dashedLine, personBar, skyMark, playhead, ticks, footer, todayTotal, lineColor, light, ov, frame };

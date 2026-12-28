@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { planNotifications, tzMoved, tzOffset, notifyOf, overlapWindows } from '../public/core.mjs';
 import { defaultState, applyPersonPatch } from '../src/state.js';
-import { installScriptable } from './scriptable-mock.mjs';
+import { installScriptable, shownText, footerOf } from './scriptable-mock.mjs';
 
 const MIN = 60e3, H = 60 * MIN;
 const ON = { overlap: true, overlapLead: 10, msg: true, ping: true };
@@ -157,8 +157,8 @@ test('小工具：通知丟錯（沒權限）或沒有 Notification 時照常畫
 
 test('小工具：手機時區跟設定的時差不同 → 右下角「時區不同？打開網站更新」；同時差不提醒', async () => {
   const moved = await widget({ cur: room(null) }, { deviceTz: 'Asia/Tokyo' }).run();
-  assert.match(moved.backgroundImage.svg(), />時區不同？(打開網站更新)?</, '放得下寫完整，共同時光中放不下就寫短的（不會截成「打開網…」）');
-  assert.doesNotMatch(moved.backgroundImage.svg(), /打開網…/);
+  assert.match(shownText(moved), /^時區不同？(打開網站更新)?$/m, '放得下寫完整，共同時光中放不下就寫短的（不會截成「打開網…」）');
+  assert.doesNotMatch(shownText(moved), /打開網…/);
   const same = await widget({ cur: room(null) }, { deviceTz: 'Asia/Shanghai' }).run();
-  assert.doesNotMatch(same.backgroundImage.svg(), /時區不同/);
+  assert.doesNotMatch(shownText(same), /時區不同/);
 });

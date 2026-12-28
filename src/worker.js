@@ -82,7 +82,8 @@ export default {
 
     try {
       // POST /api/ask → 指引助理（說明書 RAG ＋ Claude）。要帶一個存在的房間 id，免得 API 被陌生人拿去用
-      if (url.pathname === '/api/ask') return await ask(req, env);
+      // 問問看還沒上線（Eason 2026-12-28：題庫與回答還沒盤點清楚前不推出）：要開時在 wrangler.jsonc 加回 ai／vectorize 綁定並設 ASK_ENABLED="true"
+      if (url.pathname === '/api/ask' && env.ASK_ENABLED === 'true') return await ask(req, env);
       const r = route(req.method, url.pathname);
       if (!r) return json({ errors: ['找不到'] }, 404);
       // POST /api/rooms → 建立新房間
