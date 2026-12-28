@@ -1,5 +1,5 @@
 // 設定頁（兩層：首層＋子頁）：個人、對方、作息與上班、行事曆、專注模式、通知、外觀、小工具與連結。
-import { VARIANTS, THEMES, themeOf, calState, calStateFor, agoZh, focusOn, FOCUS_MS, graphemes, notifyOf, cjkSpace, tr, N_, LANGS } from '../core.mjs';
+import { BAR_FX, barFxOf, VARIANTS, THEMES, themeOf, calState, calStateFor, agoZh, focusOn, FOCUS_MS, graphemes, notifyOf, cjkSpace, tr, N_, LANGS } from '../core.mjs';
 import { savedLang, setLang } from './i18n.js';
 import { zoneInfo } from '../tzpick.mjs';
 import { $, room, me, deviceTz, ORIGIN, WIDGET_HINT, NAME_MAX, ctx, hooks, reduceMotion, addMin } from './ctx.js';
@@ -15,6 +15,7 @@ export function fillSettings() {   // 正在編輯的欄位不要被同步覆蓋
   const p = ctx.state.people[me];
   const v = p.variant || 'A', th = p.theme || 'night';
   $('variants').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-checked', String(Object.keys(VARIANTS)[i] === v)));
+  $('barfx').querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.k === barFxOf(ctx.state.people[me]))));
   $('themes').querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.id === th)));
   for (const k of PERSON_FIELDS) { const el = $('f-' + k); if (document.activeElement !== el && !dirty.has(k)) el.value = p[k] ?? deviceTz; }
   for (const k of SHARED_FIELDS) { const el = $('f-' + k); if (document.activeElement !== el) el.value = ctx.state[k]; }
@@ -125,6 +126,10 @@ export function wireSettings() {
   $('f-lang').innerHTML = `<option value="">${tr('自動（跟手機）')}</option>` + Object.entries(LANGS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
   $('f-lang').value = savedLang();
   $('f-lang').onchange = () => setLang($('f-lang').value);
+  // 時間軸光效：像選 effort 強度，四段一段比一段花；每個按鈕下面一小條就是那個樣子
+  segmented($('barfx'), BAR_FX, barFxOf(ctx.state && ctx.state.people[me]),
+    async k => { ctx.state.people[me].barFx = k; hooks.draw(); if (await patchMe({ barFx: k })) toast(tr(WIDGET_HINT)); });
+  $('barfx').querySelectorAll('button').forEach((b, i) => { const k = Object.keys(BAR_FX)[i]; b.dataset.k = k; b.insertAdjacentHTML('beforeend', `<i class="fxsw fx-${k}" aria-hidden="true"></i>`); });
   segmented($('variants'), Object.fromEntries(Object.entries(VARIANTS).map(([k, v]) => [k, v.name])), 'A',
     async k => { ctx.state.people[me].variant = k; hooks.draw(); if (await patchMe({ variant: k })) toast(tr(WIDGET_HINT)); });
   $('themes').innerHTML = Object.entries(THEMES).map(([id, T]) =>

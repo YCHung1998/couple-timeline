@@ -480,7 +480,7 @@ button.cell:active { background: var(--bg3); }
 #ob-err { min-height: calc(19rem / 17); margin: 10px 4px 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .statuspick, .ping-btn.pop svg, .spage.in, .spage.back, .ob-step.in, .ob-step.back, .invite.flash, .fxprev .card, .reactmenu, .ob-heart.pop svg, .ask-msg.pending i { animation: none !important; }
+  .fx-sheen, .fx-glow, .fx-aurora, .fxsw, .statuspick, .ping-btn.pop svg, .spage.in, .spage.back, .ob-step.in, .ob-step.back, .invite.flash, .fxprev .card, .reactmenu, .ob-heart.pop svg, .ask-msg.pending i { animation: none !important; }
   .ob-art i, .ob-art b, .ob-art s, .ob-art em { transition: none !important; }
   .toast { transition: none; }
 }
@@ -721,3 +721,20 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 #setup .link { display: block; margin: 14px auto 0; }
 /* 韓文：詞跟詞之間有空白，不要在一個詞的中間斷行（「근/무 중」） */
 :lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
+/* ── 時間軸光效（v1.2.0-dev.8）：流動＝光帶滑過；光劍＝光暈呼吸；極光＝色相來回擺。相位由 --flow／--flow2 接續（每秒重畫不會跳） ── */
+.fx-sheen { animation: fxSheen 3.2s linear infinite; animation-delay: var(--flow, 0s); }
+@keyframes fxSheen { from { transform: translateX(0); } to { transform: translateX(var(--fx-w)); } }
+.fx-glow { animation: fxGlow 3.2s ease-in-out infinite; animation-delay: var(--flow, 0s); }
+@keyframes fxGlow { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+.fx-aurora { animation: fxAurora 6.4s ease-in-out infinite; animation-delay: var(--flow2, 0s); }
+@keyframes fxAurora { 0%, 100% { filter: hue-rotate(-28deg); } 50% { filter: hue-rotate(28deg); } }
+/* 設定頁的四個按鈕：字下面一小條示範 */
+.fxcell { flex-direction: column; align-items: stretch; gap: 8px; }
+.segmented.fxpick { height: 48px; }
+.fxpick button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 0; }
+.fxsw { display: block; width: 78%; height: 5px; border-radius: 3px; background: var(--a0, #0A84FF); }
+.fxsw.fx-off { opacity: .55; }
+.fxsw.fx-flow { background: linear-gradient(90deg, var(--a0, #0A84FF) 0 35%, #fff 50%, var(--a0, #0A84FF) 65% 100%); background-size: 250% 100%; animation: fxSw 2.4s linear infinite; }
+.fxsw.fx-saber { background: linear-gradient(180deg, var(--a0, #0A84FF), #fff 50%, var(--a0, #0A84FF)); box-shadow: 0 0 4px var(--a0, #0A84FF), 0 0 10px var(--a0, #0A84FF); animation: fxGlow 2.4s ease-in-out infinite; }
+.fxsw.fx-aurora { background: linear-gradient(90deg, #FF5EA8, #7B61FF, #00C6FF, #2CF0A6, #FFD166, #FF5EA8); background-size: 300% 100%; box-shadow: 0 0 6px #7B61FF, 0 0 12px #00C6FF80; animation: fxSw 3s linear infinite; }
+@keyframes fxSw { from { background-position: 100% 0; } to { background-position: -150% 0; } }

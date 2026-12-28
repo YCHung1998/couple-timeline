@@ -42,6 +42,8 @@ export function draw() {
     rs.setProperty('--a1', (P[1 - me] && P[1 - me].awake) || th.palette[1 - me].awake);
   }
   document.documentElement.style.setProperty('--phase', `${-(now % 2000) / 1000}s`);   // 每秒重畫時，呼吸動畫接著上一次的相位
+  document.documentElement.style.setProperty('--flow', `${-(now % 3200) / 1000}s`);   // 時間軸光效：光帶 3.2 秒滑一趟、極光 6.4 秒擺一次，也接著上一次的相位
+  document.documentElement.style.setProperty('--flow2', `${-(now % 6400) / 1000}s`);
   // 對方的狀態（勿擾、一鍵狀態、出差）變了：狀態字 .3s 交叉淡化（不再跳全螢幕卡片）
   const them = view().people[1 - me], sk = `${personStatus(them, now).text}|${travelCity(them)}`;
   const render = () => { $('widget').innerHTML = renderWidget(ctx.state, undefined, [me, 1 - me], now); };

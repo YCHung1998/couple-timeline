@@ -3,7 +3,7 @@
 // 會在 iPhone 的 Scriptable 裡跑：不要用 iOS 15.4 以後才有的語法（Array.prototype.at、Object.hasOwn、structuredClone…）。
 
 /** 小工具畫面程式（public/widget/main.js）需要的介面版本：main.js 要求的版本比這裡新，小工具就改用上一組快取 */
-export const CORE_API = 6;   // 6：毛玻璃（glassCrop、glassTint、renderWith 的 opts.glass）； 3：planNotifications、tzMoved（第 7 輪）；4：pingWord、widgetMsg、travelCity、cjkSpace（第 8 輪）；5：setLocale、tr（多語言）
+export const CORE_API = 7;   // 7：時間軸光效（BAR_FX、barFxOf、hueShift）； 6：毛玻璃（glassCrop、glassTint、renderWith 的 opts.glass）； 3：planNotifications、tzMoved（第 7 輪）；4：pingWord、widgetMsg、travelCity、cjkSpace（第 8 輪）；5：setLocale、tr（多語言）
 
 // ───────────────────────── 多語言（gettext 式） ─────────────────────────
 // 程式裡直接寫繁體中文原文，用 tr(原文, {變數}) 查翻譯表（public/locales/<語言>.json：原文 → 譯文）；沒翻到就用原文。
@@ -652,6 +652,26 @@ export function contactNudge(p, t) {
   return null;
 }
 
+// ── 時間軸光效（v1.2.0-dev.8，Eason：讓時間軸有流動感、像光劍進度條；像設定 effort 強度那樣一段比一段花）──
+// off 關／flow 流動（一道光滑過）／saber 光劍（外圈光暈＋中間亮芯）／aurora 極光（顏色沿著長條漸變＋光暈＋亮芯）。
+// 靜態的樣子網頁與小工具一樣（都是 P.rect 疊出來的）；網頁另外讓光帶滑動、光暈呼吸、極光色偏（painter 有 sheen／begin 才有）
+export const BAR_FX = { off: N_('關'), flow: N_('流動'), saber: N_('光劍'), aurora: N_('極光') };
+export const barFxOf = p => (p && BAR_FX[p.barFx] ? p.barFx : 'flow');
+let FX = 'flow';
+const hexToHsl = hex => {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  if (!d) return [0, 0, l];
+  const s2 = d / (1 - Math.abs(2 * l - 1)), h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [(h * 60 + 360) % 360, s2, l];
+};
+const hslToHex = (h, s2, l) => {
+  const c = (1 - Math.abs(2 * l - 1)) * s2, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2;
+  const [r, g, b] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+  return '#' + [r, g, b].map(v => Math.round((v + m) * 255).toString(16).padStart(2, '0')).join('').toUpperCase();
+};
+/** 色相轉 deg 度（極光的漸層用；飽和度至少 0.75，亮度夾在 0.5–0.65，才亮得起來） */
+export const hueShift = (hex, deg) => { const [h, s2, l] = hexToHsl(hex); return hslToHex(((h + deg) % 360 + 360) % 360, Math.max(s2, .75), Math.min(.65, Math.max(.5, l))); };
+
 // 減掉 cut 裡的區段（都是 0..1 比例、已排序）：斜線只畫在醒著的部分
 const minus = (runs, cut) => runs.flatMap(([a, b]) => {
   let segs = [[a, b]];
@@ -672,6 +692,35 @@ function kit(P, state, t, opts) {
     if (TH.mono) return TH.mono[pi === opts.me ? 'mine' : 'them'];
     const p = state.people[pi];
     return light ? { awake: p.awake, sleepColor: mixHex('#FFFFFF', p.awake, .22) } : p;
+  };
+  // 長條兩端是半圓：x 在長條上的位置 → 那裡上下各要內縮多少，畫在長條裡的東西才不會超出圓角
+  const inset = (u, x, w, h) => { const r = h / 2, dx = Math.min(u - x, x + w - u); return dx >= r ? 0 : r - Math.sqrt(Math.max(0, r * r - (r - dx) * (r - dx))); };
+  const barFxBehind = (x, y, w, h, color, lit) => {      // 光暈：三圈越外越淡（光劍、極光）
+    if (FX !== 'saber' && FX !== 'aurora') return;
+    if (P.begin) P.begin('fx-glow');
+    for (const [a, b] of lit) {
+      const x1 = x + a * w, x2 = x + b * w, c = FX === 'aurora' ? hueShift(color, 40) : color;
+      for (const [i, op] of [[3, light ? .1 : .08], [2, light ? .16 : .14], [1, light ? .26 : .24]])
+        P.rect(x1 - i * 1.6, y - i * 1.6, x2 - x1 + i * 3.2, h + i * 3.2, { r: h / 2 + i * 1.6, fill: c, opacity: op });
+    }
+    if (P.end) P.end();
+  };
+  const barFxOver = (x, y, w, h, color, lit) => {
+    if (FX === 'off') return;
+    for (const [a, b] of lit) {
+      const x1 = x + a * w, x2 = x + b * w;
+      if (FX === 'aurora') {                              // 極光：沿著長條每 2pt 一條，色相從 -50° 漸變到 +50°（跟著時間軸的位置）
+        if (P.begin) P.begin('fx-aurora');
+        for (let u = x1; u < x2; u += 2) {
+          const m = u + 1, k2 = inset(m, x, w, h), c = hueShift(color, ((m - x) / w) * 100 - 50);
+          P.rect(u, y + k2, Math.min(2.4, x2 - u), h - 2 * k2, { fill: c, opacity: .92 });
+        }
+        if (P.end) P.end();
+      }
+      if (FX === 'flow') P.rect(x1 + 2, y + 1.5, x2 - x1 - 4, h * .3, { r: h * .15, fill: '#FFFFFF', opacity: light ? .35 : .22 });   // 上緣一道反光
+      if (FX === 'saber' || FX === 'aurora') P.rect(x1 + 2.5, y + h * .38, x2 - x1 - 5, h * .24, { r: h * .12, fill: '#FFFFFF', opacity: FX === 'saber' ? .75 : .5 });   // 亮芯
+      if (P.sheen) P.sheen(x, y, w, h, x1, x2, FX);       // 網頁：一道光沿著長條滑過去（會動）
+    }
   };
   const person = pi => {
     const p = state.people[pi], lt = local(tzOf(p), t), c = colorsOf(pi);
@@ -753,7 +802,10 @@ function kit(P, state, t, opts) {
       P.text(x + w / 2, y + h / 2 + 4, s, { size: 11, fill: TH.secondary, weight: 'semibold', anchor: 'middle' });
       return;
     }
+    const lit = minus([[0, 1]], tl.sleep[pi]).filter(([a, b]) => (b - a) * w >= 8);   // 醒著的那幾段（光效只在這裡；太短的一小截不加，免得變成一顆色點）
+    barFxBehind(x, y, w, h, awake, lit);
     P.bar(x, y, w, h, awake, tl.sleep[pi], sleepColor);
+    barFxOver(x, y, w, h, awake, lit);
     const age = busyAge(p, t), full = light ? .75 : .65, op = age != null && age > BUSY_FADE ? .3 : full;   // 行事曆太久沒更新：斜線變淡
     const hatchRuns = (runs, o) => { for (const [a, b] of minus(runs, tl.sleep[pi])) {
       const x1 = x + a * w, x2 = x + b * w;
@@ -1024,7 +1076,8 @@ export const inAppBrowser = ua => /\bLine\/|FBAN|FBAV|FB_IAB|Instagram|Messenger
 export function renderWith(P, state, variant, order, t, opts = {}) {
   const me = state.people[order[0]];
   TH = opts.theme ? (THEMES[opts.theme] || THEME) : themeOf(me);
-  if (opts.glass) TH = { ...TH, bg: opts.glass.bg, ...GLASS_TEXT[TH.page === 'light' ? 'light' : 'dark'] };                // 毛玻璃：底圖由小工具自己先畫；墊底色的小區塊用玻璃的平均色
+  if (opts.glass) TH = { ...TH, bg: opts.glass.bg, ...GLASS_TEXT[TH.page === 'light' ? 'light' : 'dark'] };
+  FX = BAR_FX[opts.barFx] ? opts.barFx : barFxOf(me);              // 看的人選的光效（兩條長條一起）                // 毛玻璃：底圖由小工具自己先畫；墊底色的小區塊用玻璃的平均色
   state = liveState(state, t);                                      // 超過一天沒更新的行事曆不算
   if (!opts.glass) P.rect(0, 0, SIZE.w, SIZE.h, { fill: TH.bg });   // 底色由風格決定
   (VARIANTS[variant || me.variant] ?? VARIANTS.A).render(P, state, order, t, { ...opts, me: order[0] });
@@ -1112,6 +1165,15 @@ export function svgPainter() {
       out += `<line x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}" stroke="${o.stroke}" stroke-width="${o.width}" stroke-linecap="round"/>`;
     },
     circle(cx, cy, r, o) { out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${o.fill}"/>`; },
+    begin(cls) { out += `<g class="${cls}">`; },
+    end() { out += '</g>'; },
+    // 光帶：裁在這一段醒著的長條裡（含兩端圓角），CSS 讓它從左滑到右（.fx-sheen，相位由 --flow 接續，每秒重畫也不會跳）
+    sheen(x, y, w, h, x1, x2, fx) {
+      const id = `${pre}s${uid++}`, gid = `${pre}g${uid++}`, bw = Math.min(60, Math.max(24, (x2 - x1) * .35));
+      defs += `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}"/></clipPath>` +
+        `<linearGradient id="${gid}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="${fx === 'flow' ? .45 : .7}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
+      out += `<g clip-path="url(#${id})"><svg x="${x1}" y="${y}" width="${x2 - x1}" height="${h}" overflow="hidden"><rect class="fx-sheen" style="--fx-w:${(x2 - x1 + bw).toFixed(1)}px" x="${-bw}" y="0" width="${bw}" height="${h}" fill="url(#${gid})"/></svg></g>`;
+    },
     bar(x, y, w, h, base, runs, runColor) {
       const id = `${pre}c${uid++}`;
       defs += `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}"/></clipPath>`;

@@ -9,6 +9,7 @@ const HOUR = 3600e3;
 export const MSG_FX = ['glow', 'bloom', 'ripple', 'bounce', 'type', 'hearts'];   // 訊息特效：發光、綻放、漣漪、跳動、打字、愛心
 export const VARIANT_IDS = ['A', 'B', 'C'];                     // 時間軸樣式：日曆、滾動、倒數
 export const THEME_IDS = ['night', 'day', 'dusk', 'forest', 'mono'];   // 風格（與 public/core.mjs THEMES 對應）
+export const BAR_FX_IDS = ['off', 'flow', 'saber', 'aurora'];          // 時間軸光效（與 public/core.mjs BAR_FX 對應）；沒有這欄＝flow
 // 一鍵狀態：鍵值 → 多久後自動失效（小時）；sleep「要睡了」到這個人的起床時間為止（null）。文字在 public/core.mjs 的 STATUS_TEXT
 export const STATUS_HOURS = { call: 1, later: 2, sleep: null, up: 1, home: 3, busy: 1 };
 export const FOCUS_MS = 12 * 3600e3;            // 專注模式（勿擾）最多算 12 小時，忘記關也會自動失效
@@ -72,6 +73,7 @@ const PERSON_RULES = rules({
   msgFx: v => MSG_FX.includes(v),
   variant: v => VARIANT_IDS.includes(v),
   theme: v => THEME_IDS.includes(v),
+  barFx: v => BAR_FX_IDS.includes(v),
   calShare: v => typeof v === 'boolean',
   // 行事曆忙碌時段：只有 [開始, 結束] 的毫秒時間戳，沒有標題；時間窗另外在 applyPersonPatch 檢查
   busy: v => Array.isArray(v) && v.length <= BUSY_MAX && v.every(r => Array.isArray(r) && r.length === 2 &&
