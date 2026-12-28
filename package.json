@@ -1,7 +1,7 @@
 {
   "name": "couple-timeline",
   "private": true,
-  "version": "1.2.0-dev.2",
+  "version": "1.2.0-dev.3",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
@@ -11,7 +11,8 @@
     "proto": "node scripts/gen-guides.mjs && node scripts/build-prototype.mjs",
     "guides": "node scripts/gen-guides.mjs",
     "gifs": "node scripts/gen-gifs.mjs",
-    "rag": "node rag/eval.mjs"
+    "rag": "node rag/eval.mjs",
+    "i18n": "node scripts/i18n-extract.mjs"
   },
   "devDependencies": {
     "puppeteer-core": "^26.3.0",

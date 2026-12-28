@@ -1,5 +1,5 @@
 // 時區選擇頁（可搜尋；設定頁用時直接存，新手引導用時交給 callback）。
-import { cjkSpace } from '../core.mjs';
+import { cjkSpace, tr } from '../core.mjs';
 import { zoneInfo, zoneList, searchZones } from '../tzpick.mjs';
 import { $, me, deviceTz, ctx, hooks, escHtml } from './ctx.js';
 import { patchMe } from './api.js';
@@ -31,14 +31,14 @@ export function wireTzPicker() {
     if (!q.trim()) {
       const them = ctx.state.people[1 - me];
       // 第一列＝目前設定的（打 ✓），接著是這支手機的所在地、對方的時區（重複的只列一次）
-      const top = [[cur, '目前設定'], [deviceTz, '目前所在地'], [them.tz, cjkSpace(`${them.name}的時區`)]].filter(([id], i, a) => id && a.findIndex(x => x[0] === id) === i);
+      const top = [[cur, tr('目前設定')], [deviceTz, tr('目前所在地')], [them.tz, cjkSpace(tr('{name}的時區', { name: them.name }))]].filter(([id], i, a) => id && a.findIndex(x => x[0] === id) === i);
       const tops = top.map(([id, h]) => { const z = list.find(x => x.id === id); return z ? row(z, cur, h) : ''; }).join('');
-      if (tops) html += `<h3 class="group-header">常用</h3><div class="group">${tops}</div><h3 class="group-header">全部（依 UTC 時差）</h3>`;
+      if (tops) html += `<h3 class="group-header">${tr('常用')}</h3><div class="group">${tops}</div><h3 class="group-header">${tr('全部（依 UTC 時差）')}</h3>`;
     }
-    if (hits.length) html += `<div class="group">${hits.map(z => row(z, cur, q.trim() && z.id === deviceTz ? '這支手機' : '')).join('')}</div>`;
+    if (hits.length) html += `<div class="group">${hits.map(z => row(z, cur, q.trim() && z.id === deviceTz ? tr('這支手機') : '')).join('')}</div>`;
     $('tzlist').innerHTML = html;
     $('tzempty').hidden = !!hits.length;
-    $('tzempty').textContent = `找不到「${q.trim()}」。可以試試國家、城市（中英文都可以）或「UTC+8」。`;
+    $('tzempty').textContent = tr('找不到「{q}」。可以試試國家、城市（中英文都可以）或「UTC+8」。', { q: q.trim() });
   };
   const open = (cb = null, cur = null) => {
     onPick = cb; current = cur;
@@ -63,6 +63,6 @@ export function wireTzPicker() {
     if (!(await patchMe({ tz: b.dataset.id, homeTz: b.dataset.id }))) { ctx.state.people[me].tz = prev; fillTz(); fieldErr('err-me', ctx.lastError); return; }
     fieldErr('err-me', '');
     const z = zoneInfo(b.dataset.id);
-    toast(`已改成 ${z.flag} ${z.city}（${z.label}）`);
+    toast(tr('已改成 {flag} {city}（{utc}）', { flag: z.flag, city: z.city, utc: z.label }));
   });
 }

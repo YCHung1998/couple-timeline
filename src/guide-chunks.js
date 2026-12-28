@@ -1,6 +1,6 @@
 // 自動產生（node scripts/gen-guides.mjs），不要手改：說明書 docs/*.md 切成的段落（RAG 原文）
 // RAG_VERSION 變了＝說明書改過：Worker 會自己把向量重算一次再放進 Vectorize（src/rag.js ensureIndex）
-export const RAG_VERSION = "309703efc05c";
+export const RAG_VERSION = "a13c326c7b41";
 export const CHUNKS = [
  {
   "id": "about-1",
@@ -556,3 +556,8 @@ export const CHUNKS = [
   "text": "設定 → 進階 → 通知，把開關關掉；已經排好的共同時光提醒，會在小工具下次更新時取消。\n> 通知是在**你自己的** iPhone 上排的，對方看不到你開了哪些通知。"
  }
 ];
+export const CHUNKS_I18N = {
+ "en": [],
+ "ja": [],
+ "ko": []
+};

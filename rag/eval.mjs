@@ -8,9 +8,16 @@
 //   涵蓋率  ：每一段說明書至少有一題問到它的比例（沒人問到的段落＝題庫要補，或那段寫得沒人會問）。
 // 向量檢索（Workers AI＋Vectorize）要部署後才量得到；這裡量的是關鍵字檢索，也是 prototype 與備援用的那一個。
 import { writeFileSync } from 'node:fs';
-import { CHUNKS, RAG_VERSION } from '../src/guide-chunks.js';
-import { routedScores, KW_MIN, offlineAnswer, validateAsk } from '../src/rag.js';
-import { QUESTIONS, PERSONAS, TYPES } from './questions.mjs';
+import { RAG_VERSION } from '../src/guide-chunks.js';
+import { routedScores, kwMin, offlineAnswer, validateAsk, chunksFor } from '../src/rag.js';
+import { QUESTIONS as ZH_Q, PERSONAS, TYPES } from './questions.mjs';
+import { QUESTIONS as EN_Q } from './questions.en.mjs';
+import { QUESTIONS as JA_Q } from './questions.ja.mjs';
+import { QUESTIONS as KO_Q } from './questions.ko.mjs';
+// 每種語言一份題庫（繁中 questions.mjs；其他 questions.<語言>.mjs），只拿同一種語言的說明書段落來評
+const withIds = (list, p) => list.map((x, i) => x.id ? x : { id: `${p}${String(i + 1).padStart(3, '0')}`, ...x });
+export const BANKS = { 'zh-TW': ZH_Q, en: withIds(EN_Q, 'en'), ja: withIds(JA_Q, 'ja'), ko: withIds(KO_Q, 'ko') };
+const QUESTIONS = ZH_Q;
 
 const K = 5;
 /** 'trouble:他打開後' → 這段算不算對 */
@@ -19,21 +26,23 @@ export function matcher(pattern) {
   return c => c.guide === guide && (sub == null || (sub === '開頭' ? c.heading === '' : c.heading.includes(sub)));
 }
 /** 每個 expect 都要對得到至少一段（說明書改了小標時，這裡會列出來） */
-export function brokenExpects() {
-  return QUESTIONS.flatMap(q => q.expect.filter(p => !CHUNKS.some(matcher(p))).map(p => `${q.id} ${p}`));
+export function brokenExpects(lang = 'zh-TW') {
+  const CHUNKS = chunksFor(lang);
+  return BANKS[lang].flatMap(q => q.expect.filter(p => !CHUNKS.some(matcher(p))).map(p => `${q.id} ${p}`));
 }
 const round = x => Math.round(x * 1000) / 1000;
 
-export function runEval({ threshold = KW_MIN } = {}) {
+export function runEval({ lang = 'zh-TW', threshold = kwMin(lang) } = {}) {
+  const QUESTIONS = BANKS[lang], CHUNKS = chunksFor(lang);
   const rows = QUESTIONS.map(q => {
-    const scored = routedScores(q.q, K), ok = c => q.expect.some(p => matcher(p)(c));
+    const scored = routedScores(q.q, K, lang), ok = c => q.expect.some(p => matcher(p)(c));
     const rank = q.oos ? null : scored.findIndex(r => ok(r.chunk)) + 1 || null;
     const top = scored[0] ? scored[0].score : 0;
     return {
       id: q.id, persona: q.persona, type: q.type, q: q.q, expect: q.expect, go: q.go || null, oos: !!q.oos,
       rank, top: round(top), rejected: top < threshold,
       retrieved: scored.map(r => ({ id: r.chunk.id, title: r.chunk.title.split('：')[0], heading: r.chunk.heading || '開頭', score: round(r.score), routed: !!r.routed, ok: !q.oos && ok(r.chunk) })),
-      answer: offlineAnswer(validateAsk({ question: q.q })).answer,
+      answer: offlineAnswer(validateAsk({ question: q.q, context: { lang } })).answer,
     };
   });
   const summarize = list => {
@@ -51,31 +60,34 @@ export function runEval({ threshold = KW_MIN } = {}) {
   // 門檻掃描：拒答範圍外 vs 誤拒正常問題（挑 KW_MIN 用）
   const sweep = [0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.5, 3].map(t => {
     const ins = rows.filter(r => !r.oos), oos = rows.filter(r => r.oos);
-    return { threshold: t, oosRejected: round(oos.filter(r => r.top < t).length / oos.length), falseRejected: round(ins.filter(r => r.top < t).length / ins.length) };
+    return { threshold: t, oosRejected: oos.length ? round(oos.filter(r => r.top < t).length / oos.length) : null, falseRejected: ins.length ? round(ins.filter(r => r.top < t).length / ins.length) : null };
   });
   // 涵蓋率：每一段有沒有題目問到
   const asked = new Set(QUESTIONS.flatMap(q => CHUNKS.filter(c => q.expect.some(p => matcher(p)(c))).map(c => c.id)));
   const uncovered = CHUNKS.filter(c => !asked.has(c.id)).map(c => ({ id: c.id, title: c.title.split('：')[0], heading: c.heading || '開頭' }));
   return {
-    ragVersion: RAG_VERSION, retriever: 'keyword（bigram × IDF ＋ 標題加權 ＋ 同義詞 ＋ Android 意圖路由）', threshold, k: K,
+    lang, ragVersion: RAG_VERSION, retriever: 'keyword（bigram × IDF ＋ 標題加權 ＋ 同義詞 ＋ Android 意圖路由）', threshold, k: K,
     chunks: CHUNKS.length, questions: QUESTIONS.length,
     overall: summarize(rows), byPersona: by('persona', PERSONAS), byType: by('type', TYPES), sweep,
-    coverage: { asked: asked.size, total: CHUNKS.length, rate: round(asked.size / CHUNKS.length), uncovered },
+    coverage: { asked: asked.size, total: CHUNKS.length, rate: CHUNKS.length ? round(asked.size / CHUNKS.length) : 0, uncovered },
     misses: rows.filter(r => !r.oos && (!r.rank || r.rejected)).map(r => r.id),
     rows,
   };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const broken = brokenExpects();
+  const i = process.argv.indexOf('--lang'), lang = i > 0 ? process.argv[i + 1] : 'zh-TW';
+  if (!BANKS[lang]) { console.error('沒有這個語言：' + lang); process.exit(1); }
+  const broken = brokenExpects(lang);
   if (broken.length) { console.error('題庫對不到說明書段落：\n' + broken.join('\n')); process.exit(1); }
-  const r = runEval();
-  writeFileSync(new URL('./report.json', import.meta.url), JSON.stringify(r, null, 1) + '\n');
+  const r = runEval({ lang });
+  const out = lang === 'zh-TW' ? './report.json' : `./report.${lang}.json`;
+  writeFileSync(new URL(out, import.meta.url), JSON.stringify(r, null, 1) + '\n');
   const o = r.overall, pct = x => x == null ? '—' : (x * 100).toFixed(0) + '%';
   console.log(`題庫 ${r.questions} 題（範圍內 ${o.inScope}、範圍外 ${o.outOfScope}），說明書 ${r.chunks} 段，門檻 ${r.threshold}`);
   console.log(`Hit@1 ${pct(o.hit1)}  Hit@3 ${pct(o.hit3)}  Hit@5 ${pct(o.hit5)}  MRR ${o.mrr}  範圍外拒答 ${pct(o.oosRejected)}  誤拒 ${pct(o.falseRejected)}  涵蓋率 ${pct(r.coverage.rate)}`);
   for (const [, v] of Object.entries(r.byPersona)) console.log(`  ${v.name.padEnd(20)} Hit@5 ${pct(v.hit5)}  MRR ${v.mrr ?? '—'}  ${v.outOfScope ? '拒答 ' + pct(v.oosRejected) : ''}`);
   if (r.misses.length) console.log('沒找到：' + r.misses.map(id => `${id} ${r.rows.find(x => x.id === id).q}`).join('；'));
   console.log('門檻掃描：' + r.sweep.map(s => `${s.threshold}→拒答${pct(s.oosRejected)}/誤拒${pct(s.falseRejected)}`).join('  '));
-  console.log('已寫入 rag/report.json');
+  console.log('已寫入 rag/' + out.slice(2));
 }

@@ -1,11 +1,12 @@
 // 全螢幕頁（設定、時區、說明、新手引導）的開關與焦點、提示（toast）、轉場，以及幾個小元件（分段控制、字數上限、欄位錯誤字）。
-import { clampCp } from '../core.mjs';
+import { clampCp, tr } from '../core.mjs';
 import { $, reduceMotion } from './ctx.js';
 
 // ───────────────────────── 分段控制 ─────────────────────────
 export function segmented(el, options, current, onPick) {
   el.innerHTML = '';
-  for (const [k, label] of Object.entries(options)) {
+  for (const [k, raw] of Object.entries(options)) {
+    const label = tr(raw);
     const b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('role', 'radio');
@@ -77,7 +78,7 @@ export function crossfade(fn) {
   const vt = document.startViewTransition(fn);
   for (const p of [vt.ready, vt.finished, vt.updateCallbackDone]) if (p && p.catch) p.catch(() => {});
 }
-export async function copy(text, done = '已複製') {
+export async function copy(text, done = tr('已複製')) {
   try { await navigator.clipboard.writeText(text); toast(done); }
-  catch { prompt('複製這段：', text); }
+  catch { prompt(tr('複製這段：'), text); }
 }

@@ -2,9 +2,9 @@
 // 兩支「手機」各是一個 iframe（我 / 對方），後端換成這個頁面裡的假伺服器（存在 localStorage），
 // 右邊有時間快轉、重設資料，以及 CHANGELOG.md 的修正紀錄。
 // 用法：npm run proto（npm test 會檢查 prototype.html 有沒有跟上）
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { runEval } from '../rag/eval.mjs';
+import { runEval, BANKS } from '../rag/eval.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = p => readFileSync(new URL(p, root), 'utf8');
@@ -52,6 +52,8 @@ function collect(entry, patches) {
 // 用函式替換：程式碼裡有 $& 這種字（例如註解）也不會被當成特殊替換符號
 const must = (s, a, b) => { if (!s.includes(a)) throw new Error('找不到要替換的片段：' + a.slice(0, 60)); return s.replace(a, () => b); };
 
+// 翻譯表（public/locales/<語言>.json）直接內嵌：file:// 打開時抓不到
+const locales = () => Object.fromEntries(['en', 'ja', 'ko'].filter(l => existsSync(new URL(`public/locales/${l}.json`, root))).map(l => [l, JSON.parse(read(`public/locales/${l}.json`))]));
 export function buildPrototype() {
   // ── 手機裡的 App：index.html＋內嵌 CSS 與所有模組 ──
   // prototype 專用的替換：網址參數、時區、另一支手機改資料時立刻同步
@@ -73,10 +75,10 @@ export function buildPrototype() {
   html = must(html, '<script type="module" src="/app.js"></script>',
     `<script>\n// prototype：網址參數、時間快轉、後端都接到外層頁面\nwindow.__SEARCH = '__SEARCH__';\nwindow.__DEVICE_TZ = '__DEVTZ__';\n` +
     `{ const real = Date.now.bind(Date); Date.now = () => real() + (parent.__off || 0); }\n` +
-    `window.fetch = (url, opt) => parent.__fetch(String(url), opt);\n</script>\n<script type="module">\n${bundle}</script>`);
+    `window.fetch = (url, opt) => parent.__fetch(String(url), opt);\nwindow.__LOCALES = ${JSON.stringify(locales()).replace(/<\/(script)/gi, '<\\/$1')};\n</script>\n<script type="module">\n${bundle}</script>`);
 
   const state = wrap('state.js', read('src/state.js'));
-  const ragMod = wrap('guide-chunks.js', read('src/guide-chunks.js')) + wrap('rag.js', read('src/rag.js'));   // 問問看：prototype 不呼叫 Claude，用同一份說明書段落做關鍵字檢索
+  const ragMod = wrap('guide-chunks.js', read('src/guide-chunks.js')) + ['en', 'ja', 'ko'].map(l => wrap(`rag-lang/${l}.js`, read(`src/rag-lang/${l}.js`))).join('') + wrap('rag.js', read('src/rag.js'));   // 問問看：prototype 不呼叫 Claude，用同一份說明書段落做關鍵字檢索
   const coreMod = wrap('core.mjs', read('public/core.mjs'));          // 外層也要 core：模擬小工具通知用同一個 planNotifications
   const changelog = mdToHtml(read('CHANGELOG.md'));
   const version = read('public/version.mjs').match(/VERSION = '([^']+)'/)[1];
@@ -334,6 +336,7 @@ load();
 <script>
 // RAG 研發分頁：評分結果在建 prototype 時算好（rag/eval.mjs），「試試看」用上面同一份 src/rag.js
 const RAG_REPORT = ${json(runEval())};
+const RAG_I18N = ${json(Object.fromEntries(['en', 'ja', 'ko'].filter(l => BANKS[l].length).map(l => [l, runEval({ lang: l })])))};
 ${read('scripts/proto-rag.js')}
 </script>
 </body>

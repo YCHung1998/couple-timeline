@@ -2,20 +2,31 @@
 // 版面與網頁共用 /core.mjs，這裡只負責把 painter 指令翻成 Scriptable 的 DrawContext。
 // pre＝新版 loader 已經抓好（而且驗過）的 { core, state }；舊版 loader 沒有 pre，就自己用 getText 抓。
 // 會在 iPhone 的 Scriptable 裡跑：不要用 iOS 15.4 以後才有的語法（Array.prototype.at、Object.hasOwn、structuredClone…）。
-const NEED_CORE = 4;                                   // 需要的 core.mjs 介面版本（core 的 CORE_API）；太舊就丟錯，loader 會改用上一組好的
+const NEED_CORE = 5;                                   // 需要的 core.mjs 介面版本（core 的 CORE_API）；太舊就丟錯，loader 會改用上一組好的
 const PRE = typeof pre !== 'undefined' && pre ? pre : null;
 const base = LINK.match(/^https?:\/\/[^/?#]+/)[0];
 const room = (LINK.match(/[?&]room=([A-Za-z0-9_-]+)/) || [])[1];
 const me = /[?&]me=1(?:&|#|$)/.test(LINK) ? 1 : 0;
 const forcedVariant = (LINK.match(/[?&]v=([ABC])/) || [])[1];   // Parameter 加 &v= 可強制；否則跟網站設定
+const forcedLang = (LINK.match(/[?&]lang=(zh-TW|en|ja|ko)(?:&|#|$)/) || [])[1];   // 網站「複製小工具」會帶網站選的語言；沒有就跟 iPhone 的語言
 
 const coreText = PRE && PRE.core ? PRE.core : (await getText('core.mjs', base + '/core.mjs')).text;
 const core = new Function(coreText.replace(/^export /gm, '') +
-  "\nreturn { CORE_API: typeof CORE_API === 'undefined' ? 0 : CORE_API, renderWith, status, durZh, durTimer, local, hhmm, clockStart, tzOf, busyEnd, themeOf, textW, personStatus, msgAge, pingLine, widgetMsg, cjkSpace, liveState, cornerPath, HATCH, planNotifications, tzMoved };")();
+  "\nreturn { CORE_API: typeof CORE_API === 'undefined' ? 0 : CORE_API, setLocale, tr, pickLang, renderWith, status, durZh, durTimer, local, hhmm, clockStart, tzOf, busyEnd, themeOf, textW, personStatus, msgAge, pingLine, widgetMsg, cjkSpace, liveState, cornerPath, HATCH, planNotifications, tzMoved };")();
 if (!(core.CORE_API >= NEED_CORE)) throw new Error('共用程式版本太舊');
+// 語言：翻譯表從網站抓，存一份在手機上（沒網路時用上一份；都沒有就用繁中原文）
+const lang = forcedLang || core.pickLang(typeof Device !== 'undefined' && Device.preferredLanguages ? Device.preferredLanguages() : []);
+if (lang !== 'zh-TW') {
+  let dict = null;
+  const lfm = FileManager.local(), lpath = lfm.joinPath(lfm.documentsDirectory(), `our-time-locale-${lang}.json`);
+  try { const r = await getText(`locale-${lang}.json`, `${base}/locales/${lang}.json`); dict = JSON.parse(r.text); lfm.writeString(lpath, r.text); }
+  catch (e) { try { if (lfm.fileExists(lpath)) dict = JSON.parse(lfm.readString(lpath)); } catch (e2) {} }
+  core.setLocale(lang, dict);
+}
+const tr = core.tr;
 const res = PRE && PRE.state ? PRE.state : await getText(`state-${room}.json`, `${base}/api/rooms/${room}`);
 let state = JSON.parse(res.text).state;
-if (!state) throw new Error('找不到這個房間');
+if (!state) throw new Error(tr('找不到這個房間'));
 
 const now = Date.now();
 
@@ -30,7 +41,7 @@ async function syncBusy() {
     if (e.isAllDay || e.availability === 'free') continue;            // 整天的活動、標成「有空」的不算忙（沒有 availability 的行事曆當作忙）
     // 從這裡「加到行事曆」的共同時光（標題「共同時光 · 小美」）不算忙：不然它會把共同時光自己扣掉。
     // 標題只在手機上看這一眼，不會上傳
-    if (typeof e.title === 'string' && e.title.indexOf('共同時光 · ') === 0) continue;
+    if (typeof e.title === 'string' && (e.title.indexOf('共同時光 · ') === 0 || e.title.indexOf(tr('共同時光 · ')) === 0)) continue;
     let a = Math.max(+e.startDate, now - 23 * HR), b = Math.min(+e.endDate, now + 47 * HR);   // 伺服器只收前後 24～48 小時
     for (; b - a > 12 * HR; a += 12 * HR) raw.push([a, a + 12 * HR]);   // 很長的拆成 12 小時一段（伺服器每段最多 24 小時，取整後也不會超過）
     if (b > a) raw.push([a, b]);
@@ -273,14 +284,14 @@ const to = st.until == null ? null : now + st.until;
 const liveClock = (stack, p, size, color, weight) =>
   timerText(stack, core.clockStart(core.local(core.tzOf(p), now), now), size, color, weight);
 // 對方還沒加入：不倒數（不然會用預設的睡眠時間算出假的共同時光）
-const noneText = !st.joined ? core.cjkSpace(`等${other.name}加入`) : st.fallback ? '醒著的時間都有行程' : '近兩天沒有共同時光';
-const prefix = st.until == null ? noneText : st.inOverlap ? '共同時光 · 還剩' : '距離共同時光';
-const countdown = st.until == null ? prefix : st.inOverlap ? `共同時光 · 還剩 ${core.durZh(st.until)}` : `共同時光 · ${core.durZh(st.until)}後`;
+const noneText = !st.joined ? core.cjkSpace(tr('等{name}加入', { name: other.name })) : st.fallback ? tr('醒著的時間都有行程') : tr('近兩天沒有共同時光');
+const prefix = st.until == null ? noneText : st.inOverlap ? tr('共同時光 · 還剩') : tr('距離共同時光');
+const countdown = st.until == null ? prefix : st.inOverlap ? tr('共同時光 · 還剩 {d}', { d: core.durZh(st.until) }) : tr('共同時光 · {d}後', { d: core.durZh(st.until) });
 // 對方的時鐘：還沒加入就寫「尚未加入」，不畫時鐘
-const otherClock = (stack, size, color, weight) => other.tz ? liveClock(stack, other, size, color, weight) : addText(stack, '尚未加入', size, color, weight);
+const otherClock = (stack, size, color, weight) => other.tz ? liveClock(stack, other, size, color, weight) : addText(stack, tr('尚未加入'), size, color, weight);
 const TH = core.themeOf(mine);
 const BG = new Color(TH.bg);
-const note = res.cached ? `離線 · 最後更新 ${updated}` : moved ? '時區不同？打開網站更新｜時區不同？' : undefined;   // 放不下就用短的
+const note = res.cached ? tr('離線 · 最後更新 {time}', { time: updated }) : moved ? tr('時區不同？打開網站更新｜時區不同？') : undefined;   // 放不下就用短的
 
 if (fam === 'accessoryInline') {
   addText(w, other.tz ? `${other.name} ${timeOf(other)}${zz(other)} · ${countdown}` : countdown, 12, '#FFFFFF');
@@ -299,10 +310,10 @@ if (fam === 'accessoryInline') {
 } else if (fam === 'small') {
   w.backgroundColor = BG;
   w.setPadding(16, 16, 16, 16);                       // HIG：widget 標準邊距 16pt
-  addText(w, st.inOverlap ? '共同時光中' : '共同時光', 12, TH.label, 'semibold');
-  if (to) timerText(w, to, 30, TH.label, 'bold'); else addText(w, st.joined ? '—' : '等對方', st.joined ? 30 : 24, TH.label, 'bold');
+  addText(w, st.inOverlap ? tr('共同時光中') : tr('共同時光'), 12, TH.label, 'semibold');
+  if (to) timerText(w, to, 30, TH.label, 'bold'); else addText(w, st.joined ? '—' : tr('等對方'), st.joined ? 30 : 24, TH.label, 'bold');
   // 倒數旁邊寫絕對時間（「後開始 · 19:30」）：iOS 很久沒重畫時，倒數歸零後會變成往上數，看絕對時間才不會誤會
-  addText(w, st.until != null ? `${st.inOverlap ? '後結束' : '後開始'} · ${core.hhmm(core.local(core.tzOf(mine), now + st.until))}` : !st.joined ? '加入後開始倒數' : st.fallback ? '醒著時都有行程' : '近兩天沒有', 12, TH.tick);
+  addText(w, st.until != null ? tr(st.inOverlap ? '後結束 · {time}' : '後開始 · {time}', { time: core.hhmm(core.local(core.tzOf(mine), now + st.until)) }) : !st.joined ? tr('加入後開始倒數') : st.fallback ? tr('醒著時都有行程') : tr('近兩天沒有'), 12, TH.tick);
   w.addSpacer();
   const r2 = w.addStack();
   r2.layoutHorizontally();

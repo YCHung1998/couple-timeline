@@ -1,5 +1,6 @@
 // 設定頁（兩層：首層＋子頁）：個人、對方、作息與上班、行事曆、專注模式、通知、外觀、小工具與連結。
-import { VARIANTS, THEMES, themeOf, calState, calStateFor, agoZh, focusOn, FOCUS_MS, graphemes, notifyOf, cjkSpace } from '../core.mjs';
+import { VARIANTS, THEMES, themeOf, calState, calStateFor, agoZh, focusOn, FOCUS_MS, graphemes, notifyOf, cjkSpace, tr, N_, LANGS } from '../core.mjs';
+import { savedLang, setLang } from './i18n.js';
 import { zoneInfo } from '../tzpick.mjs';
 import { $, room, me, deviceTz, ORIGIN, WIDGET_HINT, NAME_MAX, ctx, hooks, reduceMotion, addMin } from './ctx.js';
 import { patchMe, patchShared } from './api.js';
@@ -25,24 +26,24 @@ export function fillSettings() {   // 正在編輯的欄位不要被同步覆蓋
   fillMain();
 }
 // ───────────────────────── 通知（小工具排的 iPhone 通知） ─────────────────────────
-const LEADS = { 0: '準時', 10: '提前 10 分', 30: '提前 30 分' };
+const LEADS = { 0: N_('準時'), 10: N_('提前 10 分'), 30: N_('提前 30 分') };
 function fillNotify() {
   const n = notifyOf(ctx.state.people[me]), them = ctx.state.people[1 - me];
   for (const [id, k] of [['f-nOverlap', 'overlap'], ['f-nPing', 'ping']]) { const el = $(id); if (document.activeElement !== el) el.checked = !!n[k]; }
   $('nLead').querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.k === n.overlapLead)));
   $('nLeadRow').setAttribute('aria-disabled', String(!n.overlap));
-  const who = them.tz && them.name ? them.name : '對方';
-  $('nPingLabel').textContent = cjkSpace(`${who}傳 ♥`);
+  const who = them.tz && them.name ? them.name : tr('對方');
+  $('nPingLabel').textContent = cjkSpace(tr('{name}傳 ♥', { name: who }));
   const on = ['overlap', 'ping'].filter(k => n[k]).length;   // 精簡版沒有留言，「對方留言」那一項不算
-  $('notifySummary').textContent = on ? `已開 ${on} 項` : '關閉';
+  $('notifySummary').textContent = on ? tr('已開 {n} 項', { n: on }) : tr('關閉');
 }
 function wireNotify() {
   const save = async patch => {
     const next = { ...notifyOf(ctx.state.people[me]), ...patch };
-    if (await patchMe({ notify: next })) { fieldErr('err-notify', ''); fillNotify(); toast('小工具下次更新時套用'); }
+    if (await patchMe({ notify: next })) { fieldErr('err-notify', ''); fillNotify(); toast(tr('小工具下次更新時套用')); }
     else { fieldErr('err-notify', ctx.lastError); fillNotify(); }
   };
-  segmented($('nLead'), Object.fromEntries(Object.entries(LEADS).map(([k, v]) => [k, v])), '10', k => save({ overlapLead: +k }));
+  segmented($('nLead'), Object.fromEntries(Object.entries(LEADS).map(([k, v]) => [k, tr(v)])), '10', k => save({ overlapLead: +k }));
   $('nLead').querySelectorAll('button').forEach((b, i) => { b.dataset.k = Object.keys(LEADS)[i]; });
   $('f-nOverlap').onchange = e => save({ overlap: e.target.checked });
   $('f-nPing').onchange = e => save({ ping: e.target.checked });
@@ -51,25 +52,25 @@ function wireNotify() {
 function fillMain() {
   const p = ctx.state.people[me], them = ctx.state.people[1 - me], now = Date.now(), z = zoneInfo(p.tz || deviceTz);
   $('meName').textContent = p.name;
-  $('meSub').textContent = `${z.flag} ${z.city} · ${z.label} · 睡 ${p.sleepStart}–${p.sleepEnd}`;
+  $('meSub').textContent = `${z.flag} ${z.city} · ${z.label} · ${tr('睡 {start}–{end}', { start: p.sleepStart, end: p.sleepEnd })}`;
   $('meDot').style.background = p.awake;
-  $('meDot').textContent = graphemes(p.name || '我')[0] || '';     // 頭像：名字第一個字（白、24pt）
+  $('meDot').textContent = graphemes(p.name || tr('我'))[0] || '';     // 頭像：名字第一個字（白、24pt）
   const joined = !!them.tz;
   $('partnerRow').hidden = !joined;
   $('partnerName').textContent = them.name;
-  $('partnerState').textContent = joined ? '已加入 ✓' : '';
-  $('copyLink').textContent = joined ? '再分享一次邀請連結' : '分享邀請連結';
+  $('partnerState').textContent = joined ? tr('已加入 ✓') : '';
+  $('copyLink').textContent = joined ? tr('再分享一次邀請連結') : tr('分享邀請連結');
   // 對方還沒加入：「分享邀請連結」排第一；加入後移到個人卡下面
   const main = $('share').parentElement;
   if (!joined && main.firstElementChild !== $('share')) main.prepend($('share'));
   else if (joined && $('meRow').closest('.group').nextElementSibling !== $('share')) $('meRow').closest('.group').after($('share'));
-  $('shareHeader').textContent = joined ? '對方' : '對方還沒加入';
+  $('shareHeader').textContent = joined ? tr('對方') : tr('對方還沒加入');
   const c = calState(p, now).k;
-  $('calSummary').textContent = c === 'off' ? '未分享' : c === 'on' ? '已分享' : c === 'stale' ? '很久沒更新' : '等第一次上傳';
-  $('focusSummary').textContent = focusOn(p, now) ? '勿擾中' : p.focus ? '已設定' : '未設定';
+  $('calSummary').textContent = c === 'off' ? tr('未分享') : c === 'on' ? tr('已分享') : c === 'stale' ? tr('很久沒更新') : tr('等第一次上傳');
+  $('focusSummary').textContent = focusOn(p, now) ? tr('勿擾中') : p.focus ? tr('已設定') : tr('未設定');
 }
 // 週末作息、上班時間：開關＋時間；關著的時候先填好建議值（週末晚 1 小時睡、晚 2 小時起；上班 09:00–18:00 週一到週五）
-const WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];
+const WEEKDAYS = ['日', '一', '二', '三', '四', '五', '六'];   // 按鈕上的一個字（tr 時當原文）；讀給螢幕閱讀器的是「週日」…
 const setVal = (id, v) => { const el = $(id); if (document.activeElement !== el) el.value = v; };
 function fillSchedule() {
   const p = ctx.state.people[me], wk = p.sleepWeekend, wo = p.work;
@@ -86,45 +87,49 @@ function wireSchedule() {
   const work = () => $('f-workOn').checked ? { start: $('f-workStart').value, end: $('f-workEnd').value,
     days: [...$('workDays').querySelectorAll('button[aria-pressed="true"]')].map(b => +b.dataset.d) } : null;
   const save = async (key, v, msg, errId) => {
-    if (v && (!v.start || !v.end)) { fieldErr(errId, '請選開始和結束時間'); return; }
-    if (v && v.start === v.end) { fieldErr(errId, key === 'work' ? '上班和下班時間不能一樣' : '入睡和起床時間不能一樣'); return; }
-    if (v && v.days && !v.days.length) { fieldErr(errId, '至少選一天'); return; }
+    if (v && (!v.start || !v.end)) { fieldErr(errId, tr('請選開始和結束時間')); return; }
+    if (v && v.start === v.end) { fieldErr(errId, key === 'work' ? tr('上班和下班時間不能一樣') : tr('入睡和起床時間不能一樣')); return; }
+    if (v && v.days && !v.days.length) { fieldErr(errId, tr('至少選一天')); return; }
     if (await patchMe({ [key]: v })) { fieldErr(errId, ''); toast(msg); } else fieldErr(errId, ctx.lastError);
   };
-  $('f-weekendOn').onchange = () => { $('wkRows').hidden = !$('f-weekendOn').checked; save('sleepWeekend', weekend(), weekend() ? '週五、週六晚上改用週末作息' : '週末跟平日一樣', 'err-sleep'); };
-  for (const id of ['f-wkStart', 'f-wkEnd']) $(id).onchange = () => { if ($('f-weekendOn').checked) save('sleepWeekend', weekend(), '已更新週末作息', 'err-sleep'); };
-  $('workDays').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<button type="button" data-d="${d}" aria-pressed="false" aria-label="週${WEEKDAYS[d]}">${WEEKDAYS[d]}</button>`).join('');
+  $('f-weekendOn').onchange = () => { $('wkRows').hidden = !$('f-weekendOn').checked; save('sleepWeekend', weekend(), weekend() ? tr('週五、週六晚上改用週末作息') : tr('週末跟平日一樣'), 'err-sleep'); };
+  for (const id of ['f-wkStart', 'f-wkEnd']) $(id).onchange = () => { if ($('f-weekendOn').checked) save('sleepWeekend', weekend(), tr('已更新週末作息'), 'err-sleep'); };
+  $('workDays').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<button type="button" data-d="${d}" aria-pressed="false" aria-label="${tr('週' + WEEKDAYS[d])}">${tr(WEEKDAYS[d])}</button>`).join('');
   $('workDays').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
-    save('work', work(), '已更新上班日', 'err-work');
+    save('work', work(), tr('已更新上班日'), 'err-work');
   };
-  $('f-workOn').onchange = () => { $('workRows').hidden = !$('f-workOn').checked; save('work', work(), work() ? '上班時間會算在忙（斜線）' : '已關掉上班時間', 'err-work'); };
-  for (const id of ['f-workStart', 'f-workEnd']) $(id).onchange = () => { if ($('f-workOn').checked) save('work', work(), '已更新上班時間', 'err-work'); };
+  $('f-workOn').onchange = () => { $('workRows').hidden = !$('f-workOn').checked; save('work', work(), work() ? tr('上班時間會算在忙（斜線）') : tr('已關掉上班時間'), 'err-work'); };
+  for (const id of ['f-workStart', 'f-workEnd']) $(id).onchange = () => { if ($('f-workOn').checked) save('work', work(), tr('已更新上班時間'), 'err-work'); };
 }
 // 專注模式：未設定／勿擾中 · N 分鐘前／已關閉 · N 分鐘前（超過 12 小時的「開」當作已自動結束）
 function fillFocus() {
   const f = ctx.state.people[me].focus, now = Date.now();
-  $('focusState').textContent = !f ? '未設定（還沒收到捷徑）'
-    : f.on && now - f.at < FOCUS_MS ? `勿擾中 · ${agoZh(now - f.at)}`
-    : f.on ? '超過 12 小時，已自動結束' : `已關閉 · ${agoZh(now - f.at)}`;
+  $('focusState').textContent = !f ? tr('未設定（還沒收到捷徑）')
+    : f.on && now - f.at < FOCUS_MS ? tr('勿擾中 · {ago}', { ago: agoZh(now - f.at) })
+    : f.on ? tr('超過 12 小時，已自動結束') : tr('已關閉 · {ago}', { ago: agoZh(now - f.at) });
 }
 // 行事曆：開關＋兩個人的分享狀態（未分享／等 iPhone 第一次上傳／已分享 · N 分鐘前）
 function fillCal() {
   const p = ctx.state.people[me], them = ctx.state.people[1 - me], el = $('f-calShare'), now = Date.now();
   if (document.activeElement !== el) el.checked = !!p.calShare;
   $('calMine').textContent = calState(p, now).text;
-  $('calPartnerName').textContent = cjkSpace(`${them.name}的`);
-  $('calPartner').textContent = them.tz ? calStateFor(them, now, false).text : '還沒加入';
+  $('calPartnerName').textContent = cjkSpace(tr('{name}的', { name: them.name }));
+  $('calPartner').textContent = them.tz ? calStateFor(them, now, false).text : tr('還沒加入');
 }
 
 export function wireSettings() {
+  // 語言：選項用各自的語言寫（看不懂現在的語言也找得到自己的），「自動」跟手機
+  $('f-lang').innerHTML = `<option value="">${tr('自動（跟手機）')}</option>` + Object.entries(LANGS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  $('f-lang').value = savedLang();
+  $('f-lang').onchange = () => setLang($('f-lang').value);
   segmented($('variants'), Object.fromEntries(Object.entries(VARIANTS).map(([k, v]) => [k, v.name])), 'A',
-    async k => { ctx.state.people[me].variant = k; hooks.draw(); if (await patchMe({ variant: k })) toast(WIDGET_HINT); });
+    async k => { ctx.state.people[me].variant = k; hooks.draw(); if (await patchMe({ variant: k })) toast(tr(WIDGET_HINT)); });
   $('themes').innerHTML = Object.entries(THEMES).map(([id, T]) =>
     `<button type="button" class="theme" role="radio" aria-checked="false" data-id="${id}">` +
     `<span class="sw" style="background:${T.bg}"><i style="background:${T.palette[0].awake};width:80%"></i>` +
-    `<i style="background:${T.palette[1].awake};width:60%;align-self:flex-end"></i></span>${T.name}</button>`).join('');
+    `<i style="background:${T.palette[1].awake};width:60%;align-self:flex-end"></i></span>${tr(T.name)}</button>`).join('');
   $('themes').querySelectorAll('button').forEach(b => b.onclick = async () => {
     const id = b.dataset.id, T = THEMES[id];
     crossfade(() => { Object.assign(ctx.state.people[me], { theme: id, ...T.palette[me] }); fillSettings(); hooks.draw(); });
@@ -144,9 +149,9 @@ export function wireSettings() {
     if (el.type === 'color') el.addEventListener('input', () => { ctx.state.people[me][k] = el.value; hooks.draw(); });   // 拖動時先本地預覽
     el.addEventListener('change', async () => {
       const fail = msg => { dirty.add(k); if (errId) fieldErr(errId, msg); else toast(msg); };
-      if (k === 'name' && !el.value.trim()) { fail('名字不能空白'); return; }
-      if (!el.value) { fail('請選一個時間'); return; }
-      if ((k === 'sleepStart' || k === 'sleepEnd') && $('f-sleepStart').value === $('f-sleepEnd').value) { fail('入睡和起床時間不能一樣'); return; }
+      if (k === 'name' && !el.value.trim()) { fail(tr('名字不能空白')); return; }
+      if (!el.value) { fail(tr('請選一個時間')); return; }
+      if ((k === 'sleepStart' || k === 'sleepEnd') && $('f-sleepStart').value === $('f-sleepEnd').value) { fail(tr('入睡和起床時間不能一樣')); return; }
       if (await patchMe({ [k]: el.type === 'color' ? el.value.toUpperCase() : el.value.trim() })) {
         dirty.delete(k); if (errId) fieldErr(errId, '');
       } else fail(ctx.lastError);
@@ -169,10 +174,10 @@ export function wireSettings() {
     const pg = pages.find(x => x.dataset.page === id) || pages[0];
     pages.forEach(x => { x.hidden = x !== pg; x.classList.remove('in', 'back'); });
     if (!reduceMotion()) pg.classList.add(back ? 'back' : 'in');
-    $('sheetTitle').textContent = pg.dataset.title || '設定';
+    $('sheetTitle').textContent = pg.dataset.title || tr('設定');
     parent = pg.dataset.parent || 'main';
     const up = pages.find(x => x.dataset.page === parent);
-    $('setback').lastChild.textContent = (up && up.dataset.title) || '設定';
+    $('setback').lastChild.textContent = (up && up.dataset.title) || tr('設定');
     $('setback').hidden = pg === pages[0];
     $('sheet').scrollTop = 0;
     if (pg !== pages[0]) setTimeout(() => $('setback').focus({ preventScroll: true }), 30);
@@ -193,20 +198,20 @@ export function wireShare() {
   const myLink = `${base}&me=${me}`, partnerLink = `${base}&me=${1 - me}`;
   $('myLink').textContent = myLink;
   $('copyLink').onclick = $('todayInvite').onclick = async () => {
-    if (navigator.share) { try { await navigator.share({ title: '我們的時間', url: partnerLink }); return; } catch { return; } }
-    copy(partnerLink, '已複製邀請連結');
+    if (navigator.share) { try { await navigator.share({ title: tr('我們的時間'), url: partnerLink }); return; } catch { return; } }
+    copy(partnerLink, tr('已複製邀請連結'));
   };
-  $('copyMine').onclick = () => copy(myLink, '已複製我的連結');
+  $('copyMine').onclick = () => copy(myLink, tr('已複製我的連結'));
   const focusUrl = on => `${ORIGIN}/api/rooms/${room}/people/${me}/focus/${on ? 'on' : 'off'}`;
-  $('copyFocusOn').onclick = () => copy(focusUrl(true), '已複製「開啟」網址');
-  $('copyFocusOff').onclick = () => copy(focusUrl(false), '已複製「關閉」網址');
+  $('copyFocusOn').onclick = () => copy(focusUrl(true), tr('已複製「開啟」網址'));
+  $('copyFocusOff').onclick = () => copy(focusUrl(false), tr('已複製「關閉」網址'));
   // iOS 剪貼簿必須在點擊當下寫入，所以先把程式抓好
   let loader = '';
   fetch('/widget/loader.js').then(r => r.text()).then(t => { loader = t; });
   // 複製出去的程式已經填好自己的連結，小工具不用再設定 Parameter（格式要跟 loader 自我更新時一致）
   $('copyLoader').onclick = () => loader
-    ? copy(personalLoader(loader, myLink), '已複製小工具程式')
-    : toast('還在載入，請再按一次');
+    ? copy(personalLoader(loader, savedLang() ? `${myLink}&lang=${savedLang()}` : myLink), tr('已複製小工具程式'))   // 選了語言：小工具也用同一種
+    : toast(tr('還在載入，請再按一次'));
 }
 
 // 用函式替換：連結裡就算有 $& 這種字也不會被當成特殊符號（跟 loader 自我更新時的寫法一致）

@@ -1,4 +1,4 @@
-// 自動產生（node scripts/gen-guides.mjs），不要手改：內容來自 docs/*.md
+// 自動產生（node scripts/gen-guides.mjs），不要手改：內容來自 docs/*.md（繁中）與 docs/<語言>/*.md
 export const GUIDES = [
  {
   "id": "about",
@@ -106,3 +106,8 @@ export const GUIDES = [
   "html": "<p>沒有 App 也能收到通知：iPhone 主畫面小工具（Scriptable）會幫你排 iPhone 通知。</p>\n<h2>有哪幾種</h2>\n<table><thead><tr><th>通知</th><th>什麼時候跳</th><th>準不準時</th></tr></thead><tbody><tr><td>共同時光開始前</td><td>下一段共同時光開始前（準時、提前 10 分、提前 30 分，自己選）</td><td><strong>準時</strong>：事先排好的</td></tr><tr><td>對方傳 ♥（開關上寫的是對方的名字，例如「小美傳 ♥」）</td><td>對方按了 ♥</td><td>晚一點：要等小工具下次更新</td></tr></tbody></table>\n<p>「晚一點」是多久：iPhone 自己決定小工具多久更新一次，通常 5–30 分鐘。想馬上知道，打開網站就是即時的。</p>\n<h2>怎麼開</h2>\n<ol><li>先照 <button type=\"button\" class=\"link guide-link\" data-guide=\"widget\">小工具安裝</button> 把小工具裝好。</li><li>打開 Scriptable，點「我們的時間」跑一次；問要不要允許通知時選「允許」。</li><li>網站 → 右上齒輪「設定」→「進階」→「通知」→ 打開想要的開關；共同時光可以選「準時／提前 10 分／提前 30 分」。</li><li><strong>確認 Scriptable 可以發通知</strong>：iPhone「設定」→「通知」→「Scriptable」→ 打開「允許通知」。（沒打開的話，小工具照常顯示，只是不會跳通知。）</li><li>等小工具下次更新（或長按小工具 →「編輯小工具」→ 點旁邊空白處，通常會馬上更新），就開始了。</li></ol>\n<h2>會不會很吵</h2>\n<ul><li>只通知<strong>對方</strong>做的事，你自己傳的不會通知你。</li><li>剛打開時不會把以前的 ♥ 一口氣補送；超過 12 小時的舊事件也不送。</li><li>共同時光一次只排「下一段」；你們改了作息、行程，下次小工具更新時會自動改期，不會響錯時間。</li><li>只有虛線框的時段（兩人都醒著、但都排了行程）不會發共同時光提醒。</li><li>沒跳通知？見 <button type=\"button\" class=\"link guide-link\" data-guide=\"trouble\">疑難排解</button>。</li><li>點通知會打開網站。</li></ul>\n<h2>關掉</h2>\n<p>設定 → 進階 → 通知，把開關關掉；已經排好的共同時光提醒，會在小工具下次更新時取消。</p>\n<blockquote>通知是在<strong>你自己的</strong> iPhone 上排的，對方看不到你開了哪些通知。</blockquote>"
  }
 ];
+export const GUIDES_I18N = {
+ "en": [],
+ "ja": [],
+ "ko": []
+};

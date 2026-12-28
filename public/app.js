@@ -1,5 +1,5 @@
 // 前端入口：讀網址上的 room / me，跟 Worker 同步狀態，每秒重畫時間軸。各部分在 public/ui/*.js。
-import { inAppBrowser, isAndroid } from './core.mjs';
+import { inAppBrowser, isAndroid, tr } from './core.mjs';
 import { VERSION } from './version.mjs';
 import { $, room, me, deviceTz, POLL_MS, ctx, hooks } from './ui/ctx.js';
 import { api, pull } from './ui/api.js';
@@ -11,6 +11,7 @@ import { fillSettings, wireSettings, wireShare } from './ui/settings.js';
 import { wireHelp } from './ui/help.js';
 import { onboard } from './ui/onboarding.js';
 import { initTimePickers } from './ui/timepick.js';
+import { initLocale } from './ui/i18n.js';
 
 // 下層模組要呼叫的上層函式（同步完要重畫、重填設定、補播特效）
 const fillAll = () => { fillSettings(); fillContact(); };
@@ -18,6 +19,7 @@ Object.assign(hooks, { draw, fillSettings: fillAll, checkNewMessage, checkPartne
 
 // ───────────────────────── 啟動 ─────────────────────────
 async function start() {
+  await initLocale();                                         // 先載入語言：之後畫的每個字都用 tr()
   for (const el of document.querySelectorAll('.ver')) el.textContent = `v${VERSION}`;
   if (!room) {
     $('setup').hidden = false;
@@ -25,7 +27,7 @@ async function start() {
       try {
         const { room } = await api('POST', '/api/rooms', { tz: deviceTz });
         location.href = `/?room=${room}&me=0`;
-      } catch (e) { $('setupErr').textContent = '建立失敗：' + e.message; }
+      } catch (e) { $('setupErr').textContent = tr('建立失敗：') + e.message; }
     };
     return;
   }

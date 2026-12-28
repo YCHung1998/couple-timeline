@@ -1,6 +1,6 @@
 // 首頁：時間軸卡片（renderWidget）、動態（♥、勿擾、出差）、接下來的共同時光、圖例、出差換時區提示、底部 ♥＋聯絡。
 // 精簡版（v1.1.0-dev.11）：不在這裡聊天——留言、特效、長按回應、已看到、一鍵狀態、加到行事曆都拿掉了，聊天交給 LINE。
-import { renderWidget, themeOf, overlapWindows, durZh, personStatus, tonightInfo, tzMoved, boardEvents, cjkSpace, travelCity } from '../core.mjs';
+import { renderWidget, themeOf, overlapWindows, durZh, personStatus, tonightInfo, tzMoved, boardEvents, cjkSpace, travelCity, tr, N_ } from '../core.mjs';
 import { zoneInfo } from '../tzpick.mjs';
 import { $, room, me, ctx, view, escHtml, deviceTz } from './ctx.js';
 import { drawDock } from './compose.js';
@@ -68,14 +68,14 @@ function drawTzMove(now) {
   $('tzmove').hidden = !show;
   if (!show) return;
   const z = zoneInfo(deviceTz);
-  $('tzmoveText').textContent = `你好像在 ${z.flag} ${z.city}（${z.label}）？`;
+  $('tzmoveText').textContent = tr('你好像在 {flag} {city}（{utc}）？', { flag: z.flag, city: z.city, utc: z.label });
 }
 export function wireTzMove() {
   $('tzmoveYes').onclick = async () => {
     const prev = ctx.state.people[me].tz;
     // 出差：只改 tz，不動「平常住的時區」（homeTz）——對方會看到「· 倫敦」；回到家再按一次就恢復。舊房間沒有 homeTz 的，先把原本的記成平常的
     const p = ctx.state.people[me], patch = p.homeTz ? { tz: deviceTz } : { tz: deviceTz, homeTz: prev };
-    if (await patchMe(patch)) { const z = zoneInfo(deviceTz); drawTzMove.key = null; draw(); fillTz(); toast(`已改成 ${z.flag} ${z.city}（${z.label}）`); }
+    if (await patchMe(patch)) { const z = zoneInfo(deviceTz); drawTzMove.key = null; draw(); fillTz(); toast(tr('已改成 {flag} {city}（{utc}）', { flag: z.flag, city: z.city, utc: z.label })); }
     else ctx.state.people[me].tz = prev;
   };
   $('tzmoveNo').onclick = () => {
@@ -85,32 +85,32 @@ export function wireTzMove() {
 }
 // ───────────────────────── 接下來的共同時光 ─────────────────────────
 // 預設只列下一段（兩人各自的當地時間），其餘收成「再 N 段」；「明天」是灰色前綴
-const DAYW = ['', '明天', '後天'];
+const DAYW = ['', N_('明天'), N_('後天')];
 // 3 小時以上的「多久後」只說大概（「約 17 小時」），近的才精確到分鐘
-const aboutZh = ms => ms >= 3 * 3600e3 ? `約 ${Math.round(ms / 3600e3)} 小時` : durZh(ms);
-const dayWord = d => { const w = d < 0 ? '昨天' : DAYW[d] ?? ''; return w ? `<span class="day">${w}</span>` : ''; };
+const aboutZh = ms => ms >= 3 * 3600e3 ? tr('約 {h} 小時', { h: Math.round(ms / 3600e3) }) : durZh(ms);
+const dayWord = d => { const w = d < 0 ? tr('昨天') : DAYW[d] ? tr(DAYW[d]) : ''; return w ? `<span class="day">${w}</span>` : ''; };
 let todayHtml = '', todayOpen = false;
 function drawToday(now) {
   const them = ctx.state.people[1 - me], w = overlapWindows(ctx.state, now);
   const ov = escHtml(ctx.state.overlapColor);
   let note = '', rows = '';
-  if (!w.joined) note = escHtml(cjkSpace(`等${them.name}用邀請連結打開後，這裡會列出你們兩個都醒著、都沒排行程的時段。`));
-  else if (!w.list.length) note = '近兩天沒有共同時光（兩人醒著的時間沒有重疊）。可以到設定調整作息。';
-  else if (w.kind === 'awake') note = '這兩天醒著的時間都有行程。下面是兩人都醒著、但有人排了行程的時段：';
+  if (!w.joined) note = escHtml(cjkSpace(tr('等{name}用邀請連結打開後，這裡會列出你們兩個都醒著、都沒排行程的時段。', { name: them.name })));
+  else if (!w.list.length) note = tr('近兩天沒有共同時光（兩人醒著的時間沒有重疊）。可以到設定調整作息。');
+  else if (w.kind === 'awake') note = tr('這兩天醒著的時間都有行程。下面是兩人都醒著、但有人排了行程的時段：');
   w.list.forEach((win, i) => {
     const [a, b] = [win.local[me], win.local[1 - me]];
-    const when = win.now ? `<b class="live">進行中</b>` : `<b>${aboutZh(win.start - now)}後</b>`;
-    const left = win.now ? ` · 還剩 ${durZh(win.end - now)}` : '';
+    const when = win.now ? `<b class="live">${tr('進行中')}</b>` : `<b>${tr('{d}後', { d: aboutZh(win.start - now) })}</b>`;
+    const left = win.now ? tr(' · 還剩 {d}', { d: durZh(win.end - now) }) : '';
     rows += `<li class="${win.now ? 'now' : ''} ${w.kind === 'awake' ? 'awake' : ''}"${i && !todayOpen ? ' hidden' : ''}><i class="bar" style="--ov:${ov}"></i><div>` +
-      `<div class="t1"><span><span class="day">你</span>${dayWord(a.day)}${a.from}–${a.to}</span>${when}</div>` +
-      `<div class="t2">${escHtml(them.name)} ${dayWord(b.day)}${b.from}–${b.to} · 共 ${durZh(win.dur)}${left}${w.kind === 'awake' ? ' · 有行程' : ''}</div></div></li>`;
+      `<div class="t1"><span><span class="day">${tr('你')}</span>${dayWord(a.day)}${a.from}–${a.to}</span>${when}</div>` +
+      `<div class="t2">${escHtml(them.name)} ${dayWord(b.day)}${b.from}–${b.to} · ${tr('共 {d}', { d: durZh(win.dur) })}${left}${w.kind === 'awake' ? tr(' · 有行程') : ''}</div></div></li>`;
   });
-  const more = w.list.length > 1 ? (todayOpen ? '收起' : `再 ${w.list.length - 1} 段`) : '';
+  const more = w.list.length > 1 ? (todayOpen ? tr('收起') : tr('再 {n} 段', { n: w.list.length - 1 })) : '';
   const invite = me === 0 && !w.joined;
   // 「今晚晚睡」：兩個人的都列出來（「小美今晚改成 01:30 睡、09:00 起（平常 23:00–07:00）」）
   const tonight = [1 - me, me].map(pi => {
     const p = view().people[pi], ti = tonightInfo(p, now);
-    return ti ? escHtml(cjkSpace(`${pi === me ? '你' : p.name}今晚改成 ${ti.start} 睡、${ti.end} 起（平常 ${ti.normal.start}–${ti.normal.end}）`)) : '';
+    return ti ? escHtml(cjkSpace(tr('{name}今晚改成 {start} 睡、{end} 起（平常 {ns}–{ne}）', { name: pi === me ? tr('你') : p.name, start: ti.start, end: ti.end, ns: ti.normal.start, ne: ti.normal.end }))) : '';
   }).filter(Boolean).join('<br>');
   const html = note + '|' + rows + '|' + more + '|' + invite + '|' + tonight;
   if (html === todayHtml) return;                  // 每秒重畫：內容沒變就不動 DOM

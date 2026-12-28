@@ -1,5 +1,5 @@
 // 同步：跟 Worker 的 API（讀、寫自己、寫共用），寫入失敗時把錯誤變成一句人看得懂的話（ctx.lastError）。
-import { friendlyError } from '../core.mjs';
+import { friendlyError, tr } from '../core.mjs';
 import { $, room, me, ctx, hooks } from './ctx.js';
 
 let lastOk = 0;
@@ -8,7 +8,7 @@ let lastOk = 0;
 export async function api(method, path, body) {
   const r = await fetch(path, { method, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error((data.errors || [r.statusText]).join('；'));
+  if (!r.ok) throw new Error((data.errors || [r.statusText]).join(tr('；')));
   return data;
 }
 function accept(next) {
@@ -32,7 +32,7 @@ const offline = m => /Failed to fetch|NetworkError|Load failed|network/i.test(m)
 function showSyncError(e) {
   if (lastOk && !offline(e.message)) return;      // 欄位錯誤（400）不是離線：交給欄位旁的錯誤字
   const el = $('sync');
-  el.textContent = lastOk ? `離線 · 上次 ${new Date(lastOk).toTimeString().slice(0, 5)}` : `連不上：${e.message}`;
+  el.textContent = lastOk ? tr('離線 · 上次 {time}', { time: new Date(lastOk).toTimeString().slice(0, 5) }) : tr('連不上：{err}', { err: e.message });
   el.title = e.message;
   el.hidden = false;
 }

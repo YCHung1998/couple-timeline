@@ -42,7 +42,9 @@ test('請求檢查：問題必填、最多 300 字、對話紀錄最多 6 句、
   assert.equal(validateAsk({ question: 'hi', history: [{ role: 'system', text: 'x' }] }).ok, false, '不能塞 system');
   const v = validateAsk({ question: ' 黃框是什麼 ', history: Array.from({ length: 9 }, (_, i) => ({ role: i % 2 ? 'assistant' : 'user', text: 'q' + i })), context: { joined: true, contact: 'line', name: '偷塞' } });
   assert.equal(v.ok, true); assert.equal(v.question, '黃框是什麼'); assert.equal(v.history.length, 6);
-  assert.deepEqual(v.context, { joined: true, contact: 'line', widget: false });
+  assert.deepEqual(v.context, { joined: true, contact: 'line', widget: false, lang: 'zh-TW' });
+  assert.equal(validateAsk({ question: 'x', context: { lang: 'ja' } }).context.lang, 'ja');
+  assert.equal(validateAsk({ question: 'x', context: { lang: 'fr' } }).context.lang, 'zh-TW', '不認得的語言當繁中');
   assert.equal(validateAsk({ question: 'x', context: { contact: '+886912345678' } }).context.contact, '', '號碼不會被送出');
 });
 test('關鍵字檢索：專有名詞找得到對的說明書', () => {

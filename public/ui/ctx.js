@@ -1,6 +1,6 @@
 // 共用：網址參數（room / me）、這支手機的時區、localStorage 的鍵、同步下來的狀態（ctx.state），以及跨模組的掛鉤（hooks）。
 // 其他模組要呼叫「上層」的函式（例如 draw、fillSettings）時走 hooks，避免互相 import 繞圈。
-import { themeOf, liveState } from '../core.mjs';
+import { themeOf, liveState, tr, N_ } from '../core.mjs';
 
 export const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -14,8 +14,8 @@ export const EV_KEY = `events:${room}:${me}`;          // 這支手機看過對�
 export const ORIGIN = location.origin && location.origin !== 'null' ? location.origin : 'https://couple-timeline.yicheng-self.workers.dev';
 
 // 訊息特效（參考 iOS 18「訊息」的文字特效）；鍵值要跟 src/state.js 的 MSG_FX 一致
-export const FX = { glow: '發光', bloom: '綻放', ripple: '漣漪', bounce: '跳動', type: '打字', hearts: '愛心' };
-export const WIDGET_HINT = '已同步，小工具稍後跟上';
+export const FX = { glow: N_('發光'), bloom: N_('綻放'), ripple: N_('漣漪'), bounce: N_('跳動'), type: N_('打字'), hearts: N_('愛心') };
+export const WIDGET_HINT = N_('已同步，小工具稍後跟上');
 export const HINT_KEY = `hint:msg:${room}:${me}`;     // 第一則留言下面註明一次「不會推播」（存那一則的 msgAt）
 export const MSG_MAX = 60;
 export const NAME_MAX = 20;              // 跟伺服器一樣算 code point；截的時候不切開 emoji

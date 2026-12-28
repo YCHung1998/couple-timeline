@@ -3,7 +3,36 @@
 // 會在 iPhone 的 Scriptable 裡跑：不要用 iOS 15.4 以後才有的語法（Array.prototype.at、Object.hasOwn、structuredClone…）。
 
 /** 小工具畫面程式（public/widget/main.js）需要的介面版本：main.js 要求的版本比這裡新，小工具就改用上一組快取 */
-export const CORE_API = 4;   // 3：planNotifications、tzMoved（第 7 輪）；4：pingWord、widgetMsg、travelCity、cjkSpace（第 8 輪）
+export const CORE_API = 5;   // 3：planNotifications、tzMoved（第 7 輪）；4：pingWord、widgetMsg、travelCity、cjkSpace（第 8 輪）；5：setLocale、tr（多語言）
+
+// ───────────────────────── 多語言（gettext 式） ─────────────────────────
+// 程式裡直接寫繁體中文原文，tr('原文', {變數}) 查翻譯表（public/locales/<語言>.json：原文 → 譯文）；沒翻到就用原文。
+// 原文裡的 {name} 是變數，譯文要保留同樣的 {…}（tests/i18n.test.mjs 檢查）。翻譯表由 npm run i18n 列出要翻的字（public/locales/messages.json）。
+export const LANGS = { 'zh-TW': '繁體中文', en: 'English', ja: '日本語', ko: '한국어' };
+let LANG = 'zh-TW', DICT = null;
+/** 換語言：dict＝那個語言的翻譯表（zh-TW 不用） */
+export function setLocale(lang, dict) { LANG = LANGS[lang] ? lang : 'zh-TW'; DICT = LANG === 'zh-TW' ? null : dict || null; }
+export const getLang = () => LANG;
+/** 只標記「這是要翻譯的字」（放在模組最上層的常數用：那時還沒載入翻譯表，用的地方再 tr） */
+export const N_ = s => s;
+/** 這句在目前的語言有沒有譯文（繁中一律有）：城市名沒翻到時改用英文名，不要中英混雜 */
+export const trHas = s => LANG === 'zh-TW' || !!(DICT && DICT[s]);
+export function tr(s, v) {
+  const o = (DICT && DICT[s]) || s;
+  return v ? o.replace(/\{(\w+)\}/g, (m, k) => (k in v ? String(v[k]) : m)) : o;
+}
+/** 手機的語言偏好（navigator.languages、Scriptable 的 Device.preferredLanguages）→ 我們有的語言；
+ *  有偏好但都不是這四種（法文、德文…）→ 英文；完全不知道（空的）→ 繁中 */
+export function pickLang(prefs) {
+  const list = [].concat(prefs || []).filter(Boolean);
+  if (!list.length) return 'zh-TW';
+  for (const raw of list) {
+    const l = String(raw || '').toLowerCase();
+    if (l.startsWith('zh')) return 'zh-TW';
+    for (const k of ['en', 'ja', 'ko']) if (l === k || l.startsWith(k + '-') || l.startsWith(k + '_')) return k;
+  }
+  return 'en';
+}
 
 // ───────────────────────── 時間單位、時區換算、睡眠判定 ─────────────────────────
 export const MIN = 60e3, H = 60 * MIN, STEP = 5 * MIN, DAY = 24 * H;
@@ -164,30 +193,30 @@ export function busyEnd(p, t) {
 export const busyAge = (p, now) => p.calShare && p.busyAt ? now - p.busyAt : null;
 /** 行事曆分享狀態（兩人都看得到）：off 未分享／wait 開了但手機還沒上傳過／on 已分享／stale 超過一天沒更新（不計入） */
 export function calState(p, now) {
-  if (!p.calShare) return { k: 'off', text: '未分享', short: '未分享' };
+  if (!p.calShare) return { k: 'off', text: tr('未分享'), short: tr('未分享') };
   const age = busyAge(p, now);
-  if (age == null) return { k: 'wait', text: '已開啟，等 iPhone 小工具第一次上傳', short: '等 iPhone 第一次上傳' };
-  if (age > BUSY_STALE) return { k: 'stale', text: `超過一天沒更新（${agoZh(age)}），先不算進共同時光`, short: '超過一天沒更新' };
-  return { k: 'on', text: `已分享 · ${agoZh(age)}更新`, short: `${agoZh(age)}更新` };
+  if (age == null) return { k: 'wait', text: tr('已開啟，等 iPhone 小工具第一次上傳'), short: tr('等 iPhone 第一次上傳') };
+  if (age > BUSY_STALE) return { k: 'stale', text: tr('超過一天沒更新（{ago}），先不算進共同時光', { ago: agoZh(age) }), short: tr('超過一天沒更新') };
+  return { k: 'on', text: tr('已分享 · {ago}更新', { ago: agoZh(age) }), short: tr('{ago}更新', { ago: agoZh(age) }) };
 }
 /** 對方看到的行事曆狀態：只說有沒有連，不寫精確分鐘（不然會被讀成「他手機多久沒動」，有被監視的感覺）；
  *  自己看自己的才有「N 分鐘前更新」 */
 export function calStateFor(p, now, mine) {
   const c = calState(p, now);
   if (mine) return c;
-  if (c.k === 'on') return { k: 'on', text: '已連行事曆', short: '已連行事曆' };
-  if (c.k === 'stale') return { k: 'stale', text: '已連行事曆（超過一天沒更新，先不算）', short: '已連行事曆' };
-  return { k: c.k, text: '沒有連行事曆', short: '沒有連行事曆' };
+  if (c.k === 'on') return { k: 'on', text: tr('已連行事曆'), short: tr('已連行事曆') };
+  if (c.k === 'stale') return { k: 'stale', text: tr('已連行事曆（超過一天沒更新，先不算）'), short: tr('已連行事曆') };
+  return { k: c.k, text: tr('沒有連行事曆'), short: tr('沒有連行事曆') };
 }
 
 // ───────────────────────── 文字：多久前、一鍵狀態、勿擾、♥、出差城市、24 小時制 ─────────────────────────
 /** 「剛剛」「5 分鐘前」「3 小時前」「2 天前」 */
 export function agoZh(ms) {
   const m = Math.floor(Math.max(0, ms) / MIN);
-  if (m < 1) return '剛剛';
-  if (m < 60) return `${m} 分鐘前`;
-  if (m < 24 * 60) return `${Math.floor(m / 60)} 小時前`;
-  return `${Math.floor(m / 1440)} 天前`;
+  if (m < 1) return tr('剛剛');
+  if (m < 60) return tr('{n} 分鐘前', { n: m });
+  if (m < 24 * 60) return tr('{n} 小時前', { n: Math.floor(m / 60) });
+  return tr('{n} 天前', { n: Math.floor(m / 1440) });
 }
 /** 訊息多久前（1 小時內不標，回傳空字串） */
 export const msgAge = (p, now) => p.msg && p.msgAt && now - p.msgAt >= H ? agoZh(now - p.msgAt) : '';
@@ -209,7 +238,7 @@ export function pingWord(p, at = p && p.pingAt) {
   if (!p || !at) return '';
   // 伺服器記下按的那一刻的當地小時（pingH）：之後出差換了時區，「晚安」也不會變成「早安」；舊資料沒有就用現在的時區算
   const h = at === p.pingAt && Number.isInteger(p.pingH) ? p.pingH : local(tzOf(p), at).h;
-  return h >= 21 || h < 5 ? '晚安' : h < 11 ? '早安' : '';
+  return h >= 21 || h < 5 ? tr('晚安') : h < 11 ? tr('早安') : '';
 }
 /** 「♥ 晚安 ×2」：卡片、提示、留言板共用的那一小段（沒有名字） */
 export const pingLabel = p => ['♥', pingWord(p), p && p.pingN > 1 ? `×${p.pingN}` : ''].filter(Boolean).join(' ');
@@ -242,7 +271,7 @@ export const CITY_ZH = {
   'Australia/Melbourne': '墨爾本', 'Australia/Brisbane': '布里斯本', 'Australia/Perth': '伯斯', 'Australia/Adelaide': '阿德雷德', 'Pacific/Auckland': '奧克蘭',
   'Africa/Johannesburg': '約翰尼斯堡', 'Africa/Cairo': '開羅', 'Africa/Lagos': '拉哥斯', 'Africa/Nairobi': '奈洛比',
 };
-export const cityZh = tz => CITY_ZH[tz] || (tz === 'UTC' ? 'UTC' : String(tz || '').split('/').pop().replace(/_/g, ' '));
+export const cityZh = tz => (CITY_ZH[tz] && trHas(CITY_ZH[tz]) ? tr(CITY_ZH[tz]) : '') || (tz === 'UTC' ? 'UTC' : String(tz || '').split('/').pop().replace(/_/g, ' '));
 /** 出差中：現在的時區跟平常住的（homeTz）不一樣 → 回傳現在所在城市（「倫敦」）；沒在出差回傳空字串 */
 export const travelCity = p => p && p.tz && p.homeTz && p.homeTz !== p.tz ? cityZh(p.tz) : '';
 /** 「9:07」：某時區的 H:MM（小時不補零，24 小時制） */
@@ -252,7 +281,7 @@ export function whenZh(tz, now, at) {
   if (now - at < 12 * H) return agoZh(now - at);
   const a = wall(tz, at), d = Math.round((Date.UTC(...ymdOf(wall(tz, now))) - Date.UTC(...ymdOf(a))) / DAY);
   const time = `${String(a.h).padStart(2, '0')}:${String(a.m).padStart(2, '0')}`;
-  return d === 0 ? `今天 ${time}` : d === 1 ? `昨天 ${time}` : `${a.mo}/${a.d} ${time}`;
+  return d === 0 ? tr('今天 {time}', { time }) : d === 1 ? tr('昨天 {time}', { time }) : `${a.mo}/${a.d} ${time}`;
 }
 const ymdOf = w => [w.y, w.mo - 1, w.d];
 /** 時間選擇器的值：「7:05」「07:05」「0705」都收，回傳「07:05」；不合法回傳 null */
@@ -310,16 +339,16 @@ export function boardEvents(state, me, now, maxAge = 12 * H) {
   const S = liveState(state, now), mine = S.people[me], them = S.people[1 - me], out = [];
   if (!them.tz) return out;
   const tz = tzOf(mine), when = at => hm24(tz, at), recent = at => at && now - at < maxAge && happened(at, now);
-  if (them.focus && recent(them.focus.at)) out.push({ k: 'focus', at: them.focus.at, text: cjkSpace(`${them.name} ${them.focus.on && focusOn(them, now) ? '開了勿擾' : '關了勿擾'} · ${when(them.focus.at)}`) });
+  if (them.focus && recent(them.focus.at)) out.push({ k: 'focus', at: them.focus.at, text: cjkSpace(tr(them.focus.on && focusOn(them, now) ? '{name} 開了勿擾 · {time}' : '{name} 關了勿擾 · {time}', { name: them.name, time: when(them.focus.at) })) });
   const q = activeStatus(them, now);
-  if (q && recent(q.at)) out.push({ k: 'status', at: q.at, text: cjkSpace(`${them.name} 設成 ${STATUS_TEXT[q.k]} · ${when(q.at)}`) });
+  if (q && recent(q.at)) out.push({ k: 'status', at: q.at, text: cjkSpace(tr('{name} 設成 {status} · {time}', { name: them.name, status: tr(STATUS_TEXT[q.k]), time: when(q.at) })) });
   const city = travelCity(them);
-  if (city) out.push({ k: 'travel', at: 0, text: cjkSpace(`${them.name} 換到${city}時間`) });
+  if (city) out.push({ k: 'travel', at: 0, text: cjkSpace(tr('{name} 換到{city}時間', { name: them.name, city })) });
   // ♥：兩個人裡最新的那一次，只留一行
   const pings = [[mine, true], [them, false]].filter(([p]) => p.pingAt && recent(p.pingAt)).sort((a, b) => b[0].pingAt - a[0].pingAt);
   if (pings.length) {
     const [p, isMe] = pings[0];
-    out.push({ k: 'ping', at: p.pingAt, mine: isMe, text: cjkSpace(`${isMe ? '你傳了' : `${p.name} 傳了`} ${pingLabel(p)} · ${agoZh(now - p.pingAt)}`) });
+    out.push({ k: 'ping', at: p.pingAt, mine: isMe, text: cjkSpace(tr(isMe ? '你傳了 {ping} · {ago}' : '{name} 傳了 {ping} · {ago}', { name: p.name, ping: pingLabel(p), ago: agoZh(now - p.pingAt) })) });
   }
   return out.sort((a, b) => a.at - b.at);
 }
@@ -567,8 +596,8 @@ export function fit(s, maxW, size, weight) {
 export function durZh(ms) {
   if (ms == null) return '—';
   const m = Math.max(0, Math.round(ms / MIN)), h = Math.floor(m / 60), r = m % 60;
-  if (!h) return `${r} 分鐘`;
-  return r ? `${h} 小時 ${r} 分` : `${h} 小時`;
+  if (!h) return tr('{m} 分鐘', { m: r });
+  return r ? tr('{h} 小時 {m} 分', { h, m: r }) : tr('{h} 小時', { h });
 }
 /** 倒數計時字串，格式跟 iOS 計時文字一樣：1 小時以上 H:MM:SS，以下 M:SS */
 export const durTimer = ms => {
@@ -582,44 +611,44 @@ export const QUICK_COLOR = { call: 'go', later: 'busy', busy: 'busy', sleep: 'se
 /** 一個人現在的狀態字，優先順序：勿擾（專注模式）＞一鍵狀態＞忙到 HH:MM（行事曆，當地時間）＞通常在睡＞醒著
  *  用字要誠實：「醒著」只代表照作息醒著、行事曆上沒排事，不是「有空找你」；「通常在睡」是照設定的作息算的，不是真的在睡 */
 export function personStatus(p, t, th = TH) {
-  if (!p.tz) return { k: 'none', text: '尚未加入', color: th.secondary };
-  if (focusOn(p, t)) return { k: 'focus', text: '勿擾', color: th.focus };
+  if (!p.tz) return { k: 'none', text: tr('尚未加入'), color: th.secondary };
+  if (focusOn(p, t)) return { k: 'focus', text: tr('勿擾'), color: th.focus };
   const q = activeStatus(p, t);
-  if (q) return { k: 'quick', key: q.k, text: STATUS_TEXT[q.k], color: th[QUICK_COLOR[q.k]], until: q.until };
+  if (q) return { k: 'quick', key: q.k, text: tr(STATUS_TEXT[q.k]), color: th[QUICK_COLOR[q.k]], until: q.until };
   const be = busyEnd(p, t);
-  if (be != null) return { k: 'busy', text: `忙到 ${hhmm(local(tzOf(p), be))}`, color: th.busy, until: be };
-  if (workingAt(p, t)) return { k: 'work', text: '上班中', color: th.busy };
-  if (sleepingAt(p, t)) return { k: 'sleep', text: '通常在睡', color: th.secondary };
-  return { k: 'free', text: '醒著', color: th.free };
+  if (be != null) return { k: 'busy', text: tr('忙到 {time}', { time: hhmm(local(tzOf(p), be)) }), color: th.busy, until: be };
+  if (workingAt(p, t)) return { k: 'work', text: tr('上班中'), color: th.busy };
+  if (sleepingAt(p, t)) return { k: 'sleep', text: tr('通常在睡'), color: th.secondary };
+  return { k: 'free', text: tr('醒著'), color: th.free };
 }
 
 // ───────────── 精簡版：聯絡對方（聊天交給 LINE／WhatsApp／FaceTime／電話） ─────────────
 // 方式與號碼只存在這支手機（不上傳）。line：打開 LINE 的聊天列表（LINE 不能用網址直接指定某個聊天室）
 export const CONTACT_KINDS = { line: 'LINE', whatsapp: 'WhatsApp', facetime: 'FaceTime', tel: '電話' };
 // 小工具右下「今天共…」：長到短三種說法，放得下哪個用哪個（core 的 footer 會挑）
-const totalNote = ms => { const d = durZh(ms), h = Math.round(ms / 1800e3) / 2; return `今天共 ${d}｜今天 ${d}｜今天 ${h} 小時`; };   // 一定留「今天」：跟「下一段共 1 小時」才分得出來
+const totalNote = ms => { const d = durZh(ms), h = Math.round(ms / 1800e3) / 2; return tr('今天共 {d}｜今天 {d}｜今天 {h} 小時', { d, h }); };   // 一定留「今天」：跟「下一段共 1 小時」才分得出來
 // LINE 不開放用網址打開某個好友的聊天室（官方只給官方帳號用）：
 //   有填他的個人連結（https://line.me/ti/p/…）→ 打開他的個人頁，再按一下「聊天」
 //   沒填 → 打開「分享給…」並先打好訊息（msg），他通常排在最近聯絡的第一個
 export const LINE_LINK = /^https:\/\/line\.me\/(R\/)?ti\/p\/[\w~@%.-]{2,80}$/;
 export function contactUrl(c, msg = '') {
   if (!c || !CONTACT_KINDS[c.k]) return '';
-  if (c.k === 'line') { const v = String(c.v || '').trim(); return LINE_LINK.test(v) ? v : 'https://line.me/R/share?text=' + encodeURIComponent(msg || '在嗎？'); }
+  if (c.k === 'line') { const v = String(c.v || '').trim(); return LINE_LINK.test(v) ? v : 'https://line.me/R/share?text=' + encodeURIComponent(msg || tr('在嗎？')); }
   const v = String(c.v || '').trim().replace(/[\s()-]/g, '');
   if (c.k === 'facetime') return /^(\+?\d{6,15}|[^@\s]+@[^@\s]+\.[^@\s]+)$/.test(v) ? 'facetime:' + v : '';
   if (!/^\+?\d{6,15}$/.test(v)) return '';
   return c.k === 'whatsapp' ? 'https://wa.me/' + v.replace(/^\+/, '') : 'tel:' + v;
 }
 /** 「聯絡」先打好的那句話：「在嗎？看到你那邊 21:24」（對方還沒加入就只寫「在嗎？」） */
-export function contactMsg(p, t) { return p && p.tz ? `在嗎？看到你那邊 ${hhmm(local(tzOf(p), t))}` : '在嗎？'; }
+export function contactMsg(p, t) { return p && p.tz ? tr('在嗎？看到你那邊 {time}', { time: hhmm(local(tzOf(p), t)) }) : tr('在嗎？'); }
 // 按「聯絡」前提醒一下：對方在睡／勿擾／忙／上班時回一句話（null＝現在找他沒問題）
 export function contactNudge(p, t) {
   const st = personStatus(p, t), at = hhmm(local(tzOf(p), t));
-  if (st.k === 'sleep') return `${p.name}那邊 ${at}，通常在睡`;
-  if (st.k === 'focus') return `${p.name}開了勿擾`;
-  if (st.k === 'busy') return `${p.name}${st.text}`;
-  if (st.k === 'work') return `${p.name}上班中（那邊 ${at}）`;
-  if (st.k === 'quick' && st.key !== 'call') return `${p.name}：${st.text}`;
+  if (st.k === 'sleep') return tr('{name}那邊 {time}，通常在睡', { name: p.name, time: at });
+  if (st.k === 'focus') return tr('{name}開了勿擾', { name: p.name });
+  if (st.k === 'busy') return tr('{name}{status}', { name: p.name, status: st.text });
+  if (st.k === 'work') return tr('{name}上班中（那邊 {time}）', { name: p.name, time: at });
+  if (st.k === 'quick' && st.key !== 'call') return tr('{name}：{status}', { name: p.name, status: st.text });
   return null;
 }
 
@@ -665,11 +694,11 @@ function kit(P, state, t, opts) {
   // 狀態字（11pt semibold、有顏色）；忙碌時前面放一個 10×8 的斜線小圖示，看得懂長條上的斜線是什麼
   // short＝擠不下時「忙到 HH:MM」縮成「忙碌中」的寬度；勿擾前面放一個小彎月（跟 iOS 專注模式的圖示一樣的意思）
   const ICON = { busy: 14, work: 14, focus: 12 };
-  const statusW = (st, short) => textW(st.k === 'busy' && short ? '忙碌中' : st.text, 11, 'semibold') + (ICON[st.k] || 0);
+  const statusW = (st, short) => textW(st.k === 'busy' && short ? tr('忙碌中') : st.text, 11, 'semibold') + (ICON[st.k] || 0);
   const statusTag = (x, base, st, maxW = Infinity) => {
     let s = st.text;
     if (st.k === 'busy' || st.k === 'work') {                         // 行事曆、上班時間：前面都是斜線小圖示
-      if (st.k === 'busy' && maxW < 14 + textW('忙到 00:00', 11, 'semibold')) s = '忙碌中';
+      if (st.k === 'busy' && maxW < 14 + textW(tr('忙到 {time}', { time: '00:00' }), 11, 'semibold')) s = tr('忙碌中');
       P.rect(x, base - 8, 10, 8, { r: 2, fill: st.color });
       P.hatch(x, base - 8, 10, 8, TH.bg, { opacity: .7, clip: { x, y: base - 8, w: 10, h: 8, r: 2 } });
     } else if (st.k === 'focus') {
@@ -718,7 +747,7 @@ function kit(P, state, t, opts) {
   const personBar = (pi, x, y, w, h, tl) => {
     const { p, joined, awake, sleepColor } = person(pi);
     if (!joined) {
-      const s = cjkSpace(`等${fit(p.name, 60, 11, 'semibold')}加入`), tw = textW(s, 11, 'semibold');
+      const s = cjkSpace(tr('等{name}加入', { name: fit(p.name, 60, 11, 'semibold') })), tw = textW(s, 11, 'semibold');
       P.rect(x, y, w, h, { r: h / 2, stroke: TH.label, strokeWidth: 1, strokeOpacity: .25 });
       P.rect(x + w / 2 - tw / 2 - 5, y - 1, tw + 10, h + 2, { fill: TH.bg });   // 字壓在外框上：字後面墊底色，框線在字的地方斷開
       P.text(x + w / 2, y + h / 2 + 4, s, { size: 11, fill: TH.secondary, weight: 'semibold', anchor: 'middle' });
@@ -757,7 +786,7 @@ function kit(P, state, t, opts) {
     let lastRight = -Infinity;
     for (const tk of tl.ticks[pi]) {
       if (tk.h % every) continue;
-      const midnight = tk.h === 0, s = midnight ? (WD[tk.wd] || tk.wd) : String(tk.h);
+      const midnight = tk.h === 0, s = midnight ? (WD[tk.wd] ? tr(WD[tk.wd]) : tk.wd) : String(tk.h);
       const weight = midnight ? 'semibold' : undefined, tw = textW(s, 11, weight);
       let left = x + tk.x * w - tw / 2;
       if (left < x) { if (!clamp) continue; left = x; }
@@ -790,10 +819,10 @@ function kit(P, state, t, opts) {
     P.circle(M + 4, B - 4, 4, { fill: now ? TH.go : ov });
     let x = M + 12, invite = false;
     const say = (s, fill = TH.secondary) => { P.text(x, B, s, { ...lab, fill }); x += textW(s, 13, 'semibold'); };
-    if (!st.joined) { say(cjkSpace(`等${fit(them.name, 70, 13, 'semibold')}加入`)); invite = true; }
+    if (!st.joined) { say(cjkSpace(tr('等{name}加入', { name: fit(them.name, 70, 13, 'semibold') }))); invite = true; }
     else if (st.until == null) {
       const hrs = Math.round(tl.awake.reduce((a, [p, q]) => a + (q - p), 0) * 24 * 2) / 2;
-      say(st.fallback ? (hrs ? `兩人都醒著 ${hrs} 小時，但都排了行程` : '醒著的時間都有行程') : '近兩天沒有共同時光');
+      say(st.fallback ? (hrs ? tr('兩人都醒著 {h} 小時，但都排了行程', { h: hrs }) : tr('醒著的時間都有行程')) : tr('近兩天沒有共同時光'));
     } else {
       // 倒數一律每秒跳（Eason 選的；小工具上是 iOS 計時文字）。旁邊寫絕對時間（自己的當地時間）：iOS 很久沒重畫時，
       // 倒數歸零後會變成往上數，看絕對時間才不會誤會。
@@ -804,12 +833,12 @@ function kit(P, state, t, opts) {
       const busyRight = !!(opts.note || pingLine(them.p, t) || widgetMsg(them.p, t));
       const need = busyRight ? 110 : 0;
       if (now) {
-        const full = `現在就能聊 · 到 ${at} · 還剩`, short = '現在就能聊 · 還剩';
+        const full = tr('現在就能聊 · 到 {time} · 還剩', { time: at }), short = tr('現在就能聊 · 還剩');
         say(x + textW(full, 13, 'semibold') + 4 + numW + need + 14 <= R ? full : short, TH.go); x += 4;
         P.text(x, B, num, { size: 13, fill: TH.go, weight: 'semibold', tabular: true, live: t + st.until });
         x += numW;
       } else {
-        say('距離共同時光'); x += 4;
+        say(tr('距離共同時光')); x += 4;
         P.text(x, B, num, { size: 13, fill: TH.label, weight: 'semibold', tabular: true, live: t + st.until });
         x += numW;
         const abs = `· ${at}`, aw = textW(abs, 11) + 6;
@@ -819,7 +848,7 @@ function kit(P, state, t, opts) {
     const avail = R - x - 14;
     // note 可以是「長說法｜短說法」：放不下長的就用短的（共同時光中「現在就能聊 · 還剩」佔掉左邊時，不會被截成「打開網…」）
     if (opts.note) { const alts = opts.note.split('｜'), n = alts.find(v => textW(v, 13) <= avail) || alts[alts.length - 1]; P.text(R, B, fit(n, avail, 13), { size: 13, fill: TH.secondary, anchor: 'end' }); return; }
-    if (invite) { if (opts.me === 0) P.text(R, B, fit('設定 → 分享邀請連結', avail, 13), { size: 13, fill: TH.tint, anchor: 'end' }); return; }   // 只有建立的人（me=0）有邀請連結
+    if (invite) { if (opts.me === 0) P.text(R, B, fit(tr('設定 → 分享邀請連結'), avail, 13), { size: 13, fill: TH.tint, anchor: 'end' }); return; }   // 只有建立的人（me=0）有邀請連結
     if (pingLine(them.p, t)) { pingTag(R, B, them.p, avail, 13, 'end'); return; }   // 30 分鐘內的 ♥：比訊息新就先顯示「小美：♥ 晚安」
     const msg = widgetMsg(them.p, t);                                  // 只顯示 6 小時內的留言（昨天的「在開會」不會看起來像現在）
     if (msg) {
@@ -848,7 +877,7 @@ function variantA(P, state, order, t, opts) {
   order.forEach((pi, r) => {
     const y = T[r], { st: ps, name, awake } = k.person(pi), mine = r === 0;
     k.nameTag(M, y + 11, awake, name, X - M - 6, pi);
-    k.clockText(M, y + 32, pi, mine ? 15 : 18);
+    k.clockText(M, y + 32, pi, 18);                                   // 兩個時鐘一樣大（Eason：大小不一要統一）；主角靠顏色分：自己的是次要灰
     k.statusTag(M, y + 46, ps, X - M - 6);
     k.personBar(pi, X, y + BY, W, BH, tl);
     k.ticks(tl, pi, X, W, y + 46, 6, true, nowX, r === 0 ? edges : []);
@@ -897,26 +926,26 @@ function variantC(P, state, order, t, opts) {
   P.rect(M, M, TW, B - M, { r: 12, fill: TH.label, opacity: light ? .05 : .08,
     ...(now ? { stroke: k.frame, strokeWidth: 1.5, strokeOpacity: 1 } : {}) });
   P.circle(M + 16, M + 16, 4, { fill: now ? TH.go : k.ov });
-  P.text(M + 24, M + 20, now ? '現在就能聊' : '共同時光', { size: 12, fill: now ? TH.go : TH.label, weight: 'semibold' });
+  P.text(M + 24, M + 20, now ? tr('現在就能聊') : tr('共同時光'), { size: 12, fill: now ? TH.go : TH.label, weight: 'semibold' });
   const dayTl = timeline(state, dayStart(tzOf(state.people[order[0]]), t), DAY);
   let foot = (opts.note || '').split('｜')[0];
   if (!st.joined) {
-    P.text(M + 12, M + 58, '等對方', { size: 22, fill: TH.label, weight: 'bold' });
-    P.text(M + 12, M + 80, '加入後開始倒數', { size: 12, fill: TH.tick });
+    P.text(M + 12, M + 58, tr('等對方'), { size: 22, fill: TH.label, weight: 'bold' });
+    P.text(M + 12, M + 80, tr('加入後開始倒數'), { size: 12, fill: TH.tick });
   } else if (st.until == null && st.fallback) {                      // 醒著的時間都有行程：寫清楚「醒著幾小時、但都有事」
     const hrs = Math.round(dayTl.awake.reduce((a, [p, q]) => a + (q - p), 0) * 24 * 2) / 2;
     P.text(M + 12, M + 58, hrs ? `${hrs}h` : '—', { size: 26, fill: TH.label, weight: 'bold', tabular: true });
-    P.text(M + 12, M + 80, '兩人都醒著', { size: 12, fill: TH.tick });
-    P.text(M + 12, M + 96, '但都排了行程', { size: 12, fill: TH.tick });
+    P.text(M + 12, M + 80, tr('兩人都醒著'), { size: 12, fill: TH.tick });
+    P.text(M + 12, M + 96, tr('但都排了行程'), { size: 12, fill: TH.tick });
   } else if (st.until == null) {
     P.text(M + 12, M + 58, '—', { size: 26, fill: TH.label, weight: 'bold' });
-    P.text(M + 12, M + 80, '近兩天沒有', { size: 12, fill: TH.tick });
+    P.text(M + 12, M + 80, tr('近兩天沒有'), { size: 12, fill: TH.tick });
   } else {
     const hero = durTimer(st.until), hs = [30, 26, 22, 20].find(z => textW(hero, z, 'bold') <= TW - 24) || 20;
     P.text(M + 12, M + 60, hero, { size: hs, fill: now ? TH.go : TH.label, weight: 'bold', tabular: true, live: t + st.until });
     // 「後開始 · 19:30」：絕對時間（自己的當地時間），小工具很久沒重畫時也看得懂
-    P.text(M + 12, M + 80, `${now ? '後結束' : '後開始'} · ${hhmm(local(tzOf(state.people[order[0]]), t + st.until))}`, { size: 12, fill: TH.tick, tabular: true });
-    if (!foot) foot = `今天 ${Math.round(k.todayTotal(dayTl) / H * 10) / 10} 小時`;
+    P.text(M + 12, M + 80, tr(now ? '後結束 · {time}' : '後開始 · {time}', { time: hhmm(local(tzOf(state.people[order[0]]), t + st.until)) }), { size: 12, fill: TH.tick, tabular: true });
+    if (!foot) foot = tr('今天 {h} 小時', { h: Math.round(k.todayTotal(dayTl) / H * 10) / 10 });
   }
   if (foot) P.text(M + 12, B - 10, fit(foot, TW - 24, 11), { size: 11, fill: TH.tick });
   // 右：兩列
@@ -958,13 +987,13 @@ export function describe(state, order, t) {
   state = liveState(state, t);
   const st = status(state, t);
   const say = (p, who) => {
-    if (!p.tz) return `${p.name}還沒加入`;
+    if (!p.tz) return tr('{name}還沒加入', { name: p.name });
     const lt = local(tzOf(p), t);
-    return `${who || p.name} ${lt.h} 點 ${String(lt.m).padStart(2, '0')} 分，${personStatus(p, t).text}`;
+    return tr('{name} {h} 點 {m} 分，{status}', { name: who || p.name, h: lt.h, m: String(lt.m).padStart(2, '0'), status: personStatus(p, t).text });
   };
-  return [say(state.people[order[1]]), say(state.people[order[0]], '你'),
-    !st.joined ? '等對方加入' : st.until == null ? (st.fallback ? '醒著的時間都有行程' : '近兩天沒有共同時光')
-      : st.inOverlap ? `現在就能聊，共同時光還剩 ${durZh(st.until)}` : `距離共同時光 ${durZh(st.until)}`].join('；');
+  return [say(state.people[order[1]]), say(state.people[order[0]], tr('你')),
+    !st.joined ? tr('等對方加入') : st.until == null ? (st.fallback ? tr('醒著的時間都有行程') : tr('近兩天沒有共同時光'))
+      : st.inOverlap ? tr('現在就能聊，共同時光還剩 {d}', { d: durZh(st.until) }) : tr('距離共同時光 {d}', { d: durZh(st.until) })].join(tr('；'));
 }
 
 /** 是不是在 LINE、Facebook、Instagram、Messenger、微信裡開的網頁（這些 App 內建的瀏覽器不能「加入主畫面」） */
@@ -1025,7 +1054,7 @@ export function svgPainter() {
         `<pattern id="${pid}" patternUnits="userSpaceOnUse" width="${HATCH.pitch}" height="${HATCH.pitch}" patternTransform="rotate(45)"><rect width="${HATCH.width}" height="${HATCH.pitch}" fill="${color}"/></pattern>`;
       out += `<g clip-path="url(#${cid})"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${pid})" fill-opacity="${o.opacity ?? 1}"/></g>`;
     },
-    svg(label = '雙時區時間軸') {
+    svg(label = tr('雙時區時間軸')) {
       return `<svg viewBox="0 0 ${SIZE.w} ${SIZE.h}" width="100%" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang TC', sans-serif" role="img" aria-label="${esc(label)}"><defs>${defs}</defs>${out}</svg>`;
     },
   };
@@ -1051,13 +1080,13 @@ export function dropDangling(s) {
 /** 伺服器回的錯誤 → 給人看的一句話（找不到對應的就原樣顯示） */
 export function friendlyError(msg) {
   const m = String(msg || '');
-  if (/name/.test(m)) return '名字不能空白，最多 20 個字';
-  if (/入睡和起床時間不能一樣/.test(m)) return '入睡和起床時間不能一樣';
-  if (/sleepStart|sleepEnd|sleepWeekend|sleepTonight/.test(m)) return '時間格式不對（入睡和起床不能一樣）';
-  if (/work/.test(m)) return '上班時間格式不對（開始和結束不能一樣，至少選一天）';
-  if (/msg/.test(m)) return '留言最多 60 個字';
-  if (/tz/.test(m)) return '這個時區不能用，請從清單選';
-  if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return '連不上網路，稍後再試';
+  if (/name/.test(m)) return tr('名字不能空白，最多 20 個字');
+  if (/入睡和起床時間不能一樣/.test(m)) return tr('入睡和起床時間不能一樣');
+  if (/sleepStart|sleepEnd|sleepWeekend|sleepTonight/.test(m)) return tr('時間格式不對（入睡和起床不能一樣）');
+  if (/work/.test(m)) return tr('上班時間格式不對（開始和結束不能一樣，至少選一天）');
+  if (/msg/.test(m)) return tr('留言最多 60 個字');
+  if (/tz/.test(m)) return tr('這個時區不能用，請從清單選');
+  if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return tr('連不上網路，稍後再試');
   return m;
 }
 /** 對方加入後才能用的東西（想你、特效、一鍵狀態）：對方還沒加入時，送了他也收不到 */
@@ -1105,13 +1134,13 @@ export function planNotifications(state, me, now, cache, prefix) {
     if (next) {
       at = next.start - lead;
       const [a, b] = me === 0 ? [next.local[0], next.local[1]] : [next.local[1], next.local[0]];
-      const head = lead ? `再 ${n.overlapLead} 分鐘就是共同時光` : '共同時光開始了';
-      body = `${head}（你 ${a.from} · ${them.name} ${b.from}），到 ${a.to}`;
+      const head = lead ? tr('再 {n} 分鐘就是共同時光', { n: n.overlapLead }) : tr('共同時光開始了');
+      body = tr('{head}（你 {me} · {name} {them}），到 {to}', { head, me: a.from, name: them.name, them: b.from, to: a.to });
     }
   }
   if (at !== c.overlapAt) {
     if (at == null) out.remove.push(idOverlap);
-    else out.schedule.push({ id: idOverlap, at, title: '我們的時間', body });
+    else out.schedule.push({ id: idOverlap, at, title: tr('我們的時間'), body });
     c.overlapAt = at;
   }
   // ── 對方的留言、想你、一鍵狀態 ──
@@ -1122,9 +1151,9 @@ export function planNotifications(state, me, now, cache, prefix) {
     if (n.msg && ev.msgAt > c.msgAt && fresh(ev.msgAt))
       out.deliver.push({ id: `${prefix}-msg`, title: them.name, body: them.msg });
     if (n.ping && ev.pingAt > c.pingAt && fresh(ev.pingAt))
-      out.deliver.push({ id: `${prefix}-ping`, title: '我們的時間', body: `${them.name}：${pingLabel(them)}` });
+      out.deliver.push({ id: `${prefix}-ping`, title: tr('我們的時間'), body: tr('{name}：{status}', { name: them.name, status: pingLabel(them) }) });
     if (n.ping && st && ev.statusAt > c.statusAt && fresh(ev.statusAt))
-      out.deliver.push({ id: `${prefix}-status`, title: them.name, body: `${STATUS_TEXT[st.k]}（${hhmm(local(tzOf(mine), st.until))} 前）` });
+      out.deliver.push({ id: `${prefix}-status`, title: them.name, body: tr('{status}（{time} 前）', { status: tr(STATUS_TEXT[st.k]), time: hhmm(local(tzOf(mine), st.until)) }) });
   }
   // 不管有沒有開通知都記下最新的：之後才打開通知，不會一口氣補送舊的
   c.msgAt = Math.max(c.msgAt, ev.msgAt); c.pingAt = Math.max(c.pingAt, ev.pingAt); c.statusAt = Math.max(c.statusAt, ev.statusAt);
