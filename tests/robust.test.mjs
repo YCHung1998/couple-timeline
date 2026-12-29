@@ -164,7 +164,7 @@ test('畫面程式與共用程式版本對不上（新 main 配舊 core）：整
   const files = { ...good };
   const e = installScriptable({ files, parameter: LINK });
   await e.run();                                              // 存下好的一對
-  files['/widget/main.js'] = good['/widget/main.js'].replace('const NEED_CORE = 2;', 'const NEED_CORE = 99;');   // 網站上的 main 要求更新的 core
+  files['/widget/main.js'] = good['/widget/main.js'].replace('const NEED_CORE = 8;', 'const NEED_CORE = 99;');   // 網站上的 main 要求更新的 core
   const w = await e.run();
   assert.ok(w.backgroundImage, '用上一組好的畫');
   files['/widget/main.js'] = good['/widget/main.js'].replace("const PRE =", "throw new Error('壞掉的新版'); const PRE =");   // 新版一跑就丟錯
@@ -197,7 +197,7 @@ test('連結裡有 $& 之類的字：填進小工具程式時不會被當成特�
 
 test('core 與 main 都帶有身分標記與介面版本', () => {
   assert.match(pub('core.mjs'), /@our-time-core/);
-  assert.match(pub('core.mjs'), /export const CORE_API = 7;/);
+  assert.match(pub('core.mjs'), /export const CORE_API = 8;/);
   assert.match(pub('widget/main.js'), /@our-time-main/);
-  assert.match(pub('widget/main.js'), /const NEED_CORE = 6;/);
+  assert.match(pub('widget/main.js'), /const NEED_CORE = 8;/);
 });

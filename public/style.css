@@ -756,3 +756,13 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
     100% { filter: brightness(1); }
   }
 }
+
+.family-preview { display:flex; overflow-x:auto; align-items:center; gap:12px; scroll-snap-type:x proximity; padding:12px 0; }
+.family-preview > div { flex:none; width: min(338px, 100%); border-radius:22px; overflow:hidden; scroll-snap-align:center; background:#24252a; }
+.family-preview .small { width:158px; }
+.family-preview .accessoryCircular { width:72px; border-radius:50%; }
+.family-preview .accessoryRectangular { width:160px; border-radius:8px; }
+.family-preview svg { display:block; }
+.family-preview.frosted :is(.small,.medium) { background:linear-gradient(130deg,#3b5372,#69445a); }
+#glassPreview, .spage summary { min-height:44px; line-height:44px; }
+#glassPreview[aria-pressed=true]::before { content:'✓ '; }

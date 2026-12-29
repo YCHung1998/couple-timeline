@@ -207,11 +207,13 @@ test('時鐘：從當地午夜往上數，數到的就是現在的當地時間�
   secs.sort((a, b) => a - b).forEach((s, i) => near(shown[i], s, 2, '時鐘＝當地時間'));
 });
 
-test('medium C：大字倒數也是計時文字；large 直接畫在圖裡', async () => {
+test('medium C：大字倒數也是計時文字；large 保留計時文字與專屬時段清單', async () => {
   const c = await installScriptable({ files, parameter: LINK + '&v=C' }).run();
   assert.equal(c.allDates().filter(d => d.font.size >= 20).length, 1, '一個大字倒數');
   const large = await installScriptable({ files, parameter: LINK, family: 'large' }).run();
-  assert.equal(large.allDates().length, 0);
+  assert.ok(large.allDates().length >= 2);
+  assert.equal(large.backgroundImage.size.height, 354);
+  assert.match(large.backgroundImage.svg(), /接下來的共同時光/);
   assert.match(large.backgroundImage.svg(), /\d+:\d\d/);
 });
 
@@ -400,4 +402,14 @@ test('小型、鎖定畫面的狀態字跟中型同一套（上班中、醒著�
   // 醒著、沒行程：寫「醒著」（以前小型和鎖定畫面不寫）
   const awake = { sleepStart: '23:59', sleepEnd: '00:00' };
   for (const fam of ['small', 'accessoryRectangular']) assert.match(await run(awake, fam), /醒著/, fam);
+});
+
+test('#18 #19 鎖定圓環、雙條與雙環有各自正確的背景比例', async () => {
+  for (const [family, option, width, height] of [['small','',158,158],['small','&small=rings',158,158],['accessoryCircular','',72,72],['accessoryRectangular','',160,72]]) {
+    const w = await installScriptable({ files, parameter: LINK + option, family }).run();
+    assert.ok(w.backgroundImage, shownText(w));
+    assert.equal(w.backgroundImage.size.width, width);
+    assert.equal(w.backgroundImage.size.height, height);
+    assert.doesNotMatch(w.backgroundImage.svg(), /NaN|undefined/);
+  }
 });

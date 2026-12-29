@@ -2,7 +2,7 @@
 // 版面與網頁共用 /core.mjs，這裡只負責把 painter 指令翻成 Scriptable 的 DrawContext。
 // pre＝新版 loader 已經抓好（而且驗過）的 { core, state }；舊版 loader 沒有 pre，就自己用 getText 抓。
 // 會在 iPhone 的 Scriptable 裡跑：不要用 iOS 15.4 以後才有的語法（Array.prototype.at、Object.hasOwn、structuredClone…）。
-const NEED_CORE = 6;                                   // 需要的 core.mjs 介面版本（core 的 CORE_API）；太舊就丟錯，loader 會改用上一組好的
+const NEED_CORE = 8;                                   // 需要的 core.mjs 介面版本（core 的 CORE_API）；太舊就丟錯，loader 會改用上一組好的
 const PRE = typeof pre !== 'undefined' && pre ? pre : null;
 const base = LINK.match(/^https?:\/\/[^/?#]+/)[0];
 const room = (LINK.match(/[?&]room=([A-Za-z0-9_-]+)/) || [])[1];
@@ -12,7 +12,7 @@ const forcedLang = (LINK.match(/[?&]lang=(zh-TW|en|ja|ko)(?:&|#|$)/) || [])[1]; 
 
 const coreText = PRE && PRE.core ? PRE.core : (await getText('core.mjs', base + '/core.mjs')).text;
 const core = new Function(coreText.replace(/^export /gm, '') +
-  "\nreturn { CORE_API: typeof CORE_API === 'undefined' ? 0 : CORE_API, setLocale, tr, pickLang, renderWith, status, durZh, durTimer, local, hhmm, clockStart, tzOf, busyEnd, themeOf, textW, personStatus, msgAge, pingLine, widgetMsg, cjkSpace, liveState, cornerPath, HATCH, planNotifications, tzMoved, glassCrop, glassVariants, glassTint, PHONE_SIZES };")();
+  "\nreturn { CORE_API: typeof CORE_API === 'undefined' ? 0 : CORE_API, setLocale, tr, pickLang, renderWith, renderCompact, status, durZh, durTimer, local, hhmm, clockStart, tzOf, busyEnd, themeOf, textW, personStatus, msgAge, pingLine, widgetMsg, cjkSpace, liveState, cornerPath, HATCH, planNotifications, tzMoved, glassCrop, glassVariants, glassTint, PHONE_SIZES };")();
 if (!(core.CORE_API >= NEED_CORE)) throw new Error('共用程式版本太舊');
 // 語言：翻譯表從網站抓，存一份在手機上（沒網路時用上一份；都沒有就用繁中原文）
 const lang = forcedLang || core.pickLang(typeof Device !== 'undefined' && Device.preferredLanguages ? Device.preferredLanguages() : []);
@@ -428,8 +428,14 @@ function overlayLives(w, lives) {
     row.addSpacer();
     cur = r.bottom;
   }
-  w.addSpacer();
-  if (rowItem) footerRow(w, rowItem, k, ASC, LINE);
+  if (fam === 'large' && rowItem) {
+    w.addSpacer(Math.max(0, rowItem.base - 13 * ASC - cur) * k);
+    footerRow(w, rowItem, k, ASC, LINE);
+    w.addSpacer();
+  } else {
+    w.addSpacer();
+    if (rowItem) footerRow(w, rowItem, k, ASC, LINE);
+  }
 }
 
 // ── 組 widget ──
@@ -462,13 +468,24 @@ const TH = core.themeOf(mine);
 const BG = new Color(TH.bg);
 const note = res.cached ? tr('離線 · 最後更新 {time}', { time: updated }) : moved ? tr('時區不同？打開網站更新｜時區不同？') : undefined;   // 放不下就用短的
 
-if (fam === 'accessoryInline') {
-  addText(w, other.tz ? `${other.name} ${timeOf(other)}${zz(other)} · ${countdown}` : countdown, 12, '#FFFFFF');
+const compact = (width, height, glass, rings) => {
+  const p = dcPainter(width, height, null);
+  if (glass) p.glass(glass, TH.page === 'light');
+  core.renderCompact(p, view, [me, 1 - me], now, fam, { backgroundOnly: true, glass, rings });
+  w.backgroundImage = p.image();
+};
+if (fam === 'accessoryCircular') {
+  w.setPadding(0, 0, 0, 0);
+  compact(72, 72);
+} else if (fam === 'accessoryInline') {
+  addText(w, other.tz ? `${other.name} ${timeOf(other)}${zz(other)}${to ? ' · ' + core.durZh(st.until) : ''}` : countdown, 12, '#FFFFFF');
 } else if (fam === 'accessoryRectangular') {
+  w.setPadding(0, 2, 17, 2);
+  compact(160, 72);
   const row = w.addStack();
   row.layoutHorizontally();
-  addText(row, prefix, 13, '#FFFFFF', 'semibold');
-  if (to) { row.addSpacer(4); timerText(row, to, 13, '#FFFFFF', 'semibold'); addText(row, ` · ${core.hhmm(core.local(core.tzOf(mine), to))}`, 13, '#FFFFFF'); }
+  addText(row, to ? tr('共同時光') : prefix, 13, '#FFFFFF', 'semibold');
+  if (to) { row.addSpacer(4); timerText(row, to, 13, '#FFFFFF', 'semibold'); }
   const r2 = w.addStack();
   r2.layoutHorizontally();
   addText(r2, other.name, 12, '#FFFFFF');
@@ -478,11 +495,12 @@ if (fam === 'accessoryInline') {
   if (msgLine(other)) addText(w, msgLine(other), 12, '#FFFFFF');
 } else if (fam === 'small') {
   const sg = GLASS.load('small');
-  if (sg) { const P = dcPainter(158, 158, null); P.glass(sg, TH.page === 'light'); w.backgroundImage = P.image(); }
-  else w.backgroundColor = BG;
+  const rings = /[?&]small=rings(?:&|$)/.test(LINK);
+  compact(158, 158, sg, rings);
+  w.backgroundColor = BG;
   w.setPadding(16, 16, 16, 16);                       // HIG：widget 標準邊距 16pt
   addText(w, st.inOverlap ? tr('共同時光中') : tr('共同時光'), 12, TH.label, 'semibold');
-  if (to) timerText(w, to, 30, TH.label, 'bold'); else addText(w, st.joined ? '—' : tr('等對方'), st.joined ? 30 : 24, TH.label, 'bold');
+  if (to) timerText(w, to, rings ? 17 : 25, TH.label, 'bold'); else addText(w, st.joined ? '—' : tr('等對方'), st.joined ? 30 : 24, TH.label, 'bold');
   // 倒數旁邊寫絕對時間（「後開始 · 19:30」）：iOS 很久沒重畫時，倒數歸零後會變成往上數，看絕對時間才不會誤會
   addText(w, st.until != null ? tr(st.inOverlap ? '後結束 · {time}' : '後開始 · {time}', { time: core.hhmm(core.local(core.tzOf(mine), now + st.until)) }) : !st.joined ? tr('加入後開始倒數') : st.fallback ? tr('醒著時都有行程') : tr('近兩天沒有'), 12, TH.tick);
   w.addSpacer();
@@ -492,17 +510,18 @@ if (fam === 'accessoryInline') {
   r2.addSpacer(4);
   otherClock(r2, 13, TH.label, 'semibold');
   const so = statusOf(other);                          // 狀態自己一行、用狀態色（醒著灰、可以打給我綠、勿擾藍紫…）
-  if (so) addText(w, so.text, 12, so.color, 'semibold');
-  addText(w, (note || '').split('｜')[0] || msgLine(other), 12, TH.secondary);   // 小型：寫長的說法（iOS 自己會截）
+  if (so) addText(w, (so.k === 'focus' ? '☾ ' : '') + so.text, 12, so.color, 'semibold');
+  const message = (note || '').split('｜')[0] || msgLine(other);
+  addText(w, message, 11, message.includes('♥') ? TH.heart : TH.secondary);   // 小型：寫長的說法（iOS 自己會截）
 } else {
   // medium / large：跟網頁一模一樣的版面；倒數數字另外疊一層會自己跳秒的計時文字
   w.backgroundColor = BG;
   w.setPadding(0, 0, 0, 0);
-  const lives = fam === 'medium' ? [] : null;          // 大型的版面比例不同，數字直接畫在圖裡
-  const P = dcPainter(338, 158, lives);
+  const lives = [];
+  const P = dcPainter(338, fam === 'large' ? 354 : 158, lives);
   const g = fam === 'medium' ? GLASS.load('medium') : null;   // 有設定玻璃背景：先畫玻璃，內容疊在上面
   const tint = g ? P.glass(g, TH.page === 'light') : null;
-  core.renderWith(P, state, forcedVariant, [me, 1 - me], now, { note, ...(tint ? { glass: { bg: tint.bg } } : {}) });
+  core.renderWith(P, state, forcedVariant, [me, 1 - me], now, { note, family: fam, ...(tint ? { glass: { bg: tint.bg } } : {}) });
   w.backgroundImage = P.image();
   if (lives) overlayLives(w, lives);
 }

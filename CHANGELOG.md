@@ -2,6 +2,11 @@
 
 新的在最上面。每次修正後跑 `npm run proto` 重新產生 `prototype.html`（`npm test` 會檢查它有沒有跟上）。
 
+## 2026-12-29 · v1.2.0-dev.19 · 大小與鎖定畫面小工具
+- Eason 希望小工具各尺寸都能實際使用。#17 大型保留上半部與原生時計，下方列兩地時段。#18 圓形用進度環，長方形縮短標題並加雙條。#19 小型預設雙條，連結加 &small=rings 可看雙環。
+- #24 設定頁提供五種尺寸預覽，玻璃只模擬小型和中型背景。
+- 測試見 tests/widget.test.mjs、tests/robust.test.mjs、tests/layout.test.mjs。
+
 ## 2026-12-29 · v1.2.0-dev.18 · 四語教學動畫
 - #16 Eason 要求跟進 GitHub 項目。英日韓的加入主畫面、LINE 轉 Safari、Scriptable 安裝改用對應語言示意圖。以 npm run gifs -- --lang en、ja、ko 分別重建。
 - 驗證見 tests/guides.test.mjs。母語審稿與 iOS、LINE 真機按鈕核對仍待完成。

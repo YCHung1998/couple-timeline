@@ -1,5 +1,5 @@
 // 設定頁（兩層：首層＋子頁）：個人、對方、作息與上班、行事曆、專注模式、通知、外觀、小工具與連結。
-import { BAR_FX, barFxOf, VARIANTS, THEMES, themeOf, calState, calStateFor, agoZh, focusOn, FOCUS_MS, graphemes, notifyOf, cjkSpace, tr, N_, LANGS } from '../core.mjs';
+import { previewFamily, BAR_FX, barFxOf, VARIANTS, THEMES, themeOf, calState, calStateFor, agoZh, focusOn, FOCUS_MS, graphemes, notifyOf, cjkSpace, tr, N_, LANGS } from '../core.mjs';
 import { savedLang, setLang } from './i18n.js';
 import { zoneInfo } from '../tzpick.mjs';
 import { $, room, me, deviceTz, ORIGIN, WIDGET_HINT, NAME_MAX, ctx, hooks, reduceMotion, addMin, widgetInfo } from './ctx.js';
@@ -175,11 +175,24 @@ export function wireSettings() {
   };
   // 子頁：首層每列點進去（往左推入），左上「‹ 設定」回來；減少動態效果時只換、不滑
   // 「進階」底下的子頁（data-parent="adv"）左上寫「‹ 進階」，回到進階
+  const previews = $('familyPreview'), glass = $('glassPreview');
+  const refresh = () => {
+    if (!ctx.state || previews.closest('.spage').hidden || $('sheet').hidden) return;
+    const now = Date.now(), frosted = glass.getAttribute('aria-pressed') === 'true';
+    previews.classList.toggle('frosted', frosted);
+    previews.innerHTML = ['small', 'medium', 'large', 'accessoryRectangular', 'accessoryCircular'].map(family => {
+      const opts = frosted && ['small','medium'].includes(family) ? { glass: { bg: '#364157' } } : {};
+      return '<div class="' + family + '">' + previewFamily(ctx.state, [me, 1 - me], now, family, opts) + '</div>';
+    }).join('');
+  };
+  glass.onclick = () => { glass.setAttribute('aria-pressed', String(glass.getAttribute('aria-pressed') !== 'true')); refresh(); };
+  setInterval(refresh, 1000);
   const pages = [...document.querySelectorAll('#sheet .spage')];
   let parent = 'main';
   const go = (id, back = false) => {
     const pg = pages.find(x => x.dataset.page === id) || pages[0];
     pages.forEach(x => { x.hidden = x !== pg; x.classList.remove('in', 'back'); });
+    if (id === 'widget') refresh();
     if (!reduceMotion()) pg.classList.add(back ? 'back' : 'in');
     $('sheetTitle').textContent = pg.dataset.title || tr('設定');
     parent = pg.dataset.parent || 'main';

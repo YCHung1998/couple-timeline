@@ -1,5 +1,5 @@
 {
- "ragVersion": "4bba32b3ee5d",
+ "ragVersion": "f3f6e912ba00",
  "retriever": "keyword（bigram × IDF ＋ 標題加權 ＋ 同義詞 ＋ Android 意圖路由）",
  "threshold": 2,
  "k": 5,
@@ -10,9 +10,9 @@
   "inScope": 89,
   "outOfScope": 10,
   "hit1": 0.764,
-  "hit3": 0.933,
+  "hit3": 0.921,
   "hit5": 1,
-  "mrr": 0.86,
+  "mrr": 0.859,
   "oosRejected": 0.9,
   "falseRejected": 0
  },
@@ -35,9 +35,9 @@
    "inScope": 21,
    "outOfScope": 0,
    "hit1": 0.762,
-   "hit3": 1,
+   "hit3": 0.952,
    "hit5": 1,
-   "mrr": 0.873,
+   "mrr": 0.869,
    "oosRejected": null,
    "falseRejected": 0
   },
@@ -97,9 +97,9 @@
    "inScope": 22,
    "outOfScope": 0,
    "hit1": 0.682,
-   "hit3": 0.864,
+   "hit3": 0.818,
    "hit5": 1,
-   "mrr": 0.795,
+   "mrr": 0.791,
    "oosRejected": null,
    "falseRejected": 0
   },
@@ -844,14 +844,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 4.008,
+   "top": 3.977,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-6",
      "title": "主畫面小工具安裝",
      "heading": "看懂畫面",
-     "score": 4.008,
+     "score": 3.977,
      "routed": false,
      "ok": true
     },
@@ -859,7 +859,7 @@
      "id": "about-3",
      "title": "這是什麼",
      "heading": "解決什麼問題：一個例子",
-     "score": 3.654,
+     "score": 3.617,
      "routed": false,
      "ok": false
     },
@@ -867,7 +867,7 @@
      "id": "about-4",
      "title": "這是什麼",
      "heading": "會做什麼、不做什麼：不是聊天 App",
-     "score": 3.491,
+     "score": 3.456,
      "routed": false,
      "ok": false
     },
@@ -875,7 +875,7 @@
      "id": "about-1",
      "title": "這是什麼",
      "heading": "開頭",
-     "score": 3.192,
+     "score": 3.147,
      "routed": false,
      "ok": false
     },
@@ -883,7 +883,7 @@
      "id": "about-6",
      "title": "這是什麼",
      "heading": "三分鐘開始",
-     "score": 3.12,
+     "score": 3.076,
      "routed": false,
      "ok": false
     }
@@ -1481,14 +1481,14 @@
    "go": null,
    "oos": false,
    "rank": 4,
-   "top": 4.308,
+   "top": 4.26,
    "rejected": false,
    "retrieved": [
     {
      "id": "travel-1",
      "title": "出差、旅行與時區",
      "heading": "開頭",
-     "score": 4.308,
+     "score": 4.26,
      "routed": false,
      "ok": false
     },
@@ -1496,7 +1496,7 @@
      "id": "notify-1",
      "title": "通知",
      "heading": "開頭",
-     "score": 3.004,
+     "score": 2.903,
      "routed": false,
      "ok": false
     },
@@ -1504,7 +1504,7 @@
      "id": "notify-5",
      "title": "通知",
      "heading": "關掉",
-     "score": 2.538,
+     "score": 2.453,
      "routed": false,
      "ok": false
     },
@@ -1512,7 +1512,7 @@
      "id": "schedule-1",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "開頭",
-     "score": 2.407,
+     "score": 2.364,
      "routed": false,
      "ok": true
     },
@@ -1520,7 +1520,7 @@
      "id": "notify-2",
      "title": "通知",
      "heading": "有哪幾種",
-     "score": 2.254,
+     "score": 2.178,
      "routed": false,
      "ok": false
     }
@@ -1767,14 +1767,14 @@
    "go": "me",
    "oos": false,
    "rank": 1,
-   "top": 5.092,
+   "top": 5.015,
    "rejected": false,
    "retrieved": [
     {
      "id": "travel-3",
      "title": "出差、旅行與時區",
      "heading": "搬家（不是出差）",
-     "score": 5.092,
+     "score": 5.015,
      "routed": false,
      "ok": true
     },
@@ -1782,7 +1782,7 @@
      "id": "travel-1",
      "title": "出差、旅行與時區",
      "heading": "開頭",
-     "score": 1.708,
+     "score": 1.631,
      "routed": false,
      "ok": false
     },
@@ -1790,7 +1790,7 @@
      "id": "travel-5",
      "title": "出差、旅行與時區",
      "heading": "日光節約時間",
-     "score": 1.67,
+     "score": 1.595,
      "routed": false,
      "ok": false
     },
@@ -1798,7 +1798,7 @@
      "id": "travel-4",
      "title": "出差、旅行與時區",
      "heading": "主畫面小工具",
-     "score": 1.551,
+     "score": 1.482,
      "routed": false,
      "ok": false
     },
@@ -1806,7 +1806,7 @@
      "id": "travel-2",
      "title": "出差、旅行與時區",
      "heading": "網站會提醒你",
-     "score": 1.288,
+     "score": 1.23,
      "routed": false,
      "ok": false
     }
@@ -2527,7 +2527,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 4.562,
+     "score": 4.335,
      "routed": false,
      "ok": true
     },
@@ -2569,14 +2569,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 5.691,
+   "top": 5.408,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 5.691,
+     "score": 5.408,
      "routed": false,
      "ok": true
     },
@@ -2613,7 +2613,7 @@
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 中型：完整時間軸（推薦）。\n· 大型：跟中型一樣的時間軸，放大顯示。\n· 小型：大字倒數＋對方的時間與狀態（醒著、上班中、勿擾…）。\n· 鎖定畫面（長方形／一行文字）：倒數＋對方的時間與狀態。加法：長按鎖定畫面 →「自訂」→ 點時間下面那一排 → 找 Scriptable。\n· 想換樣式（一整天／以現在為中心／大字倒數）或風格：網站 設定 →「進階」→「外觀」，小工具會跟著換。\n[看〈主畫面小工具安裝〉](guide:widget)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 中型：完整時間軸（推薦）。\n· 大型：上方是雙時區時間軸，下方列出接下來最多三段共同時光，顯示兩地時間。\n· 小型：大字倒數＋對方的時間與狀態（醒著、上班中、勿擾…）。\n· 鎖定畫面（長方形／一行文字）：倒數＋對方的時間與狀態。加法：長按鎖定畫面 →「自訂」→ 點時間下面那一排 → 找 Scriptable。\n· 想換樣式（一整天／以現在為中心／大字倒數）或風格：網站 設定 →「進階」→「外觀」，小工具會跟著換。\n[看〈主畫面小工具安裝〉](guide:widget)"
   },
   {
    "id": "q043",
@@ -2699,7 +2699,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 1.178,
+     "score": 1.119,
      "routed": false,
      "ok": true
     },
@@ -3290,7 +3290,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 3.465,
+     "score": 3.292,
      "routed": false,
      "ok": false
     }
@@ -3597,7 +3597,7 @@
    ],
    "go": null,
    "oos": false,
-   "rank": 3,
+   "rank": 4,
    "top": 4.303,
    "rejected": false,
    "retrieved": [
@@ -3618,20 +3618,20 @@
      "ok": false
     },
     {
-     "id": "widget-5",
-     "title": "主畫面小工具安裝",
-     "heading": "小、中、大與鎖定畫面",
-     "score": 2.207,
-     "routed": false,
-     "ok": true
-    },
-    {
      "id": "about-4",
      "title": "這是什麼",
      "heading": "會做什麼、不做什麼：不是聊天 App",
      "score": 2.183,
      "routed": false,
      "ok": false
+    },
+    {
+     "id": "widget-5",
+     "title": "主畫面小工具安裝",
+     "heading": "小、中、大與鎖定畫面",
+     "score": 2.097,
+     "routed": false,
+     "ok": true
     },
     {
      "id": "widget-4",
@@ -3714,14 +3714,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 10.381,
+   "top": 10.311,
    "rejected": false,
    "retrieved": [
     {
      "id": "travel-4",
      "title": "出差、旅行與時區",
      "heading": "主畫面小工具",
-     "score": 10.381,
+     "score": 10.311,
      "routed": false,
      "ok": true
     },
@@ -3729,7 +3729,7 @@
      "id": "widget-8",
      "title": "主畫面小工具安裝",
      "heading": "常見問題",
-     "score": 7.495,
+     "score": 7.472,
      "routed": false,
      "ok": true
     },
@@ -3750,10 +3750,10 @@
      "ok": false
     },
     {
-     "id": "travel-2",
-     "title": "出差、旅行與時區",
-     "heading": "網站會提醒你",
-     "score": 2.343,
+     "id": "invite-3",
+     "title": "邀請對方",
+     "heading": "在 LINE 裡點開的？",
+     "score": 2.291,
      "routed": false,
      "ok": false
     }
@@ -4152,10 +4152,10 @@
      "ok": false
     },
     {
-     "id": "widget-5",
-     "title": "主畫面小工具安裝",
-     "heading": "小、中、大與鎖定畫面",
-     "score": 1.143,
+     "id": "trouble-1",
+     "title": "疑難排解",
+     "heading": "小工具空白、或寫「連不上」",
+     "score": 1.108,
      "routed": false,
      "ok": false
     }
@@ -4269,7 +4269,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 1.143,
+     "score": 1.086,
      "routed": false,
      "ok": false
     }
@@ -5461,7 +5461,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 1.351,
+     "score": 1.284,
      "routed": false,
      "ok": false
     },

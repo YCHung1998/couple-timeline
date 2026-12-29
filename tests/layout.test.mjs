@@ -2,7 +2,7 @@
 // 用「記錄型 painter」把每個元素的位置記下來，檢查：邊距 16pt、文字 ≥ 11pt、文字互不重疊、文字不壓到長條、對比度。
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { renderWith, textW, THEMES, SIZE, VARIANTS, H } from '../public/core.mjs';
+import { renderCompact, renderWith, textW, THEMES, SIZE, VARIANTS, H } from '../public/core.mjs';
 import { THEME_IDS } from '../src/state.js';
 import { defaultState } from '../src/state.js';
 
@@ -101,5 +101,22 @@ test('每個風格 × 每個版型都通過版面檢查，底色跟著風格走'
     const texts = P.items.filter(i => i.k === 'text');
     for (let a = 0; a < texts.length; a++) for (let b = a + 1; b < texts.length; b++)
       assert.ok(!hit(texts[a], texts[b], 0.5), `${id}/${v}/${name}：「${texts[a].s}」與「${texts[b].s}」重疊`);
+  }
+});
+
+test('#17 #18 #19 各尺寸文字留白與上下界', () => {
+  const s = defaultState('Asia/Taipei'), now = Date.UTC(2026, 11, 29, 6);
+  Object.assign(s.people[1], { name: 'Blaire', tz: 'America/New_York' });
+  for (const [family,width,height,pad] of [['large',338,354,16],['small',158,158,16],['accessoryCircular',72,72,3],['accessoryRectangular',160,72,2]]) {
+    const p = recorder();
+    if (family === 'large') renderWith(p,s,'A',[0,1],now,{family});
+    else renderCompact(p,s,[0,1],now,family);
+    const items = p.items.filter(i=>i.k==='text' && (family!=='large' || i.y>=158));
+    assert.ok(items.length);
+    items.forEach((a,i)=>{
+      assert.ok(a.x >= pad - .1 && a.x + a.w <= width - pad + .1 && a.y >= 0 && a.y + a.h <= height, family + ' ' + a.s);
+      assert.ok(a.o.size>=11);
+      for(const b of items.slice(i+1)) assert.ok(!hit(a,b), family + ' ' + a.s + '/' + b.s);
+    });
   }
 });
