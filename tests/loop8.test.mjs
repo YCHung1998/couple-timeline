@@ -160,7 +160,7 @@ test('淺色風格：兩人的睡眠色都是清醒色 22% 疊白；「忙到」
   s.people[0].calShare = true; s.people[0].busy = [[T - H, T + H]]; s.people[0].busyAt = T;
   const P = recorder(); renderWith(P, s, 'A', [0, 1], T, {});
   const bars = P.items.filter(i => i.k === 'bar');
-  assert.deepEqual(bars.map(b => b.rc), [mixHex('#FFFFFF', s.people[0].awake, .22), mixHex('#FFFFFF', s.people[1].awake, .22)]);
+  assert.deepEqual(bars.map(b => b.rc), [mixHex('#FFFFFF', s.people[1].awake, .22), mixHex('#FFFFFF', s.people[0].awake, .22)]);   // 對方在上（D1）
   const busy = P.items.find(i => i.k === 'text' && /^忙到/.test(i.s));
   assert.equal(busy.o.fill, THEMES.day.secondary);
 });

@@ -39,10 +39,13 @@ test('medium：B、C 版型可用 &v= 指定', async () => {
   }
 });
 
-test('乙方視角：自己排在上面', async () => {
-  const e2 = installScriptable({ files, parameter: `https://example.test/?room=${ROOM}&me=1` });
-  const svg = (await e2.run()).backgroundImage.svg();
-  assert.ok(svg.indexOf('Blaire') < svg.indexOf('Eason'));
+test('對方排在上面（兩種視角，D1）', async () => {
+  const yOf = (svg, name) => +(svg.match(new RegExp(`<text[^>]* y="([\\d.]+)"[^>]*>${name}<`)) || [])[1];
+  for (const [me, top, bottom] of [[0, 'Blaire', 'Eason'], [1, 'Eason', 'Blaire']]) {
+    const e = installScriptable({ files, parameter: `https://example.test/?room=${ROOM}&me=${me}` });
+    const svg = (await e.run()).backgroundImage.svg();
+    assert.ok(yOf(svg, top) < yOf(svg, bottom), `me=${me}：${top} 在 ${bottom} 上面（${yOf(svg, top)} < ${yOf(svg, bottom)}）`);
+  }
 });
 
 test('small、鎖定畫面：文字版', async () => {

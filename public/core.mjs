@@ -1044,18 +1044,19 @@ function variantA(P, state, order, t, opts) {
   // 共同時光框：每列各自框住自己的長條（跟「以現在為中心」同一種語言；以前一個直立長框包住兩列，連中間的「週二」刻度都框進去）
   const dim = st.until == null && !!st.fallback;
   if (st.joined) for (const y of T) k.overlapFrame(dim ? tl.awake : tl.overlap, X, W, y + BY - 4, y + BY + BH + 4, dim, st.inOverlap ? nowX : null, 4, BH);
-  order.forEach((pi, r) => {
-    const y = T[r], { st: ps, name, awake } = k.person(pi), mine = r === 0;
+  const rows = [order[1], order[0]];                                 // 對方在上、自己在下（設計委員會 D1）；order 仍是 [自己, 對方]
+  rows.forEach((pi, r) => {
+    const y = T[r], { st: ps, name, awake } = k.person(pi);
     k.nameTag(M, y + 11, awake, name, X - M - 6, pi);
-    k.clockText(M, y + 32, pi, 18);                                   // 兩個時鐘一樣大（Eason：大小不一要統一）；主角靠顏色分：自己的是次要灰
+    k.clockText(M, y + 32, pi, pi === opts.me ? 15 : 18);                // 對方 18pt（主角）、自己 15pt 次要灰（D1）；秒數保留
     const sx = k.statusTag(M, y + 46, ps, X - M - 6), city = k.cityLeft();
     if (city) { const c = `· ${city}`; if (sx + 4 + textW(c, 11) <= X - 6) P.text(sx + 4, y + 46, c, { size: 11, fill: TH.secondary }); }
     k.personBar(pi, X, y + BY, W, BH, tl, nowX);
     k.ticks(tl, pi, X, W, y + 46, 6, true, nowX);
   });
   // 對方還沒加入：現在線只畫到自己那條，不穿過「等 Blaire 加入」那行字
-  k.playhead(nowX, T[0] + BY - 4, st.joined ? T[1] + BY + BH + 4 : T[0] + BY + BH + 4);
-  order.forEach((pi, r) => k.skyMark(nowX, T[r] + BY + BH / 2, pi));
+  k.playhead(nowX, st.joined ? T[0] + BY - 4 : T[1] + BY - 4, T[1] + BY + BH + 4);   // 對方還沒加入：現在線只畫自己那條（在下面）
+  rows.forEach((pi, r) => k.skyMark(nowX, T[r] + BY + BH / 2, pi));
   k.footer(order, st, tl, totalNote(k.todayTotal(tl)));
 }
 
@@ -1071,7 +1072,8 @@ function variantB(P, state, order, t, opts) {
   const sh = runs => runs.map(([a, b]) => [Math.max(0, fx(a)), Math.min(1, fx(b))]).filter(([a, b]) => b > a);
   const tlS = { sleep: tl.sleep.map(sh), busy: tl.busy.map(sh), work: tl.work.map(sh), overlap: sh(tl.overlap), awake: sh(tl.awake), ticks: tl.ticks.map(r => r.map(o => ({ ...o, x: fx(o.x) }))) };
   const dim = st.until == null && !!st.fallback;
-  order.forEach((pi, r) => {
+  const rows = [order[1], order[0]];                                 // 對方在上（D1）
+  rows.forEach((pi, r) => {
     const y = T[r], { st: ps, name, awake } = k.person(pi);
     const edges = st.joined ? k.overlapFrame(dim ? tlS.awake : tlS.overlap, X, W, y + BY - 3, y + BY + BH + 3, dim, st.inOverlap ? cx : null, 3, BH) : [];
     const tw = textW('00:00:00', 15, 'semibold');                     // 預留最寬的寬度，跳秒時不會撞到旁邊
@@ -1082,8 +1084,8 @@ function variantB(P, state, order, t, opts) {
     k.personBar(pi, X, y + BY, W, BH, tlS, cx);
     k.ticks(tlS, pi, X, W, y + 45, 6, false, cx, edges, true);
   });
-  k.playhead(cx, T[0] + BY - 3, st.joined ? T[1] + BY + BH + 3 : T[0] + BY + BH + 3);
-  order.forEach((pi, r) => k.skyMark(cx, T[r] + BY + BH / 2, pi));
+  k.playhead(cx, st.joined ? T[0] + BY - 3 : T[1] + BY - 3, T[1] + BY + BH + 3);
+  rows.forEach((pi, r) => k.skyMark(cx, T[r] + BY + BH / 2, pi));
   k.footer(order, st, timeline(state, dayStart(tzOf(state.people[order[0]]), t), DAY), totalNote(k.todayTotal(timeline(state, dayStart(tzOf(state.people[order[0]]), t), DAY))));
 }
 
@@ -1124,7 +1126,7 @@ function variantC(P, state, order, t, opts) {
   // 右：兩列
   const nowX = X + (t - t0) / DAY * W, dim = st.until == null && !!st.fallback;
   const tw = textW('00:00:00', 13, 'semibold');
-  order.forEach((pi, r) => {
+  [order[1], order[0]].forEach((pi, r) => {                         // 對方在上（D1）
     const y = T[r], { p, st: ps, name, awake } = k.person(pi);
     k.clockText(R, y + 11, pi, 13, { anchor: 'end' });
     const room = W - tw - 8;

@@ -84,7 +84,7 @@ test('對方還沒加入：網頁與小工具都不顯示他的訊息、想你�
   assert.ok(items.some(i => i.k === 'text' && i.s === '設定 → 分享邀請連結' && i.o.fill === THEMES.night.tint), '底列邀請是可以點的藍字');
   for (const variant of ['A', 'B', 'C']) {                              // 現在線不穿過「等對方加入」那行字
     const it = draw(s, variant, T), label = it.find(i => i.k === 'text' && i.s === '等對方加入');
-    for (const l of it.filter(i => i.k === 'line')) assert.ok(Math.max(l.y1, l.y2) < label.y - 11 || l.x1 < label.x || l.x1 > label.x + label.w, `${variant}：現在線壓到字`);
+    for (const l of it.filter(i => i.k === 'line')) assert.ok(Math.max(l.y1, l.y2) < label.y - 11 || Math.min(l.y1, l.y2) > label.y + 3 || l.x1 < label.x || l.x1 > label.x + label.w, `${variant}：現在線壓到字`);
   }
   assert.equal(liveState(couple(), T) === liveState(couple(), T), false, '不同物件');
   const j = couple(); assert.equal(liveState(j, T), j, '兩人都加入、沒有過時資料：回傳原物件（快取有效）');
@@ -134,12 +134,12 @@ test('淺色風格：共同時光外框加深到對比 ≥ 3:1（使用者自己
 test('極簡風格：自己灰、對方白，共同時光是白色半透明框；畫面上沒有黃色', () => {
   const s = couple(); s.people[0].theme = 'mono';
   const items = draw(s, 'A', T, [0, 1]), bars = items.filter(i => i.k === 'bar');
-  assert.deepEqual(bars.map(b => b.base), ['#8E8E93', '#FFFFFF'], '順序：自己、對方');
+  assert.deepEqual(bars.map(b => b.base), ['#FFFFFF', '#8E8E93'], '順序：對方在上、自己在下（D1）');
   const frame = items.find(i => i.k === 'rect' && i.o.stroke && i.o.fill);
   assert.equal(frame.o.stroke, '#FFFFFF'); assert.equal(frame.o.strokeOpacity, .5);
   assert.ok(!JSON.stringify(items).includes(s.overlapColor), '不出現共同時光的黃色');
   const fromThem = draw({ ...s, people: [{ ...s.people[0], theme: 'night' }, { ...s.people[1], theme: 'mono' }] }, 'A', T, [1, 0]).filter(i => i.k === 'bar');
-  assert.deepEqual(fromThem.map(b => b.base), ['#8E8E93', '#FFFFFF'], '對方用極簡時，他自己是灰的');
+  assert.deepEqual(fromThem.map(b => b.base), ['#FFFFFF', '#8E8E93'], '對方用極簡時：上面是他看到的我（白）、下面是他自己（灰）');
 });
 
 test('醒著的時間都有行程：虛線框（一段段 3×1.5 的小矩形），文案寫「兩人都醒著 N 小時，但都排了行程」', () => {
@@ -242,4 +242,16 @@ test('issue #1：版型 C 有刻度、共同時光是框住長條的圓角框（
   assert.ok(items.filter(i => i.k === 'text' && i.o.tabular && i.o.size === 11).length >= 2, '右欄有刻度');
   assert.ok(items.some(i => i.k === 'rect' && i.o.stroke && i.o.fill && i.h > 12), '共同時光是框');
   assert.ok(!items.some(i => i.k === 'rect' && i.h === 3 && i.o.r === 1.5), '不再是 3pt 細線');
+});
+test('D1：三種版面都是對方在上、自己在下；一整天的時鐘對方 18pt、自己 15pt 次要灰（兩種視角）', () => {
+  for (const order of [[0, 1], [1, 0]]) for (const v of ['A', 'B', 'C']) {
+    const s = couple(), items = draw(s, v, T, order);
+    const y = name => items.find(i => i.k === 'text' && i.s === name).y;
+    assert.ok(y(s.people[order[1]].name) < y(s.people[order[0]].name), `${v} order=${order}：對方在上`);
+    if (v !== 'A') continue;
+    const clocks = items.filter(i => i.k === 'text' && i.o.live && i.o.live <= T);   // 時鐘的 live 是過去（當地午夜）
+    const top = clocks.reduce((a, b) => a.y < b.y ? a : b), bottom = clocks.reduce((a, b) => a.y > b.y ? a : b);
+    assert.equal(top.o.size, 18, '對方 18pt'); assert.equal(bottom.o.size, 15, '自己 15pt');
+    assert.equal(bottom.o.fill, THEMES.night.secondary, '自己用次要灰');
+  }
 });

@@ -67,20 +67,20 @@ const hueOf = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i
 test('issue #1：極光色相只在代表色 ±22° 內；光暈只有一層、透明度 ≤ .14；亮芯、彗星尾不蓋到忙碌斜線', () => {
   const base = hueOf(s.people[0].awake);
   for (const t of [Date.UTC(2026, 11, 28, 2), Date.UTC(2026, 11, 28, 2, 45), Date.UTC(2026, 11, 28, 3, 30)])
-    for (const r of at('aurora', t).filter(r => r.opacity === .9 && r.y < 60)) {
+    for (const r of at('aurora', t).filter(r => r.opacity === .9 && r.y > 80)) {   // 自己那條在下面（D1）
       const d = Math.abs(((hueOf(r.fill) - base) + 540) % 360 - 180);
       assert.ok(d <= 22.5, `極光 ${r.fill} 偏了 ${d.toFixed(1)}°`);
     }
   const glow = at('saber', Date.UTC(2026, 11, 28, 2)).filter(r => r.fill !== '#FFFFFF' && r.r === 7.5);   // 光暈＝長條外擴 1.5pt（半徑 6＋1.5）
   assert.ok(glow.length >= 1 && glow.every(r => r.opacity <= .14), '光暈很淡');
-  const y36 = glow.filter(r => r.y < 40).map(r => r.y);
+  const y36 = glow.filter(r => r.y > 80).map(r => r.y);
   assert.equal(new Set(y36).size, 1, '只有一層（同一個 y），不是三層階梯');
   // 甲 10:00–11:00 有行程（斜線）：現在 10:30 在斜線裡 → 這一列不畫彗星尾；亮芯也不進斜線那段
   const b = JSON.parse(JSON.stringify(s)), t = Date.UTC(2026, 11, 28, 2, 30);
   Object.assign(b.people[0], { calShare: true, busyAt: t, busy: [[Date.UTC(2026, 11, 28, 2), Date.UTC(2026, 11, 28, 3)]] });
   const P = { rect: (x, y, w, h, o) => out.push({ x, y, w, h, ...o }), line() {}, circle() {}, bar() {}, hatch: (x, y, w, h) => hz.push({ x, w }), text() {} }, out = [], hz = [];
   renderWith(P, b, 'A', [0, 1], t, { barFx: 'saber' });
-  const row0 = out.filter(r => r.y >= 36 && r.y < 48 && r.fill === '#FFFFFF');
+  const row0 = out.filter(r => r.y >= 92 && r.y < 104 && r.fill === '#FFFFFF');   // 自己那條（D1：在下面）
   const hx = hz.find(h => h.w > 5);
   assert.ok(hx, '有斜線');
   for (const r of row0) assert.ok(r.x + r.w <= hx.x + .5 || r.x >= hx.x + hx.w - .5, `白色亮芯／彗星尾不進斜線：${r.x.toFixed(1)}–${(r.x + r.w).toFixed(1)}`);
