@@ -63,3 +63,5 @@ main 手動執行工作流程部署 staging。正式版先經 Eason 同意再推
 ### 裝置與通知（#6、#8）
 
 Eason 自行在對應環境透過 wrangler secret put 設定 VAPID_PUBLIC_KEY、VAPID_PRIVATE_KEY、VAPID_SUBJECT（聯絡用 mailto 或 https）。缺少任何一項時不顯示網頁推播按鈕。只將公開金鑰交給瀏覽器。綁定憑證與小工具程式不可公開。從舊版升級的 Scriptable 腳本需從綁定裝置再複製一次以帶入憑證。
+
+共用時間與繪圖程式位於 core/。執行 npm run core 依 scripts/gen-core.mjs 的順序合併，用同一份 public/core.mjs 提供給三個執行環境。npm run proto 也會先執行這一步。

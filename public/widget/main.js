@@ -172,7 +172,7 @@ function dcPainter(W, Hh, lives) {
       const p = new Path(); p.move(new Point(x1, y1)); p.addLine(new Point(x2, y2));
       dc.addPath(p); dc.setStrokeColor(col(o.stroke)); dc.setLineWidth(o.width); dc.strokePath();
     },
-    circle(cx, cy, r, o) { dc.setFillColor(col(o.fill)); dc.fillEllipse(new Rect(cx - r, cy - r, 2 * r, 2 * r)); },
+    circle(cx, cy, r, o) { dc.setFillColor(col(o.fill, o.opacity ?? 1)); dc.fillEllipse(new Rect(cx - r, cy - r, 2 * r, 2 * r)); },
     // DrawContext 沒有裁切：把長條切成清醒／睡眠小段，最左、最右兩段畫圓角
     bar(x, y, w, h, baseColor, runs, runColor) {
       const pieces = []; let pos = 0;

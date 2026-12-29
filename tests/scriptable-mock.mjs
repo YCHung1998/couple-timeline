@@ -48,7 +48,7 @@ export function installScriptable({ files, family = 'medium', parameter, offline
     fillPath() { this.#shape(`fill="${this.fill.hex}" fill-opacity="${this.fill.alpha}"`); }
     strokePath() { this.#shape(`fill="none" stroke="${this.stroke.hex}" stroke-opacity="${this.stroke.alpha}" stroke-width="${this.lw}" stroke-linecap="round"`); }
     fillRect(r) { this.svg.push(`<rect x="${r.x}" y="${r.y}" width="${r.width}" height="${r.height}" fill="${this.fill.hex}" fill-opacity="${this.fill.alpha}"/>`); }
-    fillEllipse(r) { this.svg.push(`<ellipse cx="${r.x + r.width / 2}" cy="${r.y + r.height / 2}" rx="${r.width / 2}" ry="${r.height / 2}" fill="${this.fill.hex}"/>`); }
+    fillEllipse(r) { this.svg.push(`<ellipse cx="${r.x + r.width / 2}" cy="${r.y + r.height / 2}" rx="${r.width / 2}" ry="${r.height / 2}" fill="${this.fill.hex}" fill-opacity="${this.fill.alpha}"/>`); }
     drawTextInRect(s, r) {
       const x = this.align === 'middle' ? r.x + r.width / 2 : this.align === 'end' ? r.x + r.width : r.x;
       const wt = { bold: 700, semibold: 600, heavy: 800 }[this.font.w] || 400;

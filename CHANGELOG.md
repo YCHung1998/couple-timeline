@@ -2,6 +2,10 @@
 
 新的在最上面。每次修正後跑 `npm run proto` 重新產生 `prototype.html`（`npm test` 會檢查它有沒有跟上）。
 
+## 2026-12-29 · v1.2.0-dev.23 · 拆分共用繪圖與時間運算
+- #12 Eason 要求逐項處理 GitHub 需求。依職責拆分 core/ 原始碼，保留 Scriptable 的單檔產物。城市標示由函式回傳。#18 修正兩種 painter 忽略圓點透明度，讓進度環顯示剩餘區段。
+- 測試見 tests/painter.test.mjs、tests/widget.test.mjs、tests/layout.test.mjs。
+
 ## 2026-12-29 · v1.2.0-dev.22 · Android 小工具產圖實驗
 - #25 Eason 優先選擇現成小工具 App。以共用 renderer 提供 SVG，另在 android 環境測試 resvg PNG，避免增加一般部署的負擔（#4）。
 - 測試見 tests/widget-image.test.mjs、tests/widget.test.mjs。

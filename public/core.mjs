@@ -1,3 +1,4 @@
+// 由 core/ 各片段組成，請改原始檔後執行 npm run core。
 // 純函式：時區換算、睡眠判定、時間軸區段、共同時光倒數、widget 版面。  @our-time-core
 // 瀏覽器、node --test、iPhone Scriptable 小工具三邊共用：不碰 DOM、不可有 import（Scriptable 端會把 export 拿掉後直接執行）。
 // 會在 iPhone 的 Scriptable 裡跑：不要用 iOS 15.4 以後才有的語法（Array.prototype.at、Object.hasOwn、structuredClone…）。
@@ -352,7 +353,6 @@ export function boardEvents(state, me, now, maxAge = 12 * H) {
   }
   return out.sort((a, b) => a.at - b.at);
 }
-
 
 // ───────────────────────── 共同時光：誰有空、重疊時段、倒數、接下來的時段 ─────────────────────────
 /** 有空＝醒著而且沒在忙；共同時光＝兩人同時有空 */
@@ -747,19 +747,18 @@ function kit(P, state, t, opts) {
   // 圓點＋名字：名字一律白字，身分色只用在圓點，避免使用者選的顏色對比不足；回傳名字右緣
   // 出差中（時區跟平常住的不一樣）：名字後面加「· 倫敦」（11pt 次要色）；放不下就不加
   // 名字旁擠不下的出差城市（英文名字較寬，例如「Blaire · 倫敦」）：記下來，一整天版面改接在狀態字後面
-  let cityLeft = '';
   const nameTag = (x, base, color, name, maxW, pi) => {
     const s = fit(name, maxW - 12, 12, 'semibold');
     P.circle(x + 4, base - 4, 4, { fill: color });
     P.text(x + 12, base, s, { size: 12, fill: TH.label, weight: 'semibold' });
     let right = x + 12 + textW(s, 12, 'semibold');
     const city = pi != null ? travelCity(state.people[pi]) : '';
-    cityLeft = city;
+    let cityLeft = city;
     if (city && s === name) {
       const c = `· ${city}`, cw = textW(c, 11) + 4;
       if (right + cw <= x + maxW) { P.text(right + 4, base, c, { size: 11, fill: TH.secondary }); right += cw; cityLeft = ''; }
     }
-    return right;
+    return { right, cityLeft };
   };
   // 狀態字（11pt semibold、有顏色）；忙碌時前面放一個 10×8 的斜線小圖示，看得懂長條上的斜線是什麼
   // short＝擠不下時「忙到 HH:MM」縮成「忙碌中」的寬度；勿擾前面放一個小彎月（跟 iOS 專注模式的圖示一樣的意思）
@@ -963,7 +962,7 @@ function kit(P, state, t, opts) {
     if (F !== P) P.row(F.items, { base: B, left: M, right: R, avail });
   };
   const todayTotal = tl => tl.overlap.reduce((a, [x, y]) => a + (y - x), 0) * DAY;
-  return { person, nameTag, cityLeft: () => cityLeft, pingTag, statusTag, statusW, clockText, overlapFrame, dashedLine, personBar, skyMark, playhead, ticks, footer, todayTotal, lineColor, light, ov, frame };
+  return { person, nameTag, pingTag, statusTag, statusW, clockText, overlapFrame, dashedLine, personBar, skyMark, playhead, ticks, footer, todayTotal, lineColor, light, ov, frame };
 }
 
 // A「一整天」：視窗＝自己當地 00:00–24:00，掃描線從左走到右。
@@ -978,9 +977,9 @@ function variantA(P, state, order, t, opts) {
     : k.overlapFrame(tl.overlap, X, W, T[0] + BY - 4, T[1] + BY + BH + 4, false, st.inOverlap ? nowX : null, 4, BH);
   order.forEach((pi, r) => {
     const y = T[r], { st: ps, name, awake } = k.person(pi), mine = r === 0;
-    k.nameTag(M, y + 11, awake, name, X - M - 6, pi);
+    const { cityLeft: city } = k.nameTag(M, y + 11, awake, name, X - M - 6, pi);
     k.clockText(M, y + 32, pi, 18);                                   // 兩個時鐘一樣大（Eason：大小不一要統一）；主角靠顏色分：自己的是次要灰
-    const sx = k.statusTag(M, y + 46, ps, X - M - 6), city = k.cityLeft();
+    const sx = k.statusTag(M, y + 46, ps, X - M - 6);
     if (city) { const c = `· ${city}`; if (sx + 4 + textW(c, 11) <= X - 6) P.text(sx + 4, y + 46, c, { size: 11, fill: TH.secondary }); }
     k.personBar(pi, X, y + BY, W, BH, tl, nowX);
     k.ticks(tl, pi, X, W, y + 46, 6, true, nowX, r === 0 ? edges : []);
@@ -1009,7 +1008,7 @@ function variantB(P, state, order, t, opts) {
     const tw = textW('00:00:00', 15, 'semibold');                     // 預留最寬的寬度，跳秒時不會撞到旁邊
     k.clockText(R, y + 12, pi, 15, { anchor: 'end' });
     const room = cx - 8 - X;                                          // 名字＋狀態不越過中間的掃描線
-    const nx = k.nameTag(X, y + 12, awake, name, Math.max(40, room - k.statusW(ps) - 8), pi);
+    const { right: nx } = k.nameTag(X, y + 12, awake, name, Math.max(40, room - k.statusW(ps) - 8), pi);
     k.statusTag(nx + 8, y + 12, ps, Math.min(room - (nx + 8 - X), R - tw - 8 - nx - 8));
     k.personBar(pi, X, y + BY, W, BH, tlS, cx);
     k.ticks(tlS, pi, X, W, y + 45, 6, false, cx, edges);
@@ -1061,7 +1060,7 @@ function variantC(P, state, order, t, opts) {
     const nameRoom = room - k.statusW(ps, true) - 6;
     // 名字和狀態擠不下時，借用空著的訊息列。
     const below = nameRoom < 12 + textW(name, 12, 'semibold') && !widgetMsg(p, t) && !pingLine(p, t);
-    const nx = k.nameTag(X, y + 11, awake, name, below ? room : Math.max(36, nameRoom), pi);
+    const { right: nx } = k.nameTag(X, y + 11, awake, name, below ? room : Math.max(36, nameRoom), pi);
     if (below) k.statusTag(X, y + 51, ps, W);
     else k.statusTag(nx + 6, y + 11, ps, X + room - nx - 6);
     k.personBar(pi, X, y + 17, W, BH, tl, nowX);
@@ -1302,7 +1301,7 @@ export function svgPainter() {
     line(x1, y1, x2, y2, o) {
       out += `<line x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}" stroke="${o.stroke}" stroke-width="${o.width}" stroke-linecap="round"/>`;
     },
-    circle(cx, cy, r, o) { out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${o.fill}"/>`; },
+    circle(cx, cy, r, o) { out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${o.fill}"${o.opacity == null ? '' : ` fill-opacity="${o.opacity}"`}/>`; },
     begin(cls) { out += `<g class="${cls}">`; },
     end() { out += '</g>'; },
     // 光帶：裁在這一段醒著的長條裡（含兩端圓角），CSS 讓它從左滑到右（.fx-sheen，相位由 --flow 接續，每秒重畫也不會跳）

@@ -85,7 +85,7 @@
 
 ## 程式上容易踩到的
 
-- `public/core.mjs`：
+- `public/core.mjs` 由 `core/*.mjs` 依順序合併，請改來源後跑 `npm run core`。
   - 網頁、node 測試、Scriptable 三邊共用，**不能有 import**。
   - 改了對外介面要動 `CORE_API`，也要對 `public/widget/main.js` 的 `NEED_CORE`。
   - 畫圖一律經過 painter 介面（`rect`／`text`／`bar`／`hatch`…）。SVG 和 DrawContext 各有一份，加新的畫法兩邊都要有。
