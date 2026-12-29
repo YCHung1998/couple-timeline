@@ -44,20 +44,31 @@
 - 繁體中文、簡短：先講結果，再講原因。
 - 附上實際跑過的指令和測試檔路徑。
 - 能出圖就出圖，用 puppeteer-core＋本機 Chrome，截圖放 session 的 scratchpad，給完整絕對路徑。
-- 需要他決定的事（部署、刪資源），放在最後單獨一段、一句問句。
+- 需要他決定的事（刪資源、改 secret、產品方向），放在最後單獨一段、一句問句。
+- **先討論、後開 issue**：要開 issue 前，先在對話列草稿和待決事項，Eason 回完才開；issue 裡只寫已定案的範圍（Eason 2026-12-29）。
+
+## 美術、UI／UX、用字的決定（Eason 2026-12-29：他不參與）
+
+- 有設計或用字問題時，找**三位資深美術／UI／UX 總監 agent** 討論，給出方案或答案；再交給**工程師 agent** 寫成開發需求（寫進對應 issue）。
+- Eason 只看結果；不要把設計二選一丟回給他。
+
+## 部署（Eason 2026-12-29：直接部署，不用問）
+
+- 測試全過就可以 `npx wrangler deploy`，但**版本號一定要打好**：`package.json`、`public/version.mjs`、CHANGELOG、tag `v<版本>` 一致。部署後要做：
+  - 抓 `/version.mjs` 確認版本。剛部署的幾秒可能拿到舊版，帶 `?q=亂數` 再抓幾次。
+  - 跑 `BASE=https://couple-timeline.yicheng-self.workers.dev node tests/api.smoke.mjs`（會在正式站開一間測試房間）。
+  - 打 tag `v<版本>`、push main 與 tag。
+- **有改到畫面的**：把 before／after 截圖放在對應 issue 的 comment 裡，讓人一眼看出差別。圖片放在 `review-assets` 分支（不進 main），comment 用 `https://github.com/YCHung1998/couple-timeline/blob/review-assets/<路徑>?raw=true` 引用。
 
 ## 需要 Eason 同意才能做
 
-- **部署**：`npx wrangler deploy`。每次都要問，上一次的同意不算。部署後要做：
-  - 抓 `/version.mjs` 確認版本。剛部署的幾秒可能拿到舊版，帶 `?q=亂數` 再抓幾次。
-  - 跑 `BASE=https://couple-timeline.yicheng-self.workers.dev node tests/api.smoke.mjs`（會在正式站開一間測試房間）。
-  - 打 tag `v<版本>`。
 - **刪 Cloudflare 資源**、改 secret。
 - **ANTHROPIC_API_KEY**：Eason 自己跑 `npx wrangler secret put ANTHROPIC_API_KEY`。絕對不要從對話裡拿 key。
 
 ## Git
 
-- 只有 `main`，沒有遠端（不用 push）。
+- 遠端：`origin` = GitHub `YCHung1998/couple-timeline`（private）。工作在 `main`，部署時 push main 與 tag；commit 訊息引用 issue（`Refs #N`、修完用 `Fixes #N`）。
+- `review-assets` 分支：只放 issue comment 用的截圖，不併回 main。
 - commit 訊息用繁中，格式「v版本：做了什麼」。
 - **不要加 `Co-Authored-By` 或任何 AI／Claude 署名**，只用 repo 設定的作者。
 - 不要 commit `.env`、`.dev.vars`、任何金鑰。
