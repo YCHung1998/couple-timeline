@@ -2,6 +2,11 @@
 
 新的在最上面。每次修正後跑 `npm run proto` 重新產生 `prototype.html`（`npm test` 會檢查它有沒有跟上）。
 
+## 2026-12-29 · v1.2.0-dev.14 · 小工具重畫時減少重複下載
+- Eason 希望整理 GitHub 需求後開始實作。先處理 #3，Scriptable 以 ETag 檢查 main.js 與 core.mjs，繪製成功才整組保存。房間資料每次照抓。
+- 兩檔共 135,231 bytes。假設每 5–30 分鐘重畫一次、當天版本不變且支援 304，從空快取開始每天程式本文由 6.49–38.95 MB 降至 0.135 MB，未計壓縮、標頭與房間資料。
+- 測試見 tests/robust.test.mjs、tests/scriptable-mock.mjs、tests/widget.test.mjs、tests/version.test.mjs。
+
 ## 2026-12-29 · v1.2.0-dev.13 · 跨平台開發工具
 - Eason 希望換作業系統也能直接執行專案工具。修正翻譯、RAG 的腳本入口判斷，並讓 Git 保持 LF 換行。
 - GIF 工具透過 Puppeteer 尋找 Chrome，正確處理本機輸出路徑。時區工具預設使用隨附的 IANA zone.tab，也接受外部檔案。

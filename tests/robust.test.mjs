@@ -130,6 +130,26 @@ const LINK = `https://example.test/?room=${ROOM}&me=0`;
 const good = { '/widget/main.js': pub('widget/main.js'), '/core.mjs': pub('core.mjs'), [`/api/rooms/${ROOM}`]: () => JSON.stringify({ state: st0 }) };
 const PORTAL = '<html><body>請先登入飯店 Wi-Fi</body></html>';
 
+test('#3 程式未變回 304，房間照抓，更新失敗保留原本的 ETag', async t => {
+  t.mock.method(Date, 'now', () => Date.UTC(2026, 11, 29, 6));
+  const main = '/widget/main.js', core = '/core.mjs';
+  const files = { ...good, [main]: { text: good[main], etag: '"m1"' }, [core]: { text: good[core], etag: 'W/"c1"' } };
+  const e = installScriptable({ files, parameter: LINK });
+  const first = shownText(await e.run());
+  assert.match(first, /Blaire/);
+  assert.equal(shownText(await e.run()), first);
+  assert.deepEqual(e.out.notModified.splice(0), [main, core]);
+  const room = '/api/rooms/' + ROOM;
+  assert.equal(e.out.requests.filter(url => url.endsWith(room)).length, 2);
+  files[room] = good[room]().replace('Blaire', 'May');
+  files[main] = { text: '// @our-time-main\nthrow Error("broken")', etag: '"m2"' };
+  assert.match(shownText(await e.run()), /May/);
+  assert.deepEqual(e.out.notModified.splice(0), [core]);
+  files[main] = { text: good[main], etag: '"m1"' };
+  assert.match(shownText(await e.run()), /May/);
+  assert.deepEqual(e.out.notModified, [main, core]);
+});
+
 test('飯店 Wi-Fi 登入頁（HTTP 200 的 HTML）不會蓋掉快取：照樣用上次好的畫面程式與資料畫', async () => {
   const files = { ...good };
   const e = installScriptable({ files, parameter: LINK });

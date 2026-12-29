@@ -13,14 +13,21 @@ let fm, dir;
 
 // 抓一份文字：HTTP 成功而且內容看起來對（ok）才算數。
 // 飯店 Wi-Fi 的登入頁也會回 200，所以一定要驗內容，不然會把好好的快取蓋成一頁 HTML。
-async function fetchText(url, ok) {
+async function fetchText(url, ok, previous) {
   const req = new Request(url);
   req.timeoutInterval = TIMEOUT;
+  const asset = previous !== undefined;
+  const tag = previous && ok(previous.text) && previous.etag;
+  if (tag) req.headers = { 'If-None-Match': tag };
   const text = await req.loadString();
   const code = req.response && req.response.statusCode;
-  if (!code || code >= 400) throw new Error('HTTP ' + code);
+  if (code === 304 && tag) return previous;
+  if (code !== 200) throw new Error('HTTP ' + code);
   if (!ok(text)) throw new Error('內容不對');
-  return text;
+  if (!asset) return text;
+  const headers = req.response.headers || {};
+  const key = Object.keys(headers).find(k => k.toLowerCase() === 'etag');
+  return { text, etag: key ? headers[key] : null };
 }
 const isState = t => { try { return !!JSON.parse(t).state; } catch (e) { return false; } };
 const read = name => { try { const f = fm.joinPath(dir, name); return fm.fileExists(f) ? fm.readString(f) : null; } catch (e) { return null; } };
@@ -62,10 +69,17 @@ async function build() {
   const base = (LINK.match(/^https?:\/\/[^/?#]+/) || [])[0];
   const room = (LINK.match(/[?&]room=([A-Za-z0-9_-]+)/) || [])[1];
   const stateName = `state-${room}.json`;
+  // 兩份程式與各自的 ETag 一起保存，避免更新中斷時把舊內容當成新版。
+  const cacheName = 'good-pair-' + encodeURIComponent(base) + '.json';
+  let pair = null;
+  try {
+    const data = JSON.parse(read(cacheName));
+    if (data && typeof data.main.text === 'string' && typeof data.core.text === 'string') pair = data;
+  } catch (e) {}
   let stateErr = null;
   const [mainNew, coreNew, stateNew] = await Promise.all([      // 三個一起抓，最多等一次逾時
-    fetchText(base + '/widget/main.js', t => t.indexOf('@our-time-main') >= 0).catch(() => null),
-    fetchText(base + '/core.mjs', t => t.indexOf('@our-time-core') >= 0).catch(() => null),
+    fetchText(base + '/widget/main.js', t => t.indexOf('@our-time-main') >= 0, pair && pair.main).catch(() => null),
+    fetchText(base + '/core.mjs', t => t.indexOf('@our-time-core') >= 0, pair && pair.core).catch(() => null),
     fetchText(`${base}/api/rooms/${room}`, isState).catch(e => { stateErr = e; return null; }),
   ]);
   if (stateNew) save(stateName, stateNew);
@@ -83,7 +97,9 @@ async function build() {
     return { text: await fetchText(url, () => true), cached: false };
   };
   const pairs = [];
-  if (mainNew && coreNew) pairs.push([mainNew, coreNew, true]);
+  if (mainNew && coreNew && (!pair || mainNew !== pair.main || coreNew !== pair.core))
+    pairs.push([mainNew.text, coreNew.text, true]);
+  if (pair) pairs.push([pair.main.text, pair.core.text, false]);
   const goodMain = read('good-main.js'), goodCore = read('good-core.mjs');
   if (goodMain && goodCore) pairs.push([goodMain, goodCore, false]);
   const oldMain = read('main.js'), oldCore = read('core.mjs');        // 舊版 loader 留下的快取（只當最後的備案）
@@ -93,7 +109,7 @@ async function build() {
     try {
       core = c;
       const w = await new AsyncFunction('LINK', 'getText', 'pre', main)(LINK, getText, { core: c, state });
-      if (fresh) { save('good-main.js', main); save('good-core.mjs', c); }
+      if (fresh) save(cacheName, JSON.stringify({ main: mainNew, core: coreNew }));
       return w;
     } catch (e) { err = e; }
   }

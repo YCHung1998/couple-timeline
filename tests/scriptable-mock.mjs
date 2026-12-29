@@ -10,7 +10,7 @@ export const footerOf = w => [...w.items].reverse().find(i => i.horizontal && i.
 export function installScriptable({ files, family = 'medium', parameter, offline = false, screenWidth = 390, calendar, deviceTz = '', notifications = true, notifyFail = false, scriptPath = '/iCloud/Mobile Documents/iCloud~dk~simonbs~Scriptable/Documents/我們的時間.js', scriptFile,
   inApp = false, answers = [], photo = null, webview = null, store, query, scriptName = '我們的時間' }) {
   // inApp＝在 Scriptable App 裡打開；answers＝每個選單依序選第幾個（-1＝取消）；photo＝相簿選到的圖 { size }；webview＝evaluateJavaScript 的回傳
-  const out = { widget: null, drawings: [], requests: [], sent: [], calendarCalls: 0, scheduled: [], removed: [], alerts: [], images: [], js: [] };
+  const out = { widget: null, drawings: [], requests: [], notModified: [], sent: [], calendarCalls: 0, scheduled: [], removed: [], alerts: [], images: [], js: [] };
   const fsStore = store || new Map();
   if (scriptFile !== undefined) fsStore.set(scriptPath, scriptFile);
   class Color { constructor(hex, a = 1) { if (!/^#?[0-9a-f]{6}$/i.test(hex)) throw new Error('bad color ' + hex); this.hex = hex.replace(/^#?/, '#'); this.alpha = a; } static white() { return new Color('#ffffff'); } }
@@ -88,6 +88,16 @@ export function installScriptable({ files, family = 'medium', parameter, offline
       const hit = Object.entries(files).find(([k]) => path === k || path.startsWith(k + '?'));
       if (!hit) { this.response = { statusCode: 404 }; return '{"errors":["找不到"]}'; }
       this.response = { statusCode: 200 };
+      if (hit[1] && hit[1].etag) {
+        const { etag, text } = hit[1];
+        this.response.headers = { ETag: etag };
+        if (this.headers?.['If-None-Match'] === etag) {
+          this.response.statusCode = 304;
+          out.notModified.push(path);
+          return '';
+        }
+        return text;
+      }
       return typeof hit[1] === 'function' ? hit[1](this) : hit[1];
     }
     async loadJSON() { return JSON.parse(await this.loadString()); }
