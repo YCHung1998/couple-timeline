@@ -5,11 +5,12 @@ import puppeteer from 'puppeteer-core';
 import { mkdtempSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
 const W = 270, H = 480, FPS = 10;
-const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const out = new URL('../public/guides/', import.meta.url).pathname;
+const chrome = process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' };
+const out = fileURLToPath(new URL('../public/guides/', import.meta.url));
 
 // ── 畫面零件 ──
 const bar = '<div class="status"><b>9:41</b><span>▮▮▮ ◔</span></div>';
@@ -123,20 +124,26 @@ function pageHtml(step, t) {
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body><div class="screen">${bar}${step.html}</div><div class="cap${capTop ? ' top' : ''}">${step.cap}</div>${tap}</body></html>`;
 }
 
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new' });
-const page = await browser.newPage();
-await page.setViewport({ width: W, height: H, deviceScaleFactor: 1.5 });
-for (const [name, steps] of Object.entries(GIFS)) {
-  const dir = mkdtempSync(join(tmpdir(), 'gif-'));
-  let n = 0;
-  for (const step of steps) for (const t of frames(step)) {
-    await page.setContent(pageHtml(step, t));
-    await page.screenshot({ path: join(dir, `f${String(n++).padStart(4, '0')}.png`) });
+const browser = await puppeteer.launch({ ...chrome, headless: true });
+try {
+  const page = await browser.newPage();
+  await page.setViewport({ width: W, height: H, deviceScaleFactor: 1.5 });
+  for (const [name, steps] of Object.entries(GIFS)) {
+    const dir = mkdtempSync(join(tmpdir(), 'gif-'));
+    try {
+      let n = 0;
+      for (const step of steps) for (const t of frames(step)) {
+        await page.setContent(pageHtml(step, t));
+        await page.screenshot({ path: join(dir, `f${String(n++).padStart(4, '0')}.png`) });
+      }
+      const file = join(out, `${name}.gif`);
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', join(dir, 'f%04d.png'),
+        '-vf', `scale=${W}:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle`, '-loop', '0', file]);
+      console.log(`已產生 public/guides/${name}.gif（${n} 格，${Math.round(statSync(file).size / 1024)} KB）`);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   }
-  const file = join(out, `${name}.gif`);
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', join(dir, 'f%04d.png'),
-    '-vf', `scale=${W}:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle`, '-loop', '0', file]);
-  rmSync(dir, { recursive: true, force: true });
-  console.log(`已產生 public/guides/${name}.gif（${n} 格，${Math.round(statSync(file).size / 1024)} KB）`);
+} finally {
+  await browser.close();
 }
-await browser.close();

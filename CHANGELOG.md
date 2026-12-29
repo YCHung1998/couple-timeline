@@ -2,6 +2,17 @@
 
 新的在最上面。每次修正後跑 `npm run proto` 重新產生 `prototype.html`（`npm test` 會檢查它有沒有跟上）。
 
+## 2026-12-29 · v1.2.0-dev.13 · 跨平台開發工具
+- Eason 希望換作業系統也能直接執行專案工具。修正翻譯、RAG 的腳本入口判斷，並讓 Git 保持 LF 換行。
+- GIF 工具透過 Puppeteer 尋找 Chrome，正確處理本機輸出路徑。時區工具預設使用隨附的 IANA zone.tab，也接受外部檔案。
+- 測試見 tests/tools.test.mjs、tests/i18n.test.mjs、tests/rag-eval.test.mjs、tests/tzpick.test.mjs。
+
+## 2026-12-29 · v1.2.0-dev.12 · 加快共同時光計算
+- Eason 希望在 Windows 本機開發並通過完整測試。原本計算 72 小時的共同時光超過 15 毫秒。
+- 網頁和 Scriptable 共用的計算改在查詢起點、睡眠、上班與行事曆的起訖判斷，省去每五分鐘重算作息的工作。
+- 修正 Windows 路徑判斷，讓 npm run proto 確實寫出說明書與預覽。
+- 測試見 tests/prototype.test.mjs、tests/guides.test.mjs、tests/schedule.test.mjs、tests/widget.test.mjs、tests/layout.test.mjs，保留原有效能門檻。
+
 ## 2026-12-29 · v1.2.0-dev.11 · 範例名字改成 Eason 和 Blaire
 - 原因（Eason）：預設的範例名字改成 Eason and Blaire。
 - 範例的另一半從「小美」（英文 Mei、日文 メイ、韓文 지민）改成 Blaire，四種語言都一樣：示範資料（prototype）、說明書、新手引導名字欄的灰字（「例如：Blaire」）、程式註解、測試。新開的空間還是「我／對方」，等兩人自己填名字。

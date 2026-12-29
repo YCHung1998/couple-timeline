@@ -3,6 +3,7 @@
 // 右邊有時間快轉、重設資料，以及 CHANGELOG.md 的修正紀錄。
 // 用法：npm run proto（npm test 會檢查 prototype.html 有沒有跟上）
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { runEval } from '../rag/eval.mjs';
 
@@ -416,7 +417,7 @@ function mdToHtml(md) {
   return out + (inList ? '</ul>' : '');
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   writeFileSync(new URL('prototype.html', root), buildPrototype());
   console.log('已產生 prototype.html');
 }

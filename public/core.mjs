@@ -379,11 +379,10 @@ export function liveState(state, now) {
   return s;
 }
 
-/** [from, to) 內 pred(t) 成立的時段（絕對時間）。取樣點＝每 5 分鐘＋所有睡眠、上班、行事曆區段的精確邊界，
- *  所以結果的邊界精確到分鐘（pred 在相鄰兩個取樣點之間不會變）。 */
+/** 睡眠、上班、行事曆只在區段起訖時改變；從查詢起點開始，每段判斷一次即可。 */
 function spans(state, from, to, pred) {
-  const pts = new Set();
-  for (let t = Math.floor(from / STEP) * STEP; t < to; t += STEP) pts.add(Math.max(t, from));
+  if (from >= to) return [];
+  const pts = new Set([from]);
   for (const p of state.people) {
     const edges = [].concat(...busyList(p), ...sleepIntervals(p, from, to), ...workIntervals(p, from, to));
     for (const e of edges) if (e > from && e < to) pts.add(e);

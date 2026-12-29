@@ -39,6 +39,13 @@ npm run smoke     # 另開終端機，對本機 Worker 跑端對端測試 tests/
 npx wrangler login && npm run deploy   # 部署到 Cloudflare（免費方案即可）
 ```
 
+## 跨平台開發
+
+使用 Node.js 22.19 以上，先跑 `npm ci`。Git 會讓文字檔維持 LF。舊工作區若還是 CRLF，請先保存本機修改，再用編輯器轉成 LF。
+- `npm run proto`、`npm run i18n` 和 `npm run rag` 都能從專案根目錄直接執行。
+- `npm run gifs` 需要安裝 Google Chrome 和可從 PATH 執行的 FFmpeg。Chrome 若裝在其他位置，將環境變數 `CHROME` 設為瀏覽器執行檔的完整路徑。
+- `node scripts/gen-tzdata.mjs` 預設讀取專案內的 `scripts/zone.tab`。要更新時，請以 [IANA 的 zone.tab](https://data.iana.org/time-zones/tzdb/zone.tab) 替換該檔再重跑。也可在指令最後指定其他 zone.tab 路徑。
+
 ## 限制
 
 - 主畫面小工具靠 Scriptable，更新頻率由 iOS 決定（幾分鐘到半小時），線不會每秒走；點小工具會開網站看即時的。

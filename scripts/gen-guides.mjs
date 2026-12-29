@@ -3,6 +3,7 @@
 // 同時產生 src/guide-chunks.js：說明書切成一段一段（RAG 資料庫的原文；向量存在 Cloudflare Vectorize，見 src/rag.js）
 // 只處理說明書用到的 Markdown：# 標題、## / ### 小標、- 清單、1. 編號清單、表格、> 引言、**粗體**、`code`、段落。
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 
 const root = new URL('../', import.meta.url);
@@ -138,7 +139,7 @@ export function buildChunks() {
     `export const CHUNKS = ${JSON.stringify(chunks, null, 1)};\n`;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   writeFileSync(new URL('public/guides.mjs', root), buildGuides());
   writeFileSync(new URL('src/guide-chunks.js', root), buildChunks());
   console.log('已產生 public/guides.mjs、src/guide-chunks.js');
