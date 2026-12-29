@@ -1058,8 +1058,12 @@ function variantC(P, state, order, t, opts) {
     const y = T[r], { p, st: ps, name, awake } = k.person(pi);
     k.clockText(R, y + 11, pi, 13, { anchor: 'end' });
     const room = W - tw - 8;
-    const nx = k.nameTag(X, y + 11, awake, name, Math.max(36, room - k.statusW(ps, true) - 6), pi);
-    k.statusTag(nx + 6, y + 11, ps, X + room - nx - 6);
+    const nameRoom = room - k.statusW(ps, true) - 6;
+    // 名字和狀態擠不下時，借用空著的訊息列。
+    const below = nameRoom < 12 + textW(name, 12, 'semibold') && !widgetMsg(p, t) && !pingLine(p, t);
+    const nx = k.nameTag(X, y + 11, awake, name, below ? room : Math.max(36, nameRoom), pi);
+    if (below) k.statusTag(X, y + 51, ps, W);
+    else k.statusTag(nx + 6, y + 11, ps, X + room - nx - 6);
     k.personBar(pi, X, y + 17, W, BH, tl, nowX);
     if (st.joined) for (const [a, b] of dim ? tl.awake : tl.overlap) {   // 共同時光：長條正下方一條 3pt 細膠囊（都有行程時是虛線）
       const x1 = X + a * W, x2 = X + b * W;

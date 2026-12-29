@@ -2,6 +2,11 @@
 
 新的在最上面。每次修正後跑 `npm run proto` 重新產生 `prototype.html`（`npm test` 會檢查它有沒有跟上）。
 
+## 2026-12-29 · v1.2.0-dev.16 · 網頁打包與發佈流程
+- Eason 希望縮短載入時間並逐項處理 issue。#2 網頁 JS、CSS 壓縮並以內容雜湊快取，說明書依語言按需載入。#10 加入 CI 與獨立 staging 設定，#11 封版快照改用 Release 附件。
+- #16 大字倒數版遇到較長的狀態，會使用空白訊息列，避免截掉姓名。
+- 驗證見 tests/guides.test.mjs、tests/i18n.test.mjs、tests/robust.test.mjs、scripts/i18n-widget-check.mjs。
+
 ## 2026-12-29 · v1.2.0-dev.15 · Worker 載入、回應標頭與錯誤處理
 - Eason 要求逐項處理 GitHub 需求。#4 預設建置排除問問看模組，#7 靜態頁限制外部來源與嵌入，#9 區分輸入與服務錯誤，只記錄操作類型和狀態。Scriptable 在 App 選單顯示最近失敗的步驟與時間。
 - #5 網頁接收房間即時更新，斷線時恢復輪詢並退避重連。測試見 tests/live.test.mjs、tests/widget.test.mjs。

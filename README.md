@@ -33,10 +33,10 @@ npm test          # 單元測試：core / state / widget（Scriptable 模擬器�
 PREVIEW=out npm test   # 另外把小工具各尺寸畫面輸出到 out/
 npm run guides    # 只重新產生 public/guides.mjs（改了 docs/ 後）
 npm run proto     # 重新產生 public/guides.mjs 與 prototype.html（改了程式、docs/ 或 CHANGELOG.md 後要跑；npm test 會檢查有沒有跟上）
-                  # 版本快照：cp prototype.html releases/prototype-v<版本>.html
+                  # 封版後將 prototype.html 附在 GitHub Release
 npm run dev       # 本機 http://localhost:8787
 npm run smoke     # 另開終端機，對本機 Worker 跑端對端測試 tests/api.smoke.mjs
-npx wrangler login && npm run deploy   # 部署到 Cloudflare（免費方案即可）
+npx wrangler login && npm run deploy   # 先取得 Eason 核准，再部署到 Cloudflare（免費方案即可）
 ```
 
 ## 跨平台開發
@@ -51,3 +51,11 @@ npx wrangler login && npm run deploy   # 部署到 Cloudflare（免費方案即�
 - 主畫面小工具靠 Scriptable，更新頻率由 iOS 決定（幾分鐘到半小時），線不會每秒走；點小工具會開網站看即時的。
 - 小工具版型用 Parameter 連結後面加 `&v=B` 或 `&v=C` 切換，預設 A。
 - 推播通知沒做；對方更新訊息後，要打開頁面才會看到。
+
+### 建置與發佈（#2、#4、#10、#11）
+
+Wrangler 自動執行 npm run build，從 public/ 產生 dist/。問問看預設從建置排除，本機研究需同時開啟建置常數 INCLUDE_RAG 與執行期 ASK_ENABLED，並提供測試綁定。
+
+在 GitHub 設定 staging 與 production 兩個 Environments，各自指定 Eason 為必要審核者，再將 CLOUDFLARE_API_TOKEN、CLOUDFLARE_ACCOUNT_ID 只放入各環境的 Secrets，BASE 設為各站網址（不含尾端斜線）。不要將部署憑證放在整個倉庫共用的 Secrets。沒有審核保護就不要提供部署憑證。測試站使用獨立 Worker 與 Durable Objects。
+
+main 手動執行工作流程部署 staging。正式版先經 Eason 同意再推送與 package.json 版本相符的 v 標籤，通過檢查與環境核准後部署，確認版本並執行煙霧測試。發佈時將 prototype.html 附在對應的 Release。

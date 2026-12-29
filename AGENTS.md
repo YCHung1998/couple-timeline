@@ -27,7 +27,7 @@
    - 開發中用 `1.2.0-dev.N`。
 3. **`npm run proto`**：
    - 會重新產生 `public/guides.mjs` 和 `prototype.html`，`npm test` 會檢查有沒有跟上。
-   - 封版時再 `cp prototype.html releases/prototype-v<版本>.html`。
+   - 封版時將 prototype.html 作為 GitHub Release 附件，保留歷史快照。上傳前要取得同意。
 4. **新增或改了介面文字**：
    - 原文用繁中、包 `tr()`（模組層常數用 `N_()`）。
    - 跑 `npm run i18n`，把 `public/locales/{en,ja,ko}.json` 補到「缺 0、多 0」。
@@ -57,8 +57,8 @@
 
 ## Git
 
-- 只有 `main`，沒有遠端（不用 push）。
-- commit 訊息用繁中，格式「v版本：做了什麼」。
+- 在 main 開發。origin 可能與需求來源不同，先用 git remote -v 核對。經 Eason 指定才 push、開 PR 或更新 issue。
+- commit 訊息用繁中，格式「v版本：做了什麼（#編號）」。
 - **不要加 `Co-Authored-By` 或任何 AI／Claude 署名**，只用 repo 設定的作者。
 - 不要 commit `.env`、`.dev.vars`、任何金鑰。
 - 這個專案**不走 openspec**。

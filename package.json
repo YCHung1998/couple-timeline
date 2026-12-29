@@ -1,7 +1,7 @@
 {
   "name": "couple-timeline",
   "private": true,
-  "version": "1.2.0-dev.15",
+  "version": "1.2.0-dev.16",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
@@ -12,11 +12,13 @@
     "guides": "node scripts/gen-guides.mjs",
     "gifs": "node scripts/gen-gifs.mjs",
     "rag": "node rag/eval.mjs",
-    "i18n": "node scripts/i18n-extract.mjs"
+    "i18n": "node scripts/i18n-extract.mjs",
+    "build": "node scripts/build-web.mjs"
   },
   "devDependencies": {
     "puppeteer-core": "^26.3.0",
-    "wrangler": "^4.177.0"
+    "wrangler": "^4.177.0",
+    "esbuild": "0.28.2"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0"

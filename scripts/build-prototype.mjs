@@ -59,6 +59,10 @@ export function buildPrototype() {
   // ── 手機裡的 App：index.html＋內嵌 CSS 與所有模組 ──
   // prototype 專用的替換：網址參數、時區、另一支手機改資料時立刻同步
   const modules = collect('app.js', {
+    'ui/help.js': [
+      ['let loaded;', "import { GUIDES, GUIDES_I18N } from '../guides.mjs';\nlet loaded;"],
+      ["const response = await fetch('/guides/' + lang + '.json');", "const response = { ok: true, json: () => GUIDES_I18N[lang] || GUIDES };"],
+    ],
     'ui/ctx.js': [
       ['new URLSearchParams(location.search)', 'new URLSearchParams(window.__SEARCH || location.search)'],
       // 手機的時區由外層指定（每支手機各自的「所在地」，可以模擬出差）

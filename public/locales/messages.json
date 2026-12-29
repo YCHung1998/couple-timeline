@@ -367,7 +367,7 @@
  "通知": "public/index.html, public/widget/main.js",
  "通知由主畫面小工具送出：要先裝好小工具，並允許 Scriptable 發通知。♥ 要等小工具下次更新才會跳（通常晚幾分鐘到半小時）。": "public/index.html",
  "通常在睡": "public/core.mjs",
- "連不上：{err}": "public/ui/api.js",
+ "連不上：{err}": "public/ui/api.js, public/ui/help.js",
  "連不上網路，稍後再試": "public/core.mjs",
  "都柏林": "public/core.mjs（表格）",
  "雪梨": "public/core.mjs（表格）",
