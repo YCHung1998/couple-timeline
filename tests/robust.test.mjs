@@ -219,3 +219,51 @@ test('#8 小工具換房只帶自己的憑證，收到失效通知不再顯示�
   files['/api/rooms/' + next] = req => { req.response.statusCode = 410; return '{}'; };
   assert.match(shownText(await e.run(e.readScript())), /410/);
 });
+
+test('#29 小工具用一次性配對碼換小工具專用憑證：程式文字裡不留憑證，換連結後跟著轉址', async () => {
+  const pair = 'a'.repeat(64), wkey = 'b'.repeat(64), next = 'movedroom_bbbbbbbbbbbbbb';
+  const src = pub('widget/loader.js').replace("const MY_LINK = '';", 'const MY_LINK = ' + JSON.stringify(LINK) + ';')
+    .replace("const PAIR = '';", 'const PAIR = ' + JSON.stringify(pair) + ';');
+  assert.doesNotMatch(pub('widget/loader.js'), /[a-f0-9]{64}/);
+  const path = '/api/rooms/' + ROOM, files = { ...good }, sentKeys = [];
+  let exchanges = 0;
+  files[path + '/widget'] = req => {
+    exchanges++;
+    if (req.headers['X-Device-Key'] === pair && JSON.parse(req.body).me === 0) return JSON.stringify({ widgetKey: wkey });
+    req.response.statusCode = 403; return '{}';
+  };
+  files[path] = req => { sentKeys.push(req.headers?.['X-Device-Key']); return good[path](req); };
+  const e = installScriptable({ files, parameter: '', scriptFile: src });
+  assert.ok((await e.run(src)).backgroundImage);
+  assert.equal(e.keychain.get('our-time-widget:' + ROOM + ':0'), wkey);
+  assert.ok(!e.readScript().includes(pair), '配對碼用過就從程式裡清掉');
+  assert.match(e.readScript(), /^const PAIR = '';/m);
+  assert.deepEqual(sentKeys, [wkey]);
+  assert.ok((await e.run(e.readScript())).backgroundImage);
+  assert.equal(exchanges, 1, '換到之後不再換');
+  // 換新連結：只有帶小工具憑證的請求拿得到新房號
+  files[path] = req => { req.response.statusCode = 410; return JSON.stringify(req.headers?.['X-Device-Key'] === wkey ? { room: next } : {}); };
+  files['/api/rooms/' + next] = good[path];
+  assert.ok((await e.run(e.readScript())).backgroundImage);
+  assert.ok(e.readScript().includes('room=' + next));
+  assert.equal(e.keychain.get('our-time-widget:' + next + ':0'), wkey);
+});
+
+test('#29 配對碼過期（403）就清掉不再試；舊版程式裡的裝置憑證會換成小工具憑證後清掉', async () => {
+  const pair = 'c'.repeat(64), dkey = 'd'.repeat(64), wkey = 'e'.repeat(64);
+  const path = '/api/rooms/' + ROOM, files = { ...good };
+  let exchanges = 0;
+  files[path + '/widget'] = req => { exchanges++; if (req.headers['X-Device-Key'] === dkey) return JSON.stringify({ widgetKey: wkey }); req.response.statusCode = 403; return '{}'; };
+  const base = pub('widget/loader.js').replace("const MY_LINK = '';", 'const MY_LINK = ' + JSON.stringify(LINK) + ';');
+  const stale = base.replace("const PAIR = '';", 'const PAIR = ' + JSON.stringify(pair) + ';');
+  const e = installScriptable({ files, parameter: '', scriptFile: stale });
+  assert.ok((await e.run(stale)).backgroundImage);
+  assert.ok(!e.readScript().includes(pair));
+  await e.run(e.readScript());
+  assert.equal(exchanges, 1);
+  const legacy = base.replace("const DEVICE_KEY = '';", 'const DEVICE_KEY = ' + JSON.stringify(dkey) + ';');
+  const e2 = installScriptable({ files, parameter: '', scriptFile: legacy });
+  assert.ok((await e2.run(legacy)).backgroundImage);
+  assert.equal(e2.keychain.get('our-time-widget:' + ROOM + ':0'), wkey);
+  assert.ok(!e2.readScript().includes(dkey));
+});

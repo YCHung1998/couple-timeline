@@ -1,6 +1,6 @@
 // 前端入口：讀網址上的 room / me，跟 Worker 同步狀態，每秒重畫時間軸。各部分在 public/ui/*.js。
 import { inAppBrowser, isAndroid, tr } from './core.mjs';
-import { bindDevice, wireManagement } from './ui/device.js';
+import { bindDevice, wireManagement, ensureDeviceKey } from './ui/device.js';
 import { VERSION } from './version.mjs';
 import { $, room, me, deviceTz, POLL_MS, ctx, hooks } from './ui/ctx.js';
 import { liveSync } from './ui/live.js';
@@ -52,6 +52,7 @@ async function start() {
   if (me === 1) $('share').hidden = true;                    // 對方那邊不需要「邀請對方」
   // 新手引導要在第一次「接受」同步資料之前就打開：不然會先播對方的特效、先回報已看到
   let first = null;
+  ensureDeviceKey();
   try { first = (await api('GET', `/api/rooms/${room}`)).state; } catch {}
   if (first && needsOnboarding(first.people[me])) { ctx.state = first; fillAll(); onboard(); }
   await pull();

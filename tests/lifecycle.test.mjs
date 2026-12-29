@@ -274,3 +274,14 @@ test('#29 沒綁定的裝置打開會記下時間和裝置種類（不記 IP）�
   assert.equal(db.get('seen')[0].at,t0+11*60000);
   assert.equal(JSON.stringify(db.get('seen')).includes('.'),false);
 });
+test('#29 自己第一次打開（已產生憑證、還沒綁定）綁定成功後，紀錄就拿掉；別支裝置的紀錄留著',async()=>{
+  const ctx=fixture(), db=ctx.storage, t0=Date.UTC(2026,0,1);
+  const safari='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1';
+  await lookup(db,a,t0,safari);
+  await lookup(db,c,t0,safari);
+  assert.equal(db.get('seen').length,2);
+  await manage(ctx,'bind',0,a,null,t0);
+  assert.equal(db.get('seen').length,1);
+  const r=await lookup(db,a,t0);
+  assert.deepEqual(r.seen,[{at:t0,kind:'iphone'}]);
+});

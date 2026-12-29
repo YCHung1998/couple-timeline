@@ -158,6 +158,8 @@ main { max-width: 430px; margin: 0 auto; padding: calc(env(safe-area-inset-top) 
 .cell { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 6px 16px; font-size: 1rem; width: 100%; border: 0; background: none; text-align: left; }
 .cell + .cell::before { content: ''; position: absolute; top: 0; left: 16px; right: 0; height: .5px; background: var(--sep); }
 .cell > span { flex: none; }
+/* 換手機輸入 6 位數或恢復碼：整格都是輸入框（標題放 placeholder，英日韓字長也不會把框擠掉） */
+.cell input[type=text].code-input { text-align: left; color: var(--label); font-family: ui-monospace, Menlo, monospace; letter-spacing: .04em; }
 .cell input[type=text], .cell select { flex: 1; min-width: 0; border: 0; background: none; text-align: right; color: var(--card2); outline: none; font-size: 1rem; -webkit-appearance: none; appearance: none; }
 .cell select { text-align-last: right; }
 .cell input[type=time] { border: 0; border-radius: 6px; background: var(--bg3); color: var(--label); padding: 6px 11px; font-size: 1rem; -webkit-appearance: none; appearance: none; }

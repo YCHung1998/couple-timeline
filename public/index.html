@@ -100,6 +100,8 @@
     </div>
     <!-- 同步成功時什麼都不顯示；失敗才在大標題下面寫「離線 · 上次 15:02」 -->
     <button type="button" class="cell action" id="rotation" hidden></button>
+    <!-- 這支手機還沒綁定（換了手機）：點了到「我的連結」輸入 6 位數（#29） -->
+    <button type="button" class="cell action" id="unbound" hidden>這支手機還沒綁定。換手機了嗎？點這裡綁定</button>
     <!-- 剩不到 7 天才有人打開（#31）：告訴他已經延長了 -->
     <p class="renewed" id="renewed" role="status" hidden>這段時間沒有人打開，原本快要清除；已延長保留 180 天。</p>
     <p class="sync" id="sync" role="status" hidden></p>
@@ -324,10 +326,28 @@
     <!-- 子頁：我的連結 -->
     <div class="spage" data-page="link" data-title="我的連結" hidden>
       <p id="managementInfo" class="group-footer" role="status"></p>
+      <!-- 換了手機、這支還沒綁定：輸入對方給的 6 位數或恢復碼（#29） -->
+      <div id="rebindBox" hidden>
+        <div class="group first">
+          <label class="cell"><input type="text" id="rebindCode" class="code-input" placeholder="6 位數或恢復碼" aria-label="6 位數或恢復碼" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="24"></label>
+          <button class="cell action" type="button" id="rebindGo">綁定這支手機</button>
+        </div>
+        <p class="group-footer" id="rebindText"></p>
+      </div>
       <div id="management" class="group" hidden>
         <button class="cell action" type="button" id="rotate">換新連結</button>
+        <button class="cell action" type="button" id="approveDevice">允許對方的新裝置</button>
+        <button class="cell action" type="button" id="newRecovery">產生新的恢復碼</button>
+        <button class="cell action" type="button" id="revokeWidgets">撤銷小工具憑證</button>
         <button class="cell action" type="button" id="deleteRoom">刪除我們的資料</button>
         <button class="cell action" type="button" id="purgeRoomNow">永久刪除（不保留 30 天）</button>
+      </div>
+      <p id="seenInfo" class="group-footer" role="status" hidden></p>
+      <!-- 恢復碼：存好之前一直顯示在這支手機（#29） -->
+      <div id="recoveryBox" hidden>
+        <h3 class="group-header">恢復碼</h3>
+        <div class="group"><div class="cell mono" id="recoveryCode"></div><button class="cell action" type="button" id="copyRecovery">複製恢復碼</button><button class="cell action" type="button" id="recoverySaved">我存好了</button></div>
+        <p class="group-footer">兩個人都換了手機、沒辦法互相核可時用。存到備忘錄，不要傳給別人。用過一次就會換一組新的。</p>
       </div>
       <div class="group first"><div class="cell mono" id="myLink"></div><button class="cell action" id="copyMine">複製我的連結</button></div>
       <p class="group-footer">換手機或連結弄丟時用，建議存到備忘錄。不要轉給別人：拿到的人能看、也能改。</p>

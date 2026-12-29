@@ -69,16 +69,16 @@ export async function lookup(storage, key, now = Date.now(), ua) {
     const mine = !!hash && keys.includes(hash);
     let seen = (await storage.get('seen')) || [];
     if (ua !== undefined && !(hash && every.includes(hash))) {
-      // 同一種裝置 10 分鐘內只記一次，免得每 15 秒的同步都寫一次
-      const kind = uaKind(ua);
-      if (!seen.some(x => x.kind === kind && now - x.at < 10 * MIN)) {
-        seen = [{ at: now, kind }, ...seen.filter(x => x.kind !== kind)].slice(0, 5);
+      // 同一支裝置 10 分鐘內只記一次，免得每 15 秒的同步都寫一次。by＝這支裝置憑證雜湊的前段：它之後綁定成功就把紀錄拿掉（自己第一次打開不算）
+      const kind = uaKind(ua), by = hash.slice(0, 16), same = x => x.kind === kind && (x.by || '') === by;
+      if (!seen.some(x => same(x) && now - x.at < 10 * MIN)) {
+        seen = [{ at: now, kind, ...(by && { by }) }, ...seen.filter(x => !same(x))].slice(0, 5);
         await storage.put('seen', seen);
       }
     }
     const out = { status: 200, state, pending, renewed: left <= 30 * DAY, soon: left <= 7 * DAY, expires: now + KEEP, bound: keys.map(Boolean) };
     if (pending === 0 || pending === 1) out.pendingAt = pendingAt;
-    if (mine) out.seen = seen;
+    if (mine) out.seen = seen.map(({ at, kind }) => ({ at, kind }));
     return out;
   }
   const hash = await digest(key);
@@ -182,6 +182,8 @@ export async function manage(ctx, action, i, key, migrate, now = Date.now(), bod
     if (keys[1-i] === hash) return denied;
     keys[i] = hash;
     await db.put('keys', keys);
+    const seen = (await db.get('seen')) || [];
+    if (seen.some(x => x.by === hash.slice(0, 16))) await db.put('seen', seen.filter(x => x.by !== hash.slice(0, 16)));
     recovery = newRecovery();
     const saved = (await db.get('recovery')) || [null, null];
     saved[i] = await recoveryHash(recovery);

@@ -17,6 +17,9 @@ for (const lang of ['zh-TW', 'en', 'ja', 'ko']) {
   await p.evaluate(() => document.querySelector('#gear, .nav button')?.click()); await wait(600);
   const bad = await p.evaluate(async () => {
     const out = [], pages = [...document.querySelectorAll('#sheet .spage')];
+    // 只在某些情況才出現的區塊（換手機輸入碼、恢復碼、管理按鈕）也一起量
+    for (const id of ['rebindBox', 'recoveryBox', 'management', 'seenInfo']) { const el = document.getElementById(id); if (el) el.hidden = false; }
+    if (document.getElementById('recoveryCode')) document.getElementById('recoveryCode').textContent = '8MPB-BJJE-7U2K-P6H6';
     for (const pg of pages) {
       pages.forEach(x => x.hidden = x !== pg); await new Promise(r => setTimeout(r, 50));
       for (const cell of pg.querySelectorAll('.cell')) {

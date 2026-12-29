@@ -1,5 +1,5 @@
 // 設定頁（兩層：首層＋子頁）：個人、對方、作息與上班、行事曆、專注模式、通知、外觀、小工具與連結。
-import { deviceKey } from './device.js';
+import { deviceKey, pairToken, refreshPair } from './device.js';
 import { previewFamily, BAR_FX, barFxOf, VARIANTS, THEMES, themeOf, colorsFor, calState, calStateFor, agoZh, focusOn, FOCUS_MS, graphemes, notifyOf, cjkSpace, tr, N_, LANGS } from '../core.mjs';
 import { savedLang, setLang } from './i18n.js';
 import { zoneInfo } from '../tzpick.mjs';
@@ -249,9 +249,13 @@ export function wireShare() {
   let loader = '';
   fetch('/widget/loader.js').then(r => r.text()).then(t => { loader = t; });
   // 複製出去的程式已經填好自己的連結，小工具不用再設定 Parameter（格式要跟 loader 自我更新時一致）
-  $('copyLoader').onclick = () => loader
-    ? copy(personalLoader(loader.replace("const DEVICE_KEY = '';", () => `const DEVICE_KEY = ${JSON.stringify(deviceKey())};`), savedLang() ? `${myLink}&lang=${savedLang()}` : myLink), tr('已複製小工具程式'))   // 選了語言：小工具也用同一種
-    : toast(tr('還在載入，請再按一次'));
+  // 程式裡只放一次性的配對碼（24 小時、用一次），小工具第一次執行時才換到小工具專用憑證（#29）
+  $('copyLoader').onclick = () => {
+    const pair = pairToken();
+    if (!loader || (deviceKey() && pair === null)) return toast(tr('還在載入，請再按一次'));
+    copy(personalLoader(loader.replace("const PAIR = '';", () => `const PAIR = ${JSON.stringify(pair || '')};`), savedLang() ? `${myLink}&lang=${savedLang()}` : myLink), tr('已複製小工具程式'));   // 選了語言：小工具也用同一種
+    if (pair) refreshPair();
+  };
   $('glassBtn').onclick = openGlassSetup;
 }
 
