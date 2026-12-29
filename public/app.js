@@ -22,6 +22,11 @@ Object.assign(hooks, { draw, fillSettings: fillAll, checkNewMessage, checkPartne
 async function start() {
   await initLocale();                                         // 先載入語言：之後畫的每個字都用 tr()
   for (const el of document.querySelectorAll('.ver')) el.textContent = `v${VERSION}`;
+  // 安裝入口固定為 /，只在獨立視窗恢復這支手機上次成功打開的房間。
+  if (!room && (navigator.standalone || matchMedia('(display-mode: standalone)').matches)) {
+    const last = localStorage.getItem('ourtime:last');
+    if (/^\?room=[A-Za-z0-9_-]{20,40}&me=[01]$/.test(last || '')) { location.replace('/' + last); return; }
+  }
   if (!room) {
     $('setup').hidden = false;
     $('create').onclick = async () => {
@@ -47,6 +52,9 @@ async function start() {
   if (first && needsOnboarding(first.people[me])) { ctx.state = first; fillAll(); onboard(); }
   await pull();
   if (!ctx.state) return;
+  if (location.protocol === 'https:' || location.protocol === 'http:') {
+    try { localStorage.setItem('ourtime:last', '?room=' + room + '&me=' + me); } catch {}
+  }
   if (!onboarding()) autoLegend();
   setInterval(draw, 1000);
   const stream = /^https?:$/.test(location.protocol) ? location.origin.replace(/^http/, 'ws') + '/api/rooms/' + room : null;

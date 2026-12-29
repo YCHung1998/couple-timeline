@@ -1,7 +1,7 @@
 {
   "name": "couple-timeline",
   "private": true,
-  "version": "1.2.0-dev.19",
+  "version": "1.2.0-dev.20",
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
@@ -16,11 +16,12 @@
     "build": "node scripts/build-web.mjs"
   },
   "devDependencies": {
+    "esbuild": "0.28.2",
     "puppeteer-core": "^26.3.0",
-    "wrangler": "^4.177.0",
-    "esbuild": "0.28.2"
+    "wrangler": "^4.177.0"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.25.0"
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@block65/webcrypto-web-push": "^2.0.0"
   }
 }

@@ -760,6 +760,7 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .family-preview { display:flex; overflow-x:auto; align-items:center; gap:12px; scroll-snap-type:x proximity; padding:12px 0; }
 .family-preview > div { flex:none; width: min(338px, 100%); border-radius:22px; overflow:hidden; scroll-snap-align:center; background:#24252a; }
 .family-preview .small { width:158px; }
+.family-preview .large { width:200px; }
 .family-preview .accessoryCircular { width:72px; border-radius:50%; }
 .family-preview .accessoryRectangular { width:160px; border-radius:8px; }
 .family-preview svg { display:block; }

@@ -177,13 +177,15 @@ export function wireSettings() {
   // 「進階」底下的子頁（data-parent="adv"）左上寫「‹ 進階」，回到進階
   const previews = $('familyPreview'), glass = $('glassPreview');
   const refresh = () => {
-    if (!ctx.state || previews.closest('.spage').hidden || $('sheet').hidden) return;
+    if (!ctx.state || previews.closest('.spage').hidden || $('sheet').hidden || document.hidden) return;
     const now = Date.now(), frosted = glass.getAttribute('aria-pressed') === 'true';
     previews.classList.toggle('frosted', frosted);
+    const offset = previews.scrollLeft;
     previews.innerHTML = ['small', 'medium', 'large', 'accessoryRectangular', 'accessoryCircular'].map(family => {
       const opts = frosted && ['small','medium'].includes(family) ? { glass: { bg: '#364157' } } : {};
       return '<div class="' + family + '">' + previewFamily(ctx.state, [me, 1 - me], now, family, opts) + '</div>';
     }).join('');
+    previews.scrollLeft = offset;
   };
   glass.onclick = () => { glass.setAttribute('aria-pressed', String(glass.getAttribute('aria-pressed') !== 'true')); refresh(); };
   setInterval(refresh, 1000);
