@@ -276,3 +276,18 @@ test('#15 upcomingRows：最多 3 段，兩人各自的當地時間、第一段�
   assert.equal(r.rightLive, r.now ? null : r.start);
   assert.equal(upcomingRows({ ...s, people: [s.people[0], { ...s.people[1], tz: null }] }, [0, 1], T).joined, false);
 });
+test('#19 小型小工具：158×158 裡兩條短長條（對方在上）、倒數是計時文字、字都在 16pt 邊距內、狀態和 ♥ 不重疊', async () => {
+  const { renderSmall } = await import('../public/core.mjs');
+  for (const lang of ['zh-TW']) {
+    const s = couple(); Object.assign(s.people[1], { pingAt: T - 60e3, pingN: 2 });
+    const P = recorder(); renderSmall(P, s, [0, 1], T, {});
+    const bars = P.items.filter(i => i.k === 'bar');
+    assert.equal(bars.length, 2); assert.ok(bars[0].y < bars[1].y);
+    assert.ok(bars.every(b => b.x >= 11 && b.x + b.w <= 158 - 11 && b.h === 10), '長條在 11pt 圖形邊距內、高 10');
+    assert.ok(P.items.some(i => i.k === 'text' && i.o.live > T && i.o.size === 28), '28pt 倒數（計時文字）');
+    const texts = P.items.filter(i => i.k === 'text' && i.s);
+    for (const t of texts) assert.ok(t.x >= 16 - 1e-6 && t.x + t.w <= 158 - 16 + .5, `「${t.s}」在 16pt 邊距內（${t.x.toFixed(1)}–${(t.x + t.w).toFixed(1)}）`);
+    const line = texts.filter(t => t.y === 140).sort((a, b) => a.x - b.x);
+    for (let i = 1; i < line.length; i++) assert.ok(line[i].x >= line[i - 1].x + line[i - 1].w - .5, `「${line[i - 1].s}」「${line[i].s}」不重疊`);
+  }
+});

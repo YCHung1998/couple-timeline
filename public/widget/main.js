@@ -2,7 +2,7 @@
 // 版面與網頁共用 /core.mjs，這裡只負責把 painter 指令翻成 Scriptable 的 DrawContext。
 // pre＝新版 loader 已經抓好（而且驗過）的 { core, state }；舊版 loader 沒有 pre，就自己用 getText 抓。
 // 會在 iPhone 的 Scriptable 裡跑：不要用 iOS 15.4 以後才有的語法（Array.prototype.at、Object.hasOwn、structuredClone…）。
-const NEED_CORE = 9;                                   // 需要的 core.mjs 介面版本（core 的 CORE_API）；太舊就丟錯，loader 會改用上一組好的
+const NEED_CORE = 12;                                   // 需要的 core.mjs 介面版本（core 的 CORE_API）；太舊就丟錯，loader 會改用上一組好的
 const PRE = typeof pre !== 'undefined' && pre ? pre : null;
 const base = LINK.match(/^https?:\/\/[^/?#]+/)[0];
 const room = (LINK.match(/[?&]room=([A-Za-z0-9_-]+)/) || [])[1];
@@ -12,7 +12,7 @@ const forcedLang = (LINK.match(/[?&]lang=(zh-TW|en|ja|ko)(?:&|#|$)/) || [])[1]; 
 
 const coreText = PRE && PRE.core ? PRE.core : (await getText('core.mjs', base + '/core.mjs')).text;
 const core = new Function(coreText.replace(/^export /gm, '') +
-  "\nreturn { CORE_API: typeof CORE_API === 'undefined' ? 0 : CORE_API, setLocale, tr, pickLang, renderWith, status, durZh, durTimer, local, hhmm, clockStart, tzOf, busyEnd, themeOf, textW, personStatus, msgAge, pingLine, widgetMsg, cjkSpace, liveState, cornerPath, crescentPath, HATCH, planNotifications, tzMoved, glassCrop, glassVariants, glassTint, PHONE_SIZES };")();
+  "\nreturn { CORE_API: typeof CORE_API === 'undefined' ? 0 : CORE_API, setLocale, tr, pickLang, renderWith, status, durZh, durTimer, local, hhmm, clockStart, tzOf, busyEnd, themeOf, textW, personStatus, msgAge, pingLine, widgetMsg, cjkSpace, liveState, cornerPath, crescentPath, renderSmall, HATCH, planNotifications, tzMoved, glassCrop, glassVariants, glassTint, PHONE_SIZES };")();
 if (!(core.CORE_API >= NEED_CORE)) throw new Error('共用程式版本太舊');
 // 語言：翻譯表從網站抓，存一份在手機上（沒網路時用上一份；都沒有就用繁中原文）
 const lang = forcedLang || core.pickLang(typeof Device !== 'undefined' && Device.preferredLanguages ? Device.preferredLanguages() : []);
@@ -352,19 +352,20 @@ const rowFont = (weight, size) => {
   if (!f) return weight === 'bold' || weight === 'semibold' ? Font.semiboldSystemFont(size) : Font.systemFont(size);
   return new Font(f[weight === 'bold' || weight === 'semibold' ? 1 : 0], size);
 };
-function footerRow(w, row, k, ASC, LINE) {
+function footerRow(w, row, k, ASC, LINE, W = 338, Hh = 158) {   // W、Hh：小工具的寬高（中型 338×158、小型 158×158）
+  const SZ = row.size || 13;                                // 這一排的字級（中型底列 13、小型狀態行 12）
   const est = i => i.k === 'dot' || i.k === 'moon' ? i.r * 2 : i.o.live ? core.textW(i.s, i.o.size, i.o.weight) + i.o.size * 0.6 : core.textW(i.s, i.o.size, i.o.weight);
   const startX = i => i.k === 'dot' || i.k === 'moon' ? i.cx - i.r : i.o.anchor === 'end' ? i.x - est(i) : i.x;
   const addItem = (st, i, shrink) => {
     if (i.k === 'dot') {                                  // 圓點：畫成一張跟一行字一樣高的小圖，圓心在基準線上方原本的位置
-      const H = 13 * LINE, desc = 13 * (LINE - ASC), d = new DrawContext();
+      const H = SZ * LINE, desc = SZ * (LINE - ASC), d = new DrawContext();
       d.size = new Size(i.r * 2, H); d.opaque = false; d.respectScreenScale = true;
       d.setFillColor(new Color(i.o.fill)); d.fillEllipse(new Rect(0, H - desc - (row.base - i.cy) - i.r, i.r * 2, i.r * 2));
       const im = st.addImage(d.getImage()); im.imageSize = new Size(i.r * 2 * k, H * k);
       return;
     }
     if (i.k === 'moon') {                                 // 彎月（對方勿擾）：跟圓點一樣大的小圖，用 core 的彎月路徑填色
-      const H = 13 * LINE, desc = 13 * (LINE - ASC), d = new DrawContext(), cy = H - desc - (row.base - i.cy);
+      const H = SZ * LINE, desc = SZ * (LINE - ASC), d = new DrawContext(), cy = H - desc - (row.base - i.cy);
       d.size = new Size(i.r * 2, H); d.opaque = false; d.respectScreenScale = true;
       const p = new Path();
       for (const [c, ...v] of core.crescentPath(i.r, cy, i.r)) { if (c === 'M') p.move(new Point(v[0], v[1])); else if (c === 'L') p.addLine(new Point(v[0], v[1])); else p.closeSubpath(); }
@@ -393,10 +394,10 @@ function footerRow(w, row, k, ASC, LINE) {
     const box = r.addStack(); box.layoutHorizontally(); box.bottomAlignContent(); box.size = new Size(Math.max(0, row.avail) * k, 0);
     box.addSpacer(); group(box, right, 0.85);
   }
-  r.addSpacer((338 - row.right) * k);
-  w.addSpacer((158 - row.base - 13 * (LINE - ASC)) * k);   // 底下留到基準線：整排的底＝基準線＋字的下緣
+  r.addSpacer((W - row.right) * k);
+  w.addSpacer((Hh - row.base - SZ * (LINE - ASC)) * k);   // 底下留到基準線：整排的底＝基準線＋字的下緣
 }
-function overlayLives(w, lives) {
+function overlayLives(w, lives, W = 338, Hh = 158) {
   const k = widgetScale(), ASC = 0.952, LINE = 1.19;      // 系統字型：基準線距行頂 0.952em、行高 1.19em
   const rowItem = lives.find(o => o.row);
   lives = lives.filter(o => !o.row);
@@ -434,7 +435,7 @@ function overlayLives(w, lives) {
     cur = r.bottom;
   }
   w.addSpacer();
-  if (rowItem) footerRow(w, rowItem, k, ASC, LINE);
+  if (rowItem) footerRow(w, rowItem, k, ASC, LINE, W, Hh);
 }
 
 // ── 組 widget ──
@@ -482,23 +483,15 @@ if (fam === 'accessoryInline') {
   if (zz(other)) addText(r2, zz(other), 12, '#FFFFFF');
   if (msgLine(other)) addText(w, msgLine(other), 12, '#FFFFFF');
 } else if (fam === 'small') {
-  const sg = GLASS.load('small');
-  if (sg) { const P = dcPainter(158, 158, null); P.glass(sg, TH.page === 'light'); w.backgroundImage = P.image(); }
-  else w.backgroundColor = BG;
-  w.setPadding(16, 16, 16, 16);                       // HIG：widget 標準邊距 16pt
-  addText(w, st.inOverlap ? tr('共同時光中') : tr('共同時光'), 12, TH.label, 'semibold');
-  if (to) timerText(w, to, 30, TH.label, 'bold'); else addText(w, st.joined ? '—' : tr('等對方'), st.joined ? 30 : 24, TH.label, 'bold');
-  // 倒數旁邊寫絕對時間（「後開始 · 19:30」）：iOS 很久沒重畫時，倒數歸零後會變成往上數，看絕對時間才不會誤會
-  addText(w, st.until != null ? tr(st.inOverlap ? '後結束 · {time}' : '後開始 · {time}', { time: core.hhmm(core.local(core.tzOf(mine), now + st.until)) }) : !st.joined ? tr('加入後開始倒數') : st.fallback ? tr('醒著時都有行程') : tr('近兩天沒有'), 12, TH.tick);
-  w.addSpacer();
-  const r2 = w.addStack();
-  r2.layoutHorizontally();
-  addText(r2, other.name, 13, TH.label, 'semibold');
-  r2.addSpacer(4);
-  otherClock(r2, 13, TH.label, 'semibold');
-  const so = statusOf(other);                          // 狀態自己一行、用狀態色（醒著灰、可以打給我綠、勿擾藍紫…）
-  if (so) addText(w, so.text, 12, so.color, 'semibold');
-  addText(w, (note || '').split('｜')[0] || msgLine(other), 12, TH.secondary);   // 小型：寫長的說法（iOS 自己會截）
+  // 小型（設計委員會 D2，#19）：跟中型同一套 renderer——大字倒數、現在 ±6 小時的兩條短長條、對方的時鐘與狀態、♥；
+  // 倒數和對方時鐘是 iOS 計時文字（疊在背景圖上），狀態行整排交給 iOS 排
+  w.setPadding(0, 0, 0, 0);
+  const lives = [], P = dcPainter(158, 158, lives);
+  const sg = GLASS.load('small'), tint = sg ? P.glass(sg, TH.page === 'light') : null;
+  core.renderSmall(P, state, [me, 1 - me], now, { note, ...(tint ? { glass: { bg: tint.bg } } : {}) });
+  w.backgroundImage = P.image();
+  if (!sg) w.backgroundColor = BG;
+  overlayLives(w, lives, 158, 158);
 } else {
   // medium / large：跟網頁一模一樣的版面；倒數數字另外疊一層會自己跳秒的計時文字
   w.backgroundColor = BG;

@@ -16,7 +16,9 @@ const LINK = `https://example.test/?room=${ROOM}&me=0`;
 const env = installScriptable({ files, parameter: LINK });
 const preview = process.env.PREVIEW;
 if (preview) mkdirSync(preview, { recursive: true });
-const textsOf = w => w.allTexts().map(t => t.text).join(' | ');
+// 看得到的字：背景圖（DrawContext 畫的 <text>）＋疊在上面的 iOS 文字（小型從 #19 起也是畫在背景圖裡）
+const svgTexts = w => w.backgroundImage && w.backgroundImage.svg ? [...w.backgroundImage.svg().matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m => m[1].replace(/&amp;/g, '&')) : [];
+const textsOf = w => [...svgTexts(w), ...w.allTexts().map(t => t.text)].join(' | ');
 
 test('medium：畫出跟網頁相同的版面（名字、時間、訊息、掃描線都在）', async () => {
   env.setFamily('medium');
@@ -362,7 +364,7 @@ test('第 3 輪：對方的勿擾／一鍵狀態寫在名字旁；30 分鐘內�
   assert.ok(svg.includes('勿擾') && svg.includes('Blaire：') && /♥/.test(svg) && svg.includes('×3'), '中型');
   for (const fam of ['small', 'accessoryRectangular']) {
     const t = textsOf(await installScriptable({ files: f2, parameter: LINK, family: fam }).run());
-    assert.ok(/Blaire：♥( 早安| 晚安)? ×3/.test(t), fam + '：' + t);
+    assert.ok(fam === 'small' ? /♥ \| (早安|晚安)? ?×3/.test(t) : /Blaire：♥( 早安| 晚安)? ×3/.test(t), fam + '：' + t);   // 小型的 ♥ 行不寫名字（名字在上一行，D2）
   }
   const rect = textsOf(await installScriptable({ files: f2, parameter: LINK, family: 'accessoryRectangular' }).run());
   assert.ok(rect.includes('勿擾'), rect);

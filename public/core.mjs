@@ -3,7 +3,7 @@
 // 會在 iPhone 的 Scriptable 裡跑：不要用 iOS 15.4 以後才有的語法（Array.prototype.at、Object.hasOwn、structuredClone…）。
 
 /** 小工具畫面程式（public/widget/main.js）需要的介面版本：main.js 要求的版本比這裡新，小工具就改用上一組快取 */
-export const CORE_API = 11;   // 11：upcomingRows、demoPartner、dayWord、aboutZh、renderWith 的 opts.demo、bar 的 opacity（#15）； 10：colorsFor、PRESET_AWAKE／PRESET_OVERLAP、THEMES.day.frame／frameFill（D3）； 9：底列 row 的 moon 項目；main.js 用 crescentPath； 8：painter 的 path（彎月、斷開的外框）、crescentPath、frameFillOn； 7：時間軸光效（BAR_FX、barFxOf、hueShift）； 6：毛玻璃（glassCrop、glassTint、renderWith 的 opts.glass）； 3：planNotifications、tzMoved（第 7 輪）；4：pingWord、widgetMsg、travelCity、cjkSpace（第 8 輪）；5：setLocale、tr（多語言）
+export const CORE_API = 12;   // 12：renderSmall、renderSmallSvg、svg(label,w,h)、row 的 size、skyMark 半徑、pingTag 的 tag（#19）； 11：upcomingRows、demoPartner、dayWord、aboutZh、renderWith 的 opts.demo、bar 的 opacity（#15）； 10：colorsFor、PRESET_AWAKE／PRESET_OVERLAP、THEMES.day.frame／frameFill（D3）； 9：底列 row 的 moon 項目；main.js 用 crescentPath； 8：painter 的 path（彎月、斷開的外框）、crescentPath、frameFillOn； 7：時間軸光效（BAR_FX、barFxOf、hueShift）； 6：毛玻璃（glassCrop、glassTint、renderWith 的 opts.glass）； 3：planNotifications、tzMoved（第 7 輪）；4：pingWord、widgetMsg、travelCity、cjkSpace（第 8 輪）；5：setLocale、tr（多語言）
 
 // ───────────────────────── 多語言（gettext 式） ─────────────────────────
 // 程式裡直接寫繁體中文原文，用 tr(原文, {變數}) 查翻譯表（public/locales/<語言>.json：原文 → 譯文）；沒翻到就用原文。
@@ -948,15 +948,15 @@ function kit(P, state, t, opts) {
   };
   // 日夜標記：掃描線經過長條的地方放一顆實心圓（掃描線色，直徑 11pt，比 12pt 長條小一點），裡面當地白天是太陽、晚上是彎月。
   // issue #1：不再用底色挖洞（毛玻璃上會變補丁）；也不再靠邊往內收——圓心永遠在掃描線上，貼邊時不會歪
-  const skyMark = (cx, cy, pi) => {
+  const skyMark = (cx, cy, pi, R0 = 5.5) => {                         // R0：中型 5.5、小型 4.5（太陽、彎月等比縮）
     const { lt, joined, demo } = person(pi);
     if (!joined || demo) return;
-    const R0 = 5.5, disk = lineColor, pale = lum(disk) > .4;          // 白圓（深色風格）配橘太陽／靛藍月；深圓（日光）配黃太陽／淺灰月
+    const sc = R0 / 5.5, disk = lineColor, pale = lum(disk) > .4;          // 白圓（深色風格）配橘太陽／靛藍月；深圓（日光）配黃太陽／淺灰月
     P.circle(cx, cy, R0 + 1, { fill: pale ? '#000000' : '#FFFFFF', opacity: .3 });   // 一圈淡淡的邊：壓在同色長條上（極簡的白長條）也分得出來
     P.circle(cx, cy, R0, { fill: disk });
     const sun = TH.mono ? '#636366' : pale ? '#FF9500' : '#FFD60A', moon = TH.mono ? '#636366' : pale ? '#5E5CE6' : '#E5E5EA';
-    if (isDaytime(lt)) P.circle(cx, cy, 2.6, { fill: sun });
-    else crescent(P, cx, cy, 3.1, moon);
+    if (isDaytime(lt)) P.circle(cx, cy, 2.6 * sc, { fill: sun });
+    else crescent(P, cx, cy, 3.1 * sc, moon);
   };
   // 掃描線：1.5pt 實線（不再用 4pt 底色描邊硬砍長條和框線）；壓在長條上的那一段由日夜標記蓋住
   const playhead = (x, y1, y2) => {
@@ -990,15 +990,16 @@ function kit(P, state, t, opts) {
     }
   };
   // 「Blaire：♥ 晚安 ×2」：名字＋冒號是標籤色、♥ 一律粉紅、後面的字是標籤色；anchor＝'end' 從右邊往左排，'start' 從左往右
-  const pingTag = (x, base, p, maxW, size, anchor, P2 = P) => {
+  // tag.name＝false：不寫「Blaire：」（小型的 ♥ 行，名字已經在上一行）；tag.wordFill：「晚安」的顏色
+  const pingTag = (x, base, p, maxW, size, anchor, P2 = P, tag = {}) => {
     // ♥ 的字寬比估計的寬（約 0.9em），前後各留 3pt，不黏在冒號和「晚安」上
-    const word = pingLabel(p).replace(/^♥ ?/, ''), heartW = size * .9 + 3 + (word ? 4 : 0), ww = word ? textW(word, size, 'semibold') : 0;
-    const name = fit(tr('{name}：', { name: p.name }), Math.max(0, maxW - heartW - ww), size, 'semibold'), nw = textW(name, size, 'semibold');
+    const word = tag.word != null ? tag.word : pingLabel(p).replace(/^♥ ?/, ''), heartW = size * .9 + 3 + (word ? 4 : 0), ww = word ? textW(word, size, 'semibold') : 0;
+    const name = tag.name === false ? '' : fit(tr('{name}：', { name: p.name }), Math.max(0, maxW - heartW - ww), size, 'semibold'), nw = textW(name, size, 'semibold');
     const gap = /：$/.test(name) ? 0 : 3;                           // 全形「：」右半格本來就是空的：♥ 不再多推 3pt（issue #1：冒號跟 ♥ 隔太開）
     let left = anchor === 'end' ? x - (nw + gap + heartW - 3 + ww) : x;
-    P2.text(left, base, name, { size, fill: TH.label, weight: 'semibold' }); left += nw + gap;
+    if (name) { P2.text(left, base, name, { size, fill: TH.label, weight: 'semibold' }); left += nw + gap; }
     P2.text(left, base, '♥', { size, fill: TH.heart }); left += heartW - 3;
-    if (word) P2.text(left, base, word, { size, fill: TH.label, weight: 'semibold' });
+    if (word) P2.text(left, base, word, { size, fill: tag.wordFill || TH.label, weight: 'semibold' });
   };
   // 小工具（painter 有 row）：底列不畫進圖裡，先記下每一段（字、圓點、會跳秒的倒數），整排交給 iOS 排——
   // 字和計時文字在同一個橫向 stack，寬度由 iOS 量、間距照這裡算的，不會像疊圖那樣錯開或黏在一起（Eason 2026-12-28 回報「還剩8:39:27」）
@@ -1082,7 +1083,7 @@ function kit(P, state, t, opts) {
   const todayTotal = tl => tl.overlap.reduce((a, [x, y]) => a + (y - x), 0) * DAY;
   // 「示範」標籤：那一列刻度的位置、靠右（D6）
   const demoTag = (pi, base) => { if (pi === opts.demoPi) P.text(R, base, tr('示範'), { size: 11, fill: TH.secondary, weight: 'semibold', anchor: 'end' }); };
-  return { demoTag, person, nameTag, cityLeft: () => cityLeft, pingTag, statusTag, statusW, clockText, overlapFrame, dashedLine, personBar, skyMark, playhead, ticks, footer, todayTotal, lineColor, light, ov, frame };
+  return { rowRecorder, demoTag, person, nameTag, cityLeft: () => cityLeft, pingTag, statusTag, statusW, clockText, overlapFrame, dashedLine, personBar, skyMark, playhead, ticks, footer, todayTotal, lineColor, light, ov, frame };
 }
 
 // A「一整天」：視窗＝自己當地 00:00–24:00，掃描線從左走到右。
@@ -1230,12 +1231,78 @@ export const isAndroid = ua => /\bAndroid\b/i.test(String(ua || ''));
 export const inAppBrowser = ua => /\bLine\/|FBAN|FBAV|FB_IAB|Instagram|Messenger|MicroMessenger/i.test(String(ua || ''));
 
 /** 用任一 painter 畫出 338×158 的 widget；order＝[自己, 對方]；opts.note＝取代右下文字（例如「離線」） */
-export function renderWith(P, state, variant, order, t, opts = {}) {
+// 中型、小型共用的開頭：風格（毛玻璃時底色換成玻璃的平均色）、光效、過時的行事曆
+function prep(state, order, t, opts) {
   const me = state.people[order[0]];
   TH = opts.theme ? (THEMES[opts.theme] || THEME) : themeOf(me);
   if (opts.glass) TH = { ...TH, bg: opts.glass.bg, ...GLASS_TEXT[TH.page === 'light' ? 'light' : 'dark'] };
-  FX = BAR_FX[opts.barFx] ? opts.barFx : barFxOf(me);              // 看的人選的光效（兩條長條一起）                // 毛玻璃：底圖由小工具自己先畫；墊底色的小區塊用玻璃的平均色
-  state = liveState(state, t);                                      // 超過一天沒更新的行事曆不算
+  FX = BAR_FX[opts.barFx] ? opts.barFx : barFxOf(me);              // 看的人選的光效（兩條長條一起）
+  return liveState(state, t);                                       // 超過一天沒更新的行事曆不算
+}
+export const SMALL = { w: 158, h: 158, m: 16 };
+/** 小型小工具（158×158，設計委員會 D2，#19）：大字倒數、現在 ±6 小時的兩條短長條（對方在上）、對方的時鐘與狀態、最新的 ♥ */
+export function renderSmall(P, state, order, t, opts = {}) {
+  state = prep(state, order, t, opts);
+  if (!opts.glass) P.rect(0, 0, SMALL.w, SMALL.h, { fill: TH.bg });
+  const k = kit(P, state, t, { ...opts, me: order[0] }), st = status(state, t), them = k.person(order[1]);
+  const now = st.joined && st.until != null && st.inOverlap, hush = now && them.st.k === 'focus';
+  // 標題（圓點＋12pt 次要灰）
+  if (hush) crescent(P, 19.5, 24, 4.2, TH.focus); else P.circle(19.5, 24, 3.5, { fill: now ? TH.go : k.ov });
+  const title = !st.joined ? cjkSpace(tr('等{name}加入', { name: them.name })) : st.until == null ? (st.fallback ? tr('醒著時都有行程') : tr('近兩天沒有')) : now ? tr('共同時光中') : tr('共同時光');
+  P.text(27, 28, fit(title, SMALL.w - 16 - 27, 12, 'semibold'), { size: 12, fill: TH.secondary, weight: 'semibold' });
+  // 倒數（iOS 計時文字）
+  if (!st.joined) P.text(16, 58, tr('等對方'), { size: 22, fill: TH.label, weight: 'bold' });
+  else if (st.until == null) P.text(16, 58, '—', { size: 28, fill: TH.label, weight: 'bold' });
+  else P.text(16, 58, durTimer(st.until), { size: 28, fill: TH.label, weight: 'bold', tabular: true, live: t + st.until });
+  // 兩條短長條：現在 ±6 小時（取樣對齊 5 分鐘，跟「以現在為中心」同一套），對方在上
+  const HALF = 6 * H, t0 = t - HALF, ta = Math.floor(t0 / STEP) * STEP, span = 2 * HALF + STEP, off = t0 - ta;
+  const tl = timeline(state, ta, span), fx = f => (f * span - off) / (2 * HALF);
+  const sh = runs => runs.map(([a, b]) => [Math.max(0, fx(a)), Math.min(1, fx(b))]).filter(([a, b]) => b > a);
+  const tlS = { sleep: tl.sleep.map(sh), busy: tl.busy.map(sh), work: tl.work.map(sh), overlap: sh(tl.overlap), awake: sh(tl.awake), ticks: [[], []] };
+  const X = 32, W = 110, BH = 10, cx = X + W / 2, dim = st.until == null && !!st.fallback;
+  [[order[1], 72], [order[0], 90]].forEach(([pi, y]) => {
+    if (st.joined) k.overlapFrame(dim ? tlS.awake : tlS.overlap, X, W, y - 3, y + BH + 3, dim, st.inOverlap ? cx : null, 3, BH);
+    const p = k.person(pi);
+    P.text(16, y + 9, graphemes(p.name || '')[0] || '', { size: 11, fill: TH.secondary, weight: 'semibold' });   // 名字的第一個字：單色、色盲時也認得出是誰
+    k.personBar(pi, X, y, W, BH, tlS, cx);
+  });
+  for (const x of [X + W / 4, X + W * 3 / 4]) P.rect(x - .5, 84, 1, 4, { fill: TH.tick, opacity: .5 });   // ±3 小時的尺度刻痕
+  k.playhead(cx, st.joined ? 68 : 86, 106);
+  [[order[1], 77], [order[0], 95]].forEach(([pi, y]) => k.skyMark(cx, y, pi, 4.5));
+  // 第一行（基準線 124）：對方名字＋時鐘（計時文字）；小工具整排交給 iOS 排（跟中型底列同一套）
+  // 第二行（基準線 140）：狀態（勿擾前面有彎月）靠左、30 分鐘內的 ♥ 靠右；沒有 ♥ 就寫離線、時區不同這類提示
+  //   （名字、時鐘、狀態擠一行會超過 126pt，真機會被截成「Bl… · 通…」）
+  if (them.joined) {
+    const F = P.row ? k.rowRecorder() : P, sz = 12;
+    const nm = fit(them.name, 52, sz, 'semibold'); F.text(16, 124, nm, { size: sz, fill: TH.label, weight: 'semibold' });
+    const lt = local(tzOf(them.p), t);
+    F.text(16 + textW(nm, sz, 'semibold') + 5, 124, clock(lt), { size: sz, fill: TH.label, tabular: true, live: clockStart(lt, t) });
+    if (F !== P) P.row(F.items, { base: 124, left: 16, right: SMALL.w - 16, avail: 0, size: sz });
+  }
+  const ps = them.joined ? them.st : null, ping = pingLine(them.p, t);
+  // ♥ 先算寬度，狀態放剩下的；狀態放不完整時，♥ 只寫次數（「♥ ×2」，日文「おやすみ」比較長）
+  const fullWord = ping ? pingLabel(them.p).replace(/^♥ ?/, '') : '', pw = w => ping ? 12 * .9 + 3 + (w ? 4 + textW(w, 12, 'semibold') : 0) : 0;
+  const stText = ps ? (ps.k === 'busy' ? tr('忙碌中') : ps.text) : '', icon = ps && ps.k === 'focus' ? 12 : 0;
+  let word = fullWord;
+  if (ping && SMALL.w - 32 - pw(word) - 6 - icon < textW(stText, 12, "semibold")) word = (fullWord.match(/×\d+/) || [''])[0];
+  let sx = 16;
+  if (ps) {
+    if (icon) { crescent(P, sx + 4.2, 136, 4.2, TH.focus); sx += icon; }
+    const label = fit(stText, SMALL.w - 32 - (ping ? pw(word) + 6 : 0) - icon, 12, 'semibold');
+    P.text(sx, 140, label, { size: 12, fill: ps.color, weight: 'semibold' }); sx += textW(label, 12, 'semibold') + 6;
+  }
+  if (ping) k.pingTag(SMALL.w - 16, 140, them.p, SMALL.w - 16 - sx, 12, 'end', P, { name: false, wordFill: TH.secondary, word });
+  else if (opts.note && !ps) P.text(16, 140, fit(opts.note.split('｜').pop(), SMALL.w - 32, 12), { size: 12, fill: TH.secondary });
+  else if (opts.note) P.text(SMALL.w - 16, 140, fit(opts.note.split('｜').pop(), SMALL.w - 16 - sx, 12), { size: 12, fill: TH.secondary, anchor: 'end' });
+  return P;
+}
+/** 網頁用：小型的 SVG（設定頁預覽，#24） */
+export function renderSmallSvg(state, order, t, opts) {
+  return renderSmall(svgPainter(), state, order, t, opts).svg(describe(state, order, t), SMALL.w, SMALL.h);
+}
+export function renderWith(P, state, variant, order, t, opts = {}) {
+  const me = state.people[order[0]];
+  state = prep(state, order, t, opts);
   if (!opts.glass) P.rect(0, 0, SIZE.w, SIZE.h, { fill: TH.bg });   // 底色由風格決定
   // 示範另一半（只有網頁首頁開，小工具不開）：長條、框、刻度用示範的人算；底列、大字倒數照舊是「未加入」
   if (opts.demo && !state.people[order[1]].tz) {
@@ -1354,8 +1421,8 @@ export function svgPainter() {
         `<pattern id="${pid}" patternUnits="userSpaceOnUse" width="${HATCH.pitch}" height="${HATCH.pitch}" patternTransform="rotate(45)"><rect width="${HATCH.width}" height="${HATCH.pitch}" fill="${color}"/></pattern>`;
       out += `<g clip-path="url(#${cid})"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${pid})" fill-opacity="${o.opacity ?? 1}"/></g>`;
     },
-    svg(label = tr('雙時區時間軸')) {
-      return `<svg viewBox="0 0 ${SIZE.w} ${SIZE.h}" width="100%" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang TC', sans-serif" role="img" aria-label="${esc(label)}"><defs>${defs}</defs>${out}</svg>`;
+    svg(label = tr('雙時區時間軸'), w = SIZE.w, h = SIZE.h) {
+      return `<svg viewBox="0 0 ${w} ${h}" width="100%" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang TC', sans-serif" role="img" aria-label="${esc(label)}"><defs>${defs}</defs>${out}</svg>`;
     },
   };
 }

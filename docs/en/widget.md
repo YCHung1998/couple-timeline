@@ -38,7 +38,7 @@ Also save the link in Notes: you'll need it when you change phones. Keep it to y
 ## Small, medium, large and Lock Screen
 - **Medium**: the full timeline (recommended).
 - **Large**: the same timeline as medium, bigger.
-- **Small**: a big countdown plus their time and status (Awake, At work, DND…).
+- **Small**: a big countdown, two short timelines for the 6 hours before and after now (theirs on top), their time and status (Awake, At work, DND…), and the latest ♥.
 - **Lock Screen** (rectangular / one line of text): the countdown plus their time and status. To add one: touch and hold the Lock Screen → "Customize" → tap the row below the time → find Scriptable.
 - To change the layout (Full day / Centered on now / Big countdown) or the style: on the site, Settings → "Advanced" → "Appearance". The widget follows.
 

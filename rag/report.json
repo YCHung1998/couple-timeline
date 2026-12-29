@@ -1,5 +1,5 @@
 {
- "ragVersion": "4bba32b3ee5d",
+ "ragVersion": "40ff44666f17",
  "retriever": "keyword（bigram × IDF ＋ 標題加權 ＋ 同義詞 ＋ Android 意圖路由）",
  "threshold": 2,
  "k": 5,
@@ -10,9 +10,9 @@
   "inScope": 89,
   "outOfScope": 10,
   "hit1": 0.764,
-  "hit3": 0.933,
+  "hit3": 0.921,
   "hit5": 1,
-  "mrr": 0.86,
+  "mrr": 0.859,
   "oosRejected": 0.9,
   "falseRejected": 0
  },
@@ -35,9 +35,9 @@
    "inScope": 21,
    "outOfScope": 0,
    "hit1": 0.762,
-   "hit3": 1,
+   "hit3": 0.952,
    "hit5": 1,
-   "mrr": 0.873,
+   "mrr": 0.869,
    "oosRejected": null,
    "falseRejected": 0
   },
@@ -97,9 +97,9 @@
    "inScope": 22,
    "outOfScope": 0,
    "hit1": 0.682,
-   "hit3": 0.864,
+   "hit3": 0.818,
    "hit5": 1,
-   "mrr": 0.795,
+   "mrr": 0.791,
    "oosRejected": null,
    "falseRejected": 0
   },
@@ -1191,14 +1191,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 3.622,
+   "top": 3.583,
    "rejected": false,
    "retrieved": [
     {
      "id": "contact-5",
      "title": "聯絡與想你",
      "heading": "♥（想你）",
-     "score": 3.622,
+     "score": 3.583,
      "routed": false,
      "ok": true
     },
@@ -1206,7 +1206,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.089,
+     "score": 3.07,
      "routed": false,
      "ok": false
     },
@@ -1230,7 +1230,7 @@
      "id": "trouble-10",
      "title": "疑難排解",
      "heading": "♥ 不能按",
-     "score": 1.499,
+     "score": 1.442,
      "routed": false,
      "ok": false
     }
@@ -1250,14 +1250,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 4.249,
+   "top": 4.229,
    "rejected": false,
    "retrieved": [
     {
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 4.249,
+     "score": 4.229,
      "routed": false,
      "ok": true
     },
@@ -1265,7 +1265,7 @@
      "id": "notify-4",
      "title": "通知",
      "heading": "會不會很吵",
-     "score": 3.235,
+     "score": 3.196,
      "routed": false,
      "ok": true
     },
@@ -1273,7 +1273,7 @@
      "id": "notify-1",
      "title": "通知",
      "heading": "開頭",
-     "score": 3.03,
+     "score": 2.974,
      "routed": false,
      "ok": true
     },
@@ -1281,7 +1281,7 @@
      "id": "notify-5",
      "title": "通知",
      "heading": "關掉",
-     "score": 2.56,
+     "score": 2.513,
      "routed": false,
      "ok": true
     },
@@ -1289,7 +1289,7 @@
      "id": "notify-2",
      "title": "通知",
      "heading": "有哪幾種",
-     "score": 2.273,
+     "score": 2.232,
      "routed": false,
      "ok": true
     }
@@ -2527,7 +2527,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 4.562,
+     "score": 4.383,
      "routed": false,
      "ok": true
     },
@@ -2569,14 +2569,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 5.691,
+   "top": 5.468,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 5.691,
+     "score": 5.468,
      "routed": false,
      "ok": true
     },
@@ -2613,7 +2613,7 @@
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 中型：完整時間軸（推薦）。\n· 大型：跟中型一樣的時間軸，放大顯示。\n· 小型：大字倒數＋對方的時間與狀態（醒著、上班中、勿擾…）。\n· 鎖定畫面（長方形／一行文字）：倒數＋對方的時間與狀態。加法：長按鎖定畫面 →「自訂」→ 點時間下面那一排 → 找 Scriptable。\n· 想換樣式（一整天／以現在為中心／大字倒數）或風格：網站 設定 →「進階」→「外觀」，小工具會跟著換。\n[看〈主畫面小工具安裝〉](guide:widget)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 中型：完整時間軸（推薦）。\n· 大型：跟中型一樣的時間軸，放大顯示。\n· 小型：大字倒數、現在前後 6 小時的兩條短時間軸（對方在上）、對方的時間與狀態（醒著、上班中、勿擾…）、最新的 ♥。\n· 鎖定畫面（長方形／一行文字）：倒數＋對方的時間與狀態。加法：長按鎖定畫面 →「自訂」→ 點時間下面那一排 → 找 Scriptable。\n· 想換樣式（一整天／以現在為中心／大字倒數）或風格：網站 設定 →「進階」→「外觀」，小工具會跟著換…\n[看〈主畫面小工具安裝〉](guide:widget)"
   },
   {
    "id": "q043",
@@ -2699,7 +2699,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 1.178,
+     "score": 1.132,
      "routed": false,
      "ok": true
     },
@@ -3290,7 +3290,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 3.465,
+     "score": 3.329,
      "routed": false,
      "ok": false
     }
@@ -3597,7 +3597,7 @@
    ],
    "go": null,
    "oos": false,
-   "rank": 3,
+   "rank": 4,
    "top": 4.303,
    "rejected": false,
    "retrieved": [
@@ -3618,20 +3618,20 @@
      "ok": false
     },
     {
-     "id": "widget-5",
-     "title": "主畫面小工具安裝",
-     "heading": "小、中、大與鎖定畫面",
-     "score": 2.207,
-     "routed": false,
-     "ok": true
-    },
-    {
      "id": "about-4",
      "title": "這是什麼",
      "heading": "會做什麼、不做什麼：不是聊天 App",
      "score": 2.183,
      "routed": false,
      "ok": false
+    },
+    {
+     "id": "widget-5",
+     "title": "主畫面小工具安裝",
+     "heading": "小、中、大與鎖定畫面",
+     "score": 2.12,
+     "routed": false,
+     "ok": true
     },
     {
      "id": "widget-4",
@@ -4152,10 +4152,10 @@
      "ok": false
     },
     {
-     "id": "widget-5",
-     "title": "主畫面小工具安裝",
-     "heading": "小、中、大與鎖定畫面",
-     "score": 1.143,
+     "id": "trouble-1",
+     "title": "疑難排解",
+     "heading": "小工具空白、或寫「連不上」",
+     "score": 1.108,
      "routed": false,
      "ok": false
     }
@@ -4269,7 +4269,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 1.143,
+     "score": 1.098,
      "routed": false,
      "ok": false
     }
@@ -4748,14 +4748,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 3.622,
+   "top": 3.583,
    "rejected": false,
    "retrieved": [
     {
      "id": "contact-5",
      "title": "聯絡與想你",
      "heading": "♥（想你）",
-     "score": 3.622,
+     "score": 3.583,
      "routed": false,
      "ok": true
     },
@@ -4763,7 +4763,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.089,
+     "score": 3.07,
      "routed": false,
      "ok": false
     },
@@ -5461,7 +5461,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 1.351,
+     "score": 1.298,
      "routed": false,
      "ok": false
     },
