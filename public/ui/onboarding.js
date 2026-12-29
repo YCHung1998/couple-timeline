@@ -1,5 +1,5 @@
 // 新手引導（v1.2 邊做邊學，4 步）：名字 → 作息（真的時間軸當場跟著變）→ 聯絡（選好當場試按）→ 送第一顆 ♥／分享邀請連結。
-import { dropDangling, cjkSpace, renderWidget, overlapWindows, durZh, CONTACT_KINDS, inAppBrowser, tr } from '../core.mjs';
+import { dropDangling, cjkSpace, renderWidget, overlapWindows, durZh, CONTACT_KINDS, inAppBrowser, demoPartner, tr } from '../core.mjs';
 import { zoneInfo } from '../tzpick.mjs';
 import { $, me, deviceTz, ctx, hooks, reduceMotion } from './ctx.js';
 import { patchMe } from './api.js';
@@ -31,6 +31,19 @@ export function onboard() {
       : !win ? tr('你們醒著的時間沒有重疊。改改看，黃框會跟著動。')
       : cjkSpace(tr('改改看，黃框會跟著動。下一段共同時光：你 {from}–{to}，共 {d}。', { from: win.local[me].from, to: win.local[me].to, d: durZh(win.dur) }));
   };
+  // ── 第 1 步的插圖：用真的時間軸（以現在為中心）畫自己＋一個示範的另一半；名字一輸入就換（D7，#21） ──
+  const hero = animate => {
+    const now = Date.now(), s = structuredClone(ctx.state);
+    Object.assign(s.people[me], { name: mine().name || tr('你'), tz: s.people[me].tz || tz, sleepStart: s.people[me].sleepStart || '00:30', sleepEnd: s.people[me].sleepEnd || '08:00' });
+    // 示範的另一半：挑一個現在 ±12 小時內有共同時光（畫得出框）的時區
+    for (const z of [null, 'America/New_York', 'Europe/London', 'Asia/Tokyo']) {
+      const d = demoPartner(s, 1 - me, now); s.people[1 - me] = { ...d, ...(z ? { tz: z, homeTz: z } : {}), name: tr('另一半') };
+      const w = overlapWindows(s, now, 12 * 3600e3); if (w.list.length) break;
+    }
+    $('ob-hero').innerHTML = renderWidget(s, 'B', [me, 1 - me], now);
+    $('ob-hero').classList.toggle('play', !!animate && !reduceMotion());
+  };
+  $('ob-name').addEventListener('input', () => hero(false));        // 打字時只換名字、不重播動畫
   const fillObTz = () => { const z = zoneInfo(tz); $('ob-tzflag').textContent = z.flag; $('ob-tzname').textContent = z.city; $('ob-tzutc').textContent = z.label; preview(); };
   $('ob-sleepStart').onchange = $('ob-sleepEnd').onchange = preview;
   $('ob-tz').onclick = () => openTzPicker(id => { tz = id; fillObTz(); }, tz);
@@ -91,7 +104,7 @@ export function onboard() {
     $('ob-prev').hidden = n === 0;
     $('ob-next').textContent = n === last ? tr('完成') : tr('下一步');
     $('ob-err').textContent = '';
-    if (n === 0) setTimeout(() => $('ob-name').focus(), 50);
+    if (n === 0) { hero(true); setTimeout(() => $('ob-name').focus(), 50); }
     if (n === 1) preview();
     if (n === 2) fillContactStep();
     if (n === 3) fillLast();

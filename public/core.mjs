@@ -1095,7 +1095,9 @@ function variantA(P, state, order, t, opts) {
   const X = 108, W = R - X, T = [16, 72], BH = 12, BY = 20, nowX = X + (t - t0) / DAY * W;
   // 共同時光框：每列各自框住自己的長條（跟「以現在為中心」同一種語言；以前一個直立長框包住兩列，連中間的「週二」刻度都框進去）
   const fs_ = opts.demoPi != null ? status(state, t) : st, dim = fs_.until == null && !!fs_.fallback;   // 框：示範時用示範資料算（淡一半）
+  if (P.begin) P.begin('tl-frame');   // 動畫群組（新手引導插圖用；小工具沒有 begin，輸出不變）
   if (fs_.joined) for (const y of T) k.overlapFrame(dim ? tl.awake : tl.overlap, X, W, y + BY - 4, y + BY + BH + 4, dim, fs_.inOverlap ? nowX : null, 4, BH);
+  if (P.end) P.end();
   const rows = [order[1], order[0]];                                 // 對方在上、自己在下（設計委員會 D1）；order 仍是 [自己, 對方]
   rows.forEach((pi, r) => {
     const y = T[r], { st: ps, name, awake } = k.person(pi);
@@ -1103,14 +1105,20 @@ function variantA(P, state, order, t, opts) {
     k.clockText(M, y + 32, pi, pi === opts.me ? 15 : 18);                // 對方 18pt（主角）、自己 15pt 次要灰（D1）；秒數保留
     const sx = k.statusTag(M, y + 46, ps, X - M - 6), city = k.cityLeft();
     if (city) { const c = `· ${city}`; if (sx + 4 + textW(c, 11) <= X - 6) P.text(sx + 4, y + 46, c, { size: 11, fill: TH.secondary }); }
+    if (P.begin) P.begin('tl-bar');   // 動畫群組（新手引導插圖用；小工具沒有 begin，輸出不變）
     k.personBar(pi, X, y + BY, W, BH, tl, nowX);
+    if (P.end) P.end();
     k.ticks(tl, pi, X, W, y + 46, 6, true, nowX);
     k.demoTag(pi, y + 46);
   });
   // 對方還沒加入：現在線只畫到自己那條，不穿過「等 Blaire 加入」那行字
+  if (P.begin) P.begin('tl-now');
   k.playhead(nowX, st.joined ? T[0] + BY - 4 : T[1] + BY - 4, T[1] + BY + BH + 4);   // 對方還沒加入：現在線只畫自己那條（在下面）
   rows.forEach((pi, r) => k.skyMark(nowX, T[r] + BY + BH / 2, pi));
+  if (P.end) P.end();
+  if (P.begin) P.begin('tl-foot');   // 動畫群組（新手引導插圖用；小工具沒有 begin，輸出不變）
   k.footer(order, st, tl, totalNote(k.todayTotal(tl)));
+  if (P.end) P.end();
 }
 
 // B「以現在為中心」：視窗＝現在前後 12 小時，掃描線固定在正中央（中線本身就是「現在」）。
@@ -1128,19 +1136,27 @@ function variantB(P, state, order, t, opts) {
   const rows = [order[1], order[0]];                                 // 對方在上（D1）
   rows.forEach((pi, r) => {
     const y = T[r], { st: ps, name, awake } = k.person(pi);
+    if (P.begin) P.begin('tl-frame');   // 動畫群組（新手引導插圖用；小工具沒有 begin，輸出不變）
     const edges = fs_.joined ? k.overlapFrame(dim ? tlS.awake : tlS.overlap, X, W, y + BY - 3, y + BY + BH + 3, dim, fs_.inOverlap ? cx : null, 3, BH) : [];
+    if (P.end) P.end();
     const tw = textW('00:00:00', 15, 'semibold');                     // 預留最寬的寬度，跳秒時不會撞到旁邊
     k.clockText(R, y + 12, pi, 15, { anchor: 'end' });
     const room = cx - 8 - X;                                          // 名字＋狀態不越過中間的掃描線
     const nx = k.nameTag(X, y + 12, awake, name, Math.max(40, room - k.statusW(ps) - 8), pi);
     k.statusTag(nx + 8, y + 12, ps, Math.min(room - (nx + 8 - X), R - tw - 8 - nx - 8));
+    if (P.begin) P.begin('tl-bar');   // 動畫群組（新手引導插圖用；小工具沒有 begin，輸出不變）
     k.personBar(pi, X, y + BY, W, BH, tlS, cx);
+    if (P.end) P.end();
     k.ticks(tlS, pi, X, W, y + 45, 6, false, cx, edges, true);
     k.demoTag(pi, y + 45);
   });
+  if (P.begin) P.begin('tl-now');
   k.playhead(cx, st.joined ? T[0] + BY - 3 : T[1] + BY - 3, T[1] + BY + BH + 3);
   rows.forEach((pi, r) => k.skyMark(cx, T[r] + BY + BH / 2, pi));
+  if (P.end) P.end();
+  if (P.begin) P.begin('tl-foot');   // 動畫群組（新手引導插圖用；小工具沒有 begin，輸出不變）
   k.footer(order, st, timeline(state, dayStart(tzOf(state.people[order[0]]), t), DAY), totalNote(k.todayTotal(timeline(state, dayStart(tzOf(state.people[order[0]]), t), DAY))));
+  if (P.end) P.end();
 }
 
 // C「大字倒數」：左邊大字倒數卡，右邊兩條長條（現在−4h～+20h），每列：名字＋狀態／時鐘、長條、共同時光細膠囊、訊息。
@@ -1189,11 +1205,17 @@ function variantC(P, state, order, t, opts) {
     const nx = k.nameTag(X, y + 11, awake, name, nameMax, pi);
     k.statusTag(nx + 5, y + 11, ps, X + room - nx - 5);
     // 共同時光：跟其他版型一樣是框住長條的圓角框（以前是長條下面一條 3pt 細線）
+    if (P.begin) P.begin('tl-frame');   // 動畫群組（新手引導插圖用；小工具沒有 begin，輸出不變）
     if (fs_.joined) k.overlapFrame(dim ? tl.awake : tl.overlap, X, W, y + 14, y + 17 + BH + 3, dim, fs_.inOverlap ? nowX : null, 3, BH);
+    if (P.end) P.end();
+    if (P.begin) P.begin('tl-bar');   // 動畫群組（新手引導插圖用；小工具沒有 begin，輸出不變）
     k.personBar(pi, X, y + 17, W, BH, tl, nowX);
+    if (P.end) P.end();
     k.ticks(tl, pi, X, W, y + 43, 12, false, nowX, [], true);       // 極簡刻度（每 12 小時：中午、星期幾），看得出時間尺度
     k.demoTag(pi, y + 43);
+    if (P.begin) P.begin('tl-now');   // 動畫群組（新手引導插圖用；小工具沒有 begin，輸出不變）
     if (k.person(pi).joined) { k.playhead(nowX, y + 14, y + 32); k.skyMark(nowX, y + 17 + BH / 2, pi); }
+    if (P.end) P.end();
     const msg = widgetMsg(p, t);
     if (pingLine(p, t)) k.pingTag(X, y + 57, p, W, 12, 'start');     // ♥ 比訊息新：先顯示「Blaire：♥ 晚安」
     else if (msg) {                                                   // 6 小時內的訊息靠左、「3 小時前」靠右；只截訊息，時間不截
