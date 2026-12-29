@@ -69,3 +69,15 @@ test('說明書之間的連結都指到存在的說明書；寫成「」的設�
   const missing = [...labels].filter(l => !OUTSIDE.has(l) && !ui.includes(l.replace(/『/g, '「').replace(/』/g, '」')));
   assert.deepEqual(missing, [], '說明書提到但網頁上找不到的名稱');
 });
+
+test('#16 各語言使用自己的三張教學動畫', async () => {
+  const { GUIDES_I18N } = await import('../public/guides.mjs');
+  for (const [lang, guides] of Object.entries(GUIDES_I18N)) {
+    const clips = guides.flatMap(g => [...g.html.matchAll(/src="(\/guides\/[^"]+\.gif)"/g)].map(m => m[1]));
+    assert.equal(clips.length, 3);
+    for (const clip of clips) {
+      assert.ok(clip.endsWith('-' + lang + '.gif'));
+      assert.equal(readFileSync(new URL('../public' + clip, import.meta.url)).subarray(0, 3).toString(), 'GIF');
+    }
+  }
+});

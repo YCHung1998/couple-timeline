@@ -91,6 +91,7 @@ export function buildGuides() {
   const list = DOCS.map(([id, file, adv]) => ({ id, short: file.replace(/\.md$/, ''), adv: !!adv, ...mdToHtml(readDoc('zh-TW', id, file)) }));
   const i18n = Object.fromEntries(DOC_LANGS.map(lang => [lang, DOCS.filter(([id]) => hasDoc(lang, id)).map(([id, file, adv]) => {
     const g = mdToHtml(readDoc(lang, id, file));
+    g.html = g.html.replace(/(\/guides\/[\w-]+)\.gif/g, '$1-' + lang + '.gif');
     return { id, short: shortOf(g.title), adv: !!adv, ...g };
   })]));
   return '// 自動產生（node scripts/gen-guides.mjs），不要手改：內容來自 docs/*.md（繁中）與 docs/<語言>/*.md\n' +
