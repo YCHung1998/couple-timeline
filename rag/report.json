@@ -1,5 +1,5 @@
 {
- "ragVersion": "b0cbac912346",
+ "ragVersion": "82c08a484f28",
  "retriever": "keyword（bigram × IDF ＋ 標題加權 ＋ 同義詞 ＋ Android 意圖路由）",
  "threshold": 2,
  "k": 5,
@@ -960,14 +960,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 4.842,
+   "top": 4.819,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-6",
      "title": "主畫面小工具安裝",
      "heading": "看懂畫面",
-     "score": 4.842,
+     "score": 4.819,
      "routed": false,
      "ok": true
     },
@@ -975,7 +975,7 @@
      "id": "privacy-1",
      "title": "隱私總覽",
      "heading": "對方看得到",
-     "score": 3.187,
+     "score": 3.159,
      "routed": false,
      "ok": false
     },
@@ -983,7 +983,7 @@
      "id": "schedule-5",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "上班時間",
-     "score": 2.917,
+     "score": 2.892,
      "routed": false,
      "ok": true
     },
@@ -991,7 +991,7 @@
      "id": "calendar-4",
      "title": "分享忙碌時段（行事曆）",
      "heading": "四種狀態",
-     "score": 2.868,
+     "score": 2.843,
      "routed": false,
      "ok": false
     },
@@ -999,7 +999,7 @@
      "id": "start-1",
      "title": "開始使用",
      "heading": "開頭",
-     "score": 2.786,
+     "score": 2.762,
      "routed": false,
      "ok": false
     }
@@ -2527,7 +2527,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 4.155,
+     "score": 3.896,
      "routed": false,
      "ok": true
     },
@@ -2569,14 +2569,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 5.184,
+   "top": 4.86,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 5.184,
+     "score": 4.86,
      "routed": false,
      "ok": true
     },
@@ -2613,7 +2613,7 @@
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 中型：完整時間軸（推薦）。\n· 大型：上半跟中型一樣，下半列出接下來三段共同時光（兩人各自的時間、多久後），最下面是最新的 ♥ 或留言。\n· 小型：大字倒數、現在前後 6 小時的兩條短時間軸（對方在上）、對方的時間與狀態（醒著、上班中、勿擾…）、最新的 ♥。\n· 鎖定畫面（長方形／一行文字）：倒數＋對方的時間與狀態。加法：長按鎖定畫面 →「自訂」→ 點時間下面那一排 → 找 Scriptable。\n· 想換樣式（一整天／以現在為中心…\n[看〈主畫面小工具安裝〉](guide:widget)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 中型：完整時間軸（推薦）。\n· 大型：上半跟中型一樣，下半列出接下來三段共同時光（兩人各自的時間、多久後），最下面是最新的 ♥ 或留言。\n· 小型：大字倒數、現在前後 6 小時的兩條短時間軸（對方在上）、對方的時間與狀態（醒著、上班中、勿擾…）、最新的 ♥。\n· 鎖定畫面：圓形是到下一段共同時光的進度環（中間是會跳的倒數）；長方形是三行：倒數、對方的時間與狀態、迷你時間軸；一行文字依序只寫一種：等對方加入／共同時光中／對方的狀態（在…\n[看〈主畫面小工具安裝〉](guide:widget)"
   },
   {
    "id": "q043",
@@ -2699,7 +2699,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 1.073,
+     "score": 1.006,
      "routed": false,
      "ok": true
     },
@@ -2847,14 +2847,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 7.25,
+   "top": 7.209,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 7.25,
+     "score": 7.209,
      "routed": false,
      "ok": true
     },
@@ -2862,7 +2862,7 @@
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 4.969,
+     "score": 4.927,
      "routed": false,
      "ok": true
     },
@@ -2870,7 +2870,7 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 4.849,
+     "score": 4.807,
      "routed": false,
      "ok": true
     },
@@ -2878,7 +2878,7 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 4.741,
+     "score": 4.7,
      "routed": false,
      "ok": true
     },
@@ -2886,7 +2886,7 @@
      "id": "widget-2",
      "title": "主畫面小工具安裝",
      "heading": "先把網站加入主畫面（建議）",
-     "score": 3.785,
+     "score": 3.75,
      "routed": false,
      "ok": false
     }
@@ -2961,14 +2961,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 7.828,
+   "top": 7.787,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 7.828,
+     "score": 7.787,
      "routed": false,
      "ok": true
     },
@@ -2976,7 +2976,7 @@
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 4.221,
+     "score": 4.179,
      "routed": false,
      "ok": false
     },
@@ -2984,7 +2984,7 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 4.119,
+     "score": 4.077,
      "routed": false,
      "ok": false
     },
@@ -2992,7 +2992,7 @@
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 4.057,
+     "score": 4.016,
      "routed": false,
      "ok": false
     },
@@ -3000,7 +3000,7 @@
      "id": "widget-2",
      "title": "主畫面小工具安裝",
      "heading": "先把網站加入主畫面（建議）",
-     "score": 3.477,
+     "score": 3.442,
      "routed": false,
      "ok": false
     }
@@ -3018,14 +3018,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 8.325,
+   "top": 8.284,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 8.325,
+     "score": 8.284,
      "routed": false,
      "ok": true
     },
@@ -3033,7 +3033,7 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 6.57,
+     "score": 6.528,
      "routed": false,
      "ok": false
     },
@@ -3041,7 +3041,7 @@
      "id": "widget-2",
      "title": "主畫面小工具安裝",
      "heading": "先把網站加入主畫面（建議）",
-     "score": 4.877,
+     "score": 4.842,
      "routed": false,
      "ok": false
     },
@@ -3049,7 +3049,7 @@
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 4.221,
+     "score": 4.179,
      "routed": false,
      "ok": false
     },
@@ -3057,7 +3057,7 @@
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 4.057,
+     "score": 4.016,
      "routed": false,
      "ok": false
     }
@@ -3077,14 +3077,14 @@
    "go": null,
    "oos": false,
    "rank": 2,
-   "top": 7.072,
+   "top": 7.031,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 7.072,
+     "score": 7.031,
      "routed": false,
      "ok": false
     },
@@ -3092,7 +3092,7 @@
      "id": "widget-2",
      "title": "主畫面小工具安裝",
      "heading": "先把網站加入主畫面（建議）",
-     "score": 6.871,
+     "score": 6.836,
      "routed": false,
      "ok": true
     },
@@ -3100,7 +3100,7 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 6.279,
+     "score": 6.238,
      "routed": false,
      "ok": false
     },
@@ -3108,7 +3108,7 @@
      "id": "invite-3",
      "title": "邀請對方",
      "heading": "在 LINE 裡點開的？",
-     "score": 6.142,
+     "score": 6.097,
      "routed": false,
      "ok": true
     },
@@ -3116,7 +3116,7 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 5.679,
+     "score": 5.638,
      "routed": false,
      "ok": true
     }
@@ -3193,14 +3193,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 7.676,
+   "top": 7.635,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 7.676,
+     "score": 7.635,
      "routed": false,
      "ok": true
     },
@@ -3208,7 +3208,7 @@
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 6.98,
+     "score": 6.937,
      "routed": false,
      "ok": false
     },
@@ -3216,7 +3216,7 @@
      "id": "widget-2",
      "title": "主畫面小工具安裝",
      "heading": "先把網站加入主畫面（建議）",
-     "score": 5.987,
+     "score": 5.952,
      "routed": false,
      "ok": false
     },
@@ -3224,7 +3224,7 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 5.793,
+     "score": 5.751,
      "routed": false,
      "ok": false
     },
@@ -3232,7 +3232,7 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 5.664,
+     "score": 5.624,
      "routed": false,
      "ok": false
     }
@@ -3287,10 +3287,10 @@
      "ok": false
     },
     {
-     "id": "widget-5",
+     "id": "widget-2",
      "title": "主畫面小工具安裝",
-     "heading": "小、中、大與鎖定畫面",
-     "score": 3.155,
+     "heading": "先把網站加入主畫面（建議）",
+     "score": 3.043,
      "routed": false,
      "ok": false
     }
@@ -3626,18 +3626,18 @@
      "ok": false
     },
     {
-     "id": "widget-5",
-     "title": "主畫面小工具安裝",
-     "heading": "小、中、大與鎖定畫面",
-     "score": 2.01,
-     "routed": false,
-     "ok": true
-    },
-    {
      "id": "widget-4",
      "title": "主畫面小工具安裝",
      "heading": "步驟",
      "score": 1.942,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "widget-5",
+     "title": "主畫面小工具安裝",
+     "heading": "小、中、大與鎖定畫面",
+     "score": 1.884,
      "routed": false,
      "ok": true
     }
@@ -5321,14 +5321,22 @@
    "go": null,
    "oos": true,
    "rank": null,
-   "top": 1.162,
+   "top": 1.013,
    "rejected": true,
    "retrieved": [
     {
      "id": "schedule-4",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "只限今晚（今晚晚睡）",
-     "score": 1.162,
+     "score": 1.013,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "widget-5",
+     "title": "主畫面小工具安裝",
+     "heading": "小、中、大與鎖定畫面",
+     "score": 1.006,
      "routed": false,
      "ok": false
     }
@@ -5461,7 +5469,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 1.231,
+     "score": 1.154,
      "routed": false,
      "ok": false
     },

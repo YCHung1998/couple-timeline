@@ -3,7 +3,7 @@
 // 會在 iPhone 的 Scriptable 裡跑：不要用 iOS 15.4 以後才有的語法（Array.prototype.at、Object.hasOwn、structuredClone…）。
 
 /** 小工具畫面程式（public/widget/main.js）需要的介面版本：main.js 要求的版本比這裡新，小工具就改用上一組快取 */
-export const CORE_API = 13;   // 13：renderLarge、renderLargeSvg、opts.large（#17）； 12：renderSmall、renderSmallSvg、svg(label,w,h)、row 的 size、skyMark 半徑、pingTag 的 tag（#19）； 11：upcomingRows、demoPartner、dayWord、aboutZh、renderWith 的 opts.demo、bar 的 opacity（#15）； 10：colorsFor、PRESET_AWAKE／PRESET_OVERLAP、THEMES.day.frame／frameFill（D3）； 9：底列 row 的 moon 項目；main.js 用 crescentPath； 8：painter 的 path（彎月、斷開的外框）、crescentPath、frameFillOn； 7：時間軸光效（BAR_FX、barFxOf、hueShift）； 6：毛玻璃（glassCrop、glassTint、renderWith 的 opts.glass）； 3：planNotifications、tzMoved（第 7 輪）；4：pingWord、widgetMsg、travelCity、cjkSpace（第 8 輪）；5：setLocale、tr（多語言）
+export const CORE_API = 14;   // 14：LOCK、arcPath、lockRing、lockBars、lockInline（#18）； 13：renderLarge、renderLargeSvg、opts.large（#17）； 12：renderSmall、renderSmallSvg、svg(label,w,h)、row 的 size、skyMark 半徑、pingTag 的 tag（#19）； 11：upcomingRows、demoPartner、dayWord、aboutZh、renderWith 的 opts.demo、bar 的 opacity（#15）； 10：colorsFor、PRESET_AWAKE／PRESET_OVERLAP、THEMES.day.frame／frameFill（D3）； 9：底列 row 的 moon 項目；main.js 用 crescentPath； 8：painter 的 path（彎月、斷開的外框）、crescentPath、frameFillOn； 7：時間軸光效（BAR_FX、barFxOf、hueShift）； 6：毛玻璃（glassCrop、glassTint、renderWith 的 opts.glass）； 3：planNotifications、tzMoved（第 7 輪）；4：pingWord、widgetMsg、travelCity、cjkSpace（第 8 輪）；5：setLocale、tr（多語言）
 
 // ───────────────────────── 多語言（gettext 式） ─────────────────────────
 // 程式裡直接寫繁體中文原文，用 tr(原文, {變數}) 查翻譯表（public/locales/<語言>.json：原文 → 譯文）；沒翻到就用原文。
@@ -1350,6 +1350,69 @@ export function renderLarge(P, state, variant, order, t, opts = {}) {
     if (age) P.text(R, 338, age, { size: 11, fill: TH.secondary, anchor: 'end' });
   }
   return P;
+}
+// ── 鎖定畫面（設計委員會 D7，#18）：iOS 用單色（vibrant）畫，顏色會被拿掉，只用白色的三階亮度分層 ──
+export const LOCK = { color: '#FFFFFF', full: 1, mid: .55, low: .22 };
+/** 圓弧（從 12 點鐘方向順時針 a0 → a1 度）：每 30° 一段二次曲線（M／Q 指令；DrawContext 和 SVG 共用） */
+export function arcPath(cx, cy, r, a0, a1) {
+  if (!(a1 - a0 > 0)) return [];
+  const pt = (deg, rr = r) => { const q = (deg - 90) * Math.PI / 180; return [cx + rr * Math.cos(q), cy + rr * Math.sin(q)]; };
+  const n = Math.max(1, Math.ceil((a1 - a0) / 30)), step = (a1 - a0) / n, out = [['M', ...pt(a0)]];
+  for (let i = 0; i < n; i++) {
+    const a = a0 + i * step, b = a + step, c = pt((a + b) / 2, r / Math.cos(step / 2 * Math.PI / 180));
+    out.push(['Q', ...c, ...pt(b)]);
+  }
+  return out;
+}
+/** 圓形鎖定畫面的進度環：還沒開始＝從上一段結束到下一段開始走了多少；共同時光中＝還剩多少（環變粗） */
+export function lockRing(state, t) {
+  state = liveState(state, t);
+  const none = { progress: 0, thick: 6, live: null, text: '—' };
+  if (!joined(state)) return none;
+  const w = overlapWindows(state, t, 48 * H, 1), win = w.list[0];
+  if (!win || w.kind !== 'free') return none;
+  const clamp = v => Math.min(1, Math.max(0, v));
+  if (win.now) return { progress: clamp((win.end - t) / (win.end - win.start)), thick: 8, live: win.end, text: '' };
+  const tq = Math.floor(t / STEP) * STEP, prev = overlapSpans(state, tq - 36 * H, tq + STEP, 'free').filter(([, b]) => b <= t).pop();
+  const prevEnd = prev ? prev[1] : win.start - DAY;
+  return { progress: clamp((t - prevEnd) / (win.start - prevEnd)), thick: 6, live: win.start, text: '' };
+}
+/** 長方形鎖定畫面第三行：160×20 的迷你雙長條（現在 ±6h，對方在上）；共同時光 100%、醒著 55%、睡著 22%、忙碌是 55% 的短塊 */
+export function lockBars(P, state, order, t) {
+  state = liveState(state, t);
+  const HALF = 6 * H, t0 = t - HALF, ta = Math.floor(t0 / STEP) * STEP, span = 2 * HALF + STEP, off = t0 - ta;
+  const tl = timeline(state, ta, span), fx = f => (f * span - off) / (2 * HALF);
+  const sh = runs => runs.map(([a, b]) => [Math.max(0, fx(a)), Math.min(1, fx(b))]).filter(([a, b]) => b > a);
+  const W = 160, cx = 80, gap = [78.25, 81.75], inRuns = (runs, u) => runs.some(([a, b]) => u >= a && u < b);
+  const rows = [[order[1], 3], [order[0], 12]].filter(([pi]) => state.people[pi].tz);
+  const ov = joined(state) ? sh(tl.overlap) : [];
+  for (const [pi, y] of rows) {
+    const sl = sh(tl.sleep[pi]), bz = sh([...(tl.busy[pi] || []), ...((tl.work && tl.work[pi]) || [])]);
+    const cuts = [...new Set([0, 1, gap[0] / W, gap[1] / W, ...[sl, bz, ov].flat(2)].filter(v => v >= 0 && v <= 1))].sort((a, b) => a - b);
+    for (let i = 0; i < cuts.length - 1; i++) {
+      const a = cuts[i], b = cuts[i + 1], m = (a + b) / 2;
+      if (b - a < 1e-6 || (m * W > gap[0] && m * W < gap[1])) continue;   // 現在線兩側留 1pt 縫，才不會跟 100% 的共同時光段黏在一起
+      const x1 = a * W, x2 = b * W, first = a <= 1e-6, last = b >= 1 - 1e-6;
+      const op = inRuns(sl, m) ? LOCK.low : inRuns(ov, m) ? LOCK.full : LOCK.mid;
+      const r = first && last ? 2.5 : [first ? 2.5 : 0, last ? 2.5 : 0, last ? 2.5 : 0, first ? 2.5 : 0];
+      if (!inRuns(sl, m) && inRuns(bz, m)) { for (let u = x1; u < x2 - .01; u += 3) P.rect(u, y, Math.min(2, x2 - u), 5, { fill: LOCK.color, opacity: LOCK.mid }); continue; }
+      P.rect(x1, y, x2 - x1, 5, { r, fill: LOCK.color, opacity: op });
+    }
+  }
+  P.rect(cx - .75, 0, 1.5, 20, { fill: LOCK.color, opacity: LOCK.full });
+  return P;
+}
+/** 一行的鎖定畫面：依序只寫一種——等對方加入／共同時光中／對方不方便的狀態／倒數 */
+export function lockInline(state, me, t) {
+  state = liveState(state, t);
+  const them = state.people[1 - me], st = status(state, t);
+  if (!them.tz) return cjkSpace(tr('等{name}加入', { name: them.name }));
+  const at = hhmm(local(tzOf(them), t));
+  if (st.until != null && st.inOverlap) return `${tr('共同時光中')} · ${them.name} ${at}`;
+  const ps = personStatus(them, t);
+  if (['sleep', 'focus', 'busy', 'work', 'quick'].includes(ps.k)) return cjkSpace(`${them.name} ${at} · ${ps.text}`);
+  if (st.until == null) return st.fallback ? tr('醒著的時間都有行程') : tr('近兩天沒有共同時光');
+  return tr('共同時光 · {d}後', { d: durZh(st.until) });
 }
 /** 網頁用：大型的 SVG（prototype、設定頁預覽） */
 export function renderLargeSvg(state, variant, order, t, opts) {

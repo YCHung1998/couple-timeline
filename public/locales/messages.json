@@ -176,7 +176,7 @@
  "共 {d}": "public/core.mjs, public/ui/home.js",
  "共同時光": "public/core.mjs, public/index.html",
  "共同時光 · ": "public/widget/main.js",
- "共同時光 · {d}後": "public/widget/main.js",
+ "共同時光 · {d}後": "public/core.mjs, public/widget/main.js",
  "共同時光 · 勿擾 · 還剩｜共同時光 · 還剩": "public/core.mjs",
  "共同時光 · 還剩": "public/widget/main.js",
  "共同時光 · 還剩 {d}": "public/widget/main.js",

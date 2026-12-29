@@ -39,7 +39,7 @@ Also save the link in Notes: you'll need it when you change phones. Keep it to y
 - **Medium**: the full timeline (recommended).
 - **Large**: the top half is the same as medium; the bottom half lists your next three together times (each person's local time, and how long until), with the latest ♥ or message at the bottom.
 - **Small**: a big countdown, two short timelines for the 6 hours before and after now (theirs on top), their time and status (Awake, At work, DND…), and the latest ♥.
-- **Lock Screen** (rectangular / one line of text): the countdown plus their time and status. To add one: touch and hold the Lock Screen → "Customize" → tap the row below the time → find Scriptable.
+- **Lock Screen**: the circular one is a progress ring to your next together time (with a live countdown in the middle); the rectangular one has three lines: the countdown, their time and status, and a mini timeline; the one-line version shows just one thing, in this order: waiting for them to join / together now / their status (asleep, DND, busy…) / the countdown. To add one: touch and hold the Lock Screen → "Customize" → tap the row below the time → find Scriptable.
 - To change the layout (Full day / Centered on now / Big countdown) or the style: on the site, Settings → "Advanced" → "Appearance". The widget follows.
 
 ## Reading the widget

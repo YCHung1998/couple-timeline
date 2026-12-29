@@ -59,7 +59,7 @@ export function installScriptable({ files, family = 'medium', parameter, offline
     getImage() { return { src: 'drawing', size: this.size, svg: () => `<svg xmlns="http://www.w3.org/2000/svg" width="${this.size.width}" height="${this.size.height}" font-family="-apple-system, PingFang TC, sans-serif">${this.svg.join('')}</svg>` }; }
   }
   class WidgetText { constructor(s) { this.text = s; } }
-  class WidgetDate { constructor(d) { this.date = d; this.style = null; } applyTimerStyle() { this.style = 'timer'; } leftAlignText() { this.align = 'left'; } rightAlignText() { this.align = 'right'; } }
+  class WidgetDate { constructor(d) { this.date = d; this.style = null; } applyTimerStyle() { this.style = 'timer'; } leftAlignText() { this.align = 'left'; } rightAlignText() { this.align = 'right'; } centerAlignText() { this.align = 'center'; } }
   // 堆疊：記下子元素（文字、日期、spacer、子堆疊），測試可以檢查計時文字疊在哪
   class WidgetStack {
     constructor() { this.items = []; this.texts = []; this.dates = []; this.spacers = 0; }

@@ -365,7 +365,7 @@ test('第 3 輪：對方的勿擾／一鍵狀態寫在名字旁；30 分鐘內�
   const f2 = { ...files, [`/api/rooms/${ROOM}`]: () => JSON.stringify({ state: s }) };
   const svg = shownText(await installScriptable({ files: f2, parameter: LINK }).run());
   assert.ok(svg.includes('勿擾') && svg.includes('Blaire：') && /♥/.test(svg) && svg.includes('×3'), '中型');
-  for (const fam of ['small', 'accessoryRectangular']) {
+  for (const fam of ['small']) {                                   // 鎖定畫面長方形從 #18 起只有三行，不放 ♥ 行（D7）
     const t = textsOf(await installScriptable({ files: f2, parameter: LINK, family: fam }).run());
     assert.ok(fam === 'small' ? /♥ \| (早安|晚安)? ?×3/.test(t) : /Blaire：♥( 早安| 晚安)? ×3/.test(t), fam + '：' + t);   // 小型的 ♥ 行不寫名字（名字在上一行，D2）
   }
@@ -406,4 +406,35 @@ test('小型、鎖定畫面的狀態字跟中型同一套（上班中、醒著�
   // 醒著、沒行程：寫「醒著」（以前小型和鎖定畫面不寫）
   const awake = { sleepStart: '23:59', sleepEnd: '00:00' };
   for (const fam of ['small', 'accessoryRectangular']) assert.match(await run(awake, fam), /醒著/, fam);
+});
+
+// ── #18 鎖定畫面（設計委員會 D7） ──
+test('#18 圓形鎖定畫面：進度環（背景圖）＋中間一個置中的計時文字；不再把中型縮進圓裡', async () => {
+  const w = await installScriptable({ files, parameter: LINK, family: 'accessoryCircular' }).run();
+  const svg = w.backgroundImage.svg();
+  assert.match(svg, /width="72" height="72"/, '72×72 的環');
+  assert.doesNotMatch(svg, /Blaire|Eason/, '沒有中型的字');
+  const dates = w.allDates();
+  assert.equal(dates.length, 1); assert.equal(dates[0].style, 'timer'); assert.equal(dates[0].align, 'center');
+});
+test('#18 長方形鎖定畫面：三行（倒數、對方時間與狀態、迷你雙長條圖），不寫「· 19:30」、不放 ♥ 行', async () => {
+  const w = await installScriptable({ files, parameter: LINK, family: 'accessoryRectangular' }).run();
+  const t = textsOf(w);
+  assert.doesNotMatch(t, / · \d\d:\d\d/, '沒有絕對時間');
+  assert.doesNotMatch(t, /♥/, '沒有 ♥ 行');
+  assert.ok(w.items.some(i => i.image && i.imageSize && i.imageSize.width === 160 && i.imageSize.height === 20), '迷你雙長條 160×20');
+});
+test('#18 一行鎖定畫面與 core 的鎖定小工具函式', async () => {
+  const { arcPath, lockRing, lockInline } = await import('../public/core.mjs');
+  assert.deepEqual(arcPath(36, 36, 30, 0, 0), []);
+  const a = arcPath(36, 36, 30, 0, 360);
+  assert.equal(a[0][0], 'M'); assert.equal(a.length, 13, '每 30° 一段');
+  assert.ok(Math.abs(a[0][1] - 36) < 1e-9 && Math.abs(a[0][2] - 6) < 1e-9, '從 12 點鐘開始');
+  const r = lockRing(state, Date.now());
+  assert.ok(r.progress >= 0 && r.progress <= 1 && [6, 8].includes(r.thick));
+  const s0 = defaultState('Asia/Taipei');
+  assert.equal(lockRing(s0, Date.now()).live, null, '未加入沒有倒數');
+  assert.match(lockInline(s0, 0, Date.now()), /^等.*加入$/);
+  const w = await installScriptable({ files, parameter: LINK, family: 'accessoryInline' }).run();
+  assert.equal(w.allTexts().length, 1, '只有一行');
 });

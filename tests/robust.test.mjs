@@ -177,7 +177,7 @@ test('連結裡有 $& 之類的字：填進小工具程式時不會被當成特�
 
 test('core 與 main 都帶有身分標記與介面版本', () => {
   assert.match(pub('core.mjs'), /@our-time-core/);
-  assert.match(pub('core.mjs'), /export const CORE_API = 13;/);
+  assert.match(pub('core.mjs'), /export const CORE_API = 14;/);
   assert.match(pub('widget/main.js'), /@our-time-main/);
-  assert.match(pub('widget/main.js'), /const NEED_CORE = 13;/);
+  assert.match(pub('widget/main.js'), /const NEED_CORE = 14;/);
 });
