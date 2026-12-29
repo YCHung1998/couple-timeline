@@ -1,5 +1,6 @@
 // Cloudflare Worker：/api/* 處理同步，其餘交給 public/ 靜態檔。
 // 每個房間（一對情侶）是一個 Durable Object，狀態存在它自己的 SQLite 儲存裡。
+import { widgetSvg } from './widget-image.js';
 import { manage, lookup, expire, schedule, touch } from './lifecycle.js';
 import { deliver, reminders, pushReady, validSubscription } from './push.js';
 import { DurableObject } from 'cloudflare:workers';
@@ -152,6 +153,21 @@ export default {
         const data = await readBody(req);
         const result = await env.ROOM.getByName(control[1]).control(operation, data.me, key, data);
         return json(result, result.status);
+      }
+      const img = url.pathname.match(/^\/api\/rooms\/([a-zA-Z0-9_-]{20,40})\/widget\.(svg|png)$/);
+      if (img && req.method === 'GET') {
+        operation = 'widget';
+        if (img[2] === 'png' && !INCLUDE_PNG) return json({ errors: ['PNG unavailable'] }, 503);
+        const result = await env.ROOM.getByName(img[1]).snapshot(null);
+        if (!result.state) return json(result, result.status);
+        const svg = widgetSvg(result.state, url.searchParams, Date.now());
+        const headers = { 'Content-Type': img[2] === 'svg' ? 'image/svg+xml' : 'image/png', 'Cache-Control': 'private, no-store',
+          'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; sandbox", 'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff' };
+        if (INCLUDE_PNG && img[2] === 'png') {
+          const { toPng } = await import('./widget-png.js');
+          return new Response(await toPng(svg, env), { headers });
+        }
+        return new Response(svg, { headers });
       }
       const r = route(req.method, url.pathname);
       if (!r) return json({ errors: ['找不到'] }, 404);

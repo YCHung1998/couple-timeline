@@ -5,3 +5,4 @@ node_modules/
 dist/
 web-build-*/
 releases/prototype-v*.html
+dist-android/

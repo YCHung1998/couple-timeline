@@ -23,7 +23,7 @@
 
 API：`POST /api/rooms`、`GET /api/rooms/:id`、`PATCH /api/rooms/:id/people/:0|1`、`PATCH /api/rooms/:id/shared`、
 `POST /api/rooms/:id/people/:0|1/focus/on|off`（iOS 捷徑「專注模式」自動化用，不需要 body）。路由在 `src/state.js` 的 `route()`（純函式，有測試）。
-前端在畫面可見時每 15 秒拉一次，切回前景時立刻拉。
+前端開啟時以 WebSocket 同步，斷線改為每 15 秒輪詢並退避重連，切回前景時立刻更新。Android 小工具測試見 [評估報告](docs/dev/android-app-report.md)。
 
 ## 指令
 

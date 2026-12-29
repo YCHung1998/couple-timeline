@@ -42,7 +42,7 @@ async function start() {
   }
   $('home').hidden = false;
   $('android').hidden = !isAndroid(navigator.userAgent);
-  $('inapp').hidden = !inAppBrowser(navigator.userAgent) || !$('android').hidden;   // Android 只顯示「只支援 iPhone」那一則
+  $('inapp').hidden = !inAppBrowser(navigator.userAgent) || !$('android').hidden;   // Android 已有平台提示
   initTimePickers();
   wireDock(); wireShare(); wireTonight(); wireHelp(); wireLegend(); wireTzMove();
   const settings = wireSettings();

@@ -1,5 +1,5 @@
 // 全螢幕頁（設定、時區、說明、新手引導）的開關與焦點、提示（toast）、轉場，以及幾個小元件（分段控制、字數上限、欄位錯誤字）。
-import { clampCp, tr } from '../core.mjs';
+import { clampCp, tr, isAndroid } from '../core.mjs';
 import { $, reduceMotion } from './ctx.js';
 
 // ───────────────────────── 分段控制 ─────────────────────────
@@ -26,6 +26,18 @@ export const limitInput = (el, n) => el.addEventListener('input', e => {
 // ───────────────────────── 全螢幕頁（設定、時區、說明、新手引導）：一次只有最上面那張能操作 ─────────────────────────
 // 背景設 inert（點不到、Tab 也跑不進去）、aria-modal；Esc 關最上面那張（新手引導不能用 Esc 跳過）；關掉後焦點回到原本的按鈕
 export const modals = [];
+const androidBack = /^https?:$/.test(location.protocol) && isAndroid(navigator.userAgent);
+let handlingBack = false, closingModal = false;
+if (androidBack) window.addEventListener('popstate', () => {
+  if (closingModal) { closingModal = false; return; }
+  const top = modals[modals.length - 1];
+  if (!top || top.id === 'onboard') return;
+  handlingBack = true;
+  try {
+    (CLOSERS.get(top) || (() => closeModal(top)))();
+    if (modals.includes(top)) history.pushState({ modal: top.id }, '');
+  } finally { handlingBack = false; }
+});
 const LAYERS = () => [$('app'), $('sheet'), $('tzsheet'), $('helpsheet'), $('onboard')];
 function syncInert() {
   const top = modals[modals.length - 1];
@@ -34,6 +46,7 @@ function syncInert() {
   if (top && (top.id === 'tzsheet' || top.id === 'onboard')) $('toast').classList.remove('show');
 }
 export function openModal(el, focusEl) {
+  if (androidBack && el.id !== 'onboard' && !modals.includes(el)) history.pushState({ modal: el.id }, '');
   if (!modals.includes(el)) { el._ret = document.activeElement; modals.push(el); }
   el.hidden = false;
   syncInert();
@@ -42,6 +55,7 @@ export function openModal(el, focusEl) {
 export function closeModal(el) {
   const i = modals.indexOf(el);
   if (i >= 0) modals.splice(i, 1);
+  if (androidBack && !handlingBack && history.state?.modal === el.id) { closingModal = true; history.back(); }
   hideSheet(el);
   syncInert();
   if (el._ret && document.contains(el._ret)) el._ret.focus({ preventScroll: true });

@@ -1,15 +1,20 @@
 // 建置正式站。小工具與已有安裝連結仍使用固定網址。
 import { build } from 'esbuild';
-import { cpSync, mkdirSync, readFileSync, writeFileSync, readdirSync, mkdtempSync, renameSync, rmSync } from 'node:fs';
+import { cpSync, mkdirSync, readFileSync, writeFileSync, readdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { GUIDES, GUIDES_I18N } from '../public/guides.mjs';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
+const target = process.argv.includes('--android') ? './dist-android' : './dist';
 const out = mkdtempSync('./web-build-');
 try {
   for (const name of readdirSync('public')) {
     if (['app.js', 'ui', 'style.css', 'index.html', 'guides.mjs'].includes(name)) continue;
     cpSync('public/' + name, out + '/' + name, { recursive: true });
+  }
+  if (process.argv.includes('--android')) {
+    await import('./prepare-font.mjs');
+    cpSync('node_modules/.cache/renderer', out + '/fonts', { recursive: true });
   }
   mkdirSync(out + '/guides', { recursive: true });
   for (const [lang, docs] of Object.entries({ 'zh-TW': GUIDES, ...GUIDES_I18N })) {
@@ -25,8 +30,16 @@ try {
     html = html.replace(source, '/assets/' + name);
   }
   writeFileSync(out + '/index.html', html);
-  rmSync('./dist', { recursive: true, force: true });
-  renameSync(out, './dist');
+  // Wrangler dev 和 dry-run 可能同時建置；維持監看的目錄，最後才發佈入口。
+  mkdirSync(target, { recursive: true });
+  for (const file of readdirSync(out)) {
+    if (file !== 'index.html') cpSync(out + '/' + file, target + '/' + file, { recursive: true });
+  }
+  cpSync(out + '/index.html', target + '/index.html');
+  for (const name of readdirSync(target + '/assets')) {
+    if (/^(app|style)-[A-Z0-9]+\.(js|css)$/.test(name) && !html.includes('/assets/' + name))
+      rmSync(target + '/assets/' + name, { force: true });
+  }
 } finally {
   rmSync(out, { recursive: true, force: true });
 }

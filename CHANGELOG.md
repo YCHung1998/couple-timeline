@@ -2,6 +2,10 @@
 
 新的在最上面。每次修正後跑 `npm run proto` 重新產生 `prototype.html`（`npm test` 會檢查它有沒有跟上）。
 
+## 2026-12-29 · v1.2.0-dev.22 · Android 小工具產圖實驗
+- #25 Eason 優先選擇現成小工具 App。以共用 renderer 提供 SVG，另在 android 環境測試 resvg PNG，避免增加一般部署的負擔（#4）。
+- 測試見 tests/widget-image.test.mjs、tests/widget.test.mjs。
+
 ## 2026-12-29 · v1.2.0-dev.21 · 房間管理與網頁推播
 - #8 Eason 要求雙方確認換新連結，保留設定。綁定裝置後可確認換連結或兩次確認刪除。舊連結保留 30 天供憑證轉址，180 天未使用清除。
 - #6、#25 網頁推播僅在設定 VAPID 後啟用，支援愛心與共同時光提醒。測試見 tests/lifecycle.test.mjs、tests/worker.test.mjs、tests/robust.test.mjs。
