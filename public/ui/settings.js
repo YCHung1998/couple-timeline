@@ -57,7 +57,11 @@ function wireNotify() {
 function fillMain() {
   const p = ctx.state.people[me], them = ctx.state.people[1 - me], now = Date.now(), z = zoneInfo(p.tz || deviceTz);
   $('meName').textContent = p.name;
-  $('meSub').textContent = `${z.flag} ${z.city} · ${z.label} · ${tr('睡 {start}–{end}', { start: p.sleepStart, end: p.sleepEnd })}`;
+  // 每一段（城市、UTC、作息）不拆開，放不下只在「 · 」之間換行（英文「Sleeps 00:30–08:00」比中文長）
+  $('meSub').replaceChildren(...[`${z.flag} ${z.city}`, z.label, tr('睡 {start}–{end}', { start: p.sleepStart, end: p.sleepEnd })].flatMap((t, i) => {
+    const seg = document.createElement('span'); seg.className = 'nowrap'; seg.textContent = t;
+    return i ? [' · ', seg] : [seg];
+  }));
   $('meDot').style.background = colorsFor(ctx.state, me).mine.awake;
   $('meDot').textContent = graphemes(p.name || tr('我'))[0] || '';     // 頭像：名字第一個字（白、24pt）
   const joined = !!them.tz;

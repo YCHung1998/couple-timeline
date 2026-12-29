@@ -2,6 +2,15 @@
 
 新的在最上面。每次修正後跑 `npm run proto` 重新產生 `prototype.html`（`npm test` 會檢查它有沒有跟上）。
 
+## 2026-12-29 · v1.2.0-dev.25 · 修：英日韓設定頁的字擠在一起
+- 原因（Eason）：切成英文時，設定最下面的按鈕文字都擠在一起。
+- 重現：英文設定首層的「Advanced」跟說明「Calendar, Do Not Disturb, notifications, appearance」疊成一團、超出格子。原因是 `.cell > span { flex: none }` 讓右邊的說明不能縮，左邊的標題反而被擠成 0 寬。用 Chrome 掃設定的每一頁（四種語言、375 寬）另外找到 4 處：勿擾頁的「Status」（英、日：說明太長超出格子），名片列的副標（英、韓：「Sleeps 00:30–08:00」超出格子）。
+- 修正：
+  - 「進階」改成標題＋下面一行小灰字（跟 iOS 設定一樣），說明不跟標題搶同一行，英日韓都放得下完整的字。
+  - 格子的標題不縮；右邊的值可以縮，放不下就換成最多兩行、靠右。
+  - 名片列的副標放不下就換行，只在「 · 」之間斷開，不會把「00:30–08:00」切開。
+- 驗證：`scripts/settings-overflow.mjs`（先 `npx wrangler dev`，再 `BASE=http://127.0.0.1:8787 node scripts/settings-overflow.mjs 375`，也跑了 320）：修正前 5 處，修正後四種語言 0 處。測試：`tests/settings-layout.test.mjs`。
+
 ## 2026-12-29 · v1.2.0-dev.24 · 合併合夥人分支（hongmin0413/dev.13-23）
 - 原因（Eason）：合夥人另開分支處理 issue，跟 main 的 dev.12–21 撞在一起（我把「整理 issue」誤做成實作）。Eason 逐張比對兩邊後拍板：兩邊都做的 issue 中 #17 #18 #19 #20 #21 #23 維持 main；#22 改用合夥人的 icon 與分享圖；#15 兩邊合併；#16 兩邊並存（GIF 是 iPhone 流程，Android 另補）；合夥人獨有的 #2–#13 #24 #25 與 core 拆分全部收進來。對照頁：https://claude.ai/artifact/F6u8evYsUozpRuFgNUh8Xd
 - core：改成 core/*.mjs 12 個片段、public/core.mjs 由 npm run core 產生（#12）。main 的版面（#1 #17–#21 #26 #27）搬進片段；繪製的風格與光效改由 opts 傳，不再用模組層的可變狀態（#12）；共同時光計算只在區段起訖取樣（合夥人加速）；名字擠不下時狀態改放訊息列（#16）。CORE_API／NEED_CORE 15：新增 FAMILY_SIZE、previewFamily（設定頁各尺寸預覽 #24、Android 伺服器產圖 #25，都用 main 的小型、大型、鎖定版面）。
