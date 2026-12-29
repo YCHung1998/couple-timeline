@@ -17,8 +17,8 @@ export function fillSettings() {   // 正在編輯的欄位不要被同步覆蓋
   $('variants').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-checked', String(Object.keys(VARIANTS)[i] === v)));
   $('barfx').querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.k === barFxOf(ctx.state.people[me]))));
   $('themes').querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.id === th)));
-  for (const k of PERSON_FIELDS) { const el = $('f-' + k); if (document.activeElement !== el && !dirty.has(k)) el.value = p[k] ?? deviceTz; }
-  for (const k of SHARED_FIELDS) { const el = $('f-' + k); if (document.activeElement !== el) el.value = ctx.state[k]; }
+  for (const k of PERSON_FIELDS) { const el = $('f-' + k); if (document.activeElement !== el && !dirty.has(k)) el.value = (el.type === 'color' && !p.customColors ? themeOf(p).palette[0][k] : p[k]) ?? deviceTz; }
+  for (const k of SHARED_FIELDS) { const el = $('f-' + k); if (document.activeElement !== el) el.value = k === 'overlapColor' && !ctx.state.customOverlap ? themeOf(p).overlap : ctx.state[k]; }
   fillTz();
   fillCal();
   fillFocus();
@@ -54,7 +54,7 @@ function fillMain() {
   const p = ctx.state.people[me], them = ctx.state.people[1 - me], now = Date.now(), z = zoneInfo(p.tz || deviceTz);
   $('meName').textContent = p.name;
   $('meSub').textContent = `${z.flag} ${z.city} · ${z.label} · ${tr('睡 {start}–{end}', { start: p.sleepStart, end: p.sleepEnd })}`;
-  $('meDot').style.background = p.awake;
+  $('meDot').style.background = p.customColors ? p.awake : themeOf(p).palette[0].awake;
   $('meDot').textContent = graphemes(p.name || tr('我'))[0] || '';     // 頭像：名字第一個字（白、24pt）
   const joined = !!them.tz;
   $('partnerRow').hidden = !joined;
@@ -138,8 +138,8 @@ export function wireSettings() {
     `<i style="background:${T.palette[1].awake};width:60%;align-self:flex-end"></i></span>${tr(T.name)}</button>`).join('');
   $('themes').querySelectorAll('button').forEach(b => b.onclick = async () => {
     const id = b.dataset.id, T = THEMES[id];
-    crossfade(() => { Object.assign(ctx.state.people[me], { theme: id, ...T.palette[me] }); fillSettings(); hooks.draw(); });
-    await patchMe({ theme: id, ...T.palette[me] });
+    crossfade(() => { Object.assign(ctx.state.people[me], { theme: id }); fillSettings(); hooks.draw(); });
+    await patchMe({ theme: id });
   });
   wireTzPicker();
   wireSchedule();
@@ -148,29 +148,30 @@ export function wireSettings() {
     const on = e.target.checked;
     if (!(await patchMe({ calShare: on }))) { e.target.checked = !on; fieldErr('err-cal', ctx.lastError); }
   });
+  const colorPatch = () => ({ customColors: true, awake: $('f-awake').value.toUpperCase(), sleepColor: $('f-sleepColor').value.toUpperCase() });
   // 名字、作息：先在這裡擋（空白、入睡＝起床），擋不住的伺服器錯誤寫在欄位下面，打的字保留
   limitInput($('f-name'), NAME_MAX);
   for (const k of PERSON_FIELDS) {
     const el = $('f-' + k), errId = k === 'name' ? 'err-me' : k === 'sleepStart' || k === 'sleepEnd' ? 'err-sleep' : null;
-    if (el.type === 'color') el.addEventListener('input', () => { ctx.state.people[me][k] = el.value; hooks.draw(); });   // 拖動時先本地預覽
+    if (el.type === 'color') el.addEventListener('input', () => { Object.assign(ctx.state.people[me], colorPatch()); hooks.draw(); });   // 拖動時先本地預覽
     el.addEventListener('change', async () => {
       const fail = msg => { dirty.add(k); if (errId) fieldErr(errId, msg); else toast(msg); };
       if (k === 'name' && !el.value.trim()) { fail(tr('名字不能空白')); return; }
       if (!el.value) { fail(tr('請選一個時間')); return; }
       if ((k === 'sleepStart' || k === 'sleepEnd') && $('f-sleepStart').value === $('f-sleepEnd').value) { fail(tr('入睡和起床時間不能一樣')); return; }
-      if (await patchMe({ [k]: el.type === 'color' ? el.value.toUpperCase() : el.value.trim() })) {
+      if (await patchMe(el.type === 'color' ? colorPatch() : { [k]: el.value.trim() })) {
         dirty.delete(k); if (errId) fieldErr(errId, '');
       } else fail(ctx.lastError);
     });
   }
   for (const k of SHARED_FIELDS) {
     const el = $('f-' + k);
-    el.addEventListener('input', () => { ctx.state[k] = el.value; hooks.draw(); });
-    el.addEventListener('change', async () => { await patchShared({ [k]: el.value.toUpperCase() }); });
+    el.addEventListener('input', () => { if (k === 'overlapColor') ctx.state.customOverlap = true; ctx.state[k] = el.value; hooks.draw(); });
+    el.addEventListener('change', async () => { await patchShared({ [k]: el.value.toUpperCase(), ...(k === 'overlapColor' ? { customOverlap: true } : {}) }); });
   }
   $('resetColors').onclick = async () => {
     const T = themeOf(ctx.state.people[me]);
-    if (await patchMe(T.palette[me]) && await patchShared({ lineColor: T.line, overlapColor: T.overlap })) fillSettings();
+    if (await patchMe({ customColors: false }) && await patchShared({ customOverlap: false, lineColor: T.line, overlapColor: T.overlap })) fillSettings();
   };
   // 子頁：首層每列點進去（往左推入），左上「‹ 設定」回來；減少動態效果時只換、不滑
   // 「進階」底下的子頁（data-parent="adv"）左上寫「‹ 進階」，回到進階

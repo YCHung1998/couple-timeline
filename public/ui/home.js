@@ -38,8 +38,8 @@ export function draw() {
   applyTheme(themeOf(ctx.state.people[me]));
   { // 背景柔光用兩人的代表色（毛玻璃才透得出顏色）
     const th = themeOf(ctx.state.people[me]), P = ctx.state.people, rs = document.documentElement.style;
-    rs.setProperty('--a0', (P[me] && P[me].awake) || th.palette[me].awake);
-    rs.setProperty('--a1', (P[1 - me] && P[1 - me].awake) || th.palette[1 - me].awake);
+    rs.setProperty('--a0', P[me].customColors ? P[me].awake : th.palette[0].awake);
+    rs.setProperty('--a1', P[1 - me].customColors ? P[1 - me].awake : th.palette[1].awake);
   }
   document.documentElement.style.setProperty('--phase', `${-(now % 2000) / 1000}s`);   // 每秒重畫時，呼吸動畫接著上一次的相位
   document.documentElement.style.setProperty('--flow', `${-(now % 3200) / 1000}s`);   // 時間軸光效：光帶 3.2 秒滑一趟、極光 6.4 秒擺一次，也接著上一次的相位
@@ -94,7 +94,7 @@ const dayWord = d => { const w = d < 0 ? tr('昨天') : DAYW[d] ? tr(DAYW[d]) : 
 let todayHtml = '', todayOpen = false;
 function drawToday(now) {
   const them = ctx.state.people[1 - me], w = overlapWindows(ctx.state, now);
-  const ov = escHtml(ctx.state.overlapColor);
+  const ov = escHtml(ctx.state.customOverlap ? ctx.state.overlapColor : themeOf(ctx.state.people[me]).overlap);
   let note = '', rows = '';
   if (!w.joined) note = escHtml(cjkSpace(tr('等{name}用邀請連結打開後，這裡會列出你們兩個都醒著、都沒排行程的時段。', { name: them.name })));
   else if (!w.list.length) note = tr('近兩天沒有共同時光（兩人醒著的時間沒有重疊）。可以到設定調整作息。');
@@ -119,6 +119,8 @@ function drawToday(now) {
   todayHtml = html;
   $('todayNote').hidden = !note; $('todayNote').innerHTML = note;
   $('todayInvite').hidden = !invite;
+  $('contact').hidden = invite;
+  $('ping').hidden = invite;
   $('todayList').innerHTML = rows;
   $('todayMore').hidden = !more; $('todayMore').textContent = more; $('todayMore').setAttribute('aria-expanded', String(todayOpen));
   $('tonightLine').hidden = !tonight; $('tonightLine').innerHTML = tonight;

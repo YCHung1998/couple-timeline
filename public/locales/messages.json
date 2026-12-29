@@ -354,7 +354,6 @@
  "現在線與共同時光是兩人共用的。": "public/index.html",
  "莫斯科": "public/core.mjs（表格）",
  "設定": "public/index.html, public/ui/settings.js",
- "設定 → 分享邀請連結": "public/core.mjs",
  "設定好了": "public/widget/main.js",
  "設定怎麼聯絡{name}": "public/ui/compose.js",
  "設定玻璃背景": "public/index.html, public/widget/main.js",

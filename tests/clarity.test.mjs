@@ -80,7 +80,7 @@ test('對方還沒加入：網頁與小工具都不顯示他的訊息、想你�
   }
   const items = draw(s, 'A', T);
   assert.ok(items.some(i => i.k === 'rect' && i.o.stroke && i.o.r === 6 && !i.o.fill), '空心膠囊');
-  assert.ok(items.some(i => i.k === 'text' && i.s === '設定 → 分享邀請連結' && i.o.fill === THEMES.night.tint), '底列邀請是可以點的藍字');
+  assert.ok(!items.some(i => i.k === 'text' && i.s.includes('分享邀請連結')), '#23 邀請只留在底部按鈕');
   for (const variant of ['A', 'B', 'C']) {                              // 現在線不穿過「等對方加入」那行字
     const it = draw(s, variant, T), label = it.find(i => i.k === 'text' && i.s === '等對方加入');
     for (const l of it.filter(i => i.k === 'line')) assert.ok(Math.max(l.y1, l.y2) < label.y - 11 || l.x1 < label.x || l.x1 > label.x + label.w, `${variant}：現在線壓到字`);
@@ -196,4 +196,24 @@ test('App 內建瀏覽器（LINE、Facebook、Instagram、Messenger、微信）�
   for (const ua of ['Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1',
     'Mozilla/5.0 (iPhone) CriOS/120 Mobile Safari', ''])
     assert.equal(inAppBrowser(ua), false, ua);
+});
+
+test('#12 #20 交錯繪製不串色，身分色由觀看者決定，保留手動配色', () => {
+  const s = couple(), original = structuredClone(s);
+  for (const [theme, th] of Object.entries(THEMES)) for (const me of [0, 1]) {
+    const order = [me, 1 - me], p = recorder(), rect = p.rect;
+    let nested = false;
+    p.rect = (...args) => {
+      if (!nested) { nested = true; renderWidget(s, 'B', [1, 0], T, { theme: 'dusk', barFx: 'off' }); }
+      rect(...args);
+    };
+    renderWith(p, s, 'A', order, T, { theme });
+    const ref = recorder();
+    renderWith(ref, s, 'A', order, T, { theme });
+    assert.deepEqual(p.items, ref.items);
+    if (!th.mono) for (const c of th.palette) assert.ok(JSON.stringify(p.items).includes(c.awake));
+  }
+  assert.deepEqual(s, original);
+  Object.assign(s.people[0], { customColors: true, awake: '#654321' });
+  assert.match(renderWidget(s, 'A', [1, 0], T), /#654321/);
 });

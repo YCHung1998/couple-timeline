@@ -394,7 +394,7 @@ body:has(#home.fx-open) .toast { bottom: calc(env(safe-area-inset-bottom) + 114p
 /* 接下來的共同時光：只列下一段，其餘「再 N 段」 */
 .today h2 { display: flex; align-items: center; gap: 5px; }
 .today h2 svg { width: 12px; height: 12px; color: var(--label2); }
-.today-more { display: block; width: 100%; min-height: 36px; margin-top: 2px; border: 0; border-top: .5px solid var(--sep); background: none;
+.today-more { display: block; width: 100%; min-height: 44px; margin-top: 2px; border: 0; border-top: .5px solid var(--sep); background: none;
   color: var(--tint); font-size: calc(13rem / 17); text-align: left; padding: 8px 0 0 15px; }
 .today-more::after { content: ' ›'; }
 .today-more[aria-expanded="true"]::after { content: ''; }
@@ -465,11 +465,11 @@ button.cell:active { background: var(--bg3); }
 .ob-top #ob-prev[hidden] { display: inline-flex !important; visibility: hidden; }   /* 第一頁沒有 ‹，但位置保留：頁點才不會跳 */
 .ob-top .back svg { margin-left: 0; width: 22px; height: 22px; }
 .ob-dots { margin: 0; justify-content: center; }
-.ob-art { position: relative; height: 120px; margin: 16px 0 8px; border-radius: 20px; background: var(--bg2); overflow: hidden; }
-.ob-art i { position: absolute; left: 24px; right: 24px; height: 12px; border-radius: 6px; background: linear-gradient(90deg, #1B3A5C 0 30%, #0091FF 30% 100%); top: 40px; }
-.ob-art i.b { top: 72px; background: linear-gradient(90deg, #FF375F 0 55%, #5A2433 55% 85%, #FF375F 85% 100%); }
-.ob-art b.f { position: absolute; top: 34px; left: 38%; width: 17%; height: 56px; border-radius: 5px; box-shadow: inset 0 0 0 1px #FFD600; background: rgba(255, 214, 0, .1); }
-.ob-art b.n { position: absolute; top: 28px; left: 47%; width: 2px; height: 68px; border-radius: 1px; background: var(--label); }
+.ob-art { position: relative; aspect-ratio: 338 / 158; margin: 16px 0 8px; border-radius: 20px; background: var(--bg2); overflow: hidden; }
+
+
+
+
 .ob-steps { position: relative; }
 .ob-title { font-size: calc(28rem / 17); line-height: calc(35rem / 17); font-weight: 700; margin: 12px 0 8px; text-align: left; text-wrap: balance; word-break: keep-all; }
 .ob-lead { margin: 0 0 18px; font-size: calc(15rem / 17); line-height: calc(22rem / 17); color: var(--label2); text-wrap: pretty; }
@@ -481,7 +481,7 @@ button.cell:active { background: var(--bg3); }
 
 @media (prefers-reduced-motion: reduce) {
   .fx-sheen, .fx-glow, .fx-aurora, .fxsw, .statuspick, .ping-btn.pop svg, .spage.in, .spage.back, .ob-step.in, .ob-step.back, .invite.flash, .fxprev .card, .reactmenu, .ob-heart.pop svg, .ask-msg.pending i { animation: none !important; }
-  .ob-art i, .ob-art b, .ob-art s, .ob-art em { transition: none !important; }
+
   .toast { transition: none; }
 }
 
@@ -540,17 +540,17 @@ button.cell:active { background: var(--bg3); }
 /* 圖例最後一行 */
 .lg-foot { margin-top: 4px; padding-top: 6px; border-top: .5px solid var(--sep); color: var(--label2); font-size: calc(12rem / 17); }
 /* 新手引導的插圖跟著頁：第 2 頁（作息）只亮共同時光的框；第 3 頁（時區）標出兩條長條的時差 */
-.ob-art i, .ob-art b, .ob-art s, .ob-art em { transition: opacity .3s, box-shadow .3s; }
-.ob-art s, .ob-art em { position: absolute; opacity: 0; }
-.ob-art s { top: 30px; width: 2px; height: 12px; border-radius: 1px; background: var(--label); }
-.ob-art s.m1 { left: calc(24px + (100% - 48px) * .3 - 1px); top: 26px; height: 32px; }
-.ob-art s.m2 { left: calc(24px + (100% - 48px) * .55 - 1px); top: 58px; height: 32px; }
+
+
+
+
+
 .ob-art em { left: calc(24px + (100% - 48px) * .3); width: calc((100% - 48px) * .25); top: 92px; height: 10px; border: 1.5px solid var(--label2); border-top: 0; border-radius: 0 0 4px 4px; font-style: normal;
   font-size: calc(11rem / 17); color: var(--label2); text-align: center; line-height: 30px; }
-.onboard[data-step="1"] .ob-art i, .onboard[data-step="1"] .ob-art b.n { opacity: .3; }
-.onboard[data-step="1"] .ob-art b.f { box-shadow: inset 0 0 0 2px #FFD600, 0 0 18px rgba(255, 214, 0, .45); background: rgba(255, 214, 0, .18); }
-.onboard[data-step="2"] .ob-art b.f, .onboard[data-step="2"] .ob-art b.n { opacity: .15; }
-.onboard[data-step="2"] .ob-art s, .onboard[data-step="2"] .ob-art em { opacity: 1; }
+
+
+
+
 /* 說明書裡連到另一份說明書的字（行內，跟內文一樣大） */
 #helpdoc .guide-link { display: inline; padding: 0; min-height: 0; font: inherit; color: var(--tint); vertical-align: baseline; }
 
@@ -689,7 +689,7 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .ask-go { display: inline-flex; align-items: center; min-height: 32px; margin-top: 6px; padding: 0 12px; border: 0; border-radius: 16px; font: inherit; font-weight: 600;
   color: var(--tint); background: color-mix(in srgb, var(--tint) 16%, transparent); }
 .askchips { display: flex; flex-wrap: wrap; gap: 6px; }
-.askchips .chip { min-height: 34px; padding: 0 12px; border-radius: 17px; font-size: calc(14rem / 17); }
+.askchips .chip { min-height: 44px; padding: 0 12px; border-radius: 17px; font-size: calc(14rem / 17); }
 .askform { display: flex; align-items: center; gap: 8px; margin-top: 10px; min-height: 44px; padding: 0 6px 0 16px; border-radius: 22px;
   background: var(--mat, var(--bg2)); -webkit-backdrop-filter: var(--mat-blur); backdrop-filter: var(--mat-blur); box-shadow: inset 0 0 0 .5px var(--mat-edge, var(--sep)); }
 .askform input { flex: 1; min-width: 0; height: 42px; border: 0; background: none; outline: none; font-size: 1rem; color: var(--label); }
@@ -738,3 +738,21 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .fxsw.fx-saber { background: linear-gradient(180deg, var(--a0, #0A84FF), #fff 50%, var(--a0, #0A84FF)); box-shadow: 0 0 4px var(--a0, #0A84FF), 0 0 10px var(--a0, #0A84FF); animation: fxGlow 2.4s ease-in-out infinite; }
 .fxsw.fx-aurora { background: linear-gradient(90deg, #FF5EA8, #7B61FF, #00C6FF, #2CF0A6, #FFD166, #FF5EA8); background-size: 300% 100%; box-shadow: 0 0 6px #7B61FF, 0 0 12px #00C6FF80; animation: fxSw 3s linear infinite; }
 @keyframes fxSw { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+
+/* 版面有餘裕才分配留白，內容變長仍可自然捲動。 */
+#home > .widget-wrap { margin-top: auto; }
+#home > .today { margin-top: clamp(12px, 2.4dvh, 24px); }
+#home::after { content: ''; margin-top: auto; }
+.dock .invite { width: 100%; min-height: 52px; border-radius: 26px; }
+.segmented button { position: relative; }
+.segmented button::after { content: ''; position: absolute; inset: -8px 0; }
+.ob-art svg { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .ob-art { animation: reveal-timeline 2.4s ease-out both; }
+  @keyframes reveal-timeline {
+    0% { clip-path: inset(0 90% 0 0 round 20px); opacity: .3; }
+    55% { clip-path: inset(0 round 20px); opacity: 1; }
+    72% { filter: brightness(1.25); }
+    100% { filter: brightness(1); }
+  }
+}

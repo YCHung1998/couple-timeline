@@ -63,6 +63,7 @@ const window2 = v => onlyKeys(v, ['start', 'end']) && hm(v.start) && hm(v.end) &
 // 規則表用沒有原型的物件：「toString」「constructor」「__proto__」這種名字不會被當成合法欄位
 const rules = o => Object.assign(Object.create(null), o);
 const PERSON_RULES = rules({
+  customColors: v => typeof v === 'boolean',
   name: v => typeof v === 'string' && len(cleanText(v)) >= 1 && len(cleanText(v)) <= NAME_MAX,
   tz: validTz,
   sleepStart: v => hm(v),
@@ -109,6 +110,7 @@ export function mergeBusy(list) {
   return out;
 }
 const SHARED_RULES = rules({
+  customOverlap: v => typeof v === 'boolean',
   lineColor: v => typeof v === 'string' && HEX.test(v),
   overlapColor: v => typeof v === 'string' && HEX.test(v),
 });

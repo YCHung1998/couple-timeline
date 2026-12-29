@@ -21,6 +21,16 @@ export function onboard() {
   $('ob-sleepStart').value = p.sleepStart; $('ob-sleepEnd').value = p.sleepEnd;
   const mine = () => ({ name: dropDangling($('ob-name').value.trim() || given), sleepStart: $('ob-sleepStart').value, sleepEnd: $('ob-sleepEnd').value, tz, homeTz: tz });
 
+  // 首頁的範例只在這個複本內補入另一個時區，不寫回房間。
+  const intro = () => {
+    const s = structuredClone(ctx.state);
+    Object.assign(s.people[me], mine(), { name: mine().name || tr('你') });
+    if (!joined()) Object.assign(s.people[1 - me], { name: themName(), tz: 'Asia/Tokyo' });
+    $('ob-art').innerHTML = renderWidget(s, 'A', [me, 1 - me], Date.now());
+  };
+  $('ob-name').addEventListener('input', intro);
+  intro();
+
   // ── 第 2 步：用真的時間軸預覽（跟首頁同一個 renderWidget），改作息、時區當場重畫，黃框跟著動 ──
   const preview = () => {
     const now = Date.now(), s = structuredClone(ctx.state);

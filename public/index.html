@@ -88,7 +88,7 @@
 
     <!-- 點時間軸卡片：浮出圖例（小視窗，不把頁面往下推） -->
     <div class="widget-wrap">
-      <div class="widget" id="widget" tabindex="0" aria-controls="legend" aria-expanded="false" title="點一下看圖例"></div>
+      <div class="widget" id="widget" role="button" tabindex="0" aria-controls="legend" aria-expanded="false" title="點一下看圖例"></div>
       <div class="legend" id="legend" role="tooltip" hidden>
         <div><i class="lg lg-frame"></i>框＝你們都醒著、而且都沒排行程</div>
         <div><i class="lg lg-hatch"></i>斜線＝行事曆上有事、上班中</div>
@@ -100,9 +100,8 @@
     <section class="today" id="today" aria-labelledby="todayTitle">
       <h2 id="todayTitle"><svg aria-hidden="true"><use href="#i-spark"/></svg>接下來的共同時光</h2>
       <p class="today-note" id="todayNote" hidden></p>
-      <button type="button" class="btn-filled invite" id="todayInvite" hidden>分享邀請連結</button>
-      <ol class="wins" id="todayList"></ol>
-      <button type="button" class="today-more" id="todayMore" aria-expanded="false" hidden></button>
+        <ol class="wins" id="todayList"></ol>
+      <button type="button" class="today-more" id="todayMore" aria-controls="todayList" aria-expanded="false" hidden></button>
       <p class="cal-line" id="tonightLine" hidden></p>
     </section>
 
@@ -111,6 +110,7 @@
     <!-- 精簡版：不在這裡聊天。底部只有 ♥（想你）和「聯絡」：打開你們平常用的 LINE／WhatsApp／FaceTime／電話 -->
     <div class="dock" id="dock">
       <div class="dock-row">
+        <button type="button" class="btn-filled invite" id="todayInvite" hidden>分享邀請連結</button>
         <button id="ping" class="ping-btn" type="button" aria-label="傳「想你」給對方" title="想你"><svg><use href="#i-heart"/></svg></button>
         <button id="contact" class="btn-filled contact-btn" type="button"><svg aria-hidden="true"><use href="#i-bubble"/></svg><span class="contact-lines"><span id="contactText">聯絡對方</span><span class="contact-sub" id="contactSub" hidden></span></span></button>
       </div>
@@ -339,7 +339,7 @@
     <div class="ob-top"><button type="button" class="text-btn start back" id="ob-prev" aria-label="上一步" hidden><svg><use href="#i-back"/></svg></button><div class="ob-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span></span></div>
     <div class="ob-steps">
       <section class="ob-step" data-step="0">
-        <div class="ob-art" aria-hidden="true"><i class="a"></i><i class="b"></i><b class="f"></b><b class="n"></b></div>
+        <div class="ob-art" id="ob-art" aria-hidden="true"></div>
         <h1 class="ob-title" id="ob-hello">歡迎</h1>
         <p class="ob-lead" id="ob-sub">一眼看出他現在方不方便找。</p>
         <div class="group"><label class="cell"><span>你的名字</span><input type="text" id="ob-name" maxlength="80" placeholder="例如：Blaire" autocomplete="nickname" enterkeyhint="next"></label></div>

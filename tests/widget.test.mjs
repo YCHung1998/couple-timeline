@@ -379,7 +379,8 @@ test('第 8 輪：從網頁「加到行事曆」的共同時光（標題「共�
   assert.ok(busy[0][0] >= Date.now() + 2.5 * HR, '1–2 小時後那段（共同時光）沒有上傳');
 });
 
-test('小型、鎖定畫面的狀態字跟中型同一套（上班中、醒著、晚點回…）', async () => {
+test('小型、鎖定畫面的狀態字跟中型同一套（上班中、醒著、晚點回…）', async t => {
+  t.mock.method(Date, 'now', () => Date.UTC(2026, 11, 29, 17)); // 紐約中午，避開 23:59 的睡眠邊界
   const run = async (patch, fam) => {
     const s = structuredClone(state);
     Object.assign(s.people[1], patch);

@@ -526,7 +526,6 @@ export const THEMES = {
 };
 export const THEME = THEMES.night;
 export const themeOf = p => THEMES[p && p.theme] || THEMES.night;
-let TH = THEME;   // 這次繪製用的風格（renderWith 設定）
 export const HATCH = { width: 2, pitch: 5 };       // 忙碌斜線：線寬、間距（垂直距離），網頁與小工具共用
 export const SIZE = { w: 338, h: 158, m: 16 };   // 中型 widget；內容區 16..322 × 16..142
 export const FRESH_MS = 30 * MIN;                // 30 分鐘內的訊息算「新的」：名字前面多一顆身分色小圓點
@@ -609,7 +608,7 @@ export const durTimer = ms => {
 export const QUICK_COLOR = { call: 'go', later: 'busy', busy: 'busy', sleep: 'secondary', up: 'quick', home: 'quick' };
 /** 一個人現在的狀態字，優先順序：勿擾（專注模式）＞一鍵狀態＞忙到 HH:MM（行事曆，當地時間）＞通常在睡＞醒著
  *  用字要誠實：「醒著」只代表照作息醒著、行事曆上沒排事，不是「有空找你」；「通常在睡」是照設定的作息算的，不是真的在睡 */
-export function personStatus(p, t, th = TH) {
+export function personStatus(p, t, th = THEME) {
   if (!p.tz) return { k: 'none', text: tr('尚未加入'), color: th.secondary };
   if (focusOn(p, t)) return { k: 'focus', text: tr('勿擾'), color: th.focus };
   const q = activeStatus(p, t);
@@ -656,7 +655,7 @@ export function contactNudge(p, t) {
 // 靜態的樣子網頁與小工具一樣（都是 P.rect 疊出來的）；網頁另外讓光帶滑動、光暈呼吸、極光色偏（painter 有 sheen／begin 才有）
 export const BAR_FX = { off: N_('關'), flow: N_('流動'), saber: N_('光劍'), aurora: N_('極光') };
 export const barFxOf = p => (p && BAR_FX[p.barFx] ? p.barFx : 'flow');
-let FX = 'flow';
+
 const hexToHsl = hex => {
   const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
   if (!d) return [0, 0, l];
@@ -679,17 +678,18 @@ const minus = (runs, cut) => runs.flatMap(([a, b]) => {
 });
 
 function kit(P, state, t, opts) {
+  const { TH, FX } = opts;
   // 掃描線（現在線）是兩人共用的顏色；若跟自己選的底色太接近（例如白線配「日光」白底），改用風格建議色
   const lineColor = contrast(state.lineColor, TH.bg) >= 3 ? state.lineColor : TH.line;
   const light = TH.page === 'light';
   // 共同時光色：極簡風格只用白（畫面上只留狀態字有顏色）；外框在淺色底上加深到對比 ≥ 3:1
-  const ov = TH.mono ? TH.label : state.overlapColor;
+  const ov = TH.mono ? TH.label : state.customOverlap ? state.overlapColor : TH.overlap;
   const frame = light ? frameColorOn(ov, TH.bg) : ov;
   // 兩人的顏色：極簡風格不用存的顏色，自己灰、對方白
   // 淺色風格：兩個人的睡眠色都用「清醒色 22% 疊在白底上」算（不然一個人是很重的深藍、另一個是淡粉，輕重差很多）
   const colorsOf = pi => {
     if (TH.mono) return TH.mono[pi === opts.me ? 'mine' : 'them'];
-    const p = state.people[pi];
+    const p = state.people[pi].customColors ? state.people[pi] : TH.palette[pi === opts.me ? 0 : 1];
     return light ? { awake: p.awake, sleepColor: mixHex('#FFFFFF', p.awake, .22) } : p;
   };
   // 長條兩端是半圓：x 在長條上的位置 → 那裡上下各要內縮多少，畫在長條裡的東西才不會超出圓角
@@ -742,7 +742,7 @@ function kit(P, state, t, opts) {
   };
   const person = pi => {
     const p = state.people[pi], lt = local(tzOf(p), t), c = colorsOf(pi);
-    return { p, lt, joined: !!p.tz, sleeping: !!p.tz && sleepingAt(p, t), st: personStatus(p, t), name: p.name, awake: c.awake, sleepColor: c.sleepColor };
+    return { p, lt, joined: !!p.tz, sleeping: !!p.tz && sleepingAt(p, t), st: personStatus(p, t, TH), name: p.name, awake: c.awake, sleepColor: c.sleepColor };
   };
   // 圓點＋名字：名字一律白字，身分色只用在圓點，避免使用者選的顏色對比不足；回傳名字右緣
   // 出差中（時區跟平常住的不一樣）：名字後面加「· 倫敦」（11pt 次要色）；放不下就不加
@@ -943,7 +943,7 @@ function kit(P, state, t, opts) {
     const right = () => {
       // note 可以是「長說法｜短說法」：放不下長的就用短的（共同時光中「現在就能聊 · 還剩」佔掉左邊時，不會被截成「打開網…」）
       if (opts.note) { const alts = opts.note.split('｜'), n = alts.find(v => textW(v, 13) <= avail) || alts[alts.length - 1]; F.text(R, B, fitR(n, avail, 13), { size: 13, fill: TH.secondary, anchor: 'end' }); return; }
-      if (invite) { if (opts.me === 0) F.text(R, B, fitR(tr('設定 → 分享邀請連結'), avail, 13), { size: 13, fill: TH.tint, anchor: 'end' }); return; }   // 只有建立的人（me=0）有邀請連結
+      if (invite) return;
       if (pingLine(them.p, t)) { pingTag(R, B, them.p, avail, 13, 'end', F); return; }   // 30 分鐘內的 ♥：比訊息新就先顯示「Blaire：♥ 晚安」
       const msg = widgetMsg(them.p, t);                                // 只顯示 6 小時內的留言（昨天的「在開會」不會看起來像現在）
       if (msg) {
@@ -969,7 +969,7 @@ function kit(P, state, t, opts) {
 // A「一整天」：視窗＝自己當地 00:00–24:00，掃描線從左走到右。
 // 左欄：名字 T+11、時鐘 T+32（對方 18pt、自己 15pt 次要色）、狀態 T+46；右欄長條 T+20..32、刻度 T+46。
 function variantA(P, state, order, t, opts) {
-  const k = kit(P, state, t, opts), me = state.people[order[0]];
+  const { TH } = opts, k = kit(P, state, t, opts), me = state.people[order[0]];
   const t0 = dayStart(tzOf(me), t), tl = timeline(state, t0, DAY), st = status(state, t);
   const X = 104, W = R - X, T = [16, 72], BH = 12, BY = 20, nowX = X + (t - t0) / DAY * W;
   // 共同時光框：從上面長條頂端 −4 到下面長條底端 +4（只在右欄，不會框到名字）
@@ -994,7 +994,7 @@ function variantA(P, state, order, t, opts) {
 // B「以現在為中心」：視窗＝現在前後 12 小時，掃描線固定在正中央（中線本身就是「現在」）。
 // 每列：名字＋狀態（左）、時鐘（右）T+12；長條 T+19..31；刻度 T+45。共同時光框各自框住自己那條長條，不會框到第二列的名字。
 function variantB(P, state, order, t, opts) {
-  const k = kit(P, state, t, opts);
+  const { TH } = opts, k = kit(P, state, t, opts);
   // 取樣對齊 5 分鐘，多取一格再換算回「現在 ±12h」的比例，長條才會平順地每秒捲動
   const t0 = t - DAY / 2, ta = Math.floor(t0 / STEP) * STEP, span = DAY + STEP, off = t0 - ta;
   const tl = timeline(state, ta, span), st = status(state, t);
@@ -1021,7 +1021,7 @@ function variantB(P, state, order, t, opts) {
 
 // C「大字倒數」：左邊大字倒數卡，右邊兩條長條（現在−4h～+20h），每列：名字＋狀態／時鐘、長條、共同時光細膠囊、訊息。
 function variantC(P, state, order, t, opts) {
-  const k = kit(P, state, t, opts);
+  const { TH } = opts, k = kit(P, state, t, opts);
   const t0 = Math.floor((t - 4 * H) / STEP) * STEP, tl = timeline(state, t0, DAY), st = status(state, t);
   const TW = 112, X = M + TW + 12, W = R - X, T = [16, 80], BH = 12, light = k.light;
   const now = st.joined && st.until != null && st.inOverlap;
@@ -1111,12 +1111,12 @@ export const inAppBrowser = ua => /\bLine\/|FBAN|FBAV|FB_IAB|Instagram|Messenger
 /** 用任一 painter 畫出 338×158 的 widget；order＝[自己, 對方]；opts.note＝取代右下文字（例如「離線」） */
 export function renderWith(P, state, variant, order, t, opts = {}) {
   const me = state.people[order[0]];
-  TH = opts.theme ? (THEMES[opts.theme] || THEME) : themeOf(me);
+  let TH = opts.theme ? (THEMES[opts.theme] || THEME) : themeOf(me);
   if (opts.glass) TH = { ...TH, bg: opts.glass.bg, ...GLASS_TEXT[TH.page === 'light' ? 'light' : 'dark'] };
-  FX = BAR_FX[opts.barFx] ? opts.barFx : barFxOf(me);              // 看的人選的光效（兩條長條一起）                // 毛玻璃：底圖由小工具自己先畫；墊底色的小區塊用玻璃的平均色
+  const FX = BAR_FX[opts.barFx] ? opts.barFx : barFxOf(me);              // 看的人選的光效（兩條長條一起）                // 毛玻璃：底圖由小工具自己先畫；墊底色的小區塊用玻璃的平均色
   state = liveState(state, t);                                      // 超過一天沒更新的行事曆不算
   if (!opts.glass) P.rect(0, 0, SIZE.w, SIZE.h, { fill: TH.bg });   // 底色由風格決定
-  (VARIANTS[variant || me.variant] ?? VARIANTS.A).render(P, state, order, t, { ...opts, me: order[0] });
+  (VARIANTS[variant || me.variant] ?? VARIANTS.A).render(P, state, order, t, { ...opts, me: order[0], TH, FX });
   return P;
 }
 
