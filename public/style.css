@@ -68,7 +68,6 @@ main { max-width: 430px; margin: 0 auto; padding: calc(env(safe-area-inset-top) 
 .today { margin: 12px 0 0; background: var(--bg2); border-radius: 16px; padding: 14px 16px 12px; }
 .today h2 { font-size: calc(12rem / 17); font-weight: 600; color: var(--card2); letter-spacing: .02em; margin: 0 0 6px; }
 .today h2 span { font-size: calc(12rem / 17); }
-.today .invite { height: 44px; margin: 4px 0 6px; font-size: calc(15rem / 17); }
 .today-note { font-size: calc(13rem / 17); color: var(--card2); margin: 0 0 8px; line-height: calc(18rem / 17); }
 .wins { list-style: none; margin: 0; padding: 0; }
 .wins li { display: grid; grid-template-columns: 3px 1fr; gap: 12px; align-items: stretch; padding: 8px 0; }
@@ -406,8 +405,6 @@ body:has(#home.fx-open) .toast { bottom: calc(env(safe-area-inset-bottom) + 114p
   color: var(--tint); font-size: calc(13rem / 17); text-align: left; padding: 8px 0 0 15px; }
 .today-more::after { content: ' ›'; }
 .today-more[aria-expanded="true"]::after { content: ''; }
-.invite.flash { animation: flash .6s ease-out 2; }
-@keyframes flash { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--tint) 45%, transparent); transform: scale(1.02); } }
 /* 訊息板：一則一個時間；「想你」是置中的系統列 */
 .sysline { align-self: center; display: inline-flex; align-items: center; gap: 5px; margin: 0; font-size: calc(12rem / 17); color: var(--label2); font-variant-numeric: tabular-nums; }
 .sysline svg { width: 12px; height: 12px; color: var(--heart, #FF375F); }
@@ -447,7 +444,7 @@ button.cell:active { background: var(--bg3); }
 .me-card .cell { min-height: 64px; gap: 12px; }
 .me-dot { flex: none; width: 40px; height: 40px; border-radius: 20px; box-shadow: inset 0 0 0 3px color-mix(in srgb, #FFFFFF 22%, transparent); }
 .me-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.me-t b { font-size: calc(18rem / 17); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.me-t b { font-size: 1rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .me-t small { font-size: calc(13rem / 17); color: var(--card2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .appearance { margin-top: 12px; }
 .field-err { color: #FF453A; font-size: calc(13rem / 17); margin: 7px 16px 0; }
@@ -460,7 +457,7 @@ button.cell:active { background: var(--bg3); }
 .guide p, .guide li { text-wrap: pretty; }
 .guide p { margin: 0 0 12px; }
 .guide strong { font-weight: 600; }
-.guide h2 { font-size: calc(18rem / 17); font-weight: 600; margin: 26px 0 8px; }
+.guide h2 { font-size: 1rem; font-weight: 600; margin: 26px 0 8px; }
 .guide li { margin: 6px 0; }
 .guide table { font-size: calc(15rem / 17); }
 .guide th { font-size: calc(13rem / 17); }
@@ -488,7 +485,7 @@ button.cell:active { background: var(--bg3); }
 #ob-err { min-height: calc(19rem / 17); margin: 10px 4px 0; }
 
 @media (prefers-reduced-motion: reduce) {
-  .fx-sheen, .fx-glow, .fx-aurora, .fxsw, .statuspick, .ping-btn.pop svg, .spage.in, .spage.back, .ob-step.in, .ob-step.back, .invite.flash, .fxprev .card, .reactmenu, .ob-heart.pop svg, .ask-msg.pending i { animation: none !important; }
+  .fx-sheen, .fx-glow, .fx-aurora, .fxsw, .statuspick, .ping-btn.pop svg, .spage.in, .spage.back, .ob-step.in, .ob-step.back, .fxprev .card, .reactmenu, .ob-heart.pop svg, .ask-msg.pending i { animation: none !important; }
   .ob-art i, .ob-art b, .ob-art s, .ob-art em { transition: none !important; }
   .toast { transition: none; }
 }
@@ -625,7 +622,7 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
   box-shadow: inset 0 0 0 .5px var(--mat-edge);
 }
 .inapp { background: color-mix(in srgb, var(--tint) 16%, var(--mat)); }
-.today { border-radius: 22px; margin-top: 14px; background-color: color-mix(in srgb, var(--bg2) 84%, transparent);
+.today { border-radius: 22px; margin-top: 16px; background-color: color-mix(in srgb, var(--bg2) 84%, transparent);
   box-shadow: inset 0 0 0 .5px var(--mat-edge), 0 0 0 .5px var(--sep), 0 10px 30px rgba(0, 0, 0, .18); }   /* 跟時間軸卡片同一種邊與陰影（issue #1：一實一透、材質打架） */
 .group { border-radius: 14px; }
 /* 時間軸卡片跟主畫面小工具一樣是實色（圖裡用底色「咬」出彎月、斷線），只加玻璃邊與陰影 */
@@ -755,3 +752,10 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .fxsw.fx-aurora { background: linear-gradient(90deg, color-mix(in oklch shorter hue, var(--a0, #0A84FF), #00C6FF 30%), var(--a0, #0A84FF), color-mix(in oklch shorter hue, var(--a0, #0A84FF), #7B61FF 30%), var(--a0, #0A84FF), color-mix(in oklch shorter hue, var(--a0, #0A84FF), #00C6FF 30%));
   background-size: 300% 100%; box-shadow: 0 0 4px color-mix(in srgb, var(--a0, #0A84FF) 70%, transparent); animation: fxSw 3s linear infinite; }   /* 跟實際畫出來一樣：只在代表色附近 ±22° 轉，不是彩虹（issue #1） */
 @keyframes fxSw { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+
+/* ───── v1.2.0-dev.16：對方未加入時，首頁只留一顆「分享邀請連結」（設計委員會 D4，#23） ───── */
+.invite-btn { flex: 1; min-width: 0; height: 52px; border-radius: 26px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--btn); color: #fff; font-size: 1rem; font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38), inset 0 0 0 .5px rgba(255, 255, 255, .18), 0 8px 24px color-mix(in srgb, var(--btn) 35%, transparent); }
+.invite-btn svg { width: 17px; height: 17px; flex: none; }
+.dock .ping-btn[hidden], .dock .contact-btn[hidden], .dock .invite-btn[hidden] { display: none; }

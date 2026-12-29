@@ -170,13 +170,13 @@ function dcPainter(W, Hh, lives) {
     },
     circle(cx, cy, r, o) { dc.setFillColor(col(o.fill, o.opacity ?? 1)); dc.fillEllipse(new Rect(cx - r, cy - r, 2 * r, 2 * r)); },
     // DrawContext 沒有裁切：把長條切成清醒／睡眠小段，最左、最右兩段畫圓角
-    bar(x, y, w, h, baseColor, runs, runColor) {
+    bar(x, y, w, h, baseColor, runs, runColor, o = {}) {
       const pieces = []; let pos = 0;
       for (const [a, b] of runs) { if (a > pos) pieces.push([pos, a, baseColor]); pieces.push([a, b, runColor]); pos = b; }
       if (pos < 1) pieces.push([pos, 1, baseColor]);
       for (const [a, b, c] of pieces) {
         const px = x + a * w, pw = (b - a) * w, L = a === 0, R = b === 1, r = Math.min(h / 2, pw / 2);
-        dc.setFillColor(col(c));
+        dc.setFillColor(col(c, o.opacity ?? 1));
         if (!L && !R) { dc.fillRect(new Rect(px, y, pw, h)); continue; }
         dc.addPath(rounded(px, y, pw, h, r)); dc.fillPath();
         if (L && !R) dc.fillRect(new Rect(px + r, y, pw - r, h));

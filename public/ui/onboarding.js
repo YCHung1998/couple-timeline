@@ -3,7 +3,7 @@ import { dropDangling, cjkSpace, renderWidget, overlapWindows, durZh, CONTACT_KI
 import { zoneInfo } from '../tzpick.mjs';
 import { $, me, deviceTz, ctx, hooks, reduceMotion } from './ctx.js';
 import { patchMe } from './api.js';
-import { openModal, closeModal, toast, segmented } from './a11y.js';
+import { openModal, closeModal, toast, segmented, shareInvite } from './a11y.js';
 import { autoLegend } from './home.js';
 import { openTzPicker } from './tzsheet.js';
 import { contactOf, saveContact, VAL_LABEL, contactError, contactLink, openContact } from './compose.js';
@@ -80,7 +80,7 @@ export function onboard() {
     if (!(await patchMe({ ping: true }))) { $('ob-err').textContent = ctx.lastError; return; }
     pinged = true; fillLast();
   };
-  $('ob-invite').onclick = () => $('todayInvite').click();     // 跟首頁「分享邀請連結」同一個（iOS 分享表單／複製）
+  $('ob-invite').onclick = () => shareInvite();                // 跟首頁「分享邀請連結」同一個（iOS 分享表單／複製）
 
   const go = (n, back = false) => {
     step = n;

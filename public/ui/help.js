@@ -5,7 +5,7 @@ const guides = () => { const tl = GUIDES_I18N[getLang()] || []; return GUIDES.ma
 import { partnerJoined, tr, N_, getLang } from '../core.mjs';
 import { $, escHtml, room, me, ctx, hooks } from './ctx.js';
 import { api } from './api.js';
-import { openModal, closeModal, CLOSERS } from './a11y.js';
+import { openModal, closeModal, CLOSERS, shareInvite } from './a11y.js';
 import { contactOf } from './compose.js';
 
 // ── 問問看 ──
@@ -49,7 +49,7 @@ function wireAsk(close) {
   $('askthread').onclick = e => {
     const b = e.target.closest('[data-askgo]'); if (!b) return;
     close();
-    if (b.dataset.askgo === 'invite') $('todayInvite').click(); else hooks.openSettings(b.dataset.askgo);
+    if (b.dataset.askgo === 'invite') shareInvite(); else hooks.openSettings(b.dataset.askgo);
   };
   drawThread(false);
 }

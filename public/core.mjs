@@ -3,7 +3,7 @@
 // 會在 iPhone 的 Scriptable 裡跑：不要用 iOS 15.4 以後才有的語法（Array.prototype.at、Object.hasOwn、structuredClone…）。
 
 /** 小工具畫面程式（public/widget/main.js）需要的介面版本：main.js 要求的版本比這裡新，小工具就改用上一組快取 */
-export const CORE_API = 10;   // 10：colorsFor、PRESET_AWAKE／PRESET_OVERLAP、THEMES.day.frame／frameFill（D3）； 9：底列 row 的 moon 項目；main.js 用 crescentPath； 8：painter 的 path（彎月、斷開的外框）、crescentPath、frameFillOn； 7：時間軸光效（BAR_FX、barFxOf、hueShift）； 6：毛玻璃（glassCrop、glassTint、renderWith 的 opts.glass）； 3：planNotifications、tzMoved（第 7 輪）；4：pingWord、widgetMsg、travelCity、cjkSpace（第 8 輪）；5：setLocale、tr（多語言）
+export const CORE_API = 11;   // 11：upcomingRows、demoPartner、dayWord、aboutZh、renderWith 的 opts.demo、bar 的 opacity（#15）； 10：colorsFor、PRESET_AWAKE／PRESET_OVERLAP、THEMES.day.frame／frameFill（D3）； 9：底列 row 的 moon 項目；main.js 用 crescentPath； 8：painter 的 path（彎月、斷開的外框）、crescentPath、frameFillOn； 7：時間軸光效（BAR_FX、barFxOf、hueShift）； 6：毛玻璃（glassCrop、glassTint、renderWith 的 opts.glass）； 3：planNotifications、tzMoved（第 7 輪）；4：pingWord、widgetMsg、travelCity、cjkSpace（第 8 輪）；5：setLocale、tr（多語言）
 
 // ───────────────────────── 多語言（gettext 式） ─────────────────────────
 // 程式裡直接寫繁體中文原文，用 tr(原文, {變數}) 查翻譯表（public/locales/<語言>.json：原文 → 譯文）；沒翻到就用原文。
@@ -475,6 +475,34 @@ export function overlapWindows(state, t, horizon = 36 * H, max = 3) {
     })),
   };
 }
+// ── 接下來的共同時光（網頁的共同時光卡、大型小工具下半部共用；設計委員會 D6、D7，#15） ──
+const DAYW = ['', N_('明天'), N_('後天')];
+/** 「明天」「後天」「昨天」或空字串（純文字；網頁自己包 span） */
+export const dayWord = d => d < 0 ? tr('昨天') : DAYW[d] ? tr(DAYW[d]) : '';
+/** 3 小時以上的「多久後」只說大概（「約 17 小時」），近的才精確到分鐘 */
+export const aboutZh = ms => ms >= 3 * 3600e3 ? tr('約 {h} 小時', { h: Math.round(ms / 3600e3) }) : durZh(ms);
+/** 最多 max 段：{ kind, joined, rows: [{ start, end, now, dur, mine, them, line1, line2, right, rightLive }] }；order＝[自己, 對方] */
+export function upcomingRows(state, order, t, max = 3) {
+  const w = overlapWindows(state, t, 36 * H, max), them = state.people[order[1]];
+  const sp = (a, b) => a && b ? a + ' ' + b : a || b;
+  return { kind: w.list.length ? w.kind : 'none', joined: w.joined, rows: w.list.map((win, i) => {
+    const mine = win.local[order[0]], th = win.local[order[1]];
+    return { start: win.start, end: win.end, now: win.now, dur: win.dur, mine, them: th,
+      line1: sp(tr('你'), sp(dayWord(mine.day), `${mine.from}–${mine.to}`)),
+      line2: `${sp(them.name, sp(dayWord(th.day), `${th.from}–${th.to}`))} · ${tr('共 {d}', { d: durZh(win.dur) })}` +
+        (win.now ? tr(' · 還剩 {d}', { d: durZh(win.end - t) }) : '') + (w.kind === 'awake' ? tr(' · 有行程') : ''),
+      right: win.now ? tr('進行中') : tr('{d}後', { d: aboutZh(win.start - t) }),
+      rightLive: i === 0 && !win.now ? win.start : null };
+  }) };
+}
+/** 示範另一半（對方還沒加入時，首頁用 35% 透明畫出「加入後大概長這樣」，D6）：紐約作息；跟自己同時差時改倫敦 */
+export function demoPartner(state, pi, t) {
+  const me = state.people[1 - pi], same = tz => me && me.tz && local(tzOf(me), t).h === local(tz, t).h;
+  const tz = same('America/New_York') ? 'Europe/London' : 'America/New_York';
+  return { ...state.people[pi], tz, homeTz: tz, sleepStart: '23:30', sleepEnd: '07:30', sleepWeekend: null, sleepTonight: null,
+    work: { start: '09:00', end: '18:00', days: [1, 2, 3, 4, 5] }, msg: '', msgAt: 0, pingAt: 0, pingN: 0, status: null, focus: null,
+    calShare: false, busy: [], busyAt: 0, demo: true };
+}
 /** a 是 t 的當地「今天」(0)／「明天」(1)／… */
 function dayDiff(tz, t, a) { return Math.round((dayStart(tz, a) - dayStart(tz, t)) / DAY); }
 
@@ -805,7 +833,8 @@ function kit(P, state, t, opts) {
   };
   const person = pi => {
     const p = state.people[pi], lt = local(tzOf(p), t), c = colorsOf(pi);
-    return { p, lt, joined: !!p.tz, sleeping: !!p.tz && sleepingAt(p, t), st: personStatus(p, t), name: p.name, awake: c.awake, sleepColor: c.sleepColor };
+    const demo = pi === opts.demoPi;                                  // 示範另一半：長條照畫（35%），狀態寫「尚未加入」、沒有時鐘
+    return { p, lt, demo, joined: !!p.tz, sleeping: !!p.tz && sleepingAt(p, t), st: demo ? { k: 'none', text: tr('尚未加入'), color: TH.secondary } : personStatus(p, t), name: p.name, awake: c.awake, sleepColor: c.sleepColor };
   };
   // 圓點＋名字：名字一律白字，身分色只用在圓點，避免使用者選的顏色對比不足；回傳名字右緣
   // 出差中（時區跟平常住的不一樣）：名字後面加「· 倫敦」（11pt 次要色）；放不下就不加
@@ -848,7 +877,8 @@ function kit(P, state, t, opts) {
   };
   // 時鐘（iOS 計時文字）：對方的是主角；自己的用次要色。尚未加入的人沒有時鐘
   const clockText = (x, base, pi, size, extra = {}) => {
-    const { lt, joined, sleeping } = person(pi), mine = pi === opts.me;
+    const { lt, joined, sleeping, demo } = person(pi), mine = pi === opts.me;
+    if (demo) return;
     if (!joined) { P.text(x, base, '--:--', { size, fill: TH.secondary, weight: 'semibold', tabular: true, ...extra }); return; }
     P.text(x, base, clock(lt), { size, fill: mine || sleeping ? (mine ? TH.secondary : TH.dim) : TH.label, weight: 'semibold', tabular: true, live: clockStart(lt, t), ...extra });
   };
@@ -875,12 +905,13 @@ function kit(P, state, t, opts) {
       if (x2 - x1 < 2 || ((cutL || cutR) && x2 - x1 < 10)) continue;
       if (cutL) x1 -= pad;
       if (cutR) x2 += pad;
-      if (awake) dashedRect(x1, y1, x2 - x1, y2 - y1, frame, light ? 1 : .8, Math.min(r, (x2 - x1) / 2));
+      const dm = opts.demoPi != null ? .5 : 1;                       // 示範另一半：框照算、淡一半
+      if (awake) dashedRect(x1, y1, x2 - x1, y2 - y1, frame, (light ? 1 : .8) * dm, Math.min(r, (x2 - x1) / 2));
       else {
         const cur = nowX != null && nowX >= x1 && nowX <= x2;
         P.rect(x1, y1, x2 - x1, y2 - y1, { r: Math.min(r, (x2 - x1) / 2), fill: ovFill,
-          opacity: cur ? (light ? .2 : .16) : (light ? .12 : .08), stroke: frame, strokeWidth: cur ? 1.5 : 1,
-          strokeOpacity: light ? 1 : TH.mono ? .5 : cur ? .9 : .55 });
+          opacity: (cur ? (light ? .2 : .16) : (light ? .12 : .08)) * dm, stroke: frame, strokeWidth: cur ? 1.5 : 1,
+          strokeOpacity: (light ? 1 : TH.mono ? .5 : cur ? .9 : .55) * dm });
       }
       if (!cutL) edges.push(x1);
       if (!cutR) edges.push(x2);
@@ -900,13 +931,14 @@ function kit(P, state, t, opts) {
       P.text(x + w / 2, y + h / 2 + 4, s, { size: 11, fill: TH.secondary, weight: 'semibold', anchor: 'middle' });
       return;
     }
-    const lit = minus([[0, 1]], tl.sleep[pi]).filter(([a, b]) => (b - a) * w >= 8);   // 醒著的那幾段（光效只在這裡；太短的一小截不加，免得變成一顆色點）
+    const demoOp = pi === opts.demoPi ? .35 : 1;                     // 示範另一半：35% 透明、沒有光效
+    const lit = demoOp < 1 ? [] : minus([[0, 1]], tl.sleep[pi]).filter(([a, b]) => (b - a) * w >= 8);   // 醒著的那幾段（光效只在這裡；太短的一小截不加，免得變成一顆色點）
     const hatched = [...(tl.busy[pi] || []), ...((tl.work && tl.work[pi]) || [])].sort((p, q) => p[0] - q[0]);
     const clear = minus(lit, hatched).filter(([a, b]) => (b - a) * w >= 2);
     barFxBehind(x, y, w, h, awake, lit, nowX);
-    P.bar(x, y, w, h, awake, tl.sleep[pi], sleepColor);
+    P.bar(x, y, w, h, awake, tl.sleep[pi], sleepColor, demoOp < 1 ? { opacity: demoOp } : undefined);
     barFxOver(x, y, w, h, awake, lit, nowX, clear);
-    const age = busyAge(p, t), full = light ? .75 : .65, op = age != null && age > BUSY_FADE ? .3 : full;   // 行事曆太久沒更新：斜線變淡
+    const age = busyAge(p, t), full = (light ? .75 : .65) * demoOp, op = (age != null && age > BUSY_FADE ? .3 : light ? .75 : .65) * demoOp;   // 行事曆太久沒更新：斜線變淡
     const hatchRuns = (runs, o) => { for (const [a, b] of minus(runs, tl.sleep[pi])) {
       const x1 = x + a * w, x2 = x + b * w;
       if (x2 - x1 >= 1) P.hatch(x1, y, x2 - x1, h, TH.bg, { opacity: o, clip: { x, y, w, h, r: h / 2 } });
@@ -917,8 +949,8 @@ function kit(P, state, t, opts) {
   // 日夜標記：掃描線經過長條的地方放一顆實心圓（掃描線色，直徑 11pt，比 12pt 長條小一點），裡面當地白天是太陽、晚上是彎月。
   // issue #1：不再用底色挖洞（毛玻璃上會變補丁）；也不再靠邊往內收——圓心永遠在掃描線上，貼邊時不會歪
   const skyMark = (cx, cy, pi) => {
-    const { lt, joined } = person(pi);
-    if (!joined) return;
+    const { lt, joined, demo } = person(pi);
+    if (!joined || demo) return;
     const R0 = 5.5, disk = lineColor, pale = lum(disk) > .4;          // 白圓（深色風格）配橘太陽／靛藍月；深圓（日光）配黃太陽／淺灰月
     P.circle(cx, cy, R0 + 1, { fill: pale ? '#000000' : '#FFFFFF', opacity: .3 });   // 一圈淡淡的邊：壓在同色長條上（極簡的白長條）也分得出來
     P.circle(cx, cy, R0, { fill: disk });
@@ -934,7 +966,7 @@ function kit(P, state, t, opts) {
   // 碰到現在線或共同時光框的直線：整個字往旁邊移開（不用底色蓋）；移了還是撞到就省略這格——
   // dropNear＝現在線在正中間的版型（以現在為中心）：一般刻度撞到中線就直接省略，不往旁邊擠（兩邊間距才對稱），只有星期幾會移
   const ticks = (tl, pi, x, w, base, every, clamp, nowX = null, edges = [], dropNear = false) => {
-    if (!state.people[pi].tz) return;
+    if (!state.people[pi].tz || pi === opts.demoPi) return;
     let lastRight = -Infinity;
     const obs = [...(nowX != null ? [nowX] : []), ...edges];
     const hits = (l, tw) => obs.some(o => o > l - 4 && o < l + tw + 4);
@@ -1028,7 +1060,7 @@ function kit(P, state, t, opts) {
     const right = () => {
       // note 可以是「長說法｜短說法」：放不下長的就用短的（共同時光中「現在就能聊 · 還剩」佔掉左邊時，不會被截成「打開網…」）
       if (opts.note) { const alts = opts.note.split('｜'), n = alts.find(v => textW(v, 13) <= avail) || alts[alts.length - 1]; F.text(R, B, fitR(n, avail, 13), { size: 13, fill: TH.secondary, anchor: 'end' }); return; }
-      if (invite) { if (opts.me === 0) F.text(R, B, fitR(tr('設定 → 分享邀請連結'), avail, 13), { size: 13, fill: TH.tint, anchor: 'end' }); return; }   // 只有建立的人（me=0）有邀請連結
+      if (invite) return;                                              // 對方未加入：右邊留空（邀請改由首頁底部的膠囊，D4；小工具本來就沒辦法分享）
       if (pingLine(them.p, t)) { pingTag(R, B, them.p, avail, 13, 'end', F); return; }   // 30 分鐘內的 ♥：比訊息新就先顯示「Blaire：♥ 晚安」
       const msg = widgetMsg(them.p, t);                                // 只顯示 6 小時內的留言（昨天的「在開會」不會看起來像現在）
       if (msg) {
@@ -1048,19 +1080,21 @@ function kit(P, state, t, opts) {
     if (F !== P) P.row(F.items, { base: B, left: M, right: R, avail });
   };
   const todayTotal = tl => tl.overlap.reduce((a, [x, y]) => a + (y - x), 0) * DAY;
-  return { person, nameTag, cityLeft: () => cityLeft, pingTag, statusTag, statusW, clockText, overlapFrame, dashedLine, personBar, skyMark, playhead, ticks, footer, todayTotal, lineColor, light, ov, frame };
+  // 「示範」標籤：那一列刻度的位置、靠右（D6）
+  const demoTag = (pi, base) => { if (pi === opts.demoPi) P.text(R, base, tr('示範'), { size: 11, fill: TH.secondary, weight: 'semibold', anchor: 'end' }); };
+  return { demoTag, person, nameTag, cityLeft: () => cityLeft, pingTag, statusTag, statusW, clockText, overlapFrame, dashedLine, personBar, skyMark, playhead, ticks, footer, todayTotal, lineColor, light, ov, frame };
 }
 
 // A「一整天」：視窗＝自己當地 00:00–24:00，掃描線從左走到右。
 // 左欄：名字 T+11、時鐘 T+32（對方 18pt、自己 15pt 次要色）、狀態 T+46；右欄長條 T+20..32、刻度 T+46。
 function variantA(P, state, order, t, opts) {
   const k = kit(P, state, t, opts), me = state.people[order[0]];
-  const t0 = dayStart(tzOf(me), t), tl = timeline(state, t0, DAY), st = status(state, t);
+  const t0 = dayStart(tzOf(me), t), tl = timeline(state, t0, DAY), st = status(opts.realState || state, t);
   // 右欄從 108 開始：左欄 18pt 時鐘跟長條之間留 ≥ 10pt（issue #1）
   const X = 108, W = R - X, T = [16, 72], BH = 12, BY = 20, nowX = X + (t - t0) / DAY * W;
   // 共同時光框：每列各自框住自己的長條（跟「以現在為中心」同一種語言；以前一個直立長框包住兩列，連中間的「週二」刻度都框進去）
-  const dim = st.until == null && !!st.fallback;
-  if (st.joined) for (const y of T) k.overlapFrame(dim ? tl.awake : tl.overlap, X, W, y + BY - 4, y + BY + BH + 4, dim, st.inOverlap ? nowX : null, 4, BH);
+  const fs_ = opts.demoPi != null ? status(state, t) : st, dim = fs_.until == null && !!fs_.fallback;   // 框：示範時用示範資料算（淡一半）
+  if (fs_.joined) for (const y of T) k.overlapFrame(dim ? tl.awake : tl.overlap, X, W, y + BY - 4, y + BY + BH + 4, dim, fs_.inOverlap ? nowX : null, 4, BH);
   const rows = [order[1], order[0]];                                 // 對方在上、自己在下（設計委員會 D1）；order 仍是 [自己, 對方]
   rows.forEach((pi, r) => {
     const y = T[r], { st: ps, name, awake } = k.person(pi);
@@ -1070,6 +1104,7 @@ function variantA(P, state, order, t, opts) {
     if (city) { const c = `· ${city}`; if (sx + 4 + textW(c, 11) <= X - 6) P.text(sx + 4, y + 46, c, { size: 11, fill: TH.secondary }); }
     k.personBar(pi, X, y + BY, W, BH, tl, nowX);
     k.ticks(tl, pi, X, W, y + 46, 6, true, nowX);
+    k.demoTag(pi, y + 46);
   });
   // 對方還沒加入：現在線只畫到自己那條，不穿過「等 Blaire 加入」那行字
   k.playhead(nowX, st.joined ? T[0] + BY - 4 : T[1] + BY - 4, T[1] + BY + BH + 4);   // 對方還沒加入：現在線只畫自己那條（在下面）
@@ -1083,16 +1118,16 @@ function variantB(P, state, order, t, opts) {
   const k = kit(P, state, t, opts);
   // 取樣對齊 5 分鐘，多取一格再換算回「現在 ±12h」的比例，長條才會平順地每秒捲動
   const t0 = t - DAY / 2, ta = Math.floor(t0 / STEP) * STEP, span = DAY + STEP, off = t0 - ta;
-  const tl = timeline(state, ta, span), st = status(state, t);
+  const tl = timeline(state, ta, span), st = status(opts.realState || state, t);
   const X = M, W = R - M, T = [16, 70], BH = 12, BY = 19, cx = X + W / 2;
   const fx = f => (f * span - off) / DAY;
   const sh = runs => runs.map(([a, b]) => [Math.max(0, fx(a)), Math.min(1, fx(b))]).filter(([a, b]) => b > a);
   const tlS = { sleep: tl.sleep.map(sh), busy: tl.busy.map(sh), work: tl.work.map(sh), overlap: sh(tl.overlap), awake: sh(tl.awake), ticks: tl.ticks.map(r => r.map(o => ({ ...o, x: fx(o.x) }))) };
-  const dim = st.until == null && !!st.fallback;
+  const fs_ = opts.demoPi != null ? status(state, t) : st, dim = fs_.until == null && !!fs_.fallback;
   const rows = [order[1], order[0]];                                 // 對方在上（D1）
   rows.forEach((pi, r) => {
     const y = T[r], { st: ps, name, awake } = k.person(pi);
-    const edges = st.joined ? k.overlapFrame(dim ? tlS.awake : tlS.overlap, X, W, y + BY - 3, y + BY + BH + 3, dim, st.inOverlap ? cx : null, 3, BH) : [];
+    const edges = fs_.joined ? k.overlapFrame(dim ? tlS.awake : tlS.overlap, X, W, y + BY - 3, y + BY + BH + 3, dim, fs_.inOverlap ? cx : null, 3, BH) : [];
     const tw = textW('00:00:00', 15, 'semibold');                     // 預留最寬的寬度，跳秒時不會撞到旁邊
     k.clockText(R, y + 12, pi, 15, { anchor: 'end' });
     const room = cx - 8 - X;                                          // 名字＋狀態不越過中間的掃描線
@@ -1100,6 +1135,7 @@ function variantB(P, state, order, t, opts) {
     k.statusTag(nx + 8, y + 12, ps, Math.min(room - (nx + 8 - X), R - tw - 8 - nx - 8));
     k.personBar(pi, X, y + BY, W, BH, tlS, cx);
     k.ticks(tlS, pi, X, W, y + 45, 6, false, cx, edges, true);
+    k.demoTag(pi, y + 45);
   });
   k.playhead(cx, st.joined ? T[0] + BY - 3 : T[1] + BY - 3, T[1] + BY + BH + 3);
   rows.forEach((pi, r) => k.skyMark(cx, T[r] + BY + BH / 2, pi));
@@ -1109,7 +1145,7 @@ function variantB(P, state, order, t, opts) {
 // C「大字倒數」：左邊大字倒數卡，右邊兩條長條（現在−4h～+20h），每列：名字＋狀態／時鐘、長條、共同時光細膠囊、訊息。
 function variantC(P, state, order, t, opts) {
   const k = kit(P, state, t, opts);
-  const t0 = Math.floor((t - 4 * H) / STEP) * STEP, tl = timeline(state, t0, DAY), st = status(state, t);
+  const t0 = Math.floor((t - 4 * H) / STEP) * STEP, tl = timeline(state, t0, DAY), st = status(opts.realState || state, t);
   const TW = 112, X = M + TW + 12, W = R - X, T = [16, 80], BH = 12, light = k.light;
   const now = st.joined && st.until != null && st.inOverlap, hush = now && k.person(order[1]).st.k === 'focus';
   // 左：倒數卡（中性底；正在共同時光時加 1.5pt 外框）；對方勿擾時不寫亮綠「現在就能聊」
@@ -1141,7 +1177,7 @@ function variantC(P, state, order, t, opts) {
   }
   if (foot) P.text(M + 12, B - 10, fit(foot, TW - 24, 11), { size: 11, fill: TH.tick });
   // 右：兩列
-  const nowX = X + (t - t0) / DAY * W, dim = st.until == null && !!st.fallback;
+  const fs_ = opts.demoPi != null ? status(state, t) : st, nowX = X + (t - t0) / DAY * W, dim = fs_.until == null && !!fs_.fallback;
   const tw = textW('00:00:00', 13, 'semibold');
   [order[1], order[0]].forEach((pi, r) => {                         // 對方在上（D1）
     const y = T[r], { p, st: ps, name, awake } = k.person(pi);
@@ -1152,9 +1188,10 @@ function variantC(P, state, order, t, opts) {
     const nx = k.nameTag(X, y + 11, awake, name, nameMax, pi);
     k.statusTag(nx + 5, y + 11, ps, X + room - nx - 5);
     // 共同時光：跟其他版型一樣是框住長條的圓角框（以前是長條下面一條 3pt 細線）
-    if (st.joined) k.overlapFrame(dim ? tl.awake : tl.overlap, X, W, y + 14, y + 17 + BH + 3, dim, st.inOverlap ? nowX : null, 3, BH);
+    if (fs_.joined) k.overlapFrame(dim ? tl.awake : tl.overlap, X, W, y + 14, y + 17 + BH + 3, dim, fs_.inOverlap ? nowX : null, 3, BH);
     k.personBar(pi, X, y + 17, W, BH, tl, nowX);
     k.ticks(tl, pi, X, W, y + 43, 12, false, nowX, [], true);       // 極簡刻度（每 12 小時：中午、星期幾），看得出時間尺度
+    k.demoTag(pi, y + 43);
     if (k.person(pi).joined) { k.playhead(nowX, y + 14, y + 32); k.skyMark(nowX, y + 17 + BH / 2, pi); }
     const msg = widgetMsg(p, t);
     if (pingLine(p, t)) k.pingTag(X, y + 57, p, W, 12, 'start');     // ♥ 比訊息新：先顯示「Blaire：♥ 晚安」
@@ -1200,6 +1237,11 @@ export function renderWith(P, state, variant, order, t, opts = {}) {
   FX = BAR_FX[opts.barFx] ? opts.barFx : barFxOf(me);              // 看的人選的光效（兩條長條一起）                // 毛玻璃：底圖由小工具自己先畫；墊底色的小區塊用玻璃的平均色
   state = liveState(state, t);                                      // 超過一天沒更新的行事曆不算
   if (!opts.glass) P.rect(0, 0, SIZE.w, SIZE.h, { fill: TH.bg });   // 底色由風格決定
+  // 示範另一半（只有網頁首頁開，小工具不開）：長條、框、刻度用示範的人算；底列、大字倒數照舊是「未加入」
+  if (opts.demo && !state.people[order[1]].tz) {
+    const people = state.people.slice(); people[order[1]] = demoPartner(state, order[1], t);
+    opts = { ...opts, demoPi: order[1], realState: state }; state = { ...state, people };
+  }
   (VARIANTS[variant || me.variant] ?? VARIANTS.A).render(P, state, order, t, { ...opts, me: order[0] });
   return P;
 }
@@ -1277,7 +1319,7 @@ export function svgPainter() {
     },
     text(x, y, s, o) {
       const style = [o.tabular ? 'font-variant-numeric:tabular-nums' : '', o.glow ? `color:${o.glow === true ? o.fill : o.glow}` : ''].filter(Boolean).join(';');
-      out += `<text x="${x}" y="${y}" font-size="${o.size}" fill="${o.fill}" font-weight="${WEIGHT[o.weight] || 400}"` +
+      out += `<text x="${x}" y="${y}" font-size="${o.size}" fill="${o.fill}"${o.opacity != null ? ` fill-opacity="${o.opacity}"` : ''} font-weight="${WEIGHT[o.weight] || 400}"` +
         ` text-anchor="${o.anchor === 'middle' ? 'middle' : o.anchor === 'end' ? 'end' : 'start'}"` +
         (style ? ` style="${style}"` : '') + (o.glow ? ' class="glow-text"' : '') + `>${esc(s)}</text>`;
     },
@@ -1299,10 +1341,10 @@ export function svgPainter() {
         `<linearGradient id="${gid}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="${fx === 'flow' ? .45 : .7}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
       out += `<g clip-path="url(#${id})"><svg x="${x1}" y="${y}" width="${x2 - x1}" height="${h}" overflow="hidden"><rect class="fx-sheen" style="--fx-w:${(x2 - x1 + bw).toFixed(1)}px" x="${-bw}" y="0" width="${bw}" height="${h}" fill="url(#${gid})"/></svg></g>`;
     },
-    bar(x, y, w, h, base, runs, runColor) {
+    bar(x, y, w, h, base, runs, runColor, o = {}) {
       const id = `${pre}c${uid++}`;
       defs += `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}"/></clipPath>`;
-      out += `<g clip-path="url(#${id})"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${base}"/>` +
+      out += `<g clip-path="url(#${id})"${o.opacity != null ? ` opacity="${o.opacity}"` : ''}><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${base}"/>` +
         runs.map(([a, b]) => `<rect x="${x + a * w}" y="${y}" width="${(b - a) * w}" height="${h}" fill="${runColor}"/>`).join('') + '</g>';
     },
     // 斜線（忙碌）：45° 條紋（線寬 2、間距 5），裁在 o.clip（長條的圓角形狀）裡

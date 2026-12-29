@@ -4,7 +4,7 @@
 import { pingLabel, CONTACT_KINDS, contactUrl, contactNudge, contactMsg, LINE_LINK, cjkSpace, partnerJoined, tr, N_ } from '../core.mjs';
 import { $, room, me, ctx, hooks } from './ctx.js';
 import { patchMe } from './api.js';
-import { segmented, toast } from './a11y.js';
+import { segmented, toast, shareInvite } from './a11y.js';
 
 // 聯絡方式只存在這支手機（不上傳）：{ k: 'line' | 'whatsapp' | 'facetime' | 'tel', v: 號碼或 Apple ID }
 const CONTACT_KEY = `contact:${room}:${me}`;
@@ -33,8 +33,10 @@ export function drawDock() {
   if ($('contactSub').textContent !== sub) { $('contactSub').textContent = sub; $('contactSub').hidden = !sub; }
   // 他不方便（在睡、勿擾、忙、上班）：按鈕降成中性的玻璃色、兩行字用比較高的膠囊（issue #1）；照樣一按就打開
   $('contact').classList.toggle('quiet', !!sub);
+  // 對方還沒加入（設計委員會 D4，#23）：♥ 和「聯絡」都隱藏（不是灰掉），整頁只留一顆「分享邀請連結」；只有建立的人（me=0）有邀請連結
   const ok = partnerJoined(ctx.state, me);
-  if ($('ping').disabled === ok) { $('ping').disabled = !ok; $('ping').title = ok ? tr('想你') : tr('等對方加入後才能用'); }
+  if ($('ping').hidden === ok) { $('ping').hidden = !ok; $('contact').hidden = !ok; }
+  if ($('inviteDock').hidden !== (ok || me !== 0)) $('inviteDock').hidden = ok || me !== 0;
 }
 export function fillContact() {
   const c = contactOf(), name = partnerName();
@@ -63,6 +65,7 @@ export function wireDock() {
     const p = ctx.state.people[me];
     toast(p.pingN > 1 ? tr('已傳送 {ping}（今天第 {n} 次）', { ping: pingLabel({ ...p, pingN: 1 }), n: p.pingN }) : tr('已傳送 {ping}', { ping: pingLabel({ ...p, pingN: 1 }) }));
   };
+  $('inviteDock').onclick = () => shareInvite();
   $('contact').onclick = () => {
     const url = contactLink();
     if (!url) { hooks.openSettings('contact'); return; }

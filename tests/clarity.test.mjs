@@ -2,7 +2,7 @@
 // 狀態字、對方的行事曆狀態、未加入的人、刻度不被吃掉、底列時間不截、淺色框對比、極簡配色、虛線框、被切到的框、進行中、VoiceOver 描述、App 內建瀏覽器
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { renderWith, renderWidget, personStatus, calStateFor, overlapWindows, liveState, describe, inAppBrowser, frameColorOn, frameFillOn, crescentPath, contrast,
+import { renderWith, renderWidget, personStatus, calStateFor, overlapWindows, liveState, describe, inAppBrowser, frameColorOn, frameFillOn, crescentPath, upcomingRows, contrast,
   textW, THEMES, status, H, MIN } from '../public/core.mjs';
 import { defaultState } from '../src/state.js';
 
@@ -81,7 +81,7 @@ test('對方還沒加入：網頁與小工具都不顯示他的訊息、想你�
   }
   const items = draw(s, 'A', T);
   assert.ok(items.filter(i => i.k === 'path' && i.o.stroke && !i.o.fill).length === 2 || items.some(i => i.k === 'rect' && i.o.stroke && i.o.r === 6 && !i.o.fill), '空心膠囊（字的地方斷開：左右兩段路徑）');
-  assert.ok(items.some(i => i.k === 'text' && i.s === '設定 → 分享邀請連結' && i.o.fill === THEMES.night.tint), '底列邀請是可以點的藍字');
+  assert.ok(!items.some(i => i.k === 'text' && /分享邀請連結/.test(i.s)), '底列不再有「設定 → 分享邀請連結」（邀請改由首頁底部的膠囊，D4）');
   for (const variant of ['A', 'B', 'C']) {                              // 現在線不穿過「等對方加入」那行字
     const it = draw(s, variant, T), label = it.find(i => i.k === 'text' && i.s === '等對方加入');
     for (const l of it.filter(i => i.k === 'line')) assert.ok(Math.max(l.y1, l.y2) < label.y - 11 || Math.min(l.y1, l.y2) > label.y + 3 || l.x1 < label.x || l.x1 > label.x + label.w, `${variant}：現在線壓到字`);
@@ -254,4 +254,25 @@ test('D1：三種版面都是對方在上、自己在下；一整天的時鐘對
     assert.equal(top.o.size, 18, '對方 18pt'); assert.equal(bottom.o.size, 15, '自己 15pt');
     assert.equal(bottom.o.fill, THEMES.night.secondary, '自己用次要灰');
   }
+});
+test('#15 示範另一半：對方未加入、opts.demo 時用 35% 畫出示範長條＋「示範」標籤；底列照舊「等…加入」；沒有時鐘、沒有 ♥；小工具（沒開 demo）不畫', () => {
+  const s = couple(); s.people[1].tz = null;
+  for (const v of ['A', 'B', 'C']) {
+    const P = recorder(); renderWith(P, s, v, [0, 1], T, { demo: true });
+    const bars = P.items.filter(i => i.k === 'bar');
+    assert.equal(bars.length, 2, `${v}：兩條長條（含示範）`);
+    assert.ok(P.items.some(i => i.k === 'text' && i.s === '示範' && i.o.anchor === 'end'), `${v}：示範標籤`);
+    assert.ok(!P.items.some(i => i.k === 'text' && /♥/.test(i.s)), `${v}：沒有假的 ♥`);
+    if (v !== 'C') assert.ok(P.items.some(i => i.k === 'text' && /^等.*加入$/.test(i.s)), `${v}：底列照舊「等…加入」`);
+    const off = recorder(); renderWith(off, s, v, [0, 1], T, {});
+    assert.equal(off.items.filter(i => i.k === 'bar').length, 1, `${v}：沒開 demo（小工具）只有自己那條`);
+  }
+});
+test('#15 upcomingRows：最多 3 段，兩人各自的當地時間、第一段還沒開始時給 rightLive', () => {
+  const s = couple(), up = upcomingRows(s, [0, 1], T, 3);
+  assert.ok(up.joined && up.rows.length >= 1 && up.rows.length <= 3);
+  const r = up.rows[0];
+  assert.match(r.line1, /^你 /); assert.match(r.line2, /^Blaire /);
+  assert.equal(r.rightLive, r.now ? null : r.start);
+  assert.equal(upcomingRows({ ...s, people: [s.people[0], { ...s.people[1], tz: null }] }, [0, 1], T).joined, false);
 });

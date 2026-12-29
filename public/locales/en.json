@@ -179,7 +179,6 @@
  "共同時光開始了": "Together time has started",
  "共同時光開始前": "Before together time",
  "再 {n} 分鐘就是共同時光": "Together time in {n} min",
- "再 {n} 段": "{n} more",
  "再分享一次邀請連結": "Share invite link again",
  "吉隆坡": "Kuala Lumpur",
  "名字": "Name",
@@ -195,7 +194,6 @@
  "安克拉治": "Anchorage",
  "忙到 {time}": "Busy until {time}",
  "忙碌中": "Busy",
- "收起": "Show less",
  "早安": "Morning",
  "有固定上班時間": "Regular work hours",
  "自動（跟手機）": "Automatic (match phone)",
@@ -349,7 +347,6 @@
  "現在線": "Now line",
  "莫斯科": "Moscow",
  "設定": "Settings",
- "設定 → 分享邀請連結": "Settings → Share invite",
  "設定好了": "All set",
  "設定怎麼聯絡{name}": "Set how to reach {name}",
  "設定玻璃背景": "Set glass background",
@@ -381,7 +378,6 @@
  "等第一次上傳": "Waiting for first upload",
  "等對方": "Waiting",
  "等對方加入": "Waiting for your partner to join",
- "等對方加入後才能用": "Available once your partner joins",
  "給遠距離、有時差的兩個人：打開就知道<b>他那邊現在幾點、在睡還是在忙</b>，和<b>下一段你們都醒著的時間</b>。": "For two people living apart across time zones: open it and see <b>what time it is for them, and whether they're asleep or busy</b>, plus <b>the next time you're both awake</b>.",
  "華沙": "Warsaw",
  "超過 12 小時，已自動結束": "Ended automatically after 12 hours",
@@ -510,5 +506,6 @@
  "睡覺時間": "Sleep time",
  "共同時光 · 勿擾 · 還剩｜共同時光 · 還剩": "Together · DND · ends in｜Together · ends in",
  "距離共同時光｜距離共同時光": "Together in｜Together in",
- "顏色只改你這支手機上的樣子；現在線是兩人共用的。": "Colors only change how things look on your phone; the now line is shared."
+ "顏色只改你這支手機上的樣子；現在線是兩人共用的。": "Colors only change how things look on your phone; the now line is shared.",
+ "示範": "Demo"
 }

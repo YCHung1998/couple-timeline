@@ -35,6 +35,7 @@
   <symbol id="i-bubble" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M4 6.5A3.5 3.5 0 0 1 7.5 3h9A3.5 3.5 0 0 1 20 6.5v6a3.5 3.5 0 0 1-3.5 3.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5z"/></symbol>
   <symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6M3 14h18v4M21 14v-2.5A2.5 2.5 0 0 0 18.5 9H11v5"/><circle cx="7" cy="11" r="1.8"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 3.6 5.4 3.6 8.5s-1.2 5.9-3.6 8.5M12 3.5C9.6 6.1 8.4 8.9 8.4 12s1.2 5.9 3.6 8.5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14.5V3M8 6.5 12 2.5l4 4"/><path d="M8 10H6.5A2.5 2.5 0 0 0 4 12.5v7A2.5 2.5 0 0 0 6.5 22h11a2.5 2.5 0 0 0 2.5-2.5v-7A2.5 2.5 0 0 0 17.5 10H16"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol>
   <symbol id="i-calplus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5"/></symbol>
@@ -100,9 +101,7 @@
     <section class="today" id="today" aria-labelledby="todayTitle">
       <h2 id="todayTitle"><svg aria-hidden="true"><use href="#i-spark"/></svg>接下來的共同時光</h2>
       <p class="today-note" id="todayNote" hidden></p>
-      <button type="button" class="btn-filled invite" id="todayInvite" hidden>分享邀請連結</button>
       <ol class="wins" id="todayList"></ol>
-      <button type="button" class="today-more" id="todayMore" aria-expanded="false" hidden></button>
       <p class="cal-line" id="tonightLine" hidden></p>
     </section>
 
@@ -113,6 +112,7 @@
       <div class="dock-row">
         <button id="ping" class="ping-btn" type="button" aria-label="傳「想你」給對方" title="想你"><svg><use href="#i-heart"/></svg></button>
         <button id="contact" class="btn-filled contact-btn" type="button"><svg aria-hidden="true"><use href="#i-bubble"/></svg><span class="contact-lines"><span id="contactText">聯絡對方</span><span class="contact-sub" id="contactSub" hidden></span></span></button>
+        <button id="inviteDock" class="btn-filled invite-btn" type="button" hidden><svg aria-hidden="true"><use href="#i-share"/></svg><span>分享邀請連結</span></button>
       </div>
     </div>
   </section>

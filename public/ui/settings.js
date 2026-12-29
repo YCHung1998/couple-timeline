@@ -4,7 +4,7 @@ import { savedLang, setLang } from './i18n.js';
 import { zoneInfo } from '../tzpick.mjs';
 import { $, room, me, deviceTz, ORIGIN, WIDGET_HINT, NAME_MAX, ctx, hooks, reduceMotion, addMin, widgetInfo } from './ctx.js';
 import { patchMe, patchShared } from './api.js';
-import { segmented, openModal, closeModal, fieldErr, toast, crossfade, copy, limitInput, CLOSERS } from './a11y.js';
+import { segmented, openModal, closeModal, fieldErr, toast, crossfade, copy, limitInput, CLOSERS, shareInvite } from './a11y.js';
 import { fillTz, wireTzPicker } from './tzsheet.js';
 
 // ───────────────────────── 設定頁 ─────────────────────────
@@ -218,10 +218,7 @@ export function wireShare() {
   const base = `${location.origin}/?room=${room}`;
   const myLink = `${base}&me=${me}`, partnerLink = `${base}&me=${1 - me}`;
   $('myLink').textContent = myLink;
-  $('copyLink').onclick = $('todayInvite').onclick = async () => {
-    if (navigator.share) { try { await navigator.share({ title: tr('我們的時間'), url: partnerLink }); return; } catch { return; } }
-    copy(partnerLink, tr('已複製邀請連結'));
-  };
+  $('copyLink').onclick = shareInvite;
   $('copyMine').onclick = () => copy(myLink, tr('已複製我的連結'));
   const focusUrl = on => `${ORIGIN}/api/rooms/${room}/people/${me}/focus/${on ? 'on' : 'off'}`;
   $('copyFocusOn').onclick = () => copy(focusUrl(true), tr('已複製「開啟」網址'));

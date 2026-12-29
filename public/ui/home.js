@@ -1,6 +1,6 @@
 // 首頁：時間軸卡片（renderWidget）、動態（♥、勿擾、出差）、接下來的共同時光、圖例、出差換時區提示、底部 ♥＋聯絡。
 // 精簡版（v1.1.0-dev.11）：不在這裡聊天——留言、特效、長按回應、已看到、一鍵狀態、加到行事曆都拿掉了，聊天交給 LINE。
-import { renderWidget, themeOf, colorsFor, overlapWindows, durZh, personStatus, tonightInfo, tzMoved, boardEvents, cjkSpace, travelCity, tr, N_ } from '../core.mjs';
+import { renderWidget, themeOf, colorsFor, upcomingRows, dayWord, overlapWindows, durZh, personStatus, tonightInfo, tzMoved, boardEvents, cjkSpace, travelCity, tr, N_ } from '../core.mjs';
 import { zoneInfo } from '../tzpick.mjs';
 import { $, room, me, ctx, view, escHtml, deviceTz } from './ctx.js';
 import { drawDock } from './compose.js';
@@ -46,7 +46,7 @@ export function draw() {
   document.documentElement.style.setProperty('--flow2', `${-(now % 6400) / 1000}s`);
   // 對方的狀態（勿擾、一鍵狀態、出差）變了：狀態字 .3s 交叉淡化（不再跳全螢幕卡片）
   const them = view().people[1 - me], sk = `${personStatus(them, now).text}|${travelCity(them)}`;
-  const render = () => { $('widget').innerHTML = renderWidget(ctx.state, undefined, [me, 1 - me], now); };
+  const render = () => { $('widget').innerHTML = renderWidget(ctx.state, undefined, [me, 1 - me], now, { demo: true }); };   // 對方未加入：示範另一半（D6）
   if (draw.sk != null && draw.sk !== sk) crossfade(render); else render();
   draw.sk = sk;
   drawBoard(now);
@@ -86,41 +86,34 @@ export function wireTzMove() {
   };
 }
 // ───────────────────────── 接下來的共同時光 ─────────────────────────
-// 預設只列下一段（兩人各自的當地時間），其餘收成「再 N 段」；「明天」是灰色前綴
-const DAYW = ['', N_('明天'), N_('後天')];
-// 3 小時以上的「多久後」只說大概（「約 17 小時」），近的才精確到分鐘
-const aboutZh = ms => ms >= 3 * 3600e3 ? tr('約 {h} 小時', { h: Math.round(ms / 3600e3) }) : durZh(ms);
-const dayWord = d => { const w = d < 0 ? tr('昨天') : DAYW[d] ? tr(DAYW[d]) : ''; return w ? `<span class="day">${w}</span>` : ''; };
-let todayHtml = '', todayOpen = false;
+// 最多 3 段全部列出（設計委員會 D6：跟大型小工具下半部同一個元件 core.upcomingRows）；「明天」是灰色前綴
+const daySpan = d => { const w = dayWord(d); return w ? `<span class="day">${w}</span>` : ''; };
+let todayHtml = '';
 function drawToday(now) {
-  const them = ctx.state.people[1 - me], w = overlapWindows(ctx.state, now);
+  const them = ctx.state.people[1 - me], up = upcomingRows(ctx.state, [me, 1 - me], now, 3), w = { joined: up.joined, kind: up.kind, list: up.rows };
   const ov = escHtml(colorsFor(ctx.state, me).frame);
   let note = '', rows = '';
   if (!w.joined) note = escHtml(cjkSpace(tr('等{name}用邀請連結打開後，這裡會列出你們兩個都醒著、都沒排行程的時段。', { name: them.name })));
   else if (!w.list.length) note = tr('近兩天沒有共同時光（兩人醒著的時間沒有重疊）。可以到設定調整作息。');
   else if (w.kind === 'awake') note = tr('這兩天醒著的時間都有行程。下面是兩人都醒著、但有人排了行程的時段：');
-  w.list.forEach((win, i) => {
-    const [a, b] = [win.local[me], win.local[1 - me]];
-    const when = win.now ? `<b class="live">${tr('進行中')}</b>` : `<b>${tr('{d}後', { d: aboutZh(win.start - now) })}</b>`;
+  w.list.forEach(win => {
+    const [a, b] = [win.mine, win.them];
+    const when = win.now ? `<b class="live">${win.right}</b>` : `<b>${win.right}</b>`;
     const left = win.now ? tr(' · 還剩 {d}', { d: durZh(win.end - now) }) : '';
-    rows += `<li class="${win.now ? 'now' : ''} ${w.kind === 'awake' ? 'awake' : ''}"${i && !todayOpen ? ' hidden' : ''}><i class="bar" style="--ov:${ov}"></i><div>` +
-      `<div class="t1"><span><span class="day">${tr('你')}</span>${dayWord(a.day)}${a.from}–${a.to}</span>${when}</div>` +
-      `<div class="t2">${escHtml(them.name)} ${dayWord(b.day)}${b.from}–${b.to} · ${tr('共 {d}', { d: durZh(win.dur) })}${left}${w.kind === 'awake' ? tr(' · 有行程') : ''}</div></div></li>`;
+    rows += `<li class="${win.now ? 'now' : ''} ${w.kind === 'awake' ? 'awake' : ''}"><i class="bar" style="--ov:${ov}"></i><div>` +
+      `<div class="t1"><span><span class="day">${tr('你')}</span>${daySpan(a.day)}${a.from}–${a.to}</span>${when}</div>` +
+      `<div class="t2">${escHtml(them.name)} ${daySpan(b.day)}${b.from}–${b.to} · ${tr('共 {d}', { d: durZh(win.dur) })}${left}${w.kind === 'awake' ? tr(' · 有行程') : ''}</div></div></li>`;
   });
-  const more = w.list.length > 1 ? (todayOpen ? tr('收起') : tr('再 {n} 段', { n: w.list.length - 1 })) : '';
-  const invite = me === 0 && !w.joined;
   // 「今晚晚睡」：兩個人的都列出來（「Blaire 今晚改成 01:30 睡、09:00 起（平常 23:00–07:00）」）
   const tonight = [1 - me, me].map(pi => {
     const p = view().people[pi], ti = tonightInfo(p, now);
     return ti ? escHtml(cjkSpace(tr('{name}今晚改成 {start} 睡、{end} 起（平常 {ns}–{ne}）', { name: pi === me ? tr('你') : p.name, start: ti.start, end: ti.end, ns: ti.normal.start, ne: ti.normal.end }))) : '';
   }).filter(Boolean).join('<br>');
-  const html = note + '|' + rows + '|' + more + '|' + invite + '|' + tonight;
+  const html = note + '|' + rows + '|' + tonight;
   if (html === todayHtml) return;                  // 每秒重畫：內容沒變就不動 DOM
   todayHtml = html;
   $('todayNote').hidden = !note; $('todayNote').innerHTML = note;
-  $('todayInvite').hidden = !invite;
   $('todayList').innerHTML = rows;
-  $('todayMore').hidden = !more; $('todayMore').textContent = more; $('todayMore').setAttribute('aria-expanded', String(todayOpen));
   $('tonightLine').hidden = !tonight; $('tonightLine').innerHTML = tonight;
 }
 
@@ -148,6 +141,4 @@ export function wireLegend() {
 }
 
 // 「再 N 段」展開／收起
-export function wireToday() {
-  $('todayMore').onclick = () => { todayOpen = !todayOpen; todayHtml = ''; drawToday(Date.now()); };
-}
+export function wireToday() {}   // 以前的「再 N 段」展開；現在最多 3 段全部列出（D6）

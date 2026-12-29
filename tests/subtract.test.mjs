@@ -91,7 +91,8 @@ test('錯誤訊息講人話；對方還沒加入時 ♥ 不能按', () => {
   s.people[1].tz = null;
   assert.equal(partnerJoined(s, 0), false);
   const app = appSource();
-  assert.match(app, /\$\('ping'\)\.disabled = !ok;/, '未加入：♥ 不能按');
+  assert.match(app, /\$\('ping'\)\.hidden = !ok; \$\('contact'\)\.hidden = !ok;/, '未加入：♥、聯絡都隱藏（D4）');
+  assert.match(app, /\$\('inviteDock'\)\.hidden = ok \|\| me !== 0/, '未加入：只留「分享邀請連結」（只有建立的人）');
   assert.match(app, /if \(onboarding\(\) \|\| needsOnboarding\(mine\)\) return;/, '還在新手引導：不回報「已看到」');
   assert.match(app, /if \(onboarding\(\)\) return;\s+\/\/ 新手引導還開著：不要蓋在上面/, '特效不蓋在新手引導上');
 });

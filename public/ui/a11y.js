@@ -1,6 +1,6 @@
 // 全螢幕頁（設定、時區、說明、新手引導）的開關與焦點、提示（toast）、轉場，以及幾個小元件（分段控制、字數上限、欄位錯誤字）。
 import { clampCp, tr } from '../core.mjs';
-import { $, reduceMotion } from './ctx.js';
+import { $, reduceMotion, room, me } from './ctx.js';
 
 // ───────────────────────── 分段控制 ─────────────────────────
 export function segmented(el, options, current, onPick) {
@@ -81,4 +81,11 @@ export function crossfade(fn) {
 export async function copy(text, done = tr('已複製')) {
   try { await navigator.clipboard.writeText(text); toast(done); }
   catch { prompt(tr('複製這段：'), text); }
+}
+
+/** 分享邀請連結（iOS 分享表單；不支援就複製）：設定頁、首頁底部膠囊、新手引導最後一步共用 */
+export async function shareInvite() {
+  const partnerLink = `${location.origin}/?room=${room}&me=${1 - me}`;
+  if (navigator.share) { try { await navigator.share({ title: tr('我們的時間'), url: partnerLink }); return; } catch { return; } }
+  copy(partnerLink, tr('已複製邀請連結'));
 }
