@@ -29,6 +29,18 @@ let state = JSON.parse(res.text).state;
 if (!state) throw new Error(tr('找不到這個房間'));
 
 const now = Date.now();
+function diagnostics(step) {
+  try {
+    const fm = FileManager.local();
+    const path = fm.joinPath(fm.joinPath(fm.cacheDirectory(), 'our-time'), 'error-' + room + '-' + me + '.json');
+    if (step) fm.writeString(path, JSON.stringify({ step, at: now }));
+    else if (fm.fileExists(path)) {
+      const last = JSON.parse(fm.readString(path));
+      return '\n\n⚠ ' + (last.step === 'calendar' ? tr('行事曆') : tr('通知')) + ' · ' + new Date(last.at).toLocaleString();
+    }
+  } catch (e) {}
+  return '';
+}
 
 // ── 行事曆：只上傳「什麼時候忙」的開始／結束時間，標題、地點、備註都不會離開手機 ──
 // 網站設定裡打開「分享忙碌時段」才會讀；第一次要在 Scriptable 裡按 ▶︎ 執行一次，允許讀取行事曆。
@@ -66,12 +78,12 @@ async function syncBusy() {
   req.body = JSON.stringify({ busy });
   req.timeoutInterval = 6;
   const res2 = await req.loadJSON();
-  if (!req.response || req.response.statusCode >= 300) return;
+  if (!req.response || req.response.statusCode >= 300) return diagnostics('calendar');
   const next = res2 && res2.state;
   if (next) state = next;
   fm.writeString(file, JSON.stringify({ key, at: now }));
 }
-try { await syncBusy(); } catch (e) { /* 行事曆讀不到或上傳失敗都不影響小工具 */ }
+try { await syncBusy(); } catch (e) { diagnostics('calendar'); }
 
 // ── 通知（網站設定 → 通知 打開才會有）：共同時光開始前提醒；對方的留言、想你、一鍵狀態 ──
 // 要排什麼由 core.planNotifications 決定（純函式，prototype 也用它模擬）；這裡只負責交給 iOS。
@@ -96,7 +108,7 @@ async function syncNotify() {
   for (const o of plan.deliver) await make(o, now + 1000);             // 立刻送：一秒後
   fm.writeString(file, JSON.stringify(plan.cache));
 }
-try { await syncNotify(); } catch (e) { /* 通知失敗不影響小工具 */ }
+try { await syncNotify(); } catch (e) { diagnostics('notification'); }
 
 // 出差：這支手機的時區跟設定裡的時差不一樣 → 右下角提醒「時區不同？打開網站更新」（不自動改，交給本人決定）
 // （測試用 __TEST_DEVICE_TZ 指定手機時區；iPhone 上沒有這個變數，就問系統）
@@ -294,7 +306,7 @@ if (glassNow && typeof config !== 'undefined' && config.runsInApp && typeof Aler
   try { if (await setupGlass()) await ask(tr('設定好了'), tr('回到主畫面看看。換了位置或桌布，再設定一次就好。'), [], tr('好')); } catch (e) { await ask(tr('沒有設定成功'), String(e && e.message || e), [], tr('好')); }
 } else if (typeof config !== 'undefined' && config.runsInApp && typeof Alert !== 'undefined') {
   const opts = [tr('預覽小工具'), tr('設定玻璃背景')].concat(GLASS.any() ? [tr('關掉玻璃背景')] : []);
-  const i = await ask(tr('我們的時間'), tr('玻璃背景：小工具透出後面的桌布（毛玻璃）。換桌布或換位置時重新設定。'), opts, tr('取消'));
+  const i = await ask(tr('我們的時間'), tr('玻璃背景：小工具透出後面的桌布（毛玻璃）。換桌布或換位置時重新設定。') + diagnostics(), opts, tr('取消'));
   if (i === 1) { try { if (await setupGlass()) await ask(tr('設定好了'), tr('回到主畫面看看。換了位置或桌布，再設定一次就好。'), [], tr('好')); } catch (e) { await ask(tr('沒有設定成功'), String(e && e.message || e), [], tr('好')); } }
   if (i === 2) GLASS.clear();
 }

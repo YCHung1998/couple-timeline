@@ -2,6 +2,11 @@
 
 新的在最上面。每次修正後跑 `npm run proto` 重新產生 `prototype.html`（`npm test` 會檢查它有沒有跟上）。
 
+## 2026-12-29 · v1.2.0-dev.15 · Worker 載入、回應標頭與錯誤處理
+- Eason 要求逐項處理 GitHub 需求。#4 預設建置排除問問看模組，#7 靜態頁限制外部來源與嵌入，#9 區分輸入與服務錯誤，只記錄操作類型和狀態。Scriptable 在 App 選單顯示最近失敗的步驟與時間。
+- #5 網頁接收房間即時更新，斷線時恢復輪詢並退避重連。測試見 tests/live.test.mjs、tests/widget.test.mjs。
+- 測試見 tests/worker.test.mjs、tests/ask.test.mjs、tests/api.smoke.mjs。
+
 ## 2026-12-29 · v1.2.0-dev.14 · 小工具重畫時減少重複下載
 - Eason 希望整理 GitHub 需求後開始實作。先處理 #3，Scriptable 以 ETag 檢查 main.js 與 core.mjs，繪製成功才整組保存。房間資料每次照抓。
 - 兩檔共 135,231 bytes。假設每 5–30 分鐘重畫一次、當天版本不變且支援 304，從空快取開始每天程式本文由 6.49–38.95 MB 降至 0.135 MB，未計壓縮、標頭與房間資料。

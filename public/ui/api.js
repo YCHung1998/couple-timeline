@@ -11,7 +11,7 @@ export async function api(method, path, body) {
   if (!r.ok) throw new Error((data.errors || [r.statusText]).join(tr('；')));
   return data;
 }
-function accept(next) {
+export function accept(next) {
   if (!ctx.state || next.version >= ctx.state.version) { ctx.state = next; hooks.fillSettings(); }   // 慢回來的舊版本不要蓋掉新的
   lastOk = Date.now();
   $('sync').hidden = true;

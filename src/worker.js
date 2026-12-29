@@ -1,14 +1,7 @@
 // Cloudflare Worker：/api/* 處理同步，其餘交給 public/ 靜態檔。
 // 每個房間（一對情侶）是一個 Durable Object，狀態存在它自己的 SQLite 儲存裡。
 import { DurableObject } from 'cloudflare:workers';
-import Anthropic from '@anthropic-ai/sdk';
-import { defaultState, applyPersonPatch, applySharedPatch, applyFocus, route, rateHit, BODY_MAX, ROOM_ID } from './state.js';
-import { validateAsk, answer, ASK_LIMIT } from './rag.js';
-// 介面翻譯表：問問看用英日韓回答時，按鈕名稱要跟畫面上的一樣（src/rag.js uiTerms）
-import EN_DICT from '../public/locales/en.json';
-import JA_DICT from '../public/locales/ja.json';
-import KO_DICT from '../public/locales/ko.json';
-
+import { defaultState, applyPersonPatch, applySharedPatch, applyFocus, route, rateHit, BODY_MAX } from './state.js';
 export class Room extends DurableObject {
   async read() { return (await this.ctx.storage.get('state')) ?? null; }
 
@@ -25,7 +18,25 @@ export class Room extends DurableObject {
     const r = kind === 'person' ? applyPersonPatch(s, i, body) : kind === 'focus' ? applyFocus(s, i, body.on) : applySharedPatch(s, body);
     if (!r.ok) return { status: 400, errors: r.errors };
     await this.ctx.storage.put('state', r.state);
+    const update = JSON.stringify({ state: r.state });
+    for (const socket of this.ctx.getWebSockets()) {
+      try { socket.send(update); } catch { /* 已斷線的訂閱者不影響寫入 */ }
+    }
     return { status: 200, state: r.state };
+  }
+
+  async fetch() {
+    const state = await this.read();
+    if (!state) return json({ errors: ['找不到這個房間'] }, 404);
+    const [client, server] = Object.values(new WebSocketPair());
+    this.ctx.acceptWebSocket(server);
+    server.send(JSON.stringify({ state }));
+    return new Response(null, { status: 101, webSocket: client });
+  }
+  webSocketMessage(socket) { socket.close(1008, 'Read only'); }
+  webSocketClose(socket) { socket.close(1000); }
+  webSocketError(socket) {
+    try { socket.close(1011); } catch {}
   }
 }
 
@@ -40,13 +51,21 @@ export class Limiter extends DurableObject {
 
 const json = (data, status = 200) => Response.json(data, { status, headers: { 'cache-control': 'no-store' } });
 
+class InputError extends Error {
+  constructor(status, message) { super(message); this.status = status; }
+}
+
 // body 上限算位元組（中文一個字 3 bytes）；有 Content-Length 就先看，太大不用讀完
 async function readBody(req) {
   const declared = +req.headers.get('content-length');
-  if (declared > BODY_MAX) throw new Error('body 太大');
+  if (declared > BODY_MAX) throw new InputError(413, 'body 太大');
   const text = await req.text();
-  if (new TextEncoder().encode(text).length > BODY_MAX) throw new Error('body 太大');
-  return JSON.parse(text || '{}');
+  if (new TextEncoder().encode(text).length > BODY_MAX) throw new InputError(413, 'body 太大');
+  let value;
+  try { value = JSON.parse(text); }
+  catch { throw new InputError(400, '需要 JSON'); }
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new InputError(400, '需要 JSON');
+  return value;
 }
 
 function newRoomId() {
@@ -54,38 +73,23 @@ function newRoomId() {
   return btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
-async function ask(req, env) {
-  if (req.method !== 'POST') return json({ errors: ['不支援的方法'] }, 405);
-  if (!/^application\/json\b/i.test(req.headers.get('content-type') || '')) return json({ errors: ['需要 JSON'] }, 415);
-  if (!env.ANTHROPIC_API_KEY) return json({ errors: ['問問看還沒開通（伺服器沒有設定 ANTHROPIC_API_KEY）'] }, 503);
-  const body = await readBody(req);
-  if (typeof body.room !== 'string' || !ROOM_ID.test(body.room) || !(await env.ROOM.getByName(body.room).read())) return json({ errors: ['找不到這個房間'] }, 404);
-  const v = validateAsk(body);
-  if (!v.ok) return json({ errors: v.errors }, 400);
-  const ip = req.headers.get('cf-connecting-ip') || 'unknown';
-  if (env.LIMITER && !(await env.LIMITER.getByName('ask:' + ip).hit(Date.now(), ASK_LIMIT))) return json({ errors: ['問太多次了，請一小時後再試'] }, 429);
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-  try {
-    return json(await answer(env, v, params => client.beta.messages.create(params), { en: EN_DICT, ja: JA_DICT, ko: KO_DICT }));
-  } catch (e) {
-    if (e instanceof Anthropic.RateLimitError) return json({ errors: ['助理現在太忙，等一下再問'] }, 503);
-    if (e instanceof Anthropic.AuthenticationError) return json({ errors: ['問問看的設定有問題（API key）'] }, 503);
-    if (e instanceof Anthropic.APIError) return json({ errors: ['助理暫時連不上，等一下再問'] }, 502);
-    throw e;
-  }
-}
-
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
 
+    let operation = 'unknown';
     try {
       // POST /api/ask → 指引助理（說明書 RAG ＋ Claude）。要帶一個存在的房間 id，免得 API 被陌生人拿去用
-      // 問問看還沒上線（Eason 2026-12-28：題庫與回答還沒盤點清楚前不推出）：要開時在 wrangler.jsonc 加回 ai／vectorize 綁定並設 ASK_ENABLED="true"
-      if (url.pathname === '/api/ask' && env.ASK_ENABLED === 'true') return await ask(req, env);
+      // 問問看還沒上線（Eason 2026-12-28：題庫與回答還沒盤點清楚前不推出）：要開時在 wrangler.jsonc 將 INCLUDE_RAG 改成 true，加回 ai／vectorize 綁定並設 ASK_ENABLED="true"
+      if (INCLUDE_RAG && url.pathname === '/api/ask' && env.ASK_ENABLED === 'true') {
+        operation = 'ask';
+        const { ask } = await import('./ask.js');
+        return await ask(req, env, readBody, json);
+      }
       const r = route(req.method, url.pathname);
       if (!r) return json({ errors: ['找不到'] }, 404);
+      operation = r.kind;
       // POST /api/rooms → 建立新房間
       if (r.kind === 'create') {
         // 一定要 JSON：別的網站用表單（text/plain）偷偷送不出這種請求（瀏覽器會先問，我們沒有開放跨站）
@@ -100,6 +104,10 @@ export default {
       const stub = env.ROOM.getByName(r.room);
       // GET /api/rooms/:id → 目前狀態
       if (r.kind === 'get') {
+        if (req.headers.get('Upgrade')?.toLowerCase() === 'websocket') {
+          if (req.headers.get('Origin') !== url.origin) return new Response(null, { status: 403 });
+          return await stub.fetch(req);
+        }
         const state = await stub.read();
         return state ? json({ state }) : json({ errors: ['找不到這個房間'] }, 404);
       }
@@ -115,7 +123,9 @@ export default {
       }
       return json({ errors: ['不支援的方法'] }, 405);
     } catch (e) {
-      return json({ errors: [String(e.message || e)] }, 400);
+      if (e instanceof InputError) return json({ errors: [e.message] }, e.status);
+      console.error(JSON.stringify({ event: 'api_error', operation, status: 500 }));
+      return json({ errors: ['伺服器出錯，等一下再試'] }, 500);
     }
   },
 };

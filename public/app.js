@@ -2,7 +2,8 @@
 import { inAppBrowser, isAndroid, tr } from './core.mjs';
 import { VERSION } from './version.mjs';
 import { $, room, me, deviceTz, POLL_MS, ctx, hooks } from './ui/ctx.js';
-import { api, pull } from './ui/api.js';
+import { liveSync } from './ui/live.js';
+import { api, pull, accept } from './ui/api.js';
 import { onboarding, needsOnboarding, checkNewMessage, checkPartnerEvents, markSeen } from './ui/fx.js';
 import { draw, wireTzMove, autoLegend, wireLegend, wireToday } from './ui/home.js';
 import { wireDock, fillContact } from './ui/compose.js';
@@ -48,7 +49,7 @@ async function start() {
   if (!ctx.state) return;
   if (!onboarding()) autoLegend();
   setInterval(draw, 1000);
-  setInterval(() => { if (document.visibilityState === 'visible') pull(); }, POLL_MS);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pull(); });
+  const stream = /^https?:$/.test(location.protocol) ? location.origin.replace(/^http/, 'ws') + '/api/rooms/' + room : null;
+  liveSync(stream, pull, accept, POLL_MS);
 }
 start();
