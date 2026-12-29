@@ -1,11 +1,30 @@
-// 每人只綁定第一支裝置。憑證不進共用狀態，房間搬移只複製雜湊。
-const DAY = 86400000;
+// 每人綁一支裝置；換手機由對方核可或用恢復碼（#29）。憑證不進共用狀態，伺服器只存雜湊，房間搬移只複製雜湊。
+const DAY = 86400000, MIN = 60000;
+export const CONFIRM_WAIT = DAY;      // 換連結等對方確認最多 24 小時，之後發起的人可以直接換（Eason 2026-12-29）
 const validKey = key => typeof key === 'string' && /^[a-f0-9]{64}$/.test(key);
-async function digest(key) {
-  if (!validKey(key)) return '';
-  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key));
-  return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2,'0')).join('');
+const sha = async text => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))), b => b.toString(16).padStart(2,'0')).join('');
+const digest = async key => validKey(key) ? sha(key) : '';
+const hex = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => b.toString(16).padStart(2,'0')).join('');
+// 恢復碼：16 個字（80 bits），去掉容易看錯的 0 O 1 I；輸入時不分大小寫、可以有空白或「-」
+const ABC = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+const newRecovery = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => ABC[b % 32]).join('').replace(/(.{4})(?=.)/g, '$1-');
+const recoveryHash = code => sha('recovery:' + String(code || '').toUpperCase().replace(/[^0-9A-Z]/g, ''));
+// 6 位數核可碼，10 分鐘有效，最多輸錯 5 次
+const newCode = () => String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(6, '0');
+const codeHash = code => sha('approve:' + String(code || '').replace(/\D/g, ''));
+// 最近打開的、沒有綁定的裝置（#29）：只記時間和裝置種類，不記 IP
+export function uaKind(ua = '') {
+  if (/Scriptable/i.test(ua)) return 'widget';
+  if (/iPhone|iPad|iPod/.test(ua)) return 'iphone';
+  if (/Android/.test(ua)) return 'android';
+  if (/Macintosh/.test(ua)) return 'mac';
+  if (/Windows/.test(ua)) return 'windows';
+  return 'other';
 }
+const allKeys = async db => {
+  const keys = (await db.get('keys')) || [null, null], widgets = (await db.get('widgets')) || [[], []];
+  return { keys, widgets, every: [...keys.filter(Boolean), ...widgets.flat()] };
+};
 export const denied = { status: 403, errors: ['這支裝置沒有管理權限'] };
 export const gone = { status: 410, errors: ['連結已失效'] };
 
@@ -41,12 +60,26 @@ export async function touch(storage, now = Date.now()) {
   return left;
 }
 
-export async function lookup(storage, key, now = Date.now()) {
+export async function lookup(storage, key, now = Date.now(), ua) {
   const state = await storage.get('state');
   if (state) {
     const left = await touch(storage, now);
-    const pending = await storage.get('pending');
-    return { status: 200, state, pending, renewed: left <= 30 * DAY, soon: left <= 7 * DAY, expires: now + KEEP };
+    const pending = await storage.get('pending'), pendingAt = await storage.get('pendingAt');
+    const hash = await digest(key), { keys, every } = await allKeys(storage);
+    const mine = !!hash && keys.includes(hash);
+    let seen = (await storage.get('seen')) || [];
+    if (ua !== undefined && !(hash && every.includes(hash))) {
+      // 同一種裝置 10 分鐘內只記一次，免得每 15 秒的同步都寫一次
+      const kind = uaKind(ua);
+      if (!seen.some(x => x.kind === kind && now - x.at < 10 * MIN)) {
+        seen = [{ at: now, kind }, ...seen.filter(x => x.kind !== kind)].slice(0, 5);
+        await storage.put('seen', seen);
+      }
+    }
+    const out = { status: 200, state, pending, renewed: left <= 30 * DAY, soon: left <= 7 * DAY, expires: now + KEEP, bound: keys.map(Boolean) };
+    if (pending === 0 || pending === 1) out.pendingAt = pendingAt;
+    if (mine) out.seen = seen;
+    return out;
   }
   const hash = await digest(key);
   // 刪除或閒置清除後先封存 30 天（#30）：只有綁定過的裝置看得到「可以恢復」
@@ -102,7 +135,7 @@ async function restoreRoom(ctx, hash, now) {
 }
 const purge = async db => { await db.deleteAll(); return { status: 200, deleted: true, purged: true }; };
 
-export async function manage(ctx, action, i, key, migrate, now = Date.now()) {
+export async function manage(ctx, action, i, key, migrate, now = Date.now(), body = {}) {
   const hash = await digest(key);
   if (!hash || (i !== 0 && i !== 1)) return denied;
   const db = ctx.storage;
@@ -114,31 +147,97 @@ export async function manage(ctx, action, i, key, migrate, now = Date.now()) {
     if (action === 'purge' && archived?.keys.includes(hash)) return purge(db);
     return lookup(db, key, now);
   }
-  const keys = (await db.get('keys')) || [null, null];
-  if (action === 'bind' && !keys[i] && state.people[i].tz && (state.people[i].onboarded || !['我','對方'].includes(state.people[i].name))) {
+  const { keys, widgets } = await allKeys(db);
+  // 小工具第一次執行：拿一次性的配對碼（或舊版程式裡的裝置憑證）換一把小工具專用的憑證
+  if (action === 'widget') {
+    const pairs = (await db.get('pairs')) || [];
+    const pair = pairs.find(p => p.for === i && p.hash === hash && p.until > now);
+    if (!pair && keys[i] !== hash) return denied;
+    if (pair) await db.put('pairs', pairs.filter(p => p !== pair));
+    const widgetKey = hex(32);
+    widgets[i] = [...widgets[i], await sha(widgetKey)].slice(-5);
+    await db.put('widgets', widgets);
+    await touch(db, now);
+    return { status: 200, widgetKey };
+  }
+  let recovery;
+  if (action === 'bind' && keys[i] !== hash) {
+    if (!keys[i]) {
+      if (!(state.people[i].tz && (state.people[i].onboarded || !['我','對方'].includes(state.people[i].name)))) return denied;
+      if (keys[1-i] === hash) return denied;
+    } else if (body.code) {
+      // 換手機：對方按「允許新裝置」給的 6 位數
+      const approval = await db.get('approval');
+      if (!approval || approval.for !== i || approval.until <= now) return denied;
+      if (approval.code !== await codeHash(body.code)) {
+        if (++approval.tries >= 5) await db.delete('approval'); else await db.put('approval', approval);
+        return denied;
+      }
+      await db.delete('approval');
+    } else if (body.recovery) {
+      // 兩個人都換手機：用綁定時給的恢復碼，用過就換一組新的
+      const saved = (await db.get('recovery')) || [null, null];
+      if (!saved[i] || saved[i] !== await recoveryHash(body.recovery)) return denied;
+    } else return denied;
     if (keys[1-i] === hash) return denied;
     keys[i] = hash;
     await db.put('keys', keys);
+    recovery = newRecovery();
+    const saved = (await db.get('recovery')) || [null, null];
+    saved[i] = await recoveryHash(recovery);
+    await db.put('recovery', saved);
   }
   if (keys[i] !== hash) return denied;
   await touch(db, now);
-  if (action === 'bind' || action === 'check') return { status: 200, bound: true };
+  if (action === 'bind' || action === 'check') return { status: 200, bound: true, ...(recovery && { recovery }) };
+  if (action === 'recovery') {
+    recovery = newRecovery();
+    const saved = (await db.get('recovery')) || [null, null];
+    saved[i] = await recoveryHash(recovery);
+    await db.put('recovery', saved);
+    return { status: 200, recovery };
+  }
+  if (action === 'approve') {
+    const code = newCode(), until = now + 10 * MIN;
+    await db.put('approval', { for: 1-i, code: await codeHash(code), until, tries: 0 });
+    return { status: 200, code, until };
+  }
+  if (action === 'pair') {
+    const token = hex(32), until = now + DAY;
+    const pairs = ((await db.get('pairs')) || []).filter(p => p.until > now);
+    await db.put('pairs', [...pairs, { for: i, hash: await sha(token), until }].slice(-5));
+    return { status: 200, pair: token, until };
+  }
+  if (action === 'revokeWidgets') {
+    widgets[i] = [];
+    await db.put('widgets', widgets);
+    await db.put('pairs', ((await db.get('pairs')) || []).filter(p => p.for !== i));
+    return { status: 200, revoked: true };
+  }
   if (action === 'delete') {
     await archiveRoom(ctx, now);
     return { status: 200, deleted: true, until: now + 30 * DAY };
   }
   if (action === 'purge') return purge(db);
-  if (action !== 'rotate' || !keys[1-i]) return { status: 409, errors: ['等待對方綁定裝置'] };
-  const pending = await db.get('pending');
-  if (pending !== 1-i) {
-    await db.put('pending', i);
-    for (const ws of ctx.getWebSockets()) {
-      try { ws.send(JSON.stringify({ state, pending: i })); } catch {}
+  if (action !== 'rotate') return { status: 400, errors: ['不支援的動作'] };
+  const pending = await db.get('pending'), pendingAt = await db.get('pendingAt');
+  // 直接換：對方還沒綁定（舊的邀請連結立刻失效）、對方確認、或等了 24 小時對方都沒確認
+  const direct = !keys[1-i] || pending === 1-i || (pending === i && now - pendingAt >= CONFIRM_WAIT);
+  if (!direct) {
+    if (pending !== i) {
+      await db.put('pending', i);
+      await db.put('pendingAt', now);
     }
-    return { status: 202, pending: i };
+    const at = pending === i ? pendingAt : now;
+    for (const ws of ctx.getWebSockets()) {
+      try { ws.send(JSON.stringify({ state, pending: i, pendingAt: at })); } catch {}
+    }
+    return { status: 202, pending: i, pendingAt: at, notify: pending === i ? undefined : 1-i };
   }
-  const room = await migrate(Object.fromEntries(await db.list()));
-  await clearRoom(ctx, { room, keys });
+  const data = Object.fromEntries(await db.list());
+  for (const name of ['pending','pendingAt','approval','pairs','seen']) delete data[name];
+  const room = await migrate(data);
+  await clearRoom(ctx, { room, keys: [...keys.filter(Boolean), ...widgets.flat()] });
   return { status: 200, room };
 }
 

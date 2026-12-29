@@ -9,7 +9,7 @@ import { ogMeta } from './og.js';
 export class Room extends DurableObject {
   async read() { return (await this.ctx.storage.get('state')) ?? null; }
 
-  async snapshot(key) { return lookup(this.ctx.storage, key); }
+  async snapshot(key, ua) { return lookup(this.ctx.storage, key, Date.now(), ua); }
 
   async receive(data) {
     if ((await this.ctx.storage.list()).size) return false;
@@ -35,11 +35,15 @@ export class Room extends DurableObject {
         await reminders(db, await this.read());
         return { status: 200, ok: true };
       }
-      return manage(this.ctx, action, i, key, async data => {
+      const result = await manage(this.ctx, action, i, key, async data => {
         const id = newRoomId();
         if (!await this.env.ROOM.getByName(id).receive(data)) throw Error('migration');
         return id;
-      });
+      }, Date.now(), body);
+      // 對方想換新連結：有開網頁推播就推一則（#29）
+      if (result.notify === 0 || result.notify === 1) this.ctx.waitUntil(deliver(this.ctx.storage, this.env, result.notify, 'rotate'));
+      delete result.notify;
+      return result;
     });
   }
 
@@ -147,7 +151,7 @@ export default {
       }
       if (url.pathname === '/api/push-key' && req.method === 'GET')
         return json({ key: pushReady(env) ? env.VAPID_PUBLIC_KEY : null });
-      const control = url.pathname.match(/^\/api\/rooms\/([a-zA-Z0-9_-]{20,40})(?:\/(bind|rotate|subscribe|unsubscribe|restore|purge))?$/);
+      const control = url.pathname.match(/^\/api\/rooms\/([a-zA-Z0-9_-]{20,40})(?:\/(bind|rotate|subscribe|unsubscribe|restore|purge|approve|recovery|pair|widget|revokeWidgets))?$/);
       const key = req.headers.get('X-Device-Key');
       if (control && (control[2] ? req.method === 'POST' : req.method === 'DELETE')) {
         operation = control[2] || 'delete';
@@ -191,7 +195,7 @@ export default {
           if (req.headers.get('Origin') !== url.origin) return new Response(null, { status: 403 });
           return await stub.fetch(req);
         }
-        const result = await stub.snapshot(key);
+        const result = await stub.snapshot(key, req.headers.get('user-agent') || '');
         return json(result, result.status);
       }
       // PATCH /api/rooms/:id/people/:i、PATCH /api/rooms/:id/shared
