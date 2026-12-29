@@ -21,7 +21,7 @@ There are two ways to "put it on your home screen", and lots of people mix them 
 ![In LINE, tap ⋯ at the bottom right → Open in Safari](gif:line-safari)
 - **Not in the Share menu**: scroll all the way down, tap "Edit Actions…" and add "Add to Home Screen".
 - **Opened in Chrome**: Chrome on iPhone works too (Share → "Add to Home Screen"), but Safari is recommended.
-- **Android phone**: only iPhone is supported for now. See [Android](guide:android).
+- **Android** · Use Chrome. See [Android](guide:android).
 
 ## Added the wrong one? Start over
 Touch and hold the icon on your Home Screen → "Remove App" → "Remove from Home Screen", then add it again as above. The icon stores your link, so open **your own link** before adding it (see [Lost link](guide:lost)).

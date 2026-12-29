@@ -23,3 +23,8 @@
 
 ## Your link is the key
 Anyone who has your link can see and change your data. Only send it to your partner; if you lose it or it leaks, see [Lost link](guide:lost).
+
+## Devices and retention
+The server stores device credential hashes, expiry and optional push subscriptions. Opening the web page, refreshing a widget or using a Focus shortcut restarts the 180-day period. After 180 inactive days the room is cleared. Either linked device can permanently delete both people’s server data by confirming twice in Settings. Clear local data separately.
+
+At 540–1,300 requests per couple per day, 100,000 daily requests cover about 76–185 couples before other limits.

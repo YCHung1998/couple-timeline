@@ -1,4 +1,5 @@
 // 同步：跟 Worker 的 API（讀、寫自己、寫共用），寫入失敗時把錯誤變成一句人看得懂的話（ctx.lastError）。
+import { deviceKey, roomInfo, leaveRoom } from './device.js';
 import { friendlyError, tr } from '../core.mjs';
 import { $, room, me, ctx, hooks } from './ctx.js';
 
@@ -6,12 +7,15 @@ let lastOk = 0;
 
 // ───────────────────────── API ─────────────────────────
 export async function api(method, path, body) {
-  const r = await fetch(path, { method, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined });
+  const r = await fetch(path, { method, headers: body ? { 'content-type': 'application/json' } : (deviceKey() ? { 'X-Device-Key': deviceKey() } : {}), body: body ? JSON.stringify(body) : undefined });
   const data = await r.json().catch(() => ({}));
+  if (r.status === 410) leaveRoom(data.room);
+  if (r.ok) roomInfo(data);
   if (!r.ok) throw new Error((data.errors || [r.statusText]).join(tr('；')));
   return data;
 }
-function accept(next) {
+export function accept(next, data) {
+  if (data) roomInfo(data);
   if (!ctx.state || next.version >= ctx.state.version) { ctx.state = next; hooks.fillSettings(); }   // 慢回來的舊版本不要蓋掉新的
   lastOk = Date.now();
   $('sync').hidden = true;

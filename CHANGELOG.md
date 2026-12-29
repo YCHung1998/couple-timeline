@@ -2,6 +2,14 @@
 
 新的在最上面。每次修正後跑 `npm run proto` 重新產生 `prototype.html`（`npm test` 會檢查它有沒有跟上）。
 
+## 2026-12-29 · v1.2.0-dev.24 · 合併合夥人分支（hongmin0413/dev.13-23）
+- 原因（Eason）：合夥人另開分支處理 issue，跟 main 的 dev.12–21 撞在一起（我把「整理 issue」誤做成實作）。Eason 逐張比對兩邊後拍板：兩邊都做的 issue 中 #17 #18 #19 #20 #21 #23 維持 main；#22 改用合夥人的 icon 與分享圖；#15 兩邊合併；#16 兩邊並存（GIF 是 iPhone 流程，Android 另補）；合夥人獨有的 #2–#13 #24 #25 與 core 拆分全部收進來。對照頁：https://claude.ai/artifact/F6u8evYsUozpRuFgNUh8Xd
+- core：改成 core/*.mjs 12 個片段、public/core.mjs 由 npm run core 產生（#12）。main 的版面（#1 #17–#21 #26 #27）搬進片段；繪製的風格與光效改由 opts 傳，不再用模組層的可變狀態（#12）；共同時光計算只在區段起訖取樣（合夥人加速）；名字擠不下時狀態改放訊息列（#16）。CORE_API／NEED_CORE 15：新增 FAMILY_SIZE、previewFamily（設定頁各尺寸預覽 #24、Android 伺服器產圖 #25，都用 main 的小型、大型、鎖定版面）。
+- #15 首頁：內容照 main（共同時光 3 段、未加入時的示範另一半）；合夥人的垂直置中做成選項，設定 → 外觀「首頁位置」，預設靠上。
+- #22 分享預覽：圖用合夥人的設計，npm run icons 產生繁中 share.png 與英日韓 share-en／ja／ko.png（字跟預覽標題同一句）；標題、描述照 main 依連結語言換，譯文寫在 src/og.js（worker 不必載入整份翻譯表，#4）；拿掉 main 的 public/brand、gen-brand、icon-1024、og.png。
+- 部署改成 GitHub Actions：main 手動跑部署 staging、推 v 標籤部署 production，兩個環境都要 Eason 核准；部署憑證由 Eason 自己設在 GitHub 的環境 Secrets。正式站網址不變，靜態檔改從 dist/ 出（npm run build）。
+- 測試：`npm test`、`npm run i18n`、`node scripts/i18n-widget-check.mjs en|ja|ko`、`npx wrangler deploy --dry-run`（含 --env staging）。
+
 ## 2026-12-29 · v1.2.0-dev.21 · 新手引導第一步的插圖改用真的時間軸（設計委員會 D7，#21）
 - 原因：以前是 CSS 畫的舊樣式（直角黃框、一個框包兩列、沒有日夜標記），跟現在的小工具不一樣；這是使用者看到的第一個畫面。
 - 改用跟首頁、小工具同一支 renderer（以現在為中心）：畫自己＋一個示範的「另一半」（挑一個現在 ±12 小時內有共同時光的時區，才畫得出框）；名字一輸入就換。
@@ -107,6 +115,63 @@
 - 沒改：一整天「對方在上／字級權重」要等 Eason 拍板（issue 也這樣寫）。
 - core 介面版本 `CORE_API` 7 → 8（painter 的 path、crescentPath、frameFillOn）；小工具的 `NEED_CORE` 維持 6：舊的小工具程式沒有 path 時退回畫圓點。
 - 測試：`tests/clarity.test.mjs`（勿擾＋共同時光、沒有底色挖洞、標記 ≤ 11pt 且在現在線上、彎月幾何、版型 C 刻度與框、琥珀框）、`tests/barfx.test.mjs`（彗星尾 ≤ 24pt／≤ .28、光暈一層、極光 ±22°、斜線上不疊白）、`tests/layout.test.mjs`、`node scripts/i18n-widget-check.mjs en|ja|ko`（沒有截字）。
+## 2026-12-29 · 合夥人分支 hongmin0413/dev.13-23（未單獨發佈，併入 v1.2.0-dev.24；版本號跟 main 的 dev.12–21 重疊，保留原文）
+
+### 分支版 dev.23 · 拆分共用繪圖與時間運算
+- #12 Eason 要求逐項處理 GitHub 需求。依職責拆分 core/ 原始碼，保留 Scriptable 的單檔產物。城市標示由函式回傳。#18 修正兩種 painter 忽略圓點透明度，讓進度環顯示剩餘區段。
+- 測試見 tests/painter.test.mjs、tests/widget.test.mjs、tests/layout.test.mjs。
+
+### 分支版 dev.22 · Android 小工具產圖實驗
+- #25 Eason 優先選擇現成小工具 App。以共用 renderer 提供 SVG，另在 android 環境測試 resvg PNG，避免增加一般部署的負擔（#4）。
+- 測試見 tests/widget-image.test.mjs、tests/widget.test.mjs。
+
+### 分支版 dev.21 · 房間管理與網頁推播
+- #8 Eason 要求雙方確認換新連結，保留設定。綁定裝置後可確認換連結或兩次確認刪除。舊連結保留 30 天供憑證轉址，180 天未使用清除。
+- #6、#25 網頁推播僅在設定 VAPID 後啟用，支援愛心與共同時光提醒。測試見 tests/lifecycle.test.mjs、tests/worker.test.mjs、tests/robust.test.mjs。
+
+### 分支版 dev.20 · 分享預覽與 Android 安裝資源
+- Eason 希望整理 #22、#25 的安裝與分享體驗。新增通用分享圖、深色日夜圖示、maskable icon 與 Android 評估報告。#6 加入 Web Push 相依套件，尚未啟用。#24 縮小設定頁大型預覽，避免整排過高。
+- 測試見 tests/icons.test.mjs。LINE、iMessage 和手機安裝仍需真機驗證。
+
+### 分支版 dev.19 · 大小與鎖定畫面小工具
+- Eason 希望小工具各尺寸都能實際使用。#17 大型保留上半部與原生時計，下方列兩地時段。#18 圓形用進度環，長方形縮短標題並加雙條。#19 小型預設雙條，連結加 &small=rings 可看雙環。
+- #24 設定頁提供五種尺寸預覽，玻璃只模擬小型和中型背景。
+- 測試見 tests/widget.test.mjs、tests/robust.test.mjs、tests/layout.test.mjs。
+
+### 分支版 dev.18 · 四語教學動畫
+- #16 Eason 要求跟進 GitHub 項目。英日韓的加入主畫面、LINE 轉 Safari、Scriptable 安裝改用對應語言示意圖。以 npm run gifs -- --lang en、ja、ko 分別重建。
+- 驗證見 tests/guides.test.mjs。母語審稿與 iOS、LINE 真機按鈕核對仍待完成。
+
+### 分支版 dev.17 · 首頁、引導與雙人配色
+- Eason 選擇 #15 只調整版面節奏。#23 未加入時底部只留邀請，#21 引導即時預覽姓名，#13 擴大操作範圍。
+- #12 將風格與光效改為每次繪製傳遞，#20 依觀看者分配顏色。舊資料未標記的配色會改用當前風格，原始資料和作息不變。
+- 測試見 tests/clarity.test.mjs、tests/layout.test.mjs、tests/widget.test.mjs。
+
+### 分支版 dev.16 · 網頁打包與發佈流程
+- Eason 希望縮短載入時間並逐項處理 issue。#2 網頁 JS、CSS 壓縮並以內容雜湊快取，說明書依語言按需載入。#10 加入 CI 與獨立 staging 設定，#11 封版快照改用 Release 附件。
+- #16 大字倒數版遇到較長的狀態，會使用空白訊息列，避免截掉姓名。
+- 驗證見 tests/guides.test.mjs、tests/i18n.test.mjs、tests/robust.test.mjs、scripts/i18n-widget-check.mjs。
+
+### 分支版 dev.15 · Worker 載入、回應標頭與錯誤處理
+- Eason 要求逐項處理 GitHub 需求。#4 預設建置排除問問看模組，#7 靜態頁限制外部來源與嵌入，#9 區分輸入與服務錯誤，只記錄操作類型和狀態。Scriptable 在 App 選單顯示最近失敗的步驟與時間。
+- #5 網頁接收房間即時更新，斷線時恢復輪詢並退避重連。測試見 tests/live.test.mjs、tests/widget.test.mjs。
+- 測試見 tests/worker.test.mjs、tests/ask.test.mjs、tests/api.smoke.mjs。
+
+### 分支版 dev.14 · 小工具重畫時減少重複下載
+- Eason 希望整理 GitHub 需求後開始實作。先處理 #3，Scriptable 以 ETag 檢查 main.js 與 core.mjs，繪製成功才整組保存。房間資料每次照抓。
+- 兩檔共 135,231 bytes。假設每 5–30 分鐘重畫一次、當天版本不變且支援 304，從空快取開始每天程式本文由 6.49–38.95 MB 降至 0.135 MB，未計壓縮、標頭與房間資料。
+- 測試見 tests/robust.test.mjs、tests/scriptable-mock.mjs、tests/widget.test.mjs、tests/version.test.mjs。
+
+### 分支版 dev.13 · 跨平台開發工具
+- Eason 希望換作業系統也能直接執行專案工具。修正翻譯、RAG 的腳本入口判斷，並讓 Git 保持 LF 換行。
+- GIF 工具透過 Puppeteer 尋找 Chrome，正確處理本機輸出路徑。時區工具預設使用隨附的 IANA zone.tab，也接受外部檔案。
+- 測試見 tests/tools.test.mjs、tests/i18n.test.mjs、tests/rag-eval.test.mjs、tests/tzpick.test.mjs。
+
+### 分支版 dev.12 · 加快共同時光計算
+- Eason 希望在 Windows 本機開發並通過完整測試。原本計算 72 小時的共同時光超過 15 毫秒。
+- 網頁和 Scriptable 共用的計算改在查詢起點、睡眠、上班與行事曆的起訖判斷，省去每五分鐘重算作息的工作。
+- 修正 Windows 路徑判斷，讓 npm run proto 確實寫出說明書與預覽。
+- 測試見 tests/prototype.test.mjs、tests/guides.test.mjs、tests/schedule.test.mjs、tests/widget.test.mjs、tests/layout.test.mjs，保留原有效能門檻。
 
 ## 2026-12-29 · v1.2.0-dev.11 · 範例名字改成 Eason 和 Blaire
 - 原因（Eason）：預設的範例名字改成 Eason and Blaire。

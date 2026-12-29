@@ -39,3 +39,9 @@ export const view = () => liveState(ctx.state, Date.now());
 export const escHtml = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 export const addMin = (hm, n) => { const [h, m] = hm.split(':').map(Number), t = ((h * 60 + m + n) % 1440 + 1440) % 1440; return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
+
+// 首頁位置（#15）：靠上（預設）／置中（合夥人的版面節奏）。只存在這支手機（localStorage），不影響小工具
+export const HOME_ALIGN = { top: N_('靠上'), center: N_('置中') };
+const HOME_KEY = 'homeAlign';
+export const homeAlign = () => { try { return localStorage.getItem(HOME_KEY) === 'center' ? 'center' : 'top'; } catch { return 'top'; } };
+export const setHomeAlign = k => { try { if (k === 'center') localStorage.setItem(HOME_KEY, k); else localStorage.removeItem(HOME_KEY); } catch {} };

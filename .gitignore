@@ -2,3 +2,7 @@ node_modules/
 .wrangler/
 .dev.vars
 .DS_Store
+dist/
+web-build-*/
+releases/prototype-v*.html
+dist-android/

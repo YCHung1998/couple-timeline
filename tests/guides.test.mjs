@@ -30,7 +30,7 @@ test('說明書寫到關鍵步驟（避免改了功能忘了改說明）', () =>
   assert.match(g.contact, /分享給…/); assert.match(g.contact, /只存在這支手機/); assert.match(g.contact, /個人連結/); assert.doesNotMatch(g.contact, /再按一次/);   // v1.2：不再要按兩次
   assert.match(g.invite, /用 Safari 開啟/);
   assert.doesNotMatch(g.privacy, /Anthropic/, '問問看還沒上線：隱私總覽不寫它');
-  assert.match(g.android, /目前只支援 iPhone/); assert.match(g.home, /<img src="\/guides\/add-home\.gif"/); assert.match(g.widget, /widget-paste\.gif/);
+  assert.match(g.android, /使用 Chrome/); assert.match(g.home, /<img src="\/guides\/add-home\.gif"/); assert.match(g.widget, /widget-paste\.gif/);
   assert.match(g.trouble, /他打開後，畫面上是我的名字/); assert.match(g.trouble, /SyntaxError/);
   assert.match(g.notify, /允許通知/); assert.match(g.notify, /提前 10 分/); assert.match(g.notify, /12 小時/); assert.match(g.notify, /5–30 分鐘/);
   assert.match(g.widget, /時區不同/);
@@ -68,4 +68,16 @@ test('說明書之間的連結都指到存在的說明書；寫成「」的設�
     '已分享 · 剛剛更新', '勿擾中 · 剛剛']);   // 最後兩個是會變的例子（「剛剛」會換成幾分鐘前）
   const missing = [...labels].filter(l => !OUTSIDE.has(l) && !ui.includes(l.replace(/『/g, '「').replace(/』/g, '」')));
   assert.deepEqual(missing, [], '說明書提到但網頁上找不到的名稱');
+});
+
+test('#16 各語言使用自己的三張教學動畫', async () => {
+  const { GUIDES_I18N } = await import('../public/guides.mjs');
+  for (const [lang, guides] of Object.entries(GUIDES_I18N)) {
+    const clips = guides.flatMap(g => [...g.html.matchAll(/src="(\/guides\/[^"]+\.gif)"/g)].map(m => m[1]));
+    assert.equal(clips.length, 3);
+    for (const clip of clips) {
+      assert.ok(clip.endsWith('-' + lang + '.gif'));
+      assert.equal(readFileSync(new URL('../public' + clip, import.meta.url)).subarray(0, 3).toString(), 'GIF');
+    }
+  }
 });

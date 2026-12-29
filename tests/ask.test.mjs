@@ -121,7 +121,7 @@ test('prototype 的離線回答：用同一份段落，帶說明書連結', () =
   assert.match(r.answer, /prototype/); assert.match(r.answer, /\(guide:lost\)/); assert.deepEqual(r.sources, ['lost']);
 });
 test('Worker：/api/ask 要 JSON、要存在的房間、每個 IP 限次；沒設 API key 回 503；SDK 錯誤分開處理', () => {
-  const w = read('src/worker.js');
+  const w = read('src/worker.js') + read('src/ask.js');
   assert.match(w, /url\.pathname === '\/api\/ask' && env\.ASK_ENABLED === 'true'/, '還沒上線：沒設 ASK_ENABLED 就當作沒有這條路（404）');
   assert.match(w, /ROOM_ID\.test\(body\.room\).*\.read\(\)/);
   assert.match(w, /getByName\('ask:' \+ ip\)\.hit\(Date\.now\(\), ASK_LIMIT\)/);

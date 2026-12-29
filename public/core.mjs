@@ -1,9 +1,10 @@
+// 由 core/ 各片段組成，請改原始檔後執行 npm run core。
 // 純函式：時區換算、睡眠判定、時間軸區段、共同時光倒數、widget 版面。  @our-time-core
 // 瀏覽器、node --test、iPhone Scriptable 小工具三邊共用：不碰 DOM、不可有 import（Scriptable 端會把 export 拿掉後直接執行）。
 // 會在 iPhone 的 Scriptable 裡跑：不要用 iOS 15.4 以後才有的語法（Array.prototype.at、Object.hasOwn、structuredClone…）。
 
 /** 小工具畫面程式（public/widget/main.js）需要的介面版本：main.js 要求的版本比這裡新，小工具就改用上一組快取 */
-export const CORE_API = 14;   // 14：LOCK、arcPath、lockRing、lockBars、lockInline（#18）； 13：renderLarge、renderLargeSvg、opts.large（#17）； 12：renderSmall、renderSmallSvg、svg(label,w,h)、row 的 size、skyMark 半徑、pingTag 的 tag（#19）； 11：upcomingRows、demoPartner、dayWord、aboutZh、renderWith 的 opts.demo、bar 的 opacity（#15）； 10：colorsFor、PRESET_AWAKE／PRESET_OVERLAP、THEMES.day.frame／frameFill（D3）； 9：底列 row 的 moon 項目；main.js 用 crescentPath； 8：painter 的 path（彎月、斷開的外框）、crescentPath、frameFillOn； 7：時間軸光效（BAR_FX、barFxOf、hueShift）； 6：毛玻璃（glassCrop、glassTint、renderWith 的 opts.glass）； 3：planNotifications、tzMoved（第 7 輪）；4：pingWord、widgetMsg、travelCity、cjkSpace（第 8 輪）；5：setLocale、tr（多語言）
+export const CORE_API = 15;   // 15：FAMILY_SIZE、previewFamily（設定頁尺寸預覽 #24、Android 伺服器產圖 #25）；繪製的風格與光效改由 opts 傳（#12）； 14：LOCK、arcPath、lockRing、lockBars、lockInline（#18）； 13：renderLarge、renderLargeSvg、opts.large（#17）； 12：renderSmall、renderSmallSvg、svg(label,w,h)、row 的 size、skyMark 半徑、pingTag 的 tag（#19）； 11：upcomingRows、demoPartner、dayWord、aboutZh、renderWith 的 opts.demo、bar 的 opacity（#15）； 10：colorsFor、PRESET_AWAKE／PRESET_OVERLAP、THEMES.day.frame／frameFill（D3）； 9：底列 row 的 moon 項目；main.js 用 crescentPath； 8：painter 的 path（彎月、斷開的外框）、crescentPath、frameFillOn； 7：時間軸光效（BAR_FX、barFxOf、hueShift）； 6：毛玻璃（glassCrop、glassTint、renderWith 的 opts.glass）； 3：planNotifications、tzMoved（第 7 輪）；4：pingWord、widgetMsg、travelCity、cjkSpace（第 8 輪）；5：setLocale、tr（多語言）
 
 // ───────────────────────── 多語言（gettext 式） ─────────────────────────
 // 程式裡直接寫繁體中文原文，用 tr(原文, {變數}) 查翻譯表（public/locales/<語言>.json：原文 → 譯文）；沒翻到就用原文。
@@ -353,7 +354,6 @@ export function boardEvents(state, me, now, maxAge = 12 * H) {
   return out.sort((a, b) => a.at - b.at);
 }
 
-
 // ───────────────────────── 共同時光：誰有空、重疊時段、倒數、接下來的時段 ─────────────────────────
 /** 有空＝醒著而且沒在忙；共同時光＝兩人同時有空 */
 export const isFree = (p, t) => !sleepingAt(p, t) && !isBusy(p, t);
@@ -379,11 +379,10 @@ export function liveState(state, now) {
   return s;
 }
 
-/** [from, to) 內 pred(t) 成立的時段（絕對時間）。取樣點＝每 5 分鐘＋所有睡眠、上班、行事曆區段的精確邊界，
- *  所以結果的邊界精確到分鐘（pred 在相鄰兩個取樣點之間不會變）。 */
+/** 睡眠、上班、行事曆只在區段起訖時改變；從查詢起點開始，每段判斷一次即可。 */
 function spans(state, from, to, pred) {
-  const pts = new Set();
-  for (let t = Math.floor(from / STEP) * STEP; t < to; t += STEP) pts.add(Math.max(t, from));
+  if (from >= to) return [];
+  const pts = new Set([from]);
   for (const p of state.people) {
     const edges = [].concat(...busyList(p), ...sleepIntervals(p, from, to), ...workIntervals(p, from, to));
     for (const e of edges) if (e > from && e < to) pts.add(e);
@@ -580,7 +579,6 @@ export function colorsFor(state, viewer, th = themeOf(state.people[viewer])) {
   return { mine, them, overlap, frame, ovFill };
 }
 export const themeOf = p => THEMES[p && p.theme] || THEMES.night;
-let TH = THEME;   // 這次繪製用的風格（renderWith 設定）
 export const HATCH = { width: 2, pitch: 5 };       // 忙碌斜線：線寬、間距（垂直距離），網頁與小工具共用
 export const SIZE = { w: 338, h: 158, m: 16 };   // 中型 widget；內容區 16..322 × 16..142
 export const FRESH_MS = 30 * MIN;                // 30 分鐘內的訊息算「新的」：名字前面多一顆身分色小圓點
@@ -674,7 +672,7 @@ export const durTimer = ms => {
 export const QUICK_COLOR = { call: 'go', later: 'busy', busy: 'busy', sleep: 'secondary', up: 'quick', home: 'quick' };
 /** 一個人現在的狀態字，優先順序：勿擾（專注模式）＞一鍵狀態＞忙到 HH:MM（行事曆，當地時間）＞通常在睡＞醒著
  *  用字要誠實：「醒著」只代表照作息醒著、行事曆上沒排事，不是「有空找你」；「通常在睡」是照設定的作息算的，不是真的在睡 */
-export function personStatus(p, t, th = TH) {
+export function personStatus(p, t, th = THEME) {
   if (!p.tz) return { k: 'none', text: tr('尚未加入'), color: th.secondary };
   if (focusOn(p, t)) return { k: 'focus', text: tr('勿擾'), color: th.focus };
   const q = activeStatus(p, t);
@@ -721,7 +719,7 @@ export function contactNudge(p, t) {
 // 靜態的樣子網頁與小工具一樣（都是 P.rect 疊出來的）；網頁另外讓光帶滑動、光暈呼吸、極光色偏（painter 有 sheen／begin 才有）
 export const BAR_FX = { off: N_('關'), flow: N_('流動'), saber: N_('光劍'), aurora: N_('極光') };
 export const barFxOf = p => (p && BAR_FX[p.barFx] ? p.barFx : 'flow');
-let FX = 'flow';
+
 const hexToHsl = hex => {
   const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
   if (!d) return [0, 0, l];
@@ -768,6 +766,7 @@ export function crescentPath(cx, cy, r, dx = r * .5, dy = -r * .42, r2 = r * .82
 const crescent = (P, cx, cy, r, fill) => { if (P.path) P.path(crescentPath(cx, cy, r), { fill }); else P.circle(cx, cy, r * .7, { fill }); };
 
 function kit(P, state, t, opts) {
+  const { TH, FX } = opts;                                         // 這次繪製的風格與光效由呼叫端傳入（#12：不再用模組層的可變狀態）
   // 掃描線（現在線）是兩人共用的顏色；若跟自己選的底色太接近（例如白線配「日光」白底），改用風格建議色
   const lineColor = contrast(state.lineColor, TH.bg) >= 3 ? state.lineColor : TH.line;
   const light = TH.page === 'light';
@@ -839,19 +838,18 @@ function kit(P, state, t, opts) {
   // 圓點＋名字：名字一律白字，身分色只用在圓點，避免使用者選的顏色對比不足；回傳名字右緣
   // 出差中（時區跟平常住的不一樣）：名字後面加「· 倫敦」（11pt 次要色）；放不下就不加
   // 名字旁擠不下的出差城市（英文名字較寬，例如「Blaire · 倫敦」）：記下來，一整天版面改接在狀態字後面
-  let cityLeft = '';
   const nameTag = (x, base, color, name, maxW, pi) => {
     const s = fit(name, maxW - 12, 12, 'semibold');
     P.circle(x + 4, base - 4, 4, { fill: color });
     P.text(x + 12, base, s, { size: 12, fill: TH.label, weight: 'semibold' });
     let right = x + 12 + textW(s, 12, 'semibold');
     const city = pi != null ? travelCity(state.people[pi]) : '';
-    cityLeft = city;
+    let cityLeft = city;
     if (city && s === name) {
       const c = `· ${city}`, cw = textW(c, 11) + 4;
       if (right + cw <= x + maxW) { P.text(right + 4, base, c, { size: 11, fill: TH.secondary }); right += cw; cityLeft = ''; }
     }
-    return right;
+    return { right, cityLeft };
   };
   // 狀態字（11pt semibold、有顏色）；忙碌時前面放一個 10×8 的斜線小圖示，看得懂長條上的斜線是什麼
   // short＝擠不下時「忙到 HH:MM」縮成「忙碌中」的寬度；勿擾前面放一個小彎月（跟 iOS 專注模式的圖示一樣的意思）
@@ -1083,13 +1081,13 @@ function kit(P, state, t, opts) {
   const todayTotal = tl => tl.overlap.reduce((a, [x, y]) => a + (y - x), 0) * DAY;
   // 「示範」標籤：那一列刻度的位置、靠右（D6）
   const demoTag = (pi, base) => { if (pi === opts.demoPi) P.text(R, base, tr('示範'), { size: 11, fill: TH.secondary, weight: 'semibold', anchor: 'end' }); };
-  return { rowRecorder, demoTag, person, nameTag, cityLeft: () => cityLeft, pingTag, statusTag, statusW, clockText, overlapFrame, dashedLine, personBar, skyMark, playhead, ticks, footer, todayTotal, lineColor, light, ov, frame };
+  return { rowRecorder, demoTag, person, nameTag, pingTag, statusTag, statusW, clockText, overlapFrame, dashedLine, personBar, skyMark, playhead, ticks, footer, todayTotal, lineColor, light, ov, frame };
 }
 
 // A「一整天」：視窗＝自己當地 00:00–24:00，掃描線從左走到右。
 // 左欄：名字 T+11、時鐘 T+32（對方 18pt、自己 15pt 次要色）、狀態 T+46；右欄長條 T+20..32、刻度 T+46。
 function variantA(P, state, order, t, opts) {
-  const k = kit(P, state, t, opts), me = state.people[order[0]];
+  const { TH } = opts, k = kit(P, state, t, opts), me = state.people[order[0]];
   const t0 = dayStart(tzOf(me), t), tl = timeline(state, t0, DAY), st = status(opts.realState || state, t);
   // 右欄從 108 開始：左欄 18pt 時鐘跟長條之間留 ≥ 10pt（issue #1）
   const X = 108, W = R - X, T = [16, 72], BH = 12, BY = 20, nowX = X + (t - t0) / DAY * W;
@@ -1101,9 +1099,9 @@ function variantA(P, state, order, t, opts) {
   const rows = [order[1], order[0]];                                 // 對方在上、自己在下（設計委員會 D1）；order 仍是 [自己, 對方]
   rows.forEach((pi, r) => {
     const y = T[r], { st: ps, name, awake } = k.person(pi);
-    k.nameTag(M, y + 11, awake, name, X - M - 6, pi);
+    const { cityLeft: city } = k.nameTag(M, y + 11, awake, name, X - M - 6, pi);
     k.clockText(M, y + 32, pi, pi === opts.me ? 15 : 18);                // 對方 18pt（主角）、自己 15pt 次要灰（D1）；秒數保留
-    const sx = k.statusTag(M, y + 46, ps, X - M - 6), city = k.cityLeft();
+    const sx = k.statusTag(M, y + 46, ps, X - M - 6);
     if (city) { const c = `· ${city}`; if (sx + 4 + textW(c, 11) <= X - 6) P.text(sx + 4, y + 46, c, { size: 11, fill: TH.secondary }); }
     if (P.begin) P.begin('tl-bar');   // 動畫群組（新手引導插圖用；小工具沒有 begin，輸出不變）
     k.personBar(pi, X, y + BY, W, BH, tl, nowX);
@@ -1124,7 +1122,7 @@ function variantA(P, state, order, t, opts) {
 // B「以現在為中心」：視窗＝現在前後 12 小時，掃描線固定在正中央（中線本身就是「現在」）。
 // 每列：名字＋狀態（左）、時鐘（右）T+12；長條 T+19..31；刻度 T+45。共同時光框各自框住自己那條長條，不會框到第二列的名字。
 function variantB(P, state, order, t, opts) {
-  const k = kit(P, state, t, opts);
+  const { TH } = opts, k = kit(P, state, t, opts);
   // 取樣對齊 5 分鐘，多取一格再換算回「現在 ±12h」的比例，長條才會平順地每秒捲動
   const t0 = t - DAY / 2, ta = Math.floor(t0 / STEP) * STEP, span = DAY + STEP, off = t0 - ta;
   const tl = timeline(state, ta, span), st = status(opts.realState || state, t);
@@ -1142,7 +1140,7 @@ function variantB(P, state, order, t, opts) {
     const tw = textW('00:00:00', 15, 'semibold');                     // 預留最寬的寬度，跳秒時不會撞到旁邊
     k.clockText(R, y + 12, pi, 15, { anchor: 'end' });
     const room = cx - 8 - X;                                          // 名字＋狀態不越過中間的掃描線
-    const nx = k.nameTag(X, y + 12, awake, name, Math.max(40, room - k.statusW(ps) - 8), pi);
+    const { right: nx } = k.nameTag(X, y + 12, awake, name, Math.max(40, room - k.statusW(ps) - 8), pi);
     k.statusTag(nx + 8, y + 12, ps, Math.min(room - (nx + 8 - X), R - tw - 8 - nx - 8));
     if (P.begin) P.begin('tl-bar');   // 動畫群組（新手引導插圖用；小工具沒有 begin，輸出不變）
     k.personBar(pi, X, y + BY, W, BH, tlS, cx);
@@ -1161,7 +1159,7 @@ function variantB(P, state, order, t, opts) {
 
 // C「大字倒數」：左邊大字倒數卡，右邊兩條長條（現在−4h～+20h），每列：名字＋狀態／時鐘、長條、共同時光細膠囊、訊息。
 function variantC(P, state, order, t, opts) {
-  const k = kit(P, state, t, opts);
+  const { TH } = opts, k = kit(P, state, t, opts);
   const t0 = Math.floor((t - 4 * H) / STEP) * STEP, tl = timeline(state, t0, DAY), st = status(opts.realState || state, t);
   const TW = 112, X = M + TW + 12, W = R - X, T = [16, 80], BH = 12, light = k.light;
   const now = st.joined && st.until != null && st.inOverlap, hush = now && k.person(order[1]).st.k === 'focus';
@@ -1202,8 +1200,11 @@ function variantC(P, state, order, t, opts) {
     const room = W - tw - 8;
     // 名字優先（最多 64pt 不截；英文名字較寬，以前會被擠成「Blai…」），狀態字放剩下的寬度
     const nameMax = Math.max(36, Math.min(12 + textW(name, 12, 'semibold') + .5, 64), room - k.statusW(ps, true) - 5);
-    const nx = k.nameTag(X, y + 11, awake, name, nameMax, pi);
-    k.statusTag(nx + 5, y + 11, ps, X + room - nx - 5);
+    // 名字和狀態擠不下、訊息列又空著：狀態改放訊息列（合夥人 #16：長狀態不截名字）
+    const below = 12 + textW(name, 12, 'semibold') + 5 + k.statusW(ps, true) > room && !widgetMsg(p, t) && !pingLine(p, t);
+    const { right: nx } = k.nameTag(X, y + 11, awake, name, below ? room : nameMax, pi);
+    if (below) k.statusTag(X, y + 57, ps, W);
+    else k.statusTag(nx + 5, y + 11, ps, X + room - nx - 5);
     // 共同時光：跟其他版型一樣是框住長條的圓角框（以前是長條下面一條 3pt 細線）
     if (P.begin) P.begin('tl-frame');   // 動畫群組（新手引導插圖用；小工具沒有 begin，輸出不變）
     if (fs_.joined) k.overlapFrame(dim ? tl.awake : tl.overlap, X, W, y + 14, y + 17 + BH + 3, dim, fs_.inOverlap ? nowX : null, 3, BH);
@@ -1256,17 +1257,17 @@ export const inAppBrowser = ua => /\bLine\/|FBAN|FBAV|FB_IAB|Instagram|Messenger
 // 中型、小型共用的開頭：風格（毛玻璃時底色換成玻璃的平均色）、光效、過時的行事曆
 function prep(state, order, t, opts) {
   const me = state.people[order[0]];
-  TH = opts.theme ? (THEMES[opts.theme] || THEME) : themeOf(me);
+  let TH = opts.theme ? (THEMES[opts.theme] || THEME) : themeOf(me);
   if (opts.glass) TH = { ...TH, bg: opts.glass.bg, ...GLASS_TEXT[TH.page === 'light' ? 'light' : 'dark'] };
-  FX = BAR_FX[opts.barFx] ? opts.barFx : barFxOf(me);              // 看的人選的光效（兩條長條一起）
-  return liveState(state, t);                                       // 超過一天沒更新的行事曆不算
+  const FX = BAR_FX[opts.barFx] ? opts.barFx : barFxOf(me);        // 看的人選的光效（兩條長條一起）
+  return { state: liveState(state, t), TH, FX };                    // 超過一天沒更新的行事曆不算
 }
 export const SMALL = { w: 158, h: 158, m: 16 };
 /** 小型小工具（158×158，設計委員會 D2，#19）：大字倒數、現在 ±6 小時的兩條短長條（對方在上）、對方的時鐘與狀態、最新的 ♥ */
 export function renderSmall(P, state, order, t, opts = {}) {
-  state = prep(state, order, t, opts);
+  const pr = prep(state, order, t, opts), { TH, FX } = pr; state = pr.state;
   if (!opts.glass) P.rect(0, 0, SMALL.w, SMALL.h, { fill: TH.bg });
-  const k = kit(P, state, t, { ...opts, me: order[0] }), st = status(state, t), them = k.person(order[1]);
+  const k = kit(P, state, t, { ...opts, me: order[0], TH, FX }), st = status(state, t), them = k.person(order[1]);
   const now = st.joined && st.until != null && st.inOverlap, hush = now && them.st.k === 'focus';
   // 標題（圓點＋12pt 次要灰）
   if (hush) crescent(P, 19.5, 24, 4.2, TH.focus); else P.circle(19.5, 24, 3.5, { fill: now ? TH.go : k.ov });
@@ -1322,10 +1323,10 @@ export const LARGE = { w: 338, h: 354 };
 /** 大型小工具（338×354，設計委員會 D7，#17）：上半跟中型一模一樣（1:1）；下半「接下來的共同時光」3 列（跟網頁共同時光卡同一個 upcomingRows）；最底一行 ♥ 或留言 */
 export function renderLarge(P, state, variant, order, t, opts = {}) {
   const me = state.people[order[0]];
-  state = prep(state, order, t, opts);
+  const pr = prep(state, order, t, opts), { TH, FX } = pr; state = pr.state;
   P.rect(0, 0, LARGE.w, LARGE.h, { fill: TH.bg });                  // 大型不支援玻璃
-  (VARIANTS[variant || me.variant] ?? VARIANTS.A).render(P, state, order, t, { ...opts, me: order[0], large: true });
-  const k = kit(P, state, t, { ...opts, me: order[0] }), them = k.person(order[1]), joined = !!state.people[order[1]].tz;
+  (VARIANTS[variant || me.variant] ?? VARIANTS.A).render(P, state, order, t, { ...opts, me: order[0], large: true, TH, FX });
+  const k = kit(P, state, t, { ...opts, me: order[0], TH, FX }), them = k.person(order[1]), joined = !!state.people[order[1]].tz;
   const cf = colorsFor(state, order[0], TH), hush = them.st.k === 'focus';
   // 對方未加入：用示範另一半算（半透明、標題接「示範」、不放計時）
   const src = joined ? state : { ...state, people: state.people.map((p, i) => i === order[1] ? demoPartner(state, i, t) : p) };
@@ -1400,13 +1401,13 @@ export function lockRing(state, t) {
   return { progress: clamp((t - prevEnd) / (win.start - prevEnd)), thick: 6, live: win.start, text: '' };
 }
 /** 長方形鎖定畫面第三行：160×20 的迷你雙長條（現在 ±6h，對方在上）；共同時光 100%、醒著 55%、睡著 22%、忙碌是 55% 的短塊 */
-export function lockBars(P, state, order, t) {
+export function lockBars(P, state, order, t, y0 = 0) {
   state = liveState(state, t);
   const HALF = 6 * H, t0 = t - HALF, ta = Math.floor(t0 / STEP) * STEP, span = 2 * HALF + STEP, off = t0 - ta;
   const tl = timeline(state, ta, span), fx = f => (f * span - off) / (2 * HALF);
   const sh = runs => runs.map(([a, b]) => [Math.max(0, fx(a)), Math.min(1, fx(b))]).filter(([a, b]) => b > a);
   const W = 160, cx = 80, gap = [78.25, 81.75], inRuns = (runs, u) => runs.some(([a, b]) => u >= a && u < b);
-  const rows = [[order[1], 3], [order[0], 12]].filter(([pi]) => state.people[pi].tz);
+  const rows = [[order[1], y0 + 3], [order[0], y0 + 12]].filter(([pi]) => state.people[pi].tz);
   const ov = joined(state) ? sh(tl.overlap) : [];
   for (const [pi, y] of rows) {
     const sl = sh(tl.sleep[pi]), bz = sh([...(tl.busy[pi] || []), ...((tl.work && tl.work[pi]) || [])]);
@@ -1421,7 +1422,7 @@ export function lockBars(P, state, order, t) {
       P.rect(x1, y, x2 - x1, 5, { r, fill: LOCK.color, opacity: op });
     }
   }
-  P.rect(cx - .75, 0, 1.5, 20, { fill: LOCK.color, opacity: LOCK.full });
+  P.rect(cx - .75, y0, 1.5, 20, { fill: LOCK.color, opacity: LOCK.full });
   return P;
 }
 /** 一行的鎖定畫面：依序只寫一種——等對方加入／共同時光中／對方不方便的狀態／倒數 */
@@ -1436,6 +1437,36 @@ export function lockInline(state, me, t) {
   if (st.until == null) return st.fallback ? tr('醒著的時間都有行程') : tr('近兩天沒有共同時光');
   return tr('共同時光 · {d}後', { d: durZh(st.until) });
 }
+// 各尺寸的大小（pt）；設定頁預覽（#24）與 Android 伺服器產圖（#25）用 previewFamily 一次畫出任一尺寸
+export const FAMILY_SIZE = {
+  small: [158, 158], medium: [338, 158], large: [338, 354],
+  accessoryCircular: [72, 72], accessoryRectangular: [160, 72],
+};
+/** 網頁、伺服器用：任一尺寸的 SVG。鎖定畫面是單色：圓形＝進度環、長方形＝三行字＋迷你雙長條（跟 widget/main.js 疊的計時文字同一套） */
+export function previewFamily(state, order, t, family, opts = {}) {
+  const v = opts.variant;
+  if (family === 'small') return renderSmallSvg(state, order, t, opts);
+  if (family === 'large') return renderLargeSvg(state, v, order, t, opts);
+  if (family === 'medium') return renderWidget(state, v, order, t, opts);
+  const [w, h] = FAMILY_SIZE[family], P = svgPainter(), live = liveState(state, t), st = status(live, t), them = live.people[order[1]];
+  const sec = s => durTimer(Math.max(0, s));
+  if (family === 'accessoryCircular') {
+    const ring = lockRing(state, t);
+    P.path(arcPath(36, 36, 31, 0, 360), { stroke: LOCK.color, strokeWidth: ring.thick, strokeOpacity: LOCK.low, fill: 'none' });
+    if (ring.progress > 0) P.path(arcPath(36, 36, 31, 0, 360 * ring.progress), { stroke: LOCK.color, strokeWidth: ring.thick, fill: 'none', lineCap: 'round' });
+    P.text(36, 41, ring.live != null ? sec(ring.live - t) : ring.text || '—', { size: 13, weight: 'bold', anchor: 'middle', fill: LOCK.color, tabular: true });
+    return P.svg(describe(state, order, t), w, h);
+  }
+  const line1 = !them.tz ? cjkSpace(tr('等{name}加入', { name: them.name })) : st.until == null ? lockInline(state, order[0], t)
+    : st.inOverlap ? `${tr('共同時光中')} ${sec(st.until)}` : `${tr('距離共同時光')} ${sec(st.until)}`;
+  P.text(0, 15, fit(line1, w, 13, 'bold'), { size: 13, weight: 'bold', fill: LOCK.color });
+  if (them.tz) {
+    const ps = personStatus(them, t);
+    P.text(0, 33, fit(`${them.name} ${hhmm(local(tzOf(them), t))} · ${ps.text}`, w, 12), { size: 12, fill: LOCK.color, opacity: LOCK.mid });
+  }
+  lockBars(P, state, order, t, 46);
+  return P.svg(describe(state, order, t), w, h);
+}
 /** 網頁用：大型的 SVG（prototype、設定頁預覽） */
 export function renderLargeSvg(state, variant, order, t, opts) {
   return renderLarge(svgPainter(), state, variant, order, t, opts).svg(describe(state, order, t), LARGE.w, LARGE.h);
@@ -1446,14 +1477,14 @@ export function renderSmallSvg(state, order, t, opts) {
 }
 export function renderWith(P, state, variant, order, t, opts = {}) {
   const me = state.people[order[0]];
-  state = prep(state, order, t, opts);
+  const pr = prep(state, order, t, opts), { TH, FX } = pr; state = pr.state;
   if (!opts.glass) P.rect(0, 0, SIZE.w, SIZE.h, { fill: TH.bg });   // 底色由風格決定
   // 示範另一半（只有網頁首頁開，小工具不開）：長條、框、刻度用示範的人算；底列、大字倒數照舊是「未加入」
   if (opts.demo && !state.people[order[1]].tz) {
     const people = state.people.slice(); people[order[1]] = demoPartner(state, order[1], t);
     opts = { ...opts, demoPi: order[1], realState: state }; state = { ...state, people };
   }
-  (VARIANTS[variant || me.variant] ?? VARIANTS.A).render(P, state, order, t, { ...opts, me: order[0] });
+  (VARIANTS[variant || me.variant] ?? VARIANTS.A).render(P, state, order, t, { ...opts, me: order[0], TH, FX });
   return P;
 }
 

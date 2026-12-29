@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { sleepIntervals, workIntervals, sleepingAt, workingAt, personStatus, status, timeline, overlapWindows, tonightInfo, tonightKey,
-  zoned, THEMES, H, MIN, DAY, local } from '../public/core.mjs';
+  overlapSpans, zoned, THEMES, H, MIN, DAY, local } from '../public/core.mjs';
 import { defaultState, applyPersonPatch, tonightDate } from '../src/state.js';
 
 const iso = t => new Date(t).toISOString().slice(0, 16);
@@ -13,6 +13,16 @@ test('zoned：牆上時間 → 絕對時間（日光節約時間前後、半小�
   assert.equal(iso(zoned(NY, 2027, 3, 13, 23, 0)), '2027-03-14T04:00');  // 前一晚：EST
   assert.equal(iso(zoned(NY, 2027, 11, 7, 8, 0)), '2027-11-07T13:00');   // 秋天退回 EST
   assert.equal(iso(zoned('Asia/Kolkata', 2026, 12, 24, 7, 7)), '2026-12-24T01:37');
+});
+
+test('共同時光：起點在跨夜睡眠內，行事曆起訖不在五分鐘刻度', () => {
+  const at = (h, m) => zoned(TPE, 2026, 12, 24, h, m);
+  const s = defaultState(TPE);
+  for (const p of s.people) Object.assign(p, { tz: TPE, sleepStart: '23:17', sleepEnd: '07:03' });
+  Object.assign(s.people[0], { calShare: true, busy: [[at(8, 11), at(8, 29)]] });
+  assert.deepEqual(overlapSpans(s, at(6, 0), at(9, 0)), [
+    [at(7, 3), at(8, 11)], [at(8, 29), at(9, 0)]
+  ]);
 });
 
 test('睡眠區段：跨午夜、日光節約時間那晚只睡 7 小時', () => {

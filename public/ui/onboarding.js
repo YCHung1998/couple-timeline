@@ -1,5 +1,6 @@
 // 新手引導（v1.2 邊做邊學，4 步）：名字 → 作息（真的時間軸當場跟著變）→ 聯絡（選好當場試按）→ 送第一顆 ♥／分享邀請連結。
 import { dropDangling, cjkSpace, renderWidget, overlapWindows, durZh, CONTACT_KINDS, inAppBrowser, demoPartner, tr } from '../core.mjs';
+import { bindDevice } from './device.js';
 import { zoneInfo } from '../tzpick.mjs';
 import { $, me, deviceTz, ctx, hooks, reduceMotion } from './ctx.js';
 import { patchMe } from './api.js';
@@ -123,6 +124,7 @@ export function onboard() {
     if (step === 1 && !(await patchMe(mine()))) { $('ob-err').textContent = ctx.lastError; return; }
     if (step < last) { go(step + 1); return; }
     if (!(await patchMe({ ...mine(), onboarded: true }))) { $('ob-err').textContent = ctx.lastError; return; }
+    bindDevice();
     closeModal($('onboard'));
     window.scrollTo({ top: 0 });
     setTimeout(() => toast(joined() ? cjkSpace(tr('完成！可以看到{name}的時間了', { name: them().name })) : tr('完成！')), 250);

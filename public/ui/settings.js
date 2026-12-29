@@ -1,8 +1,9 @@
 // 設定頁（兩層：首層＋子頁）：個人、對方、作息與上班、行事曆、專注模式、通知、外觀、小工具與連結。
-import { BAR_FX, barFxOf, VARIANTS, THEMES, themeOf, colorsFor, calState, calStateFor, agoZh, focusOn, FOCUS_MS, graphemes, notifyOf, cjkSpace, tr, N_, LANGS } from '../core.mjs';
+import { deviceKey } from './device.js';
+import { previewFamily, BAR_FX, barFxOf, VARIANTS, THEMES, themeOf, colorsFor, calState, calStateFor, agoZh, focusOn, FOCUS_MS, graphemes, notifyOf, cjkSpace, tr, N_, LANGS } from '../core.mjs';
 import { savedLang, setLang } from './i18n.js';
 import { zoneInfo } from '../tzpick.mjs';
-import { $, room, me, deviceTz, ORIGIN, WIDGET_HINT, NAME_MAX, ctx, hooks, reduceMotion, addMin, widgetInfo } from './ctx.js';
+import { $, room, me, deviceTz, ORIGIN, WIDGET_HINT, NAME_MAX, ctx, hooks, reduceMotion, addMin, widgetInfo, HOME_ALIGN, homeAlign, setHomeAlign } from './ctx.js';
 import { patchMe, patchShared } from './api.js';
 import { segmented, openModal, closeModal, fieldErr, toast, crossfade, copy, limitInput, CLOSERS, shareInvite } from './a11y.js';
 import { fillTz, wireTzPicker } from './tzsheet.js';
@@ -133,6 +134,8 @@ export function wireSettings() {
   segmented($('barfx'), BAR_FX, barFxOf(ctx.state && ctx.state.people[me]),
     async k => { ctx.state.people[me].barFx = k; hooks.draw(); if (await patchMe({ barFx: k })) toast(tr(WIDGET_HINT)); });
   $('barfx').querySelectorAll('button').forEach((b, i) => { const k = Object.keys(BAR_FX)[i]; b.dataset.k = k; b.insertAdjacentHTML('beforeend', `<i class="fxsw fx-${k}" aria-hidden="true"></i>`); });
+  // 首頁位置（#15）：靠上（預設）／置中；只存在這支手機
+  segmented($('homeAlign'), HOME_ALIGN, homeAlign(), k => { setHomeAlign(k); hooks.draw(); });
   segmented($('variants'), Object.fromEntries(Object.entries(VARIANTS).map(([k, v]) => [k, v.name])), 'A',
     async k => { ctx.state.people[me].variant = k; hooks.draw(); if (await patchMe({ variant: k })) toast(tr(WIDGET_HINT)); });
   $('themes').innerHTML = Object.entries(THEMES).map(([id, T]) =>
@@ -189,11 +192,26 @@ export function wireSettings() {
   };
   // 子頁：首層每列點進去（往左推入），左上「‹ 設定」回來；減少動態效果時只換、不滑
   // 「進階」底下的子頁（data-parent="adv"）左上寫「‹ 進階」，回到進階
+  const previews = $('familyPreview'), glass = $('glassPreview');
+  const refresh = () => {
+    if (!ctx.state || previews.closest('.spage').hidden || $('sheet').hidden || document.hidden) return;
+    const now = Date.now(), frosted = glass.getAttribute('aria-pressed') === 'true';
+    previews.classList.toggle('frosted', frosted);
+    const offset = previews.scrollLeft;
+    previews.innerHTML = ['small', 'medium', 'large', 'accessoryRectangular', 'accessoryCircular'].map(family => {
+      const opts = frosted && ['small','medium'].includes(family) ? { glass: { bg: '#364157' } } : {};
+      return '<div class="' + family + '">' + previewFamily(ctx.state, [me, 1 - me], now, family, opts) + '</div>';
+    }).join('');
+    previews.scrollLeft = offset;
+  };
+  glass.onclick = () => { glass.setAttribute('aria-pressed', String(glass.getAttribute('aria-pressed') !== 'true')); refresh(); };
+  setInterval(refresh, 1000);
   const pages = [...document.querySelectorAll('#sheet .spage')];
   let parent = 'main';
   const go = (id, back = false) => {
     const pg = pages.find(x => x.dataset.page === id) || pages[0];
     pages.forEach(x => { x.hidden = x !== pg; x.classList.remove('in', 'back'); });
+    if (id === 'widget') refresh();
     if (!reduceMotion()) pg.classList.add(back ? 'back' : 'in');
     $('sheetTitle').textContent = pg.dataset.title || tr('設定');
     parent = pg.dataset.parent || 'main';
@@ -228,7 +246,7 @@ export function wireShare() {
   fetch('/widget/loader.js').then(r => r.text()).then(t => { loader = t; });
   // 複製出去的程式已經填好自己的連結，小工具不用再設定 Parameter（格式要跟 loader 自我更新時一致）
   $('copyLoader').onclick = () => loader
-    ? copy(personalLoader(loader, savedLang() ? `${myLink}&lang=${savedLang()}` : myLink), tr('已複製小工具程式'))   // 選了語言：小工具也用同一種
+    ? copy(personalLoader(loader.replace("const DEVICE_KEY = '';", () => `const DEVICE_KEY = ${JSON.stringify(deviceKey())};`), savedLang() ? `${myLink}&lang=${savedLang()}` : myLink), tr('已複製小工具程式'))   // 選了語言：小工具也用同一種
     : toast(tr('還在載入，請再按一次'));
   $('glassBtn').onclick = openGlassSetup;
 }

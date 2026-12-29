@@ -4,7 +4,8 @@
 //   1. 程式裡 tr('…')、N_('…') 的第一個參數（tr(條件 ? '甲' : '乙', …) 兩個都算）
 //   2. core.mjs、tzpick.mjs 裡放在表格的字（狀態、城市、風格、樣式、星期…），用的地方才 tr(表格[k])
 //   3. index.html 的文字、placeholder／aria-label／title／data-title；標 data-i18n-html 的整段 HTML
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { readFileSync, writeFileSync, readdirSync, realpathSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const read = p => readFileSync(new URL(p, root), 'utf8');
@@ -60,7 +61,7 @@ export async function extract() {
 }
 export const placeholders = s => [...String(s).matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const msgs = await extract();
   writeFileSync(new URL('public/locales/messages.json', root), JSON.stringify(msgs, null, 1) + '\n');
   console.log(`public/locales/messages.json：${Object.keys(msgs).length} 句要翻`);

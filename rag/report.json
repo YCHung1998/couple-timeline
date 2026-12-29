@@ -1,18 +1,18 @@
 {
- "ragVersion": "82c08a484f28",
+ "ragVersion": "512122bdb011",
  "retriever": "keyword（bigram × IDF ＋ 標題加權 ＋ 同義詞 ＋ Android 意圖路由）",
  "threshold": 2,
  "k": 5,
- "chunks": 79,
+ "chunks": 84,
  "questions": 99,
  "overall": {
   "n": 99,
   "inScope": 89,
   "outOfScope": 10,
-  "hit1": 0.764,
+  "hit1": 0.775,
   "hit3": 0.921,
-  "hit5": 1,
-  "mrr": 0.859,
+  "hit5": 0.989,
+  "mrr": 0.862,
   "oosRejected": 0.9,
   "falseRejected": 0
  },
@@ -23,9 +23,9 @@
    "inScope": 41,
    "outOfScope": 0,
    "hit1": 0.805,
-   "hit3": 0.902,
+   "hit3": 0.927,
    "hit5": 1,
-   "mrr": 0.876,
+   "mrr": 0.878,
    "oosRejected": null,
    "falseRejected": 0
   },
@@ -58,10 +58,10 @@
    "n": 8,
    "inScope": 8,
    "outOfScope": 0,
-   "hit1": 0.5,
-   "hit3": 1,
-   "hit5": 1,
-   "mrr": 0.729,
+   "hit1": 0.625,
+   "hit3": 0.875,
+   "hit5": 0.875,
+   "mrr": 0.75,
    "oosRejected": null,
    "falseRejected": 0
   },
@@ -97,9 +97,9 @@
    "inScope": 22,
    "outOfScope": 0,
    "hit1": 0.682,
-   "hit3": 0.818,
+   "hit3": 0.864,
    "hit5": 1,
-   "mrr": 0.791,
+   "mrr": 0.795,
    "oosRejected": null,
    "falseRejected": 0
   },
@@ -144,10 +144,10 @@
    "n": 8,
    "inScope": 8,
    "outOfScope": 0,
-   "hit1": 0.5,
-   "hit3": 1,
-   "hit5": 1,
-   "mrr": 0.729,
+   "hit1": 0.625,
+   "hit3": 0.875,
+   "hit5": 0.875,
+   "mrr": 0.75,
    "oosRejected": null,
    "falseRejected": 0
   },
@@ -197,7 +197,7 @@
   },
   {
    "threshold": 1.6,
-   "oosRejected": 0.9,
+   "oosRejected": 0.8,
    "falseRejected": 0
   },
   {
@@ -218,18 +218,23 @@
   {
    "threshold": 3,
    "oosRejected": 1,
-   "falseRejected": 0.135
+   "falseRejected": 0.124
   }
  ],
  "coverage": {
-  "asked": 75,
-  "total": 79,
-  "rate": 0.949,
+  "asked": 79,
+  "total": 84,
+  "rate": 0.94,
   "uncovered": [
    {
     "id": "widget-7",
     "title": "主畫面小工具安裝",
     "heading": "毛玻璃背景（透出桌布）"
+   },
+   {
+    "id": "privacy-5",
+    "title": "隱私總覽",
+    "heading": "裝置與保存期限"
    },
    {
     "id": "calendar-4",
@@ -248,7 +253,9 @@
    }
   ]
  },
- "misses": [],
+ "misses": [
+  "q087"
+ ],
  "rows": [
   {
    "id": "q001",
@@ -261,14 +268,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 13.071,
+   "top": 13.307,
    "rejected": false,
    "retrieved": [
     {
      "id": "about-3",
      "title": "這是什麼",
      "heading": "解決什麼問題：一個例子",
-     "score": 13.071,
+     "score": 13.307,
      "routed": false,
      "ok": true
     },
@@ -276,7 +283,7 @@
      "id": "about-1",
      "title": "這是什麼",
      "heading": "開頭",
-     "score": 3.719,
+     "score": 3.815,
      "routed": false,
      "ok": true
     },
@@ -284,7 +291,7 @@
      "id": "about-6",
      "title": "這是什麼",
      "heading": "三分鐘開始",
-     "score": 3.636,
+     "score": 3.729,
      "routed": false,
      "ok": true
     },
@@ -292,7 +299,7 @@
      "id": "about-2",
      "title": "這是什麼",
      "heading": "給誰用",
-     "score": 3.118,
+     "score": 3.198,
      "routed": false,
      "ok": true
     },
@@ -300,7 +307,7 @@
      "id": "about-5",
      "title": "這是什麼",
      "heading": "要錢嗎？要準備什麼？",
-     "score": 3.091,
+     "score": 3.198,
      "routed": false,
      "ok": true
     }
@@ -318,14 +325,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 13.071,
+   "top": 13.307,
    "rejected": false,
    "retrieved": [
     {
      "id": "about-3",
      "title": "這是什麼",
      "heading": "解決什麼問題：一個例子",
-     "score": 13.071,
+     "score": 13.307,
      "routed": false,
      "ok": true
     },
@@ -333,7 +340,7 @@
      "id": "about-1",
      "title": "這是什麼",
      "heading": "開頭",
-     "score": 3.719,
+     "score": 3.815,
      "routed": false,
      "ok": true
     },
@@ -341,15 +348,7 @@
      "id": "about-6",
      "title": "這是什麼",
      "heading": "三分鐘開始",
-     "score": 3.636,
-     "routed": false,
-     "ok": true
-    },
-    {
-     "id": "about-5",
-     "title": "這是什麼",
-     "heading": "要錢嗎？要準備什麼？",
-     "score": 3.396,
+     "score": 3.729,
      "routed": false,
      "ok": true
     },
@@ -357,7 +356,15 @@
      "id": "about-4",
      "title": "這是什麼",
      "heading": "會做什麼、不做什麼：不是聊天 App",
-     "score": 3.226,
+     "score": 3.33,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "about-2",
+     "title": "這是什麼",
+     "heading": "給誰用",
+     "score": 3.198,
      "routed": false,
      "ok": true
     }
@@ -375,14 +382,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 5.239,
+   "top": 5.318,
    "rejected": false,
    "retrieved": [
     {
      "id": "about-2",
      "title": "這是什麼",
      "heading": "給誰用",
-     "score": 5.239,
+     "score": 5.318,
      "routed": false,
      "ok": true
     },
@@ -390,7 +397,7 @@
      "id": "lost-1",
      "title": "換手機或連結弄丟",
      "heading": "開頭",
-     "score": 0.958,
+     "score": 0.936,
      "routed": false,
      "ok": false
     },
@@ -398,7 +405,7 @@
      "id": "calendar-1",
      "title": "分享忙碌時段（行事曆）",
      "heading": "開頭",
-     "score": 0.839,
+     "score": 0.82,
      "routed": false,
      "ok": false
     },
@@ -406,7 +413,7 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 0.793,
+     "score": 0.775,
      "routed": false,
      "ok": false
     },
@@ -414,7 +421,7 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 0.775,
+     "score": 0.766,
      "routed": false,
      "ok": false
     }
@@ -432,14 +439,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 5.239,
+   "top": 5.318,
    "rejected": false,
    "retrieved": [
     {
      "id": "about-2",
      "title": "這是什麼",
      "heading": "給誰用",
-     "score": 5.239,
+     "score": 5.318,
      "routed": false,
      "ok": true
     }
@@ -457,14 +464,14 @@
    "go": null,
    "oos": false,
    "rank": 2,
-   "top": 4.401,
+   "top": 4.518,
    "rejected": false,
    "retrieved": [
     {
      "id": "about-6",
      "title": "這是什麼",
      "heading": "三分鐘開始",
-     "score": 4.401,
+     "score": 4.518,
      "routed": false,
      "ok": false
     },
@@ -472,7 +479,7 @@
      "id": "about-2",
      "title": "這是什麼",
      "heading": "給誰用",
-     "score": 4.276,
+     "score": 4.377,
      "routed": false,
      "ok": true
     },
@@ -480,7 +487,7 @@
      "id": "about-1",
      "title": "這是什麼",
      "heading": "開頭",
-     "score": 3.832,
+     "score": 3.927,
      "routed": false,
      "ok": false
     },
@@ -488,7 +495,7 @@
      "id": "about-3",
      "title": "這是什麼",
      "heading": "解決什麼問題：一個例子",
-     "score": 3.66,
+     "score": 3.741,
      "routed": false,
      "ok": false
     },
@@ -496,7 +503,7 @@
      "id": "about-5",
      "title": "這是什麼",
      "heading": "要錢嗎？要準備什麼？",
-     "score": 3.185,
+     "score": 3.292,
      "routed": false,
      "ok": false
     }
@@ -515,14 +522,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 13.071,
+   "top": 13.307,
    "rejected": false,
    "retrieved": [
     {
      "id": "about-3",
      "title": "這是什麼",
      "heading": "解決什麼問題：一個例子",
-     "score": 13.071,
+     "score": 13.307,
      "routed": false,
      "ok": true
     },
@@ -530,7 +537,7 @@
      "id": "about-4",
      "title": "這是什麼",
      "heading": "會做什麼、不做什麼：不是聊天 App",
-     "score": 4.369,
+     "score": 4.482,
      "routed": false,
      "ok": true
     },
@@ -538,7 +545,7 @@
      "id": "about-1",
      "title": "這是什麼",
      "heading": "開頭",
-     "score": 3.719,
+     "score": 3.815,
      "routed": false,
      "ok": false
     },
@@ -546,7 +553,7 @@
      "id": "about-6",
      "title": "這是什麼",
      "heading": "三分鐘開始",
-     "score": 3.636,
+     "score": 3.729,
      "routed": false,
      "ok": false
     },
@@ -554,7 +561,7 @@
      "id": "about-2",
      "title": "這是什麼",
      "heading": "給誰用",
-     "score": 3.118,
+     "score": 3.198,
      "routed": false,
      "ok": false
     }
@@ -572,14 +579,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 13.071,
+   "top": 13.307,
    "rejected": false,
    "retrieved": [
     {
      "id": "about-3",
      "title": "這是什麼",
      "heading": "解決什麼問題：一個例子",
-     "score": 13.071,
+     "score": 13.307,
      "routed": false,
      "ok": true
     },
@@ -587,7 +594,7 @@
      "id": "contact-3",
      "title": "聯絡與想你",
      "heading": "他不方便的時候",
-     "score": 4.546,
+     "score": 4.554,
      "routed": false,
      "ok": false
     },
@@ -595,7 +602,7 @@
      "id": "about-1",
      "title": "這是什麼",
      "heading": "開頭",
-     "score": 3.719,
+     "score": 3.815,
      "routed": false,
      "ok": false
     },
@@ -603,7 +610,7 @@
      "id": "about-6",
      "title": "這是什麼",
      "heading": "三分鐘開始",
-     "score": 3.636,
+     "score": 3.729,
      "routed": false,
      "ok": false
     },
@@ -611,7 +618,7 @@
      "id": "about-4",
      "title": "這是什麼",
      "heading": "會做什麼、不做什麼：不是聊天 App",
-     "score": 3.633,
+     "score": 3.692,
      "routed": false,
      "ok": false
     }
@@ -629,14 +636,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 2.15,
+   "top": 2.188,
    "rejected": false,
    "retrieved": [
     {
      "id": "about-4",
      "title": "這是什麼",
      "heading": "會做什麼、不做什麼：不是聊天 App",
-     "score": 2.15,
+     "score": 2.188,
      "routed": false,
      "ok": true
     },
@@ -644,7 +651,7 @@
      "id": "calendar-6",
      "title": "分享忙碌時段（行事曆）",
      "heading": "多久更新一次",
-     "score": 1.314,
+     "score": 1.334,
      "routed": false,
      "ok": false
     },
@@ -652,7 +659,7 @@
      "id": "contact-1",
      "title": "聯絡與想你",
      "heading": "「聯絡」按鈕",
-     "score": 1.034,
+     "score": 1.053,
      "routed": false,
      "ok": false
     }
@@ -671,14 +678,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 3.536,
+   "top": 3.627,
    "rejected": false,
    "retrieved": [
     {
      "id": "about-5",
      "title": "這是什麼",
      "heading": "要錢嗎？要準備什麼？",
-     "score": 3.536,
+     "score": 3.627,
      "routed": false,
      "ok": true
     },
@@ -686,7 +693,7 @@
      "id": "notify-3",
      "title": "通知",
      "heading": "怎麼開",
-     "score": 1.694,
+     "score": 1.701,
      "routed": false,
      "ok": false
     },
@@ -694,7 +701,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 1.651,
+     "score": 1.658,
      "routed": false,
      "ok": false
     },
@@ -702,7 +709,7 @@
      "id": "widget-8",
      "title": "主畫面小工具安裝",
      "heading": "常見問題",
-     "score": 1.354,
+     "score": 1.359,
      "routed": false,
      "ok": false
     },
@@ -710,12 +717,12 @@
      "id": "lost-1",
      "title": "換手機或連結弄丟",
      "heading": "開頭",
-     "score": 1.23,
+     "score": 1.256,
      "routed": false,
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 免費，不用註冊帳號、不用下載 App：用 Safari 打開網址就能用。\n· 他也要裝嗎？不用裝 App，但兩個人都要打開：一個人建立空間，把邀請連結傳給對方，對方點開才會出現在畫面上，見 邀請對方（見〈邀請對方〉）。\n· iPhone：想在主畫面放小工具，得另外裝免費的 Scriptable，見 小工具安裝（見〈小工具安裝〉）。Android 打得開網站，但不支援，見 Android 手機（見〈Android 手機〉）。\n[看〈這是什麼〉](guide:about)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 免費，不用註冊帳號、不用下載 App：用 Safari 打開網址就能用。\n· 他也要裝嗎？不用裝 App，但兩個人都要打開：一個人建立空間，把邀請連結傳給對方，對方點開才會出現在畫面上，見 邀請對方（見〈邀請對方〉）。\n· iPhone：想在主畫面放小工具，得另外裝免費的 Scriptable，見 小工具安裝（見〈小工具安裝〉）。\n· Android · 使用 Chrome 開啟，見 Android 手機（見〈Android 手機〉…\n[看〈這是什麼〉](guide:about)"
   },
   {
    "id": "q010",
@@ -729,14 +736,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 4.583,
+   "top": 4.814,
    "rejected": false,
    "retrieved": [
     {
      "id": "about-5",
      "title": "這是什麼",
      "heading": "要錢嗎？要準備什麼？",
-     "score": 4.583,
+     "score": 4.814,
      "routed": false,
      "ok": true
     },
@@ -744,7 +751,7 @@
      "id": "travel-1",
      "title": "出差、旅行與時區",
      "heading": "開頭",
-     "score": 1.457,
+     "score": 1.483,
      "routed": false,
      "ok": false
     },
@@ -752,15 +759,7 @@
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 1.207,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "android-2",
-     "title": "Android 手機",
-     "heading": "那 Android 還能做什麼",
-     "score": 1,
+     "score": 1.228,
      "routed": false,
      "ok": false
     },
@@ -768,12 +767,12 @@
      "id": "contact-5",
      "title": "聯絡與想你",
      "heading": "♥（想你）",
-     "score": 0.987,
+     "score": 1.112,
      "routed": false,
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 免費，不用註冊帳號、不用下載 App：用 Safari 打開網址就能用。\n· 他也要裝嗎？不用裝 App，但兩個人都要打開：一個人建立空間，把邀請連結傳給對方，對方點開才會出現在畫面上，見 邀請對方（見〈邀請對方〉）。\n· iPhone：想在主畫面放小工具，得另外裝免費的 Scriptable，見 小工具安裝（見〈小工具安裝〉）。Android 打得開網站，但不支援，見 Android 手機（見〈Android 手機〉）。\n[看〈這是什麼〉](guide:about)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 免費，不用註冊帳號、不用下載 App：用 Safari 打開網址就能用。\n· 他也要裝嗎？不用裝 App，但兩個人都要打開：一個人建立空間，把邀請連結傳給對方，對方點開才會出現在畫面上，見 邀請對方（見〈邀請對方〉）。\n· iPhone：想在主畫面放小工具，得另外裝免費的 Scriptable，見 小工具安裝（見〈小工具安裝〉）。\n· Android · 使用 Chrome 開啟，見 Android 手機（見〈Android 手機〉…\n[看〈這是什麼〉](guide:about)"
   },
   {
    "id": "q011",
@@ -786,14 +785,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 13.071,
+   "top": 13.307,
    "rejected": false,
    "retrieved": [
     {
      "id": "about-3",
      "title": "這是什麼",
      "heading": "解決什麼問題：一個例子",
-     "score": 13.071,
+     "score": 13.307,
      "routed": false,
      "ok": true
     },
@@ -801,7 +800,7 @@
      "id": "about-1",
      "title": "這是什麼",
      "heading": "開頭",
-     "score": 3.719,
+     "score": 3.815,
      "routed": false,
      "ok": true
     },
@@ -809,7 +808,7 @@
      "id": "about-6",
      "title": "這是什麼",
      "heading": "三分鐘開始",
-     "score": 3.636,
+     "score": 3.729,
      "routed": false,
      "ok": true
     },
@@ -817,7 +816,7 @@
      "id": "about-2",
      "title": "這是什麼",
      "heading": "給誰用",
-     "score": 3.118,
+     "score": 3.198,
      "routed": false,
      "ok": true
     },
@@ -825,7 +824,7 @@
      "id": "about-5",
      "title": "這是什麼",
      "heading": "要錢嗎？要準備什麼？",
-     "score": 3.091,
+     "score": 3.198,
      "routed": false,
      "ok": true
     }
@@ -844,14 +843,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 3.977,
+   "top": 4.018,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-6",
      "title": "主畫面小工具安裝",
      "heading": "看懂畫面",
-     "score": 3.977,
+     "score": 4.018,
      "routed": false,
      "ok": true
     },
@@ -859,7 +858,7 @@
      "id": "about-3",
      "title": "這是什麼",
      "heading": "解決什麼問題：一個例子",
-     "score": 3.617,
+     "score": 3.665,
      "routed": false,
      "ok": false
     },
@@ -867,7 +866,7 @@
      "id": "about-4",
      "title": "這是什麼",
      "heading": "會做什麼、不做什麼：不是聊天 App",
-     "score": 3.456,
+     "score": 3.502,
      "routed": false,
      "ok": false
     },
@@ -875,7 +874,7 @@
      "id": "about-1",
      "title": "這是什麼",
      "heading": "開頭",
-     "score": 3.147,
+     "score": 3.182,
      "routed": false,
      "ok": false
     },
@@ -883,7 +882,7 @@
      "id": "about-6",
      "title": "這是什麼",
      "heading": "三分鐘開始",
-     "score": 3.076,
+     "score": 3.11,
      "routed": false,
      "ok": false
     }
@@ -902,14 +901,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 5.34,
+   "top": 5.416,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-6",
      "title": "主畫面小工具安裝",
      "heading": "看懂畫面",
-     "score": 5.34,
+     "score": 5.416,
      "routed": false,
      "ok": true
     },
@@ -917,7 +916,7 @@
      "id": "calendar-1",
      "title": "分享忙碌時段（行事曆）",
      "heading": "開頭",
-     "score": 2.943,
+     "score": 2.977,
      "routed": false,
      "ok": false
     },
@@ -925,15 +924,7 @@
      "id": "calendar-3",
      "title": "分享忙碌時段（行事曆）",
      "heading": "怎麼開",
-     "score": 1.648,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "home-4",
-     "title": "加入主畫面",
-     "heading": "加錯了、想重來",
-     "score": 1.472,
+     "score": 1.682,
      "routed": false,
      "ok": false
     },
@@ -941,9 +932,17 @@
      "id": "privacy-1",
      "title": "隱私總覽",
      "heading": "對方看得到",
-     "score": 1.47,
+     "score": 1.481,
      "routed": false,
      "ok": true
+    },
+    {
+     "id": "home-4",
+     "title": "加入主畫面",
+     "heading": "加錯了、想重來",
+     "score": 1.45,
+     "routed": false,
+     "ok": false
     }
    ],
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n看到的：意思 \n 黃色框（設定 → 進階 →「顏色」→「共同時光」可以換色）：共同時光：兩個人都醒著、而且行事曆上都沒排事 \n 虛線框：兩人都醒著，但都排了行程 \n 長條上的斜線：行事曆上有事、或上班時間 \n 橘色「上班中」：照你們設定的上班時間，現在在上班 \n 名字旁的灰色「醒著」：照作息是醒著的、行事曆上沒排事（不代表一定能馬上回你） \n 灰色「通常在睡」：照設定的作息，這時候通常在睡（不是真的偵測到在睡） \n 橘色「忙到 16:0…\n[看〈主畫面小工具安裝〉](guide:widget)"
@@ -960,14 +959,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 4.819,
+   "top": 4.937,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-6",
      "title": "主畫面小工具安裝",
      "heading": "看懂畫面",
-     "score": 4.819,
+     "score": 4.937,
      "routed": false,
      "ok": true
     },
@@ -975,7 +974,7 @@
      "id": "privacy-1",
      "title": "隱私總覽",
      "heading": "對方看得到",
-     "score": 3.159,
+     "score": 3.261,
      "routed": false,
      "ok": false
     },
@@ -983,7 +982,7 @@
      "id": "schedule-5",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "上班時間",
-     "score": 2.892,
+     "score": 2.984,
      "routed": false,
      "ok": true
     },
@@ -991,7 +990,7 @@
      "id": "calendar-4",
      "title": "分享忙碌時段（行事曆）",
      "heading": "四種狀態",
-     "score": 2.843,
+     "score": 2.934,
      "routed": false,
      "ok": false
     },
@@ -999,7 +998,7 @@
      "id": "start-1",
      "title": "開始使用",
      "heading": "開頭",
-     "score": 2.762,
+     "score": 2.85,
      "routed": false,
      "ok": false
     }
@@ -1018,14 +1017,14 @@
    "go": "contact",
    "oos": false,
    "rank": 1,
-   "top": 2.249,
+   "top": 2.303,
    "rejected": false,
    "retrieved": [
     {
      "id": "start-1",
      "title": "開始使用",
      "heading": "開頭",
-     "score": 2.249,
+     "score": 2.303,
      "routed": false,
      "ok": true
     },
@@ -1033,7 +1032,7 @@
      "id": "trouble-6",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 按「聯絡」打開的是我自己的 LINE 個人頁",
-     "score": 1.595,
+     "score": 1.645,
      "routed": false,
      "ok": false
     },
@@ -1041,7 +1040,7 @@
      "id": "about-4",
      "title": "這是什麼",
      "heading": "會做什麼、不做什麼：不是聊天 App",
-     "score": 1.494,
+     "score": 1.532,
      "routed": false,
      "ok": false
     },
@@ -1049,7 +1048,7 @@
      "id": "invite-3",
      "title": "邀請對方",
      "heading": "在 LINE 裡點開的？",
-     "score": 1.466,
+     "score": 1.512,
      "routed": false,
      "ok": false
     },
@@ -1057,7 +1056,7 @@
      "id": "contact-2",
      "title": "聯絡與想你",
      "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 1.412,
+     "score": 1.456,
      "routed": false,
      "ok": false
     }
@@ -1076,14 +1075,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 7.673,
+   "top": 7.819,
    "rejected": false,
    "retrieved": [
     {
      "id": "contact-1",
      "title": "聯絡與想你",
      "heading": "「聯絡」按鈕",
-     "score": 7.673,
+     "score": 7.819,
      "routed": false,
      "ok": true
     },
@@ -1091,7 +1090,7 @@
      "id": "contact-2",
      "title": "聯絡與想你",
      "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 6.82,
+     "score": 7.037,
      "routed": false,
      "ok": true
     },
@@ -1099,7 +1098,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 4.485,
+     "score": 4.582,
      "routed": false,
      "ok": false
     },
@@ -1107,7 +1106,7 @@
      "id": "contact-5",
      "title": "聯絡與想你",
      "heading": "♥（想你）",
-     "score": 3.895,
+     "score": 3.973,
      "routed": false,
      "ok": false
     },
@@ -1115,7 +1114,7 @@
      "id": "contact-3",
      "title": "聯絡與想你",
      "heading": "他不方便的時候",
-     "score": 3.597,
+     "score": 3.604,
      "routed": false,
      "ok": false
     }
@@ -1133,14 +1132,14 @@
    "go": "contact",
    "oos": false,
    "rank": 1,
-   "top": 7.61,
+   "top": 7.634,
    "rejected": false,
    "retrieved": [
     {
      "id": "contact-2",
      "title": "聯絡與想你",
      "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 7.61,
+     "score": 7.634,
      "routed": false,
      "ok": true
     },
@@ -1148,7 +1147,7 @@
      "id": "trouble-6",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 按「聯絡」打開的是我自己的 LINE 個人頁",
-     "score": 5.698,
+     "score": 5.761,
      "routed": false,
      "ok": false
     },
@@ -1156,7 +1155,7 @@
      "id": "contact-1",
      "title": "聯絡與想你",
      "heading": "「聯絡」按鈕",
-     "score": 3.121,
+     "score": 3.13,
      "routed": false,
      "ok": false
     },
@@ -1164,7 +1163,7 @@
      "id": "invite-3",
      "title": "邀請對方",
      "heading": "在 LINE 裡點開的？",
-     "score": 2.573,
+     "score": 2.665,
      "routed": false,
      "ok": false
     },
@@ -1172,7 +1171,7 @@
      "id": "about-4",
      "title": "這是什麼",
      "heading": "會做什麼、不做什麼：不是聊天 App",
-     "score": 2.341,
+     "score": 2.416,
      "routed": false,
      "ok": false
     }
@@ -1191,14 +1190,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 3.583,
+   "top": 3.606,
    "rejected": false,
    "retrieved": [
     {
      "id": "contact-5",
      "title": "聯絡與想你",
      "heading": "♥（想你）",
-     "score": 3.583,
+     "score": 3.606,
      "routed": false,
      "ok": true
     },
@@ -1206,7 +1205,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.07,
+     "score": 3.11,
      "routed": false,
      "ok": false
     },
@@ -1214,7 +1213,7 @@
      "id": "contact-3",
      "title": "聯絡與想你",
      "heading": "他不方便的時候",
-     "score": 1.731,
+     "score": 1.775,
      "routed": false,
      "ok": false
     },
@@ -1222,15 +1221,15 @@
      "id": "contact-2",
      "title": "聯絡與想你",
      "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 1.723,
+     "score": 1.767,
      "routed": false,
      "ok": false
     },
     {
-     "id": "trouble-10",
-     "title": "疑難排解",
-     "heading": "♥ 不能按",
-     "score": 1.442,
+     "id": "contact-1",
+     "title": "聯絡與想你",
+     "heading": "「聯絡」按鈕",
+     "score": 1.449,
      "routed": false,
      "ok": false
     }
@@ -1250,14 +1249,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 4.229,
+   "top": 4.224,
    "rejected": false,
    "retrieved": [
     {
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 4.229,
+     "score": 4.224,
      "routed": false,
      "ok": true
     },
@@ -1265,7 +1264,7 @@
      "id": "notify-4",
      "title": "通知",
      "heading": "會不會很吵",
-     "score": 3.196,
+     "score": 3.175,
      "routed": false,
      "ok": true
     },
@@ -1273,23 +1272,23 @@
      "id": "notify-1",
      "title": "通知",
      "heading": "開頭",
-     "score": 2.974,
+     "score": 2.917,
      "routed": false,
      "ok": true
+    },
+    {
+     "id": "android-4",
+     "title": "Android 手機",
+     "heading": "通知與小工具",
+     "score": 2.601,
+     "routed": false,
+     "ok": false
     },
     {
      "id": "notify-5",
      "title": "通知",
      "heading": "關掉",
-     "score": 2.513,
-     "routed": false,
-     "ok": true
-    },
-    {
-     "id": "notify-2",
-     "title": "通知",
-     "heading": "有哪幾種",
-     "score": 2.232,
+     "score": 2.465,
      "routed": false,
      "ok": true
     }
@@ -1307,30 +1306,22 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 2.509,
+   "top": 2.547,
    "rejected": false,
    "retrieved": [
     {
      "id": "contact-5",
      "title": "聯絡與想你",
      "heading": "♥（想你）",
-     "score": 2.509,
+     "score": 2.547,
      "routed": false,
      "ok": true
-    },
-    {
-     "id": "privacy-2",
-     "title": "隱私總覽",
-     "heading": "對方看不到",
-     "score": 1.138,
-     "routed": false,
-     "ok": false
     },
     {
      "id": "notify-2",
      "title": "通知",
      "heading": "有哪幾種",
-     "score": 1.04,
+     "score": 1.06,
      "routed": false,
      "ok": false
     },
@@ -1338,7 +1329,7 @@
      "id": "calendar-6",
      "title": "分享忙碌時段（行事曆）",
      "heading": "多久更新一次",
-     "score": 1.034,
+     "score": 1.054,
      "routed": false,
      "ok": false
     },
@@ -1346,7 +1337,15 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 0.982,
+     "score": 1.001,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "privacy-2",
+     "title": "隱私總覽",
+     "heading": "對方看不到",
+     "score": 0.899,
      "routed": false,
      "ok": false
     }
@@ -1365,14 +1364,14 @@
    "go": "invite",
    "oos": false,
    "rank": 1,
-   "top": 3.107,
+   "top": 3.339,
    "rejected": false,
    "retrieved": [
     {
      "id": "invite-2",
      "title": "邀請對方",
      "heading": "邀請他",
-     "score": 3.107,
+     "score": 3.339,
      "routed": false,
      "ok": true
     },
@@ -1380,7 +1379,7 @@
      "id": "invite-1",
      "title": "邀請對方",
      "heading": "建立（其中一個人做就好）",
-     "score": 2.622,
+     "score": 2.781,
      "routed": false,
      "ok": true
     },
@@ -1388,15 +1387,7 @@
      "id": "invite-3",
      "title": "邀請對方",
      "heading": "在 LINE 裡點開的？",
-     "score": 1.611,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "android-3",
-     "title": "Android 手機",
-     "heading": "在 Android 上看到怪怪的",
-     "score": 1.152,
+     "score": 1.657,
      "routed": false,
      "ok": false
     },
@@ -1404,7 +1395,15 @@
      "id": "contact-2",
      "title": "聯絡與想你",
      "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 1.047,
+     "score": 1.161,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "trouble-10",
+     "title": "疑難排解",
+     "heading": "♥ 不能按",
+     "score": 1.001,
      "routed": false,
      "ok": false
     }
@@ -1421,15 +1420,15 @@
    ],
    "go": null,
    "oos": false,
-   "rank": 4,
-   "top": 3.872,
+   "rank": 3,
+   "top": 3.894,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-2",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 他打開後，畫面上是我的名字",
-     "score": 3.872,
+     "score": 3.894,
      "routed": false,
      "ok": false
     },
@@ -1437,15 +1436,7 @@
      "id": "trouble-10",
      "title": "疑難排解",
      "heading": "♥ 不能按",
-     "score": 2.764,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "lost-4",
-     "title": "換手機或連結弄丟",
-     "heading": "連結弄丟了",
-     "score": 2.554,
+     "score": 2.762,
      "routed": false,
      "ok": false
     },
@@ -1453,15 +1444,23 @@
      "id": "invite-2",
      "title": "邀請對方",
      "heading": "邀請他",
-     "score": 2.538,
+     "score": 2.556,
      "routed": false,
      "ok": true
+    },
+    {
+     "id": "lost-4",
+     "title": "換手機或連結弄丟",
+     "heading": "連結弄丟了",
+     "score": 2.509,
+     "routed": false,
+     "ok": false
     },
     {
      "id": "about-6",
      "title": "這是什麼",
      "heading": "三分鐘開始",
-     "score": 2.324,
+     "score": 2.322,
      "routed": false,
      "ok": false
     }
@@ -1481,14 +1480,14 @@
    "go": null,
    "oos": false,
    "rank": 4,
-   "top": 4.26,
+   "top": 4.297,
    "rejected": false,
    "retrieved": [
     {
      "id": "travel-1",
      "title": "出差、旅行與時區",
      "heading": "開頭",
-     "score": 4.26,
+     "score": 4.297,
      "routed": false,
      "ok": false
     },
@@ -1496,7 +1495,7 @@
      "id": "notify-1",
      "title": "通知",
      "heading": "開頭",
-     "score": 2.903,
+     "score": 2.873,
      "routed": false,
      "ok": false
     },
@@ -1504,7 +1503,7 @@
      "id": "notify-5",
      "title": "通知",
      "heading": "關掉",
-     "score": 2.453,
+     "score": 2.428,
      "routed": false,
      "ok": false
     },
@@ -1512,15 +1511,15 @@
      "id": "schedule-1",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "開頭",
-     "score": 2.364,
+     "score": 2.374,
      "routed": false,
      "ok": true
     },
     {
-     "id": "notify-2",
+     "id": "notify-6",
      "title": "通知",
-     "heading": "有哪幾種",
-     "score": 2.178,
+     "heading": "網頁推播",
+     "score": 2.276,
      "routed": false,
      "ok": false
     }
@@ -1538,14 +1537,14 @@
    "go": "me",
    "oos": false,
    "rank": 1,
-   "top": 5.998,
+   "top": 6.084,
    "rejected": false,
    "retrieved": [
     {
      "id": "schedule-3",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "週末作息",
-     "score": 5.998,
+     "score": 6.084,
      "routed": false,
      "ok": true
     },
@@ -1553,7 +1552,7 @@
      "id": "schedule-1",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "開頭",
-     "score": 4.555,
+     "score": 4.612,
      "routed": false,
      "ok": false
     },
@@ -1561,7 +1560,7 @@
      "id": "schedule-4",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "只限今晚（今晚晚睡）",
-     "score": 3.467,
+     "score": 3.511,
      "routed": false,
      "ok": false
     },
@@ -1569,7 +1568,7 @@
      "id": "schedule-6",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "對方看得到什麼",
-     "score": 2.929,
+     "score": 2.959,
      "routed": false,
      "ok": false
     },
@@ -1577,7 +1576,7 @@
      "id": "schedule-2",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "平日作息",
-     "score": 2.885,
+     "score": 2.914,
      "routed": false,
      "ok": false
     }
@@ -1595,14 +1594,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 4.805,
+   "top": 4.894,
    "rejected": false,
    "retrieved": [
     {
      "id": "schedule-4",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "只限今晚（今晚晚睡）",
-     "score": 4.805,
+     "score": 4.894,
      "routed": false,
      "ok": true
     },
@@ -1610,7 +1609,7 @@
      "id": "schedule-1",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "開頭",
-     "score": 1.928,
+     "score": 1.974,
      "routed": false,
      "ok": false
     },
@@ -1618,7 +1617,7 @@
      "id": "schedule-6",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "對方看得到什麼",
-     "score": 1.684,
+     "score": 1.725,
      "routed": false,
      "ok": false
     },
@@ -1626,7 +1625,7 @@
      "id": "schedule-2",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "平日作息",
-     "score": 1.658,
+     "score": 1.698,
      "routed": false,
      "ok": false
     },
@@ -1634,7 +1633,7 @@
      "id": "schedule-3",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "週末作息",
-     "score": 1.588,
+     "score": 1.626,
      "routed": false,
      "ok": false
     }
@@ -1652,14 +1651,14 @@
    "go": "me",
    "oos": false,
    "rank": 5,
-   "top": 5.155,
+   "top": 5.179,
    "rejected": false,
    "retrieved": [
     {
      "id": "schedule-6",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "對方看得到什麼",
-     "score": 5.155,
+     "score": 5.179,
      "routed": false,
      "ok": false
     },
@@ -1667,7 +1666,7 @@
      "id": "schedule-1",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "開頭",
-     "score": 3.845,
+     "score": 3.826,
      "routed": false,
      "ok": false
     },
@@ -1675,7 +1674,7 @@
      "id": "schedule-2",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "平日作息",
-     "score": 3.308,
+     "score": 3.291,
      "routed": false,
      "ok": false
     },
@@ -1683,7 +1682,7 @@
      "id": "schedule-3",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "週末作息",
-     "score": 3.166,
+     "score": 3.151,
      "routed": false,
      "ok": false
     },
@@ -1691,7 +1690,7 @@
      "id": "schedule-5",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "上班時間",
-     "score": 3.064,
+     "score": 3.049,
      "routed": false,
      "ok": true
     }
@@ -1710,30 +1709,30 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 2.52,
+   "top": 2.578,
    "rejected": false,
    "retrieved": [
     {
      "id": "travel-2",
      "title": "出差、旅行與時區",
      "heading": "網站會提醒你",
-     "score": 2.52,
+     "score": 2.578,
      "routed": false,
      "ok": true
-    },
-    {
-     "id": "privacy-1",
-     "title": "隱私總覽",
-     "heading": "對方看得到",
-     "score": 1.908,
-     "routed": false,
-     "ok": false
     },
     {
      "id": "travel-3",
      "title": "出差、旅行與時區",
      "heading": "搬家（不是出差）",
-     "score": 1.9,
+     "score": 1.952,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "privacy-1",
+     "title": "隱私總覽",
+     "heading": "對方看得到",
+     "score": 1.949,
      "routed": false,
      "ok": false
     },
@@ -1741,7 +1740,7 @@
      "id": "travel-1",
      "title": "出差、旅行與時區",
      "heading": "開頭",
-     "score": 1.885,
+     "score": 1.936,
      "routed": false,
      "ok": true
     },
@@ -1749,7 +1748,7 @@
      "id": "travel-5",
      "title": "出差、旅行與時區",
      "heading": "日光節約時間",
-     "score": 1.843,
+     "score": 1.893,
      "routed": false,
      "ok": false
     }
@@ -1767,14 +1766,14 @@
    "go": "me",
    "oos": false,
    "rank": 1,
-   "top": 5.092,
+   "top": 5.117,
    "rejected": false,
    "retrieved": [
     {
      "id": "travel-3",
      "title": "出差、旅行與時區",
      "heading": "搬家（不是出差）",
-     "score": 5.092,
+     "score": 5.117,
      "routed": false,
      "ok": true
     },
@@ -1782,7 +1781,7 @@
      "id": "travel-1",
      "title": "出差、旅行與時區",
      "heading": "開頭",
-     "score": 1.708,
+     "score": 1.682,
      "routed": false,
      "ok": false
     },
@@ -1790,7 +1789,7 @@
      "id": "travel-5",
      "title": "出差、旅行與時區",
      "heading": "日光節約時間",
-     "score": 1.67,
+     "score": 1.645,
      "routed": false,
      "ok": false
     },
@@ -1798,7 +1797,7 @@
      "id": "travel-4",
      "title": "出差、旅行與時區",
      "heading": "主畫面小工具",
-     "score": 1.551,
+     "score": 1.528,
      "routed": false,
      "ok": false
     },
@@ -1806,7 +1805,7 @@
      "id": "travel-2",
      "title": "出差、旅行與時區",
      "heading": "網站會提醒你",
-     "score": 1.288,
+     "score": 1.268,
      "routed": false,
      "ok": false
     }
@@ -1824,14 +1823,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 13.384,
+   "top": 13.658,
    "rejected": false,
    "retrieved": [
     {
      "id": "travel-5",
      "title": "出差、旅行與時區",
      "heading": "日光節約時間",
-     "score": 13.384,
+     "score": 13.658,
      "routed": false,
      "ok": true
     },
@@ -1839,7 +1838,7 @@
      "id": "schedule-2",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "平日作息",
-     "score": 6.174,
+     "score": 6.314,
      "routed": false,
      "ok": false
     },
@@ -1847,7 +1846,7 @@
      "id": "notify-4",
      "title": "通知",
      "heading": "會不會很吵",
-     "score": 3.71,
+     "score": 3.781,
      "routed": false,
      "ok": false
     },
@@ -1855,7 +1854,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.037,
+     "score": 3.113,
      "routed": false,
      "ok": false
     },
@@ -1863,7 +1862,7 @@
      "id": "widget-8",
      "title": "主畫面小工具安裝",
      "heading": "常見問題",
-     "score": 2.5,
+     "score": 2.553,
      "routed": false,
      "ok": false
     }
@@ -1882,22 +1881,30 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 5.71,
+   "top": 5.387,
    "rejected": false,
    "retrieved": [
     {
      "id": "lost-3",
      "title": "換手機或連結弄丟",
      "heading": "換新手機",
-     "score": 5.71,
+     "score": 5.387,
      "routed": false,
      "ok": true
+    },
+    {
+     "id": "lost-5",
+     "title": "換手機或連結弄丟",
+     "heading": "需要換新連結時",
+     "score": 2.587,
+     "routed": false,
+     "ok": false
     },
     {
      "id": "invite-2",
      "title": "邀請對方",
      "heading": "邀請他",
-     "score": 1.291,
+     "score": 1.288,
      "routed": false,
      "ok": false
     },
@@ -1905,23 +1912,15 @@
      "id": "invite-1",
      "title": "邀請對方",
      "heading": "建立（其中一個人做就好）",
-     "score": 1.149,
+     "score": 1.171,
      "routed": false,
      "ok": false
     },
     {
-     "id": "lost-2",
-     "title": "換手機或連結弄丟",
-     "heading": "先備份（現在就做）",
-     "score": 0.914,
-     "routed": false,
-     "ok": true
-    },
-    {
-     "id": "lost-1",
-     "title": "換手機或連結弄丟",
-     "heading": "開頭",
-     "score": 0.882,
+     "id": "android-2",
+     "title": "Android 手機",
+     "heading": "那 Android 怎麼加到主畫面",
+     "score": 0.934,
      "routed": false,
      "ok": false
     }
@@ -1939,14 +1938,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 3.687,
+   "top": 3.642,
    "rejected": false,
    "retrieved": [
     {
      "id": "lost-4",
      "title": "換手機或連結弄丟",
      "heading": "連結弄丟了",
-     "score": 3.687,
+     "score": 3.642,
      "routed": false,
      "ok": true
     },
@@ -1954,7 +1953,7 @@
      "id": "lost-2",
      "title": "換手機或連結弄丟",
      "heading": "先備份（現在就做）",
-     "score": 1.25,
+     "score": 1.139,
      "routed": false,
      "ok": false
     },
@@ -1962,7 +1961,7 @@
      "id": "lost-1",
      "title": "換手機或連結弄丟",
      "heading": "開頭",
-     "score": 1.206,
+     "score": 1.099,
      "routed": false,
      "ok": false
     },
@@ -1970,7 +1969,7 @@
      "id": "privacy-4",
      "title": "隱私總覽",
      "heading": "連結就是鑰匙",
-     "score": 1.123,
+     "score": 1.022,
      "routed": false,
      "ok": false
     },
@@ -1978,7 +1977,7 @@
      "id": "contact-2",
      "title": "聯絡與想你",
      "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 1.027,
+     "score": 0.936,
      "routed": false,
      "ok": false
     }
@@ -1997,14 +1996,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 2.859,
+   "top": 2.884,
    "rejected": false,
    "retrieved": [
     {
      "id": "privacy-2",
      "title": "隱私總覽",
      "heading": "對方看不到",
-     "score": 2.859,
+     "score": 2.884,
      "routed": false,
      "ok": true
     },
@@ -2012,7 +2011,7 @@
      "id": "privacy-4",
      "title": "隱私總覽",
      "heading": "連結就是鑰匙",
-     "score": 2.464,
+     "score": 2.47,
      "routed": false,
      "ok": false
     },
@@ -2020,7 +2019,7 @@
      "id": "invite-3",
      "title": "邀請對方",
      "heading": "在 LINE 裡點開的？",
-     "score": 2.342,
+     "score": 2.347,
      "routed": false,
      "ok": false
     },
@@ -2028,7 +2027,7 @@
      "id": "invite-1",
      "title": "邀請對方",
      "heading": "建立（其中一個人做就好）",
-     "score": 2.276,
+     "score": 2.281,
      "routed": false,
      "ok": false
     },
@@ -2036,7 +2035,7 @@
      "id": "privacy-3",
      "title": "隱私總覽",
      "heading": "伺服器存了什麼",
-     "score": 2.246,
+     "score": 2.251,
      "routed": false,
      "ok": false
     }
@@ -2054,22 +2053,30 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 14.41,
+   "top": 13.889,
    "rejected": false,
    "retrieved": [
     {
      "id": "privacy-3",
      "title": "隱私總覽",
      "heading": "伺服器存了什麼",
-     "score": 14.41,
+     "score": 13.889,
      "routed": false,
      "ok": true
+    },
+    {
+     "id": "privacy-5",
+     "title": "隱私總覽",
+     "heading": "裝置與保存期限",
+     "score": 2.058,
+     "routed": false,
+     "ok": false
     },
     {
      "id": "privacy-4",
      "title": "隱私總覽",
      "heading": "連結就是鑰匙",
-     "score": 0.771,
+     "score": 0.795,
      "routed": false,
      "ok": false
     },
@@ -2077,7 +2084,7 @@
      "id": "about-1",
      "title": "這是什麼",
      "heading": "開頭",
-     "score": 0.762,
+     "score": 0.786,
      "routed": false,
      "ok": false
     },
@@ -2085,15 +2092,7 @@
      "id": "schedule-1",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "開頭",
-     "score": 0.745,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "calendar-8",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "隱私提醒",
-     "score": 0.722,
+     "score": 0.768,
      "routed": false,
      "ok": false
     }
@@ -2112,14 +2111,14 @@
    "go": "cal",
    "oos": false,
    "rank": 2,
-   "top": 8.556,
+   "top": 9.429,
    "rejected": false,
    "retrieved": [
     {
      "id": "calendar-7",
      "title": "分享忙碌時段（行事曆）",
      "heading": "關掉",
-     "score": 8.556,
+     "score": 9.429,
      "routed": false,
      "ok": false
     },
@@ -2127,7 +2126,7 @@
      "id": "calendar-1",
      "title": "分享忙碌時段（行事曆）",
      "heading": "開頭",
-     "score": 7.086,
+     "score": 7.81,
      "routed": false,
      "ok": true
     },
@@ -2135,7 +2134,7 @@
      "id": "calendar-8",
      "title": "分享忙碌時段（行事曆）",
      "heading": "隱私提醒",
-     "score": 7.052,
+     "score": 7.772,
      "routed": false,
      "ok": false
     },
@@ -2143,7 +2142,7 @@
      "id": "calendar-6",
      "title": "分享忙碌時段（行事曆）",
      "heading": "多久更新一次",
-     "score": 7.037,
+     "score": 7.743,
      "routed": false,
      "ok": false
     },
@@ -2151,7 +2150,7 @@
      "id": "calendar-5",
      "title": "分享忙碌時段（行事曆）",
      "heading": "哪些行程算「忙碌」",
-     "score": 6.917,
+     "score": 7.61,
      "routed": false,
      "ok": false
     }
@@ -2169,14 +2168,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 9.792,
+   "top": 10.013,
    "rejected": false,
    "retrieved": [
     {
      "id": "calendar-6",
      "title": "分享忙碌時段（行事曆）",
      "heading": "多久更新一次",
-     "score": 9.792,
+     "score": 10.013,
      "routed": false,
      "ok": true
     },
@@ -2184,7 +2183,7 @@
      "id": "notify-2",
      "title": "通知",
      "heading": "有哪幾種",
-     "score": 3.988,
+     "score": 4.023,
      "routed": false,
      "ok": false
     },
@@ -2192,7 +2191,7 @@
      "id": "privacy-2",
      "title": "隱私總覽",
      "heading": "對方看不到",
-     "score": 3.45,
+     "score": 3.55,
      "routed": false,
      "ok": false
     },
@@ -2200,7 +2199,7 @@
      "id": "calendar-2",
      "title": "分享忙碌時段（行事曆）",
      "heading": "對方會看到什麼、不會看到什麼",
-     "score": 2.973,
+     "score": 3.122,
      "routed": false,
      "ok": false
     },
@@ -2208,7 +2207,7 @@
      "id": "trouble-7",
      "title": "疑難排解",
      "heading": "行事曆沒有分享出去",
-     "score": 2.622,
+     "score": 2.78,
      "routed": false,
      "ok": false
     }
@@ -2226,14 +2225,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 7.449,
+   "top": 7.72,
    "rejected": false,
    "retrieved": [
     {
      "id": "calendar-5",
      "title": "分享忙碌時段（行事曆）",
      "heading": "哪些行程算「忙碌」",
-     "score": 7.449,
+     "score": 7.72,
      "routed": false,
      "ok": true
     },
@@ -2241,15 +2240,7 @@
      "id": "calendar-2",
      "title": "分享忙碌時段（行事曆）",
      "heading": "對方會看到什麼、不會看到什麼",
-     "score": 1.978,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "privacy-2",
-     "title": "隱私總覽",
-     "heading": "對方看不到",
-     "score": 1.852,
+     "score": 2.146,
      "routed": false,
      "ok": false
     },
@@ -2257,7 +2248,15 @@
      "id": "calendar-3",
      "title": "分享忙碌時段（行事曆）",
      "heading": "怎麼開",
-     "score": 1.758,
+     "score": 1.908,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "privacy-2",
+     "title": "隱私總覽",
+     "heading": "對方看不到",
+     "score": 1.892,
      "routed": false,
      "ok": false
     },
@@ -2265,7 +2264,7 @@
      "id": "calendar-7",
      "title": "分享忙碌時段（行事曆）",
      "heading": "關掉",
-     "score": 1.677,
+     "score": 1.89,
      "routed": false,
      "ok": false
     }
@@ -2284,14 +2283,14 @@
    "go": "focus",
    "oos": false,
    "rank": 5,
-   "top": 6.045,
+   "top": 6.008,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-5",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 開了勿擾，他那邊卻沒顯示（或關了還顯示）",
-     "score": 6.045,
+     "score": 6.008,
      "routed": false,
      "ok": false
     },
@@ -2299,7 +2298,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.692,
+     "score": 3.696,
      "routed": false,
      "ok": false
     },
@@ -2307,7 +2306,7 @@
      "id": "privacy-2",
      "title": "隱私總覽",
      "heading": "對方看不到",
-     "score": 1.703,
+     "score": 1.688,
      "routed": false,
      "ok": false
     },
@@ -2315,7 +2314,7 @@
      "id": "contact-3",
      "title": "聯絡與想你",
      "heading": "他不方便的時候",
-     "score": 1.518,
+     "score": 1.539,
      "routed": false,
      "ok": false
     },
@@ -2323,7 +2322,7 @@
      "id": "focus-4",
      "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
      "heading": "設定「關閉時」",
-     "score": 1.427,
+     "score": 1.425,
      "routed": false,
      "ok": true
     }
@@ -2341,14 +2340,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 8.772,
+   "top": 8.886,
    "rejected": false,
    "retrieved": [
     {
      "id": "notify-2",
      "title": "通知",
      "heading": "有哪幾種",
-     "score": 8.772,
+     "score": 8.886,
      "routed": false,
      "ok": true
     },
@@ -2356,7 +2355,7 @@
      "id": "notify-1",
      "title": "通知",
      "heading": "開頭",
-     "score": 1.576,
+     "score": 1.566,
      "routed": false,
      "ok": false
     },
@@ -2364,7 +2363,7 @@
      "id": "trouble-8",
      "title": "疑難排解",
      "heading": "通知沒有跳",
-     "score": 1.332,
+     "score": 1.324,
      "routed": false,
      "ok": false
     },
@@ -2372,15 +2371,15 @@
      "id": "notify-5",
      "title": "通知",
      "heading": "關掉",
-     "score": 1.332,
+     "score": 1.324,
      "routed": false,
      "ok": false
     },
     {
-     "id": "notify-3",
-     "title": "通知",
-     "heading": "怎麼開",
-     "score": 1.146,
+     "id": "android-4",
+     "title": "Android 手機",
+     "heading": "通知與小工具",
+     "score": 1.317,
      "routed": false,
      "ok": false
     }
@@ -2398,14 +2397,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 10.395,
+   "top": 10.559,
    "rejected": false,
    "retrieved": [
     {
      "id": "notify-4",
      "title": "通知",
      "heading": "會不會很吵",
-     "score": 10.395,
+     "score": 10.559,
      "routed": false,
      "ok": true
     },
@@ -2413,7 +2412,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 4.11,
+     "score": 4.183,
      "routed": false,
      "ok": false
     },
@@ -2421,7 +2420,7 @@
      "id": "widget-8",
      "title": "主畫面小工具安裝",
      "heading": "常見問題",
-     "score": 1.703,
+     "score": 1.731,
      "routed": false,
      "ok": false
     },
@@ -2429,7 +2428,7 @@
      "id": "notify-3",
      "title": "通知",
      "heading": "怎麼開",
-     "score": 1.696,
+     "score": 1.708,
      "routed": false,
      "ok": false
     },
@@ -2437,7 +2436,7 @@
      "id": "focus-3",
      "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
      "heading": "設定「開啟時」",
-     "score": 1.578,
+     "score": 1.573,
      "routed": false,
      "ok": false
     }
@@ -2455,14 +2454,14 @@
    "go": "notify",
    "oos": false,
    "rank": 1,
-   "top": 2.926,
+   "top": 2.964,
    "rejected": false,
    "retrieved": [
     {
      "id": "notify-5",
      "title": "通知",
      "heading": "關掉",
-     "score": 2.926,
+     "score": 2.964,
      "routed": false,
      "ok": true
     },
@@ -2470,7 +2469,7 @@
      "id": "calendar-7",
      "title": "分享忙碌時段（行事曆）",
      "heading": "關掉",
-     "score": 1.925,
+     "score": 1.98,
      "routed": false,
      "ok": false
     },
@@ -2478,7 +2477,7 @@
      "id": "notify-1",
      "title": "通知",
      "heading": "開頭",
-     "score": 1.576,
+     "score": 1.566,
      "routed": false,
      "ok": false
     },
@@ -2486,15 +2485,15 @@
      "id": "trouble-8",
      "title": "疑難排解",
      "heading": "通知沒有跳",
-     "score": 1.332,
+     "score": 1.324,
      "routed": false,
      "ok": false
     },
     {
-     "id": "focus-3",
-     "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
-     "heading": "設定「開啟時」",
-     "score": 1.219,
+     "id": "android-4",
+     "title": "Android 手機",
+     "heading": "通知與小工具",
+     "score": 1.317,
      "routed": false,
      "ok": false
     }
@@ -2512,14 +2511,14 @@
    "go": null,
    "oos": false,
    "rank": 2,
-   "top": 4.731,
+   "top": 4.693,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-7",
      "title": "主畫面小工具安裝",
      "heading": "毛玻璃背景（透出桌布）",
-     "score": 4.731,
+     "score": 4.693,
      "routed": false,
      "ok": false
     },
@@ -2527,7 +2526,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 3.896,
+     "score": 3.986,
      "routed": false,
      "ok": true
     },
@@ -2535,7 +2534,7 @@
      "id": "notify-2",
      "title": "通知",
      "heading": "有哪幾種",
-     "score": 3.202,
+     "score": 3.264,
      "routed": false,
      "ok": false
     },
@@ -2543,7 +2542,7 @@
      "id": "widget-4",
      "title": "主畫面小工具安裝",
      "heading": "步驟",
-     "score": 1.942,
+     "score": 1.998,
      "routed": false,
      "ok": false
     },
@@ -2551,7 +2550,7 @@
      "id": "calendar-4",
      "title": "分享忙碌時段（行事曆）",
      "heading": "四種狀態",
-     "score": 1.703,
+     "score": 1.74,
      "routed": false,
      "ok": false
     }
@@ -2569,14 +2568,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 4.86,
+   "top": 4.948,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 4.86,
+     "score": 4.948,
      "routed": false,
      "ok": true
     },
@@ -2584,7 +2583,15 @@
      "id": "schedule-6",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "對方看得到什麼",
-     "score": 1.475,
+     "score": 1.505,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "android-2",
+     "title": "Android 手機",
+     "heading": "那 Android 怎麼加到主畫面",
+     "score": 0.934,
      "routed": false,
      "ok": false
     },
@@ -2592,7 +2599,7 @@
      "id": "widget-3",
      "title": "主畫面小工具安裝",
      "heading": "需要準備",
-     "score": 0.851,
+     "score": 0.878,
      "routed": false,
      "ok": false
     },
@@ -2600,15 +2607,7 @@
      "id": "trouble-2",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 他打開後，畫面上是我的名字",
-     "score": 0.72,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "travel-4",
-     "title": "出差、旅行與時區",
-     "heading": "主畫面小工具",
-     "score": 0.712,
+     "score": 0.742,
      "routed": false,
      "ok": false
     }
@@ -2627,14 +2626,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 4.354,
+   "top": 4.49,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-8",
      "title": "主畫面小工具安裝",
      "heading": "常見問題",
-     "score": 4.354,
+     "score": 4.49,
      "routed": false,
      "ok": true
     },
@@ -2642,7 +2641,7 @@
      "id": "notify-4",
      "title": "通知",
      "heading": "會不會很吵",
-     "score": 4.125,
+     "score": 4.272,
      "routed": false,
      "ok": false
     },
@@ -2650,7 +2649,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.565,
+     "score": 3.661,
      "routed": false,
      "ok": false
     },
@@ -2658,7 +2657,7 @@
      "id": "trouble-11",
      "title": "疑難排解",
      "heading": "時間不對",
-     "score": 3.103,
+     "score": 3.235,
      "routed": false,
      "ok": true
     },
@@ -2666,7 +2665,7 @@
      "id": "schedule-6",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "對方看得到什麼",
-     "score": 2.645,
+     "score": 2.751,
      "routed": false,
      "ok": false
     }
@@ -2684,14 +2683,14 @@
    "go": "adv",
    "oos": false,
    "rank": 2,
-   "top": 2.39,
+   "top": 2.434,
    "rejected": false,
    "retrieved": [
     {
      "id": "privacy-3",
      "title": "隱私總覽",
      "heading": "伺服器存了什麼",
-     "score": 2.39,
+     "score": 2.434,
      "routed": false,
      "ok": false
     },
@@ -2699,7 +2698,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 1.006,
+     "score": 1.023,
      "routed": false,
      "ok": true
     },
@@ -2707,7 +2706,7 @@
      "id": "widget-6",
      "title": "主畫面小工具安裝",
      "heading": "看懂畫面",
-     "score": 0.867,
+     "score": 0.883,
      "routed": false,
      "ok": false
     },
@@ -2715,7 +2714,7 @@
      "id": "widget-7",
      "title": "主畫面小工具安裝",
      "heading": "毛玻璃背景（透出桌布）",
-     "score": 0.851,
+     "score": 0.867,
      "routed": false,
      "ok": false
     }
@@ -2733,14 +2732,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 8.862,
+   "top": 9.03,
    "rejected": false,
    "retrieved": [
     {
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 8.862,
+     "score": 9.03,
      "routed": false,
      "ok": true
     },
@@ -2748,7 +2747,7 @@
      "id": "notify-4",
      "title": "通知",
      "heading": "會不會很吵",
-     "score": 4.501,
+     "score": 4.601,
      "routed": false,
      "ok": false
     },
@@ -2756,7 +2755,7 @@
      "id": "contact-3",
      "title": "聯絡與想你",
      "heading": "他不方便的時候",
-     "score": 4.417,
+     "score": 4.555,
      "routed": false,
      "ok": false
     },
@@ -2764,7 +2763,7 @@
      "id": "contact-2",
      "title": "聯絡與想你",
      "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 2.459,
+     "score": 2.525,
      "routed": false,
      "ok": false
     },
@@ -2772,7 +2771,7 @@
      "id": "start-1",
      "title": "開始使用",
      "heading": "開頭",
-     "score": 2.1,
+     "score": 2.153,
      "routed": false,
      "ok": false
     }
@@ -2790,14 +2789,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 5.434,
+   "top": 5.567,
    "rejected": false,
    "retrieved": [
     {
      "id": "contact-3",
      "title": "聯絡與想你",
      "heading": "他不方便的時候",
-     "score": 5.434,
+     "score": 5.567,
      "routed": false,
      "ok": true
     },
@@ -2805,7 +2804,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.314,
+     "score": 3.39,
      "routed": false,
      "ok": false
     },
@@ -2813,7 +2812,7 @@
      "id": "start-1",
      "title": "開始使用",
      "heading": "開頭",
-     "score": 2.829,
+     "score": 2.9,
      "routed": false,
      "ok": false
     },
@@ -2821,7 +2820,7 @@
      "id": "about-4",
      "title": "這是什麼",
      "heading": "會做什麼、不做什麼：不是聊天 App",
-     "score": 2.805,
+     "score": 2.88,
      "routed": false,
      "ok": false
     },
@@ -2829,7 +2828,7 @@
      "id": "about-2",
      "title": "這是什麼",
      "heading": "給誰用",
-     "score": 2.298,
+     "score": 2.357,
      "routed": false,
      "ok": false
     }
@@ -2847,14 +2846,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 7.209,
+   "top": 7.33,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 7.209,
+     "score": 7.33,
      "routed": false,
      "ok": true
     },
@@ -2862,7 +2861,7 @@
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 4.927,
+     "score": 4.887,
      "routed": false,
      "ok": true
     },
@@ -2870,7 +2869,7 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 4.807,
+     "score": 4.768,
      "routed": false,
      "ok": true
     },
@@ -2878,7 +2877,7 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 4.7,
+     "score": 4.714,
      "routed": false,
      "ok": true
     },
@@ -2886,7 +2885,7 @@
      "id": "widget-2",
      "title": "主畫面小工具安裝",
      "heading": "先把網站加入主畫面（建議）",
-     "score": 3.75,
+     "score": 3.738,
      "routed": false,
      "ok": false
     }
@@ -2904,14 +2903,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 5.94,
+   "top": 6.095,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 5.94,
+     "score": 6.095,
      "routed": false,
      "ok": true
     },
@@ -2919,7 +2918,7 @@
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 4.852,
+     "score": 5.055,
      "routed": false,
      "ok": true
     },
@@ -2927,7 +2926,7 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 4.814,
+     "score": 4.999,
      "routed": false,
      "ok": true
     },
@@ -2935,7 +2934,7 @@
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 4.663,
+     "score": 4.858,
      "routed": false,
      "ok": true
     },
@@ -2943,7 +2942,7 @@
      "id": "focus-2",
      "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
      "heading": "先拿到兩個網址",
-     "score": 2.712,
+     "score": 2.799,
      "routed": false,
      "ok": false
     }
@@ -2961,14 +2960,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 7.787,
+   "top": 8.421,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 7.787,
+     "score": 8.421,
      "routed": false,
      "ok": true
     },
@@ -2976,7 +2975,7 @@
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 4.179,
+     "score": 4.19,
      "routed": false,
      "ok": false
     },
@@ -2984,7 +2983,7 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 4.077,
+     "score": 4.088,
      "routed": false,
      "ok": false
     },
@@ -2992,7 +2991,7 @@
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 4.016,
+     "score": 4.027,
      "routed": false,
      "ok": false
     },
@@ -3000,12 +2999,12 @@
      "id": "widget-2",
      "title": "主畫面小工具安裝",
      "heading": "先把網站加入主畫面（建議）",
-     "score": 3.442,
+     "score": 3.451,
      "routed": false,
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 在 LINE 裡打開的：LINE 裡的網頁沒有這個選項。按右下角「⋯」→「用 Safari 開啟」，再從第 2 步做。\n（有動畫示範）\n· 分享選單裡沒有：往下滑到最底，點「編輯動作…」，把「加入主畫面」加進來。\n· 用 Chrome 打開的：iPhone 的 Chrome 也可以（分享 →「加入主畫面」），但建議用 Safari。\n· Android 手機：目前只支援 iPhone，見 Android 手機（見〈Android 手…\n[看〈加入主畫面〉](guide:home)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 在 LINE 裡打開的：LINE 裡的網頁沒有這個選項。按右下角「⋯」→「用 Safari 開啟」，再從第 2 步做。\n（有動畫示範）\n· 分享選單裡沒有：往下滑到最底，點「編輯動作…」，把「加入主畫面」加進來。\n· 用 Chrome 打開的：iPhone 的 Chrome 也可以（分享 →「加入主畫面」），但建議用 Safari。\n· Android · 使用 Chrome 開啟，見 Android 手機（見〈Android 手機…\n[看〈加入主畫面〉](guide:home)"
   },
   {
    "id": "q050",
@@ -3018,14 +3017,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 8.284,
+   "top": 8.255,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 8.284,
+     "score": 8.255,
      "routed": false,
      "ok": true
     },
@@ -3033,7 +3032,7 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 6.528,
+     "score": 6.564,
      "routed": false,
      "ok": false
     },
@@ -3041,7 +3040,7 @@
      "id": "widget-2",
      "title": "主畫面小工具安裝",
      "heading": "先把網站加入主畫面（建議）",
-     "score": 4.842,
+     "score": 4.888,
      "routed": false,
      "ok": false
     },
@@ -3049,7 +3048,7 @@
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 4.179,
+     "score": 4.19,
      "routed": false,
      "ok": false
     },
@@ -3057,12 +3056,12 @@
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 4.016,
+     "score": 4.027,
      "routed": false,
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 在 LINE 裡打開的：LINE 裡的網頁沒有這個選項。按右下角「⋯」→「用 Safari 開啟」，再從第 2 步做。\n（有動畫示範）\n· 分享選單裡沒有：往下滑到最底，點「編輯動作…」，把「加入主畫面」加進來。\n· 用 Chrome 打開的：iPhone 的 Chrome 也可以（分享 →「加入主畫面」），但建議用 Safari。\n· Android 手機：目前只支援 iPhone，見 Android 手機（見〈Android 手…\n[看〈加入主畫面〉](guide:home)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 在 LINE 裡打開的：LINE 裡的網頁沒有這個選項。按右下角「⋯」→「用 Safari 開啟」，再從第 2 步做。\n（有動畫示範）\n· 分享選單裡沒有：往下滑到最底，點「編輯動作…」，把「加入主畫面」加進來。\n· 用 Chrome 打開的：iPhone 的 Chrome 也可以（分享 →「加入主畫面」），但建議用 Safari。\n· Android · 使用 Chrome 開啟，見 Android 手機（見〈Android 手機…\n[看〈加入主畫面〉](guide:home)"
   },
   {
    "id": "q051",
@@ -3077,14 +3076,14 @@
    "go": null,
    "oos": false,
    "rank": 2,
-   "top": 7.031,
+   "top": 7.114,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 7.031,
+     "score": 7.114,
      "routed": false,
      "ok": false
     },
@@ -3092,7 +3091,7 @@
      "id": "widget-2",
      "title": "主畫面小工具安裝",
      "heading": "先把網站加入主畫面（建議）",
-     "score": 6.836,
+     "score": 6.943,
      "routed": false,
      "ok": true
     },
@@ -3100,7 +3099,7 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 6.238,
+     "score": 6.322,
      "routed": false,
      "ok": false
     },
@@ -3108,7 +3107,7 @@
      "id": "invite-3",
      "title": "邀請對方",
      "heading": "在 LINE 裡點開的？",
-     "score": 6.097,
+     "score": 6.23,
      "routed": false,
      "ok": true
     },
@@ -3116,7 +3115,7 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 5.638,
+     "score": 5.784,
      "routed": false,
      "ok": true
     }
@@ -3136,14 +3135,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 7.872,
+   "top": 7.871,
    "rejected": false,
    "retrieved": [
     {
      "id": "invite-3",
      "title": "邀請對方",
      "heading": "在 LINE 裡點開的？",
-     "score": 7.872,
+     "score": 7.871,
      "routed": false,
      "ok": true
     },
@@ -3151,7 +3150,7 @@
      "id": "widget-2",
      "title": "主畫面小工具安裝",
      "heading": "先把網站加入主畫面（建議）",
-     "score": 2.71,
+     "score": 2.636,
      "routed": false,
      "ok": true
     },
@@ -3159,7 +3158,15 @@
      "id": "about-4",
      "title": "這是什麼",
      "heading": "會做什麼、不做什麼：不是聊天 App",
-     "score": 2.263,
+     "score": 2.319,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "about-5",
+     "title": "這是什麼",
+     "heading": "要錢嗎？要準備什麼？",
+     "score": 2.25,
      "routed": false,
      "ok": false
     },
@@ -3167,17 +3174,9 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 2.144,
+     "score": 2.06,
      "routed": false,
      "ok": true
-    },
-    {
-     "id": "schedule-6",
-     "title": "作息與上班時間（週末、今晚晚睡、上班）",
-     "heading": "對方看得到什麼",
-     "score": 1.796,
-     "routed": false,
-     "ok": false
     }
    ],
    "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n在 LINE 裡打開的網頁不能「加入主畫面」。按右下角「⋯」→「用 Safari 開啟」（或「在預設瀏覽器開啟」），再從 Safari 的「分享 →加入主畫面」。網頁也會在最上面提醒你。\n[看〈邀請對方〉](guide:invite)"
@@ -3193,14 +3192,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 7.635,
+   "top": 7.644,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 7.635,
+     "score": 7.644,
      "routed": false,
      "ok": true
     },
@@ -3208,7 +3207,7 @@
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 6.937,
+     "score": 6.924,
      "routed": false,
      "ok": false
     },
@@ -3216,7 +3215,7 @@
      "id": "widget-2",
      "title": "主畫面小工具安裝",
      "heading": "先把網站加入主畫面（建議）",
-     "score": 5.952,
+     "score": 5.998,
      "routed": false,
      "ok": false
     },
@@ -3224,7 +3223,7 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 5.751,
+     "score": 5.716,
      "routed": false,
      "ok": false
     },
@@ -3232,7 +3231,7 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 5.624,
+     "score": 5.651,
      "routed": false,
      "ok": false
     }
@@ -3251,14 +3250,14 @@
    "go": "widget",
    "oos": false,
    "rank": 1,
-   "top": 13.844,
+   "top": 13.706,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-3",
      "title": "主畫面小工具安裝",
      "heading": "需要準備",
-     "score": 13.844,
+     "score": 13.706,
      "routed": false,
      "ok": true
     },
@@ -3266,7 +3265,7 @@
      "id": "about-5",
      "title": "這是什麼",
      "heading": "要錢嗎？要準備什麼？",
-     "score": 6.191,
+     "score": 6.364,
      "routed": false,
      "ok": false
     },
@@ -3274,7 +3273,7 @@
      "id": "widget-4",
      "title": "主畫面小工具安裝",
      "heading": "步驟",
-     "score": 4.921,
+     "score": 5.028,
      "routed": false,
      "ok": true
     },
@@ -3282,7 +3281,7 @@
      "id": "widget-1",
      "title": "主畫面小工具安裝",
      "heading": "開頭",
-     "score": 4.224,
+     "score": 4.319,
      "routed": false,
      "ok": false
     },
@@ -3290,7 +3289,7 @@
      "id": "widget-2",
      "title": "主畫面小工具安裝",
      "heading": "先把網站加入主畫面（建議）",
-     "score": 3.043,
+     "score": 3.114,
      "routed": false,
      "ok": false
     }
@@ -3308,14 +3307,14 @@
    "go": null,
    "oos": false,
    "rank": 2,
-   "top": 8.834,
+   "top": 9.012,
    "rejected": false,
    "retrieved": [
     {
      "id": "about-5",
      "title": "這是什麼",
      "heading": "要錢嗎？要準備什麼？",
-     "score": 8.834,
+     "score": 9.012,
      "routed": false,
      "ok": false
     },
@@ -3323,7 +3322,7 @@
      "id": "widget-3",
      "title": "主畫面小工具安裝",
      "heading": "需要準備",
-     "score": 2.93,
+     "score": 2.904,
      "routed": false,
      "ok": true
     },
@@ -3331,7 +3330,7 @@
      "id": "about-4",
      "title": "這是什麼",
      "heading": "會做什麼、不做什麼：不是聊天 App",
-     "score": 2.528,
+     "score": 2.648,
      "routed": false,
      "ok": false
     },
@@ -3339,7 +3338,7 @@
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 2.234,
+     "score": 2.214,
      "routed": false,
      "ok": false
     },
@@ -3347,12 +3346,12 @@
      "id": "about-1",
      "title": "這是什麼",
      "heading": "開頭",
-     "score": 1.86,
+     "score": 1.907,
      "routed": false,
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 免費，不用註冊帳號、不用下載 App：用 Safari 打開網址就能用。\n· 他也要裝嗎？不用裝 App，但兩個人都要打開：一個人建立空間，把邀請連結傳給對方，對方點開才會出現在畫面上，見 邀請對方（見〈邀請對方〉）。\n· iPhone：想在主畫面放小工具，得另外裝免費的 Scriptable，見 小工具安裝（見〈小工具安裝〉）。Android 打得開網站，但不支援，見 Android 手機（見〈Android 手機〉）。\n[看〈這是什麼〉](guide:about)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 免費，不用註冊帳號、不用下載 App：用 Safari 打開網址就能用。\n· 他也要裝嗎？不用裝 App，但兩個人都要打開：一個人建立空間，把邀請連結傳給對方，對方點開才會出現在畫面上，見 邀請對方（見〈邀請對方〉）。\n· iPhone：想在主畫面放小工具，得另外裝免費的 Scriptable，見 小工具安裝（見〈小工具安裝〉）。\n· Android · 使用 Chrome 開啟，見 Android 手機（見〈Android 手機〉…\n[看〈這是什麼〉](guide:about)"
   },
   {
    "id": "q056",
@@ -3366,14 +3365,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 3.88,
+   "top": 4.04,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-2",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 他打開後，畫面上是我的名字",
-     "score": 3.88,
+     "score": 4.04,
      "routed": false,
      "ok": true
     },
@@ -3381,7 +3380,7 @@
      "id": "contact-2",
      "title": "聯絡與想你",
      "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 2.084,
+     "score": 2.281,
      "routed": false,
      "ok": false
     },
@@ -3389,7 +3388,7 @@
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 1.971,
+     "score": 1.956,
      "routed": false,
      "ok": true
     },
@@ -3397,15 +3396,15 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 1.923,
+     "score": 1.908,
      "routed": false,
      "ok": false
     },
     {
-     "id": "home-1",
+     "id": "home-3",
      "title": "加入主畫面",
-     "heading": "開頭",
-     "score": 1.894,
+     "heading": "找不到「加入主畫面」",
+     "score": 1.886,
      "routed": false,
      "ok": false
     }
@@ -3425,14 +3424,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 3.895,
+   "top": 4.099,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 3.895,
+     "score": 4.099,
      "routed": false,
      "ok": true
     },
@@ -3440,7 +3439,7 @@
      "id": "lost-1",
      "title": "換手機或連結弄丟",
      "heading": "開頭",
-     "score": 2.459,
+     "score": 2.511,
      "routed": false,
      "ok": false
     },
@@ -3448,7 +3447,7 @@
      "id": "calendar-3",
      "title": "分享忙碌時段（行事曆）",
      "heading": "怎麼開",
-     "score": 1.626,
+     "score": 1.66,
      "routed": false,
      "ok": false
     },
@@ -3456,15 +3455,15 @@
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 1.134,
+     "score": 1.278,
      "routed": false,
      "ok": false
     },
     {
-     "id": "android-1",
-     "title": "Android 手機",
-     "heading": "開頭",
-     "score": 1.102,
+     "id": "contact-4",
+     "title": "聯絡與想你",
+     "heading": "會不會吵到他？",
+     "score": 0.922,
      "routed": false,
      "ok": false
     }
@@ -3482,14 +3481,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 6.897,
+   "top": 6.908,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 6.897,
+     "score": 6.908,
      "routed": false,
      "ok": true
     },
@@ -3497,15 +3496,7 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 4.606,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "home-1",
-     "title": "加入主畫面",
-     "heading": "開頭",
-     "score": 4.536,
+     "score": 4.574,
      "routed": false,
      "ok": false
     },
@@ -3513,7 +3504,15 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 4.503,
+     "score": 4.522,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "home-1",
+     "title": "加入主畫面",
+     "heading": "開頭",
+     "score": 4.505,
      "routed": false,
      "ok": false
     },
@@ -3521,7 +3520,7 @@
      "id": "widget-7",
      "title": "主畫面小工具安裝",
      "heading": "毛玻璃背景（透出桌布）",
-     "score": 3.427,
+     "score": 3.47,
      "routed": false,
      "ok": false
     }
@@ -3540,14 +3539,14 @@
    "go": null,
    "oos": false,
    "rank": 2,
-   "top": 13.844,
+   "top": 13.706,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-3",
      "title": "主畫面小工具安裝",
      "heading": "需要準備",
-     "score": 13.844,
+     "score": 13.706,
      "routed": false,
      "ok": false
     },
@@ -3555,7 +3554,7 @@
      "id": "widget-1",
      "title": "主畫面小工具安裝",
      "heading": "開頭",
-     "score": 9.828,
+     "score": 10.126,
      "routed": false,
      "ok": true
     },
@@ -3563,7 +3562,7 @@
      "id": "about-5",
      "title": "這是什麼",
      "heading": "要錢嗎？要準備什麼？",
-     "score": 6.191,
+     "score": 6.364,
      "routed": false,
      "ok": false
     },
@@ -3571,7 +3570,7 @@
      "id": "widget-4",
      "title": "主畫面小工具安裝",
      "heading": "步驟",
-     "score": 4.921,
+     "score": 5.028,
      "routed": false,
      "ok": false
     },
@@ -3579,7 +3578,7 @@
      "id": "widget-8",
      "title": "主畫面小工具安裝",
      "heading": "常見問題",
-     "score": 3.516,
+     "score": 3.592,
      "routed": false,
      "ok": false
     }
@@ -3598,14 +3597,14 @@
    "go": null,
    "oos": false,
    "rank": 4,
-   "top": 4.303,
+   "top": 4.403,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-7",
      "title": "主畫面小工具安裝",
      "heading": "毛玻璃背景（透出桌布）",
-     "score": 4.303,
+     "score": 4.403,
      "routed": false,
      "ok": false
     },
@@ -3613,7 +3612,7 @@
      "id": "schedule-6",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "對方看得到什麼",
-     "score": 2.36,
+     "score": 2.422,
      "routed": false,
      "ok": false
     },
@@ -3621,7 +3620,7 @@
      "id": "about-4",
      "title": "這是什麼",
      "heading": "會做什麼、不做什麼：不是聊天 App",
-     "score": 2.183,
+     "score": 2.24,
      "routed": false,
      "ok": false
     },
@@ -3629,7 +3628,7 @@
      "id": "widget-4",
      "title": "主畫面小工具安裝",
      "heading": "步驟",
-     "score": 1.942,
+     "score": 1.998,
      "routed": false,
      "ok": true
     },
@@ -3637,7 +3636,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 1.884,
+     "score": 1.939,
      "routed": false,
      "ok": true
     }
@@ -3656,14 +3655,14 @@
    "go": null,
    "oos": false,
    "rank": 2,
-   "top": 2.942,
+   "top": 3.012,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-2",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 他打開後，畫面上是我的名字",
-     "score": 2.942,
+     "score": 3.012,
      "routed": false,
      "ok": false
     },
@@ -3671,7 +3670,7 @@
      "id": "widget-6",
      "title": "主畫面小工具安裝",
      "heading": "看懂畫面",
-     "score": 2.719,
+     "score": 2.769,
      "routed": false,
      "ok": true
     },
@@ -3679,7 +3678,7 @@
      "id": "start-1",
      "title": "開始使用",
      "heading": "開頭",
-     "score": 2.276,
+     "score": 2.393,
      "routed": false,
      "ok": true
     },
@@ -3687,7 +3686,7 @@
      "id": "privacy-2",
      "title": "隱私總覽",
      "heading": "對方看不到",
-     "score": 1.89,
+     "score": 2.095,
      "routed": false,
      "ok": false
     },
@@ -3695,7 +3694,7 @@
      "id": "privacy-3",
      "title": "隱私總覽",
      "heading": "伺服器存了什麼",
-     "score": 1.779,
+     "score": 1.811,
      "routed": false,
      "ok": false
     }
@@ -3714,14 +3713,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 10.381,
+   "top": 10.693,
    "rejected": false,
    "retrieved": [
     {
      "id": "travel-4",
      "title": "出差、旅行與時區",
      "heading": "主畫面小工具",
-     "score": 10.381,
+     "score": 10.693,
      "routed": false,
      "ok": true
     },
@@ -3729,7 +3728,7 @@
      "id": "widget-8",
      "title": "主畫面小工具安裝",
      "heading": "常見問題",
-     "score": 7.495,
+     "score": 7.73,
      "routed": false,
      "ok": true
     },
@@ -3737,7 +3736,7 @@
      "id": "widget-2",
      "title": "主畫面小工具安裝",
      "heading": "先把網站加入主畫面（建議）",
-     "score": 3.369,
+     "score": 3.525,
      "routed": false,
      "ok": false
     },
@@ -3745,7 +3744,7 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 2.74,
+     "score": 2.907,
      "routed": false,
      "ok": false
     },
@@ -3753,7 +3752,7 @@
      "id": "travel-2",
      "title": "出差、旅行與時區",
      "heading": "網站會提醒你",
-     "score": 2.343,
+     "score": 2.369,
      "routed": false,
      "ok": false
     }
@@ -3771,14 +3770,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 12.38,
+   "top": 12.655,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-2",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 他打開後，畫面上是我的名字",
-     "score": 12.38,
+     "score": 12.655,
      "routed": false,
      "ok": true
     },
@@ -3786,7 +3785,7 @@
      "id": "trouble-6",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 按「聯絡」打開的是我自己的 LINE 個人頁",
-     "score": 5.486,
+     "score": 5.605,
      "routed": false,
      "ok": false
     },
@@ -3794,7 +3793,7 @@
      "id": "schedule-5",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "上班時間",
-     "score": 2.734,
+     "score": 2.835,
      "routed": false,
      "ok": false
     },
@@ -3802,7 +3801,7 @@
      "id": "calendar-4",
      "title": "分享忙碌時段（行事曆）",
      "heading": "四種狀態",
-     "score": 2.688,
+     "score": 2.787,
      "routed": false,
      "ok": false
     },
@@ -3810,7 +3809,7 @@
      "id": "notify-2",
      "title": "通知",
      "heading": "有哪幾種",
-     "score": 2.378,
+     "score": 2.467,
      "routed": false,
      "ok": false
     }
@@ -3828,14 +3827,14 @@
    "go": null,
    "oos": false,
    "rank": 5,
-   "top": 8.928,
+   "top": 8.706,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-6",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 按「聯絡」打開的是我自己的 LINE 個人頁",
-     "score": 8.928,
+     "score": 8.706,
      "routed": false,
      "ok": false
     },
@@ -3843,7 +3842,7 @@
      "id": "invite-2",
      "title": "邀請對方",
      "heading": "邀請他",
-     "score": 3.987,
+     "score": 3.888,
      "routed": false,
      "ok": false
     },
@@ -3851,7 +3850,7 @@
      "id": "about-6",
      "title": "這是什麼",
      "heading": "三分鐘開始",
-     "score": 3.806,
+     "score": 3.828,
      "routed": false,
      "ok": false
     },
@@ -3859,7 +3858,7 @@
      "id": "lost-2",
      "title": "換手機或連結弄丟",
      "heading": "先備份（現在就做）",
-     "score": 3.745,
+     "score": 3.633,
      "routed": false,
      "ok": false
     },
@@ -3867,7 +3866,7 @@
      "id": "trouble-2",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 他打開後，畫面上是我的名字",
-     "score": 2.888,
+     "score": 2.719,
      "routed": false,
      "ok": true
     }
@@ -3887,14 +3886,14 @@
    "go": null,
    "oos": false,
    "rank": 4,
-   "top": 13.071,
+   "top": 13.307,
    "rejected": false,
    "retrieved": [
     {
      "id": "about-3",
      "title": "這是什麼",
      "heading": "解決什麼問題：一個例子",
-     "score": 13.071,
+     "score": 13.307,
      "routed": false,
      "ok": false
     },
@@ -3902,7 +3901,7 @@
      "id": "about-6",
      "title": "這是什麼",
      "heading": "三分鐘開始",
-     "score": 5.96,
+     "score": 6.051,
      "routed": false,
      "ok": false
     },
@@ -3910,7 +3909,7 @@
      "id": "about-5",
      "title": "這是什麼",
      "heading": "要錢嗎？要準備什麼？",
-     "score": 5.068,
+     "score": 5.19,
      "routed": false,
      "ok": false
     },
@@ -3918,7 +3917,7 @@
      "id": "trouble-2",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 他打開後，畫面上是我的名字",
-     "score": 4.766,
+     "score": 4.8,
      "routed": false,
      "ok": true
     },
@@ -3926,7 +3925,7 @@
      "id": "about-4",
      "title": "這是什麼",
      "heading": "會做什麼、不做什麼：不是聊天 App",
-     "score": 3.768,
+     "score": 3.862,
      "routed": false,
      "ok": false
     }
@@ -3944,14 +3943,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 13.286,
+   "top": 13.471,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-3",
      "title": "疑難排解",
      "heading": "設定複製錯了 › Scriptable 跑出紅字（SyntaxError、Unexpected…）",
-     "score": 13.286,
+     "score": 13.471,
      "routed": false,
      "ok": true
     },
@@ -3959,7 +3958,7 @@
      "id": "widget-3",
      "title": "主畫面小工具安裝",
      "heading": "需要準備",
-     "score": 0.721,
+     "score": 0.722,
      "routed": false,
      "ok": false
     },
@@ -3967,7 +3966,7 @@
      "id": "notify-1",
      "title": "通知",
      "heading": "開頭",
-     "score": 0.699,
+     "score": 0.7,
      "routed": false,
      "ok": false
     },
@@ -4002,14 +4001,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 8.036,
+   "top": 8.084,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-3",
      "title": "疑難排解",
      "heading": "設定複製錯了 › Scriptable 跑出紅字（SyntaxError、Unexpected…）",
-     "score": 8.036,
+     "score": 8.084,
      "routed": false,
      "ok": true
     },
@@ -4017,7 +4016,7 @@
      "id": "lost-3",
      "title": "換手機或連結弄丟",
      "heading": "換新手機",
-     "score": 1.84,
+     "score": 1.8,
      "routed": false,
      "ok": false
     },
@@ -4025,7 +4024,7 @@
      "id": "widget-4",
      "title": "主畫面小工具安裝",
      "heading": "步驟",
-     "score": 1.569,
+     "score": 1.534,
      "routed": false,
      "ok": false
     },
@@ -4033,7 +4032,7 @@
      "id": "focus-2",
      "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
      "heading": "先拿到兩個網址",
-     "score": 1.167,
+     "score": 1.191,
      "routed": false,
      "ok": false
     },
@@ -4041,7 +4040,7 @@
      "id": "trouble-4",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 小工具寫「Select script in widget configurator」",
-     "score": 1.02,
+     "score": 0.944,
      "routed": false,
      "ok": false
     }
@@ -4059,14 +4058,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 6.942,
+   "top": 6.968,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-3",
      "title": "疑難排解",
      "heading": "設定複製錯了 › Scriptable 跑出紅字（SyntaxError、Unexpected…）",
-     "score": 6.942,
+     "score": 6.968,
      "routed": false,
      "ok": true
     },
@@ -4074,7 +4073,7 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 2.916,
+     "score": 3.011,
      "routed": false,
      "ok": false
     },
@@ -4082,7 +4081,7 @@
      "id": "home-4",
      "title": "加入主畫面",
      "heading": "加錯了、想重來",
-     "score": 2.086,
+     "score": 2.13,
      "routed": false,
      "ok": false
     },
@@ -4090,7 +4089,7 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 2.035,
+     "score": 2.078,
      "routed": false,
      "ok": false
     },
@@ -4098,7 +4097,7 @@
      "id": "home-1",
      "title": "加入主畫面",
      "heading": "開頭",
-     "score": 2.004,
+     "score": 2.047,
      "routed": false,
      "ok": false
     }
@@ -4116,14 +4115,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 21.573,
+   "top": 21.941,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-4",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 小工具寫「Select script in widget configurator」",
-     "score": 21.573,
+     "score": 21.941,
      "routed": false,
      "ok": true
     },
@@ -4131,7 +4130,7 @@
      "id": "widget-4",
      "title": "主畫面小工具安裝",
      "heading": "步驟",
-     "score": 2.043,
+     "score": 2.099,
      "routed": false,
      "ok": false
     },
@@ -4139,7 +4138,7 @@
      "id": "widget-3",
      "title": "主畫面小工具安裝",
      "heading": "需要準備",
-     "score": 1.536,
+     "score": 1.595,
      "routed": false,
      "ok": false
     },
@@ -4147,15 +4146,15 @@
      "id": "travel-4",
      "title": "出差、旅行與時區",
      "heading": "主畫面小工具",
-     "score": 1.285,
+     "score": 1.334,
      "routed": false,
      "ok": false
     },
     {
-     "id": "trouble-1",
-     "title": "疑難排解",
-     "heading": "小工具空白、或寫「連不上」",
-     "score": 1.108,
+     "id": "android-4",
+     "title": "Android 手機",
+     "heading": "通知與小工具",
+     "score": 1.301,
      "routed": false,
      "ok": false
     }
@@ -4173,14 +4172,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 2.871,
+   "top": 2.954,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-1",
      "title": "疑難排解",
      "heading": "小工具空白、或寫「連不上」",
-     "score": 2.871,
+     "score": 2.954,
      "routed": false,
      "ok": true
     },
@@ -4188,7 +4187,7 @@
      "id": "trouble-7",
      "title": "疑難排解",
      "heading": "行事曆沒有分享出去",
-     "score": 2.118,
+     "score": 2.164,
      "routed": false,
      "ok": false
     },
@@ -4196,7 +4195,7 @@
      "id": "widget-4",
      "title": "主畫面小工具安裝",
      "heading": "步驟",
-     "score": 1.807,
+     "score": 1.863,
      "routed": false,
      "ok": false
     },
@@ -4204,7 +4203,7 @@
      "id": "widget-7",
      "title": "主畫面小工具安裝",
      "heading": "毛玻璃背景（透出桌布）",
-     "score": 1.643,
+     "score": 1.694,
      "routed": false,
      "ok": false
     },
@@ -4212,7 +4211,7 @@
      "id": "widget-3",
      "title": "主畫面小工具安裝",
      "heading": "需要準備",
-     "score": 1.536,
+     "score": 1.595,
      "routed": false,
      "ok": false
     }
@@ -4230,14 +4229,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 7.656,
+   "top": 7.798,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-1",
      "title": "疑難排解",
      "heading": "小工具空白、或寫「連不上」",
-     "score": 7.656,
+     "score": 7.798,
      "routed": false,
      "ok": true
     },
@@ -4245,7 +4244,7 @@
      "id": "trouble-4",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 小工具寫「Select script in widget configurator」",
-     "score": 4.877,
+     "score": 4.984,
      "routed": false,
      "ok": false
     },
@@ -4253,7 +4252,7 @@
      "id": "widget-3",
      "title": "主畫面小工具安裝",
      "heading": "需要準備",
-     "score": 1.536,
+     "score": 1.595,
      "routed": false,
      "ok": false
     },
@@ -4261,15 +4260,15 @@
      "id": "travel-4",
      "title": "出差、旅行與時區",
      "heading": "主畫面小工具",
-     "score": 1.285,
+     "score": 1.334,
      "routed": false,
      "ok": false
     },
     {
-     "id": "widget-1",
-     "title": "主畫面小工具安裝",
-     "heading": "開頭",
-     "score": 1.067,
+     "id": "android-4",
+     "title": "Android 手機",
+     "heading": "通知與小工具",
+     "score": 1.301,
      "routed": false,
      "ok": false
     }
@@ -4289,14 +4288,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 14.947,
+   "top": 15.404,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-5",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 開了勿擾，他那邊卻沒顯示（或關了還顯示）",
-     "score": 14.947,
+     "score": 15.404,
      "routed": false,
      "ok": true
     },
@@ -4304,15 +4303,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.89,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "android-2",
-     "title": "Android 手機",
-     "heading": "那 Android 還能做什麼",
-     "score": 2.946,
+     "score": 3.958,
      "routed": false,
      "ok": false
     },
@@ -4320,7 +4311,7 @@
      "id": "about-1",
      "title": "這是什麼",
      "heading": "開頭",
-     "score": 2.06,
+     "score": 2.263,
      "routed": false,
      "ok": false
     },
@@ -4328,7 +4319,15 @@
      "id": "focus-1",
      "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
      "heading": "開頭",
-     "score": 1.809,
+     "score": 1.827,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "focus-4",
+     "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
+     "heading": "設定「關閉時」",
+     "score": 1.425,
      "routed": false,
      "ok": true
     }
@@ -4346,14 +4345,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 5.347,
+   "top": 5.746,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-5",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 開了勿擾，他那邊卻沒顯示（或關了還顯示）",
-     "score": 5.347,
+     "score": 5.746,
      "routed": false,
      "ok": true
     },
@@ -4361,7 +4360,7 @@
      "id": "about-1",
      "title": "這是什麼",
      "heading": "開頭",
-     "score": 3.112,
+     "score": 3.417,
      "routed": false,
      "ok": false
     },
@@ -4369,7 +4368,7 @@
      "id": "calendar-7",
      "title": "分享忙碌時段（行事曆）",
      "heading": "關掉",
-     "score": 1.925,
+     "score": 1.98,
      "routed": false,
      "ok": false
     },
@@ -4377,7 +4376,7 @@
      "id": "widget-6",
      "title": "主畫面小工具安裝",
      "heading": "看懂畫面",
-     "score": 1.852,
+     "score": 1.98,
      "routed": false,
      "ok": false
     },
@@ -4385,7 +4384,7 @@
      "id": "focus-1",
      "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
      "heading": "開頭",
-     "score": 1.772,
+     "score": 1.791,
      "routed": false,
      "ok": false
     }
@@ -4404,14 +4403,14 @@
    "go": null,
    "oos": false,
    "rank": 2,
-   "top": 2.307,
+   "top": 2.346,
    "rejected": false,
    "retrieved": [
     {
      "id": "calendar-5",
      "title": "分享忙碌時段（行事曆）",
      "heading": "哪些行程算「忙碌」",
-     "score": 2.307,
+     "score": 2.346,
      "routed": false,
      "ok": false
     },
@@ -4419,7 +4418,7 @@
      "id": "trouble-9",
      "title": "疑難排解",
      "heading": "專注模式（勿擾）沒反應",
-     "score": 2.186,
+     "score": 2.184,
      "routed": false,
      "ok": true
     },
@@ -4427,7 +4426,7 @@
      "id": "focus-3",
      "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
      "heading": "設定「開啟時」",
-     "score": 1.713,
+     "score": 1.712,
      "routed": false,
      "ok": true
     },
@@ -4435,15 +4434,15 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 0.926,
+     "score": 0.957,
      "routed": false,
      "ok": false
     },
     {
-     "id": "trouble-5",
+     "id": "trouble-1",
      "title": "疑難排解",
-     "heading": "設定複製錯了 › 開了勿擾，他那邊卻沒顯示（或關了還顯示）",
-     "score": 0.919,
+     "heading": "小工具空白、或寫「連不上」",
+     "score": 0.902,
      "routed": false,
      "ok": false
     }
@@ -4461,14 +4460,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 16.438,
+   "top": 16.576,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-6",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 按「聯絡」打開的是我自己的 LINE 個人頁",
-     "score": 16.438,
+     "score": 16.576,
      "routed": false,
      "ok": true
     },
@@ -4476,7 +4475,7 @@
      "id": "trouble-2",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 他打開後，畫面上是我的名字",
-     "score": 5.343,
+     "score": 5.371,
      "routed": false,
      "ok": false
     },
@@ -4484,7 +4483,7 @@
      "id": "invite-3",
      "title": "邀請對方",
      "heading": "在 LINE 裡點開的？",
-     "score": 3.344,
+     "score": 3.468,
      "routed": false,
      "ok": false
     },
@@ -4492,7 +4491,7 @@
      "id": "contact-2",
      "title": "聯絡與想你",
      "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 3.081,
+     "score": 3.2,
      "routed": false,
      "ok": false
     },
@@ -4500,7 +4499,7 @@
      "id": "contact-1",
      "title": "聯絡與想你",
      "heading": "「聯絡」按鈕",
-     "score": 2.583,
+     "score": 2.682,
      "routed": false,
      "ok": false
     }
@@ -4519,14 +4518,14 @@
    "go": "contact",
    "oos": false,
    "rank": 1,
-   "top": 6.509,
+   "top": 6.529,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-6",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 按「聯絡」打開的是我自己的 LINE 個人頁",
-     "score": 6.509,
+     "score": 6.529,
      "routed": false,
      "ok": true
     },
@@ -4534,7 +4533,7 @@
      "id": "contact-2",
      "title": "聯絡與想你",
      "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 5.783,
+     "score": 5.641,
      "routed": false,
      "ok": true
     },
@@ -4542,15 +4541,7 @@
      "id": "invite-3",
      "title": "邀請對方",
      "heading": "在 LINE 裡點開的？",
-     "score": 2.573,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "contact-1",
-     "title": "聯絡與想你",
-     "heading": "「聯絡」按鈕",
-     "score": 2.371,
+     "score": 2.665,
      "routed": false,
      "ok": false
     },
@@ -4558,7 +4549,15 @@
      "id": "trouble-1",
      "title": "疑難排解",
      "heading": "小工具空白、或寫「連不上」",
-     "score": 2.345,
+     "score": 2.343,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "contact-1",
+     "title": "聯絡與想你",
+     "heading": "「聯絡」按鈕",
+     "score": 2.313,
      "routed": false,
      "ok": false
     }
@@ -4576,14 +4575,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 8.447,
+   "top": 8.671,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-7",
      "title": "疑難排解",
      "heading": "行事曆沒有分享出去",
-     "score": 8.447,
+     "score": 8.671,
      "routed": false,
      "ok": true
     },
@@ -4591,7 +4590,7 @@
      "id": "calendar-6",
      "title": "分享忙碌時段（行事曆）",
      "heading": "多久更新一次",
-     "score": 4.497,
+     "score": 4.665,
      "routed": false,
      "ok": false
     },
@@ -4599,7 +4598,7 @@
      "id": "calendar-4",
      "title": "分享忙碌時段（行事曆）",
      "heading": "四種狀態",
-     "score": 4.399,
+     "score": 4.543,
      "routed": false,
      "ok": false
     },
@@ -4607,7 +4606,7 @@
      "id": "calendar-3",
      "title": "分享忙碌時段（行事曆）",
      "heading": "怎麼開",
-     "score": 4.13,
+     "score": 4.265,
      "routed": false,
      "ok": false
     },
@@ -4615,7 +4614,7 @@
      "id": "calendar-7",
      "title": "分享忙碌時段（行事曆）",
      "heading": "關掉",
-     "score": 3.621,
+     "score": 3.853,
      "routed": false,
      "ok": false
     }
@@ -4633,14 +4632,14 @@
    "go": null,
    "oos": false,
    "rank": 2,
-   "top": 7.201,
+   "top": 7.344,
    "rejected": false,
    "retrieved": [
     {
      "id": "calendar-3",
      "title": "分享忙碌時段（行事曆）",
      "heading": "怎麼開",
-     "score": 7.201,
+     "score": 7.344,
      "routed": false,
      "ok": false
     },
@@ -4648,7 +4647,7 @@
      "id": "trouble-7",
      "title": "疑難排解",
      "heading": "行事曆沒有分享出去",
-     "score": 6.754,
+     "score": 6.898,
      "routed": false,
      "ok": true
     },
@@ -4656,7 +4655,7 @@
      "id": "widget-4",
      "title": "主畫面小工具安裝",
      "heading": "步驟",
-     "score": 3.617,
+     "score": 3.647,
      "routed": false,
      "ok": false
     },
@@ -4664,7 +4663,7 @@
      "id": "privacy-4",
      "title": "隱私總覽",
      "heading": "連結就是鑰匙",
-     "score": 3.162,
+     "score": 3.211,
      "routed": false,
      "ok": false
     },
@@ -4672,7 +4671,7 @@
      "id": "calendar-7",
      "title": "分享忙碌時段（行事曆）",
      "heading": "關掉",
-     "score": 2.551,
+     "score": 2.756,
      "routed": false,
      "ok": false
     }
@@ -4690,14 +4689,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 5.445,
+   "top": 5.486,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-8",
      "title": "疑難排解",
      "heading": "通知沒有跳",
-     "score": 5.445,
+     "score": 5.486,
      "routed": false,
      "ok": true
     },
@@ -4705,7 +4704,7 @@
      "id": "notify-1",
      "title": "通知",
      "heading": "開頭",
-     "score": 2.249,
+     "score": 2.242,
      "routed": false,
      "ok": false
     },
@@ -4713,7 +4712,7 @@
      "id": "notify-5",
      "title": "通知",
      "heading": "關掉",
-     "score": 1.332,
+     "score": 1.324,
      "routed": false,
      "ok": false
     },
@@ -4721,15 +4720,15 @@
      "id": "calendar-1",
      "title": "分享忙碌時段（行事曆）",
      "heading": "開頭",
-     "score": 1.297,
+     "score": 1.32,
      "routed": false,
      "ok": false
     },
     {
-     "id": "notify-2",
-     "title": "通知",
-     "heading": "有哪幾種",
-     "score": 1.183,
+     "id": "android-4",
+     "title": "Android 手機",
+     "heading": "通知與小工具",
+     "score": 1.317,
      "routed": false,
      "ok": false
     }
@@ -4748,14 +4747,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 3.583,
+   "top": 3.606,
    "rejected": false,
    "retrieved": [
     {
      "id": "contact-5",
      "title": "聯絡與想你",
      "heading": "♥（想你）",
-     "score": 3.583,
+     "score": 3.606,
      "routed": false,
      "ok": true
     },
@@ -4763,7 +4762,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.07,
+     "score": 3.11,
      "routed": false,
      "ok": false
     },
@@ -4771,7 +4770,7 @@
      "id": "contact-3",
      "title": "聯絡與想你",
      "heading": "他不方便的時候",
-     "score": 1.731,
+     "score": 1.775,
      "routed": false,
      "ok": false
     },
@@ -4779,15 +4778,15 @@
      "id": "contact-2",
      "title": "聯絡與想你",
      "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 1.723,
+     "score": 1.767,
      "routed": false,
      "ok": false
     },
     {
-     "id": "android-3",
-     "title": "Android 手機",
-     "heading": "在 Android 上看到怪怪的",
-     "score": 1.591,
+     "id": "contact-1",
+     "title": "聯絡與想你",
+     "heading": "「聯絡」按鈕",
+     "score": 1.449,
      "routed": false,
      "ok": false
     }
@@ -4806,14 +4805,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 7.017,
+   "top": 7.194,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-11",
      "title": "疑難排解",
      "heading": "時間不對",
-     "score": 7.017,
+     "score": 7.194,
      "routed": false,
      "ok": true
     },
@@ -4821,7 +4820,7 @@
      "id": "trouble-5",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 開了勿擾，他那邊卻沒顯示（或關了還顯示）",
-     "score": 4.073,
+     "score": 4.473,
      "routed": false,
      "ok": false
     },
@@ -4829,15 +4828,7 @@
      "id": "about-1",
      "title": "這是什麼",
      "heading": "開頭",
-     "score": 2.762,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "android-2",
-     "title": "Android 手機",
-     "heading": "那 Android 還能做什麼",
-     "score": 2.595,
+     "score": 3.027,
      "routed": false,
      "ok": false
     },
@@ -4845,7 +4836,15 @@
      "id": "invite-2",
      "title": "邀請對方",
      "heading": "邀請他",
-     "score": 1.447,
+     "score": 1.593,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "about-4",
+     "title": "這是什麼",
+     "heading": "會做什麼、不做什麼：不是聊天 App",
+     "score": 1.219,
      "routed": false,
      "ok": false
     }
@@ -4863,14 +4862,22 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 2.009,
+   "top": 2.128,
    "rejected": false,
    "retrieved": [
     {
+     "id": "android-2",
+     "title": "Android 手機",
+     "heading": "那 Android 怎麼加到主畫面",
+     "score": 2.128,
+     "routed": false,
+     "ok": true
+    },
+    {
      "id": "android-3",
      "title": "Android 手機",
-     "heading": "在 Android 上看到怪怪的",
-     "score": 2.009,
+     "heading": "在 Android 上排版不正常",
+     "score": 1.802,
      "routed": false,
      "ok": true
     },
@@ -4878,36 +4885,28 @@
      "id": "android-1",
      "title": "Android 手機",
      "heading": "開頭",
-     "score": 1.768,
+     "score": 1.64,
      "routed": false,
      "ok": true
     },
     {
-     "id": "android-2",
+     "id": "android-4",
      "title": "Android 手機",
-     "heading": "那 Android 還能做什麼",
-     "score": 1.604,
+     "heading": "通知與小工具",
+     "score": 1.632,
      "routed": false,
      "ok": true
     },
     {
-     "id": "widget-3",
-     "title": "主畫面小工具安裝",
-     "heading": "需要準備",
-     "score": 1.146,
+     "id": "android-5",
+     "title": "Android 手機",
+     "heading": "自動同步勿擾",
+     "score": 1.389,
      "routed": false,
-     "ok": false
-    },
-    {
-     "id": "home-3",
-     "title": "加入主畫面",
-     "heading": "找不到「加入主畫面」",
-     "score": 0.868,
-     "routed": false,
-     "ok": false
+     "ok": true
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n例如字重疊、按鈕按不到：先換成 Chrome 最新版試試。還是不行的話，就先用 iPhone（或請他用他的 iPhone 看）。\n[看〈Android 手機〉](guide:android)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\nChrome 開啟自己的網址後，按「⋮」再選「加到主畫面」。\n[看〈Android 手機〉](guide:android)"
   },
   {
    "id": "q083",
@@ -4920,14 +4919,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 14.99,
+   "top": 14.706,
    "rejected": false,
    "retrieved": [
     {
      "id": "android-1",
      "title": "Android 手機",
      "heading": "開頭",
-     "score": 14.99,
+     "score": 14.706,
      "routed": true,
      "ok": true
     },
@@ -4935,7 +4934,7 @@
      "id": "widget-3",
      "title": "主畫面小工具安裝",
      "heading": "需要準備",
-     "score": 14.99,
+     "score": 14.706,
      "routed": false,
      "ok": false
     },
@@ -4943,7 +4942,7 @@
      "id": "about-5",
      "title": "這是什麼",
      "heading": "要錢嗎？要準備什麼？",
-     "score": 7.01,
+     "score": 7.085,
      "routed": false,
      "ok": false
     },
@@ -4951,7 +4950,7 @@
      "id": "widget-1",
      "title": "主畫面小工具安裝",
      "heading": "開頭",
-     "score": 5.485,
+     "score": 5.599,
      "routed": false,
      "ok": false
     },
@@ -4959,12 +4958,12 @@
      "id": "widget-4",
      "title": "主畫面小工具安裝",
      "heading": "步驟",
-     "score": 4.921,
+     "score": 5.028,
      "routed": false,
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n「我們的時間」目前只支援 iPhone。Android 手機打得開網站，但沒有測試過，有些地方可能怪怪的；下面這些功能在 Android 上完全不能用：\n 功能：為什麼不能用 \n 主畫面小工具：要用 iPhone 的 App「Scriptable」 \n 分享忙碌時段（行事曆）：靠 iPhone 小工具讀行事曆 \n 通知：靠 iPhone 小工具 \n 專注模式（勿擾）捷徑：要用 iPhone 的「捷徑」App\n[看〈Android 手機〉](guide:android)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n使用 Chrome 開啟自己的連結，看雙時區、共同時光、傳 ♥ 或聯絡對方。Chrome 的「⋮」選單可選「加到主畫面」或「安裝應用程式」。請先備份連結，若安裝後沒有自動開房間，請重新用自己的連結開啟。\n[看〈Android 手機〉](guide:android)"
   },
   {
    "id": "q084",
@@ -4978,30 +4977,30 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 4.939,
+   "top": 14.79,
    "rejected": false,
    "retrieved": [
     {
      "id": "android-2",
      "title": "Android 手機",
-     "heading": "那 Android 還能做什麼",
-     "score": 4.939,
+     "heading": "那 Android 怎麼加到主畫面",
+     "score": 14.79,
      "routed": false,
      "ok": true
-    },
-    {
-     "id": "widget-3",
-     "title": "主畫面小工具安裝",
-     "heading": "需要準備",
-     "score": 3.549,
-     "routed": false,
-     "ok": false
     },
     {
      "id": "android-1",
      "title": "Android 手機",
      "heading": "開頭",
-     "score": 3.24,
+     "score": 5.369,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "widget-3",
+     "title": "主畫面小工具安裝",
+     "heading": "需要準備",
+     "score": 3.417,
      "routed": false,
      "ok": false
     },
@@ -5009,7 +5008,7 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 3.044,
+     "score": 2.952,
      "routed": false,
      "ok": true
     },
@@ -5017,12 +5016,12 @@
      "id": "lost-3",
      "title": "換手機或連結弄丟",
      "heading": "換新手機",
-     "score": 2.862,
+     "score": 2.851,
      "routed": false,
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 用 Chrome 打開網址：看他現在幾點、方不方便、下一段共同時光，按 ♥ 和「聯絡」。這些大多能用，但不保證。\n· 想放到主畫面：Chrome 右上「⋮」→「加到主畫面」。不同手機選單長得不一樣，找不到就算了，存成書籤也可以。\n· 他用 iPhone 的話，他那邊的功能照常；只是你這邊沒有小工具，他也看不到你的行事曆忙碌時段。\n[看〈Android 手機〉](guide:android)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\nChrome 開啟自己的網址後，按「⋮」再選「加到主畫面」。\n[看〈Android 手機〉](guide:android)"
   },
   {
    "id": "q085",
@@ -5035,31 +5034,39 @@
    ],
    "go": null,
    "oos": false,
-   "rank": 2,
-   "top": 4.343,
+   "rank": 1,
+   "top": 2.128,
    "rejected": false,
    "retrieved": [
     {
-     "id": "android-3",
+     "id": "android-2",
      "title": "Android 手機",
-     "heading": "在 Android 上看到怪怪的",
-     "score": 4.343,
+     "heading": "那 Android 怎麼加到主畫面",
+     "score": 2.128,
+     "routed": false,
+     "ok": true
+    },
+    {
+     "id": "android-4",
+     "title": "Android 手機",
+     "heading": "通知與小工具",
+     "score": 2.111,
      "routed": false,
      "ok": false
     },
     {
-     "id": "android-2",
+     "id": "android-3",
      "title": "Android 手機",
-     "heading": "那 Android 還能做什麼",
-     "score": 3.467,
+     "heading": "在 Android 上排版不正常",
+     "score": 1.802,
      "routed": false,
-     "ok": true
+     "ok": false
     },
     {
      "id": "android-1",
      "title": "Android 手機",
      "heading": "開頭",
-     "score": 2.602,
+     "score": 1.64,
      "routed": false,
      "ok": true
     },
@@ -5067,20 +5074,12 @@
      "id": "widget-3",
      "title": "主畫面小工具安裝",
      "heading": "需要準備",
-     "score": 1.687,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "calendar-3",
-     "title": "分享忙碌時段（行事曆）",
-     "heading": "怎麼開",
-     "score": 1.458,
+     "score": 1.588,
      "routed": false,
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n例如字重疊、按鈕按不到：先換成 Chrome 最新版試試。還是不行的話，就先用 iPhone（或請他用他的 iPhone 看）。\n[看〈Android 手機〉](guide:android)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\nChrome 開啟自己的網址後，按「⋮」再選「加到主畫面」。\n[看〈Android 手機〉](guide:android)"
   },
   {
    "id": "q086",
@@ -5093,51 +5092,51 @@
    "go": null,
    "oos": false,
    "rank": 2,
-   "top": 3.111,
+   "top": 3.128,
    "rejected": false,
    "retrieved": [
     {
      "id": "notify-1",
      "title": "通知",
      "heading": "開頭",
-     "score": 3.111,
+     "score": 3.128,
      "routed": false,
      "ok": false
     },
     {
-     "id": "android-1",
+     "id": "android-4",
      "title": "Android 手機",
-     "heading": "開頭",
-     "score": 2.395,
-     "routed": false,
-     "ok": true
-    },
-    {
-     "id": "android-3",
-     "title": "Android 手機",
-     "heading": "在 Android 上看到怪怪的",
-     "score": 2.009,
+     "heading": "通知與小工具",
+     "score": 2.949,
      "routed": false,
      "ok": true
     },
     {
      "id": "android-2",
      "title": "Android 手機",
-     "heading": "那 Android 還能做什麼",
-     "score": 1.604,
+     "heading": "那 Android 怎麼加到主畫面",
+     "score": 2.128,
      "routed": false,
      "ok": true
     },
     {
-     "id": "privacy-2",
-     "title": "隱私總覽",
-     "heading": "對方看不到",
-     "score": 1.582,
+     "id": "notify-6",
+     "title": "通知",
+     "heading": "網頁推播",
+     "score": 2.01,
      "routed": false,
      "ok": false
+    },
+    {
+     "id": "android-3",
+     "title": "Android 手機",
+     "heading": "在 Android 上排版不正常",
+     "score": 1.802,
+     "routed": false,
+     "ok": true
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n「我們的時間」目前只支援 iPhone。Android 手機打得開網站，但沒有測試過，有些地方可能怪怪的；下面這些功能在 Android 上完全不能用：\n 功能：為什麼不能用 \n 主畫面小工具：要用 iPhone 的 App「Scriptable」 \n 分享忙碌時段（行事曆）：靠 iPhone 小工具讀行事曆 \n 通知：靠 iPhone 小工具 \n 專注模式（勿擾）捷徑：要用 iPhone 的「捷徑」App\n[看〈Android 手機〉](guide:android)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n使用 Chrome 開啟自己的連結，看雙時區、共同時光、傳 ♥ 或聯絡對方。Chrome 的「⋮」選單可選「加到主畫面」或「安裝應用程式」。請先備份連結，若安裝後沒有自動開房間，請重新用自己的連結開啟。\n[看〈Android 手機〉](guide:android)"
   },
   {
    "id": "q087",
@@ -5149,39 +5148,23 @@
    ],
    "go": null,
    "oos": false,
-   "rank": 3,
-   "top": 2.365,
+   "rank": null,
+   "top": 3.061,
    "rejected": false,
    "retrieved": [
+    {
+     "id": "android-2",
+     "title": "Android 手機",
+     "heading": "那 Android 怎麼加到主畫面",
+     "score": 3.061,
+     "routed": false,
+     "ok": false
+    },
     {
      "id": "trouble-2",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 他打開後，畫面上是我的名字",
-     "score": 2.365,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "android-1",
-     "title": "Android 手機",
-     "heading": "開頭",
-     "score": 2.096,
-     "routed": false,
-     "ok": false
-    },
-    {
-     "id": "android-3",
-     "title": "Android 手機",
-     "heading": "在 Android 上看到怪怪的",
-     "score": 2.009,
-     "routed": false,
-     "ok": true
-    },
-    {
-     "id": "widget-3",
-     "title": "主畫面小工具安裝",
-     "heading": "需要準備",
-     "score": 1.997,
+     "score": 2.435,
      "routed": false,
      "ok": false
     },
@@ -5189,12 +5172,28 @@
      "id": "calendar-3",
      "title": "分享忙碌時段（行事曆）",
      "heading": "怎麼開",
-     "score": 1.989,
+     "score": 2.031,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "android-1",
+     "title": "Android 手機",
+     "heading": "開頭",
+     "score": 2,
+     "routed": false,
+     "ok": false
+    },
+    {
+     "id": "widget-3",
+     "title": "主畫面小工具安裝",
+     "heading": "需要準備",
+     "score": 1.879,
      "routed": false,
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n「我們的時間」目前只支援 iPhone。Android 手機打得開網站，但沒有測試過，有些地方可能怪怪的；下面這些功能在 Android 上完全不能用：\n 功能：為什麼不能用 \n 主畫面小工具：要用 iPhone 的 App「Scriptable」 \n 分享忙碌時段（行事曆）：靠 iPhone 小工具讀行事曆 \n 通知：靠 iPhone 小工具 \n 專注模式（勿擾）捷徑：要用 iPhone 的「捷徑」App\n[看〈Android 手機〉](guide:android)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\nChrome 開啟自己的網址後，按「⋮」再選「加到主畫面」。\n[看〈Android 手機〉](guide:android)"
   },
   {
    "id": "q088",
@@ -5208,14 +5207,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 7.84,
+   "top": 8.653,
    "rejected": false,
    "retrieved": [
     {
      "id": "android-1",
      "title": "Android 手機",
      "heading": "開頭",
-     "score": 7.84,
+     "score": 8.653,
      "routed": true,
      "ok": true
     },
@@ -5223,7 +5222,7 @@
      "id": "calendar-7",
      "title": "分享忙碌時段（行事曆）",
      "heading": "關掉",
-     "score": 7.84,
+     "score": 8.653,
      "routed": false,
      "ok": false
     },
@@ -5231,7 +5230,7 @@
      "id": "calendar-5",
      "title": "分享忙碌時段（行事曆）",
      "heading": "哪些行程算「忙碌」",
-     "score": 6.759,
+     "score": 7.363,
      "routed": false,
      "ok": false
     },
@@ -5239,7 +5238,7 @@
      "id": "calendar-1",
      "title": "分享忙碌時段（行事曆）",
      "heading": "開頭",
-     "score": 6.493,
+     "score": 7.167,
      "routed": false,
      "ok": true
     },
@@ -5247,12 +5246,12 @@
      "id": "calendar-8",
      "title": "分享忙碌時段（行事曆）",
      "heading": "隱私提醒",
-     "score": 6.462,
+     "score": 7.132,
      "routed": false,
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n「我們的時間」目前只支援 iPhone。Android 手機打得開網站，但沒有測試過，有些地方可能怪怪的；下面這些功能在 Android 上完全不能用：\n 功能：為什麼不能用 \n 主畫面小工具：要用 iPhone 的 App「Scriptable」 \n 分享忙碌時段（行事曆）：靠 iPhone 小工具讀行事曆 \n 通知：靠 iPhone 小工具 \n 專注模式（勿擾）捷徑：要用 iPhone 的「捷徑」App\n[看〈Android 手機〉](guide:android)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n使用 Chrome 開啟自己的連結，看雙時區、共同時光、傳 ♥ 或聯絡對方。Chrome 的「⋮」選單可選「加到主畫面」或「安裝應用程式」。請先備份連結，若安裝後沒有自動開房間，請重新用自己的連結開啟。\n[看〈Android 手機〉](guide:android)"
   },
   {
    "id": "q089",
@@ -5266,38 +5265,30 @@
    "go": null,
    "oos": false,
    "rank": 2,
-   "top": 5.382,
+   "top": 5.817,
    "rejected": false,
    "retrieved": [
     {
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 5.382,
+     "score": 5.817,
      "routed": false,
      "ok": false
     },
     {
      "id": "android-2",
      "title": "Android 手機",
-     "heading": "那 Android 還能做什麼",
-     "score": 4.019,
+     "heading": "那 Android 怎麼加到主畫面",
+     "score": 3.061,
      "routed": false,
      "ok": true
     },
     {
-     "id": "android-3",
+     "id": "android-4",
      "title": "Android 手機",
-     "heading": "在 Android 上看到怪怪的",
-     "score": 3.782,
-     "routed": false,
-     "ok": true
-    },
-    {
-     "id": "android-1",
-     "title": "Android 手機",
-     "heading": "開頭",
-     "score": 3.051,
+     "heading": "通知與小工具",
+     "score": 2.937,
      "routed": false,
      "ok": true
     },
@@ -5305,12 +5296,20 @@
      "id": "trouble-1",
      "title": "疑難排解",
      "heading": "小工具空白、或寫「連不上」",
-     "score": 2.67,
+     "score": 2.9,
      "routed": false,
      "ok": false
+    },
+    {
+     "id": "android-3",
+     "title": "Android 手機",
+     "heading": "在 Android 上排版不正常",
+     "score": 2.592,
+     "routed": false,
+     "ok": true
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n「我們的時間」目前只支援 iPhone。Android 手機打得開網站，但沒有測試過，有些地方可能怪怪的；下面這些功能在 Android 上完全不能用：\n 功能：為什麼不能用 \n 主畫面小工具：要用 iPhone 的 App「Scriptable」 \n 分享忙碌時段（行事曆）：靠 iPhone 小工具讀行事曆 \n 通知：靠 iPhone 小工具 \n 專注模式（勿擾）捷徑：要用 iPhone 的「捷徑」App\n[看〈Android 手機〉](guide:android)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n使用 Chrome 開啟自己的連結，看雙時區、共同時光、傳 ♥ 或聯絡對方。Chrome 的「⋮」選單可選「加到主畫面」或「安裝應用程式」。請先備份連結，若安裝後沒有自動開房間，請重新用自己的連結開啟。\n[看〈Android 手機〉](guide:android)"
   },
   {
    "id": "q090",
@@ -5321,14 +5320,14 @@
    "go": null,
    "oos": true,
    "rank": null,
-   "top": 1.013,
+   "top": 1.031,
    "rejected": true,
    "retrieved": [
     {
      "id": "schedule-4",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "只限今晚（今晚晚睡）",
-     "score": 1.013,
+     "score": 1.031,
      "routed": false,
      "ok": false
     },
@@ -5336,7 +5335,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 1.006,
+     "score": 1.023,
      "routed": false,
      "ok": false
     }
@@ -5352,14 +5351,14 @@
    "go": null,
    "oos": true,
    "rank": null,
-   "top": 1.159,
+   "top": 1.179,
    "rejected": true,
    "retrieved": [
     {
      "id": "privacy-1",
      "title": "隱私總覽",
      "heading": "對方看得到",
-     "score": 1.159,
+     "score": 1.179,
      "routed": false,
      "ok": false
     },
@@ -5367,7 +5366,7 @@
      "id": "about-3",
      "title": "這是什麼",
      "heading": "解決什麼問題：一個例子",
-     "score": 1.125,
+     "score": 1.145,
      "routed": false,
      "ok": false
     },
@@ -5375,7 +5374,7 @@
      "id": "travel-2",
      "title": "出差、旅行與時區",
      "heading": "網站會提醒你",
-     "score": 1.099,
+     "score": 1.118,
      "routed": false,
      "ok": false
     },
@@ -5383,7 +5382,7 @@
      "id": "schedule-4",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "只限今晚（今晚晚睡）",
-     "score": 1.013,
+     "score": 1.031,
      "routed": false,
      "ok": false
     }
@@ -5399,14 +5398,14 @@
    "go": null,
    "oos": true,
    "rank": null,
-   "top": 1.595,
+   "top": 1.645,
    "rejected": true,
    "retrieved": [
     {
      "id": "trouble-6",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 按「聯絡」打開的是我自己的 LINE 個人頁",
-     "score": 1.595,
+     "score": 1.645,
      "routed": false,
      "ok": false
     },
@@ -5414,7 +5413,7 @@
      "id": "invite-3",
      "title": "邀請對方",
      "heading": "在 LINE 裡點開的？",
-     "score": 1.466,
+     "score": 1.512,
      "routed": false,
      "ok": false
     },
@@ -5422,7 +5421,7 @@
      "id": "contact-2",
      "title": "聯絡與想你",
      "heading": "他的 LINE 個人連結（可以不填）",
-     "score": 1.412,
+     "score": 1.456,
      "routed": false,
      "ok": false
     },
@@ -5430,7 +5429,7 @@
      "id": "home-2",
      "title": "加入主畫面",
      "heading": "加入主畫面（iPhone）",
-     "score": 0.686,
+     "score": 0.707,
      "routed": false,
      "ok": false
     },
@@ -5438,7 +5437,7 @@
      "id": "home-3",
      "title": "加入主畫面",
      "heading": "找不到「加入主畫面」",
-     "score": 0.671,
+     "score": 0.699,
      "routed": false,
      "ok": false
     }
@@ -5454,14 +5453,14 @@
    "go": null,
    "oos": true,
    "rank": null,
-   "top": 1.425,
+   "top": 1.45,
    "rejected": true,
    "retrieved": [
     {
      "id": "travel-5",
      "title": "出差、旅行與時區",
      "heading": "日光節約時間",
-     "score": 1.425,
+     "score": 1.45,
      "routed": false,
      "ok": false
     },
@@ -5469,7 +5468,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 1.154,
+     "score": 1.172,
      "routed": false,
      "ok": false
     },
@@ -5477,7 +5476,7 @@
      "id": "schedule-2",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "平日作息",
-     "score": 1.145,
+     "score": 1.165,
      "routed": false,
      "ok": false
     }
@@ -5493,14 +5492,14 @@
    "go": null,
    "oos": true,
    "rank": null,
-   "top": 2.619,
+   "top": 2.659,
    "rejected": false,
    "retrieved": [
     {
      "id": "about-2",
      "title": "這是什麼",
      "heading": "給誰用",
-     "score": 2.619,
+     "score": 2.659,
      "routed": false,
      "ok": false
     }

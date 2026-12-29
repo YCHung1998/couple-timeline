@@ -7,7 +7,8 @@
 //   誤拒    ：正常的題目被當成範圍外。
 //   涵蓋率  ：每一段說明書至少有一題問到它的比例（沒人問到的段落＝題庫要補，或那段寫得沒人會問）。
 // 向量檢索（Workers AI＋Vectorize）要部署後才量得到；這裡量的是關鍵字檢索，也是 prototype 與備援用的那一個。
-import { writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { writeFileSync, realpathSync } from 'node:fs';
 import { CHUNKS, RAG_VERSION } from '../src/guide-chunks.js';
 import { routedScores, KW_MIN, offlineAnswer, validateAsk } from '../src/rag.js';
 import { QUESTIONS, PERSONAS, TYPES } from './questions.mjs';
@@ -66,7 +67,7 @@ export function runEval({ threshold = KW_MIN } = {}) {
   };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   const broken = brokenExpects();
   if (broken.length) { console.error('題庫對不到說明書段落：\n' + broken.join('\n')); process.exit(1); }
   const r = runEval(), out = './report.json';

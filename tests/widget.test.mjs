@@ -295,6 +295,7 @@ test('行事曆：內容沒變而且 30 分鐘內傳過就不重傳；行事曆�
   const w = await broken.e.run();
   assert.ok(w.backgroundImage, '畫面照常');
   assert.equal(broken.e.out.sent.length, 0);
+  assert.doesNotMatch(shownText(w), /沒有行事曆權限/);
 });
 
 test('行事曆：DrawContext 的斜線都落在長條的圓角形狀裡', async () => {
@@ -386,7 +387,8 @@ test('第 8 輪：從網頁「加到行事曆」的共同時光（標題「共�
   assert.ok(busy[0][0] >= Date.now() + 2.5 * HR, '1–2 小時後那段（共同時光）沒有上傳');
 });
 
-test('小型、鎖定畫面的狀態字跟中型同一套（上班中、醒著、晚點回…）', async () => {
+test('小型、鎖定畫面的狀態字跟中型同一套（上班中、醒著、晚點回…）', async t => {
+  t.mock.method(Date, 'now', () => Date.UTC(2026, 11, 29, 17)); // 紐約中午，避開 23:59 的睡眠邊界
   const run = async (patch, fam) => {
     const s = structuredClone(state);
     Object.assign(s.people[1], patch);

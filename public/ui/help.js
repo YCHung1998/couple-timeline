@@ -1,7 +1,13 @@
 // 使用說明頁（docs/*.md → public/guides.mjs），最上面是「問問看」：指引助理（說明書 RAG ＋ Claude，POST /api/ask）。
-import { GUIDES, GUIDES_I18N } from '../guides.mjs';
-// 目前語言的說明書：有譯文的用譯文，還沒翻的那一份用繁中（id 都一樣，連結照用）
-const guides = () => { const tl = GUIDES_I18N[getLang()] || []; return GUIDES.map(g => tl.find(x => x.id === g.id) || g); };
+let loaded;
+const guides = () => loaded || [];
+async function loadGuides() {
+  if (loaded) return;
+  const lang = getLang();
+  const response = await fetch('/guides/' + lang + '.json');
+  if (!response.ok) throw new Error(String(response.status));
+  loaded = await response.json();
+}
 import { partnerJoined, tr, N_, getLang } from '../core.mjs';
 import { $, escHtml, room, me, ctx, hooks } from './ctx.js';
 import { api } from './api.js';
@@ -70,15 +76,31 @@ export function wireHelp() {
     if (g) $('helpdoc').innerHTML = `<h1>${escHtml(g.title)}</h1>${g.html}`;
     $('helpsheet').scrollTop = 0;
   };
-  const open = (v, id = '') => { if (v) { show(id); openModal($('helpsheet'), $('helpclose')); } else closeModal($('helpsheet')); };
+  let ticket = 0;
+  const open = async (v, id = '') => {
+    const current = ++ticket;
+    if (!v) { closeModal($('helpsheet')); return; }
+    openModal($('helpsheet'), $('helpclose'));
+    if (!loaded) {
+      show('');
+      $('helplist').textContent = '…';
+      try { await loadGuides(); }
+      catch (e) {
+        if (current === ticket) $('helplist').textContent = tr('連不上：{err}', { err: e.message });
+        return;
+      }
+    }
+    if (current !== ticket) return;
+    $('helplist').innerHTML = `<div class="group first">${guides().filter(g => !g.adv).map(cell).join('')}</div>` +
+      `<h3 class="group-header">${tr('進階（不設定也能用）')}</h3><div class="group">${guides().filter(g => g.adv).map(cell).join('')}</div>` +
+      `<p class="group-footer">${tr('也可以直接問對方——你們兩個看到的是同一份。')}</p>`;
+    show(id);
+  };
   // 兩組：先是每個人都會用到的，再是「進階」（行事曆、勿擾捷徑、通知——不設定也能用）
   const cell = g => {
     const [c, icon] = GUIDE_ICON[g.id] || ['#8E8E93', 'i-book'];
     return `<button type="button" class="cell" data-open="${g.id}"><span class="ico" style="--ic:${c}"><svg><use href="#${icon}"/></svg></span><span class="grow">${escHtml(g.short)}</span><svg class="chev"><use href="#i-chev"/></svg></button>`;
   };
-  $('helplist').innerHTML = `<div class="group first">${guides().filter(g => !g.adv).map(cell).join('')}</div>` +
-    `<h3 class="group-header">${tr('進階（不設定也能用）')}</h3><div class="group">${guides().filter(g => g.adv).map(cell).join('')}</div>` +
-    `<p class="group-footer">${tr('也可以直接問對方——你們兩個看到的是同一份。')}</p>`;
   $('helplist').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) show(b.dataset.open); });
   document.addEventListener('click', e => { const b = e.target.closest('[data-guide]'); if (b) open(true, b.dataset.guide); });
   $('helpback').onclick = () => show('');

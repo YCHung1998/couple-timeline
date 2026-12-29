@@ -401,7 +401,7 @@ body:has(#home.fx-open) .toast { bottom: calc(env(safe-area-inset-bottom) + 114p
 /* 接下來的共同時光：只列下一段，其餘「再 N 段」 */
 .today h2 { display: flex; align-items: center; gap: 5px; }
 .today h2 svg { width: 12px; height: 12px; color: var(--card2); }
-.today-more { display: block; width: 100%; min-height: 36px; margin-top: 2px; border: 0; border-top: .5px solid var(--sep); background: none;
+.today-more { display: block; width: 100%; min-height: 44px; margin-top: 2px; border: 0; border-top: .5px solid var(--sep); background: none;
   color: var(--tint); font-size: calc(13rem / 17); text-align: left; padding: 8px 0 0 15px; }
 .today-more::after { content: ' ›'; }
 .today-more[aria-expanded="true"]::after { content: ''; }
@@ -538,8 +538,6 @@ button.cell:active { background: var(--bg3); }
 .icon-btn { border-radius: 22px; }
 /* 圖例最後一行 */
 .lg-foot { margin-top: 4px; padding-top: 6px; border-top: .5px solid var(--sep); color: var(--card2); font-size: calc(12rem / 17); }
-/* 新手引導的插圖跟著頁：第 2 頁（作息）只亮共同時光的框；第 3 頁（時區）標出兩條長條的時差 */
-  font-size: calc(11rem / 17); color: var(--label2); text-align: center; line-height: 30px; }
 /* 說明書裡連到另一份說明書的字（行內，跟內文一樣大） */
 #helpdoc .guide-link { display: inline; padding: 0; min-height: 0; font: inherit; color: var(--tint); vertical-align: baseline; }
 
@@ -686,7 +684,7 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .ask-go { display: inline-flex; align-items: center; min-height: 32px; margin-top: 6px; padding: 0 12px; border: 0; border-radius: 16px; font: inherit; font-weight: 600;
   color: var(--tint); background: color-mix(in srgb, var(--tint) 16%, transparent); }
 .askchips { display: flex; flex-wrap: wrap; gap: 6px; }
-.askchips .chip { min-height: 34px; padding: 0 12px; border-radius: 17px; font-size: calc(14rem / 17); }
+.askchips .chip { min-height: 44px; padding: 0 12px; border-radius: 17px; font-size: calc(14rem / 17); }
 .askform { display: flex; align-items: center; gap: 8px; margin-top: 10px; min-height: 44px; padding: 0 6px 0 16px; border-radius: 22px;
   background: var(--mat, var(--bg2)); -webkit-backdrop-filter: var(--mat-blur); backdrop-filter: var(--mat-blur); box-shadow: inset 0 0 0 .5px var(--mat-edge, var(--sep)); }
 .askform input { flex: 1; min-width: 0; height: 42px; border: 0; background: none; outline: none; font-size: 1rem; color: var(--label); }
@@ -762,3 +760,21 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 @keyframes obBar { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
 @keyframes obFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes obDrop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* 首頁位置（#15，合夥人的版面節奏）：預設靠上；設定 → 外觀選「置中」時，有餘裕才分配留白，內容變長仍可自然捲動 */
+#home.v-center > .widget-wrap { margin-top: auto; }
+#home.v-center > .today { margin-top: clamp(12px, 2.4dvh, 24px); }
+#home.v-center::after { content: ''; margin-top: auto; }
+.segmented button { position: relative; }
+.segmented button::after { content: ''; position: absolute; inset: -8px 0; }   /* 觸控範圍放大到 44pt（#13） */
+
+.family-preview { display:flex; overflow-x:auto; align-items:center; gap:12px; scroll-snap-type:x proximity; padding:12px 0; }
+.family-preview > div { flex:none; width: min(338px, 100%); border-radius:22px; overflow:hidden; scroll-snap-align:center; background:#24252a; }
+.family-preview .small { width:158px; }
+.family-preview .large { width:200px; }
+.family-preview .accessoryCircular { width:72px; border-radius:50%; }
+.family-preview .accessoryRectangular { width:160px; border-radius:8px; }
+.family-preview svg { display:block; }
+.family-preview.frosted :is(.small,.medium) { background:linear-gradient(130deg,#3b5372,#69445a); }
+#glassPreview, .spage summary { min-height:44px; line-height:44px; }
+#glassPreview[aria-pressed=true]::before { content:'✓ '; }

@@ -1,7 +1,7 @@
 // 小工具在某個語言下會不會被截字：三種樣式 × 幾種狀態畫成 SVG，列出結尾是「…」（放不下被截）的字。
 // node scripts/i18n-widget-check.mjs en [輸出資料夾]   → 有截字就列出來（exit 1）；給了資料夾就存 SVG 看
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { setLocale, renderWidget } from '../public/core.mjs';
+import { setLocale, renderWidget, previewFamily, textW } from '../public/core.mjs';
 import { defaultState } from '../src/state.js';
 
 const [lang = 'en', outDir] = process.argv.slice(2);
@@ -31,6 +31,16 @@ const cutsOf = (l, d, save) => {
     const svg = renderWidget(f(base()), v, [0, 1], t, { me: 0 });
     if (save) writeFileSync(`${outDir}/${l}-${v}-${name}.svg`, svg);
     out.set(`${v} ${name}`, [...svg.matchAll(/<text[^>]*>([^<]*…)<\/text>/g)].map(m => m[1]));
+  }
+  for (const [name,f] of Object.entries(CASES)) for (const family of ['accessoryCircular','accessoryRectangular','small','large']) {
+    const svg = previewFamily(f(base()), [0,1], t, family);
+    const issues = [];
+    for (const [,x,size,anchor,txt] of svg.matchAll(/<text x="([\d.]+)" y="[^"]+" font-size="([\d.]+)"[^>]*text-anchor="(\w+)"[^>]*>([^<]*)<\/text>/g)) {
+      const limit = family === 'small' ? 142 : family === 'accessoryRectangular' ? 160 : 322;
+      if (anchor === 'start' && +x + textW(txt, +size, 'semibold') > limit + 1) issues.push(txt);
+    }
+    out.set(family + ' ' + name, issues);
+    if (save) writeFileSync(outDir + '/' + l + '-' + family + '-' + name + '.svg', svg);
   }
   setLocale('zh-TW');
   return out;

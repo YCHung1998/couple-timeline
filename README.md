@@ -23,7 +23,7 @@
 
 API：`POST /api/rooms`、`GET /api/rooms/:id`、`PATCH /api/rooms/:id/people/:0|1`、`PATCH /api/rooms/:id/shared`、
 `POST /api/rooms/:id/people/:0|1/focus/on|off`（iOS 捷徑「專注模式」自動化用，不需要 body）。路由在 `src/state.js` 的 `route()`（純函式，有測試）。
-前端在畫面可見時每 15 秒拉一次，切回前景時立刻拉。
+前端開啟時以 WebSocket 同步，斷線改為每 15 秒輪詢並退避重連，切回前景時立刻更新。Android 小工具測試見 [評估報告](docs/dev/android-app-report.md)。
 
 ## 指令
 
@@ -33,14 +33,35 @@ npm test          # 單元測試：core / state / widget（Scriptable 模擬器�
 PREVIEW=out npm test   # 另外把小工具各尺寸畫面輸出到 out/
 npm run guides    # 只重新產生 public/guides.mjs（改了 docs/ 後）
 npm run proto     # 重新產生 public/guides.mjs 與 prototype.html（改了程式、docs/ 或 CHANGELOG.md 後要跑；npm test 會檢查有沒有跟上）
-                  # 版本快照：cp prototype.html releases/prototype-v<版本>.html
+                  # 封版後將 prototype.html 附在 GitHub Release
 npm run dev       # 本機 http://localhost:8787
 npm run smoke     # 另開終端機，對本機 Worker 跑端對端測試 tests/api.smoke.mjs
-npx wrangler login && npm run deploy   # 部署到 Cloudflare（免費方案即可）
+npx wrangler login && npm run deploy   # 先取得 Eason 核准，再部署到 Cloudflare（免費方案即可）
 ```
+
+## 跨平台開發
+
+使用 Node.js 22.19 以上，先跑 `npm ci`。Git 會讓文字檔維持 LF。舊工作區若還是 CRLF，請先保存本機修改，再用編輯器轉成 LF。
+- `npm run proto`、`npm run i18n` 和 `npm run rag` 都能從專案根目錄直接執行。
+- `npm run gifs` 需要安裝 Google Chrome 和可從 PATH 執行的 FFmpeg。Chrome 若裝在其他位置，將環境變數 `CHROME` 設為瀏覽器執行檔的完整路徑。
+- `node scripts/gen-tzdata.mjs` 預設讀取專案內的 `scripts/zone.tab`。要更新時，請以 [IANA 的 zone.tab](https://data.iana.org/time-zones/tzdb/zone.tab) 替換該檔再重跑。也可在指令最後指定其他 zone.tab 路徑。
 
 ## 限制
 
 - 主畫面小工具靠 Scriptable，更新頻率由 iOS 決定（幾分鐘到半小時），線不會每秒走；點小工具會開網站看即時的。
 - 小工具版型用 Parameter 連結後面加 `&v=B` 或 `&v=C` 切換，預設 A。
 - 推播通知沒做；對方更新訊息後，要打開頁面才會看到。
+
+### 建置與發佈（#2、#4、#10、#11）
+
+Wrangler 自動執行 npm run build，從 public/ 產生 dist/。問問看預設從建置排除，本機研究需同時開啟建置常數 INCLUDE_RAG 與執行期 ASK_ENABLED，並提供測試綁定。
+
+在 GitHub 設定 staging 與 production 兩個 Environments，各自指定 Eason 為必要審核者，再將 CLOUDFLARE_API_TOKEN、CLOUDFLARE_ACCOUNT_ID 只放入各環境的 Secrets，BASE 設為各站網址（不含尾端斜線）。不要將部署憑證放在整個倉庫共用的 Secrets。沒有審核保護就不要提供部署憑證。測試站使用獨立 Worker 與 Durable Objects。
+
+main 手動執行工作流程部署 staging。正式版先經 Eason 同意再推送與 package.json 版本相符的 v 標籤，通過檢查與環境核准後部署，確認版本並執行煙霧測試。發佈時將 prototype.html 附在對應的 Release。
+
+### 裝置與通知（#6、#8）
+
+Eason 自行在對應環境透過 wrangler secret put 設定 VAPID_PUBLIC_KEY、VAPID_PRIVATE_KEY、VAPID_SUBJECT（聯絡用 mailto 或 https）。缺少任何一項時不顯示網頁推播按鈕。只將公開金鑰交給瀏覽器。綁定憑證與小工具程式不可公開。從舊版升級的 Scriptable 腳本需從綁定裝置再複製一次以帶入憑證。
+
+共用時間與繪圖程式位於 core/。執行 npm run core 依 scripts/gen-core.mjs 的順序合併，用同一份 public/core.mjs 提供給三個執行環境。npm run proto 也會先執行這一步。

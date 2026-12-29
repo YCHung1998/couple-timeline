@@ -27,7 +27,7 @@
    - 開發中用 `1.2.0-dev.N`。
 3. **`npm run proto`**：
    - 會重新產生 `public/guides.mjs` 和 `prototype.html`，`npm test` 會檢查有沒有跟上。
-   - 封版時再 `cp prototype.html releases/prototype-v<版本>.html`。
+   - 封版時將 prototype.html 作為 GitHub Release 附件，保留歷史快照。上傳前要取得同意。
 4. **新增或改了介面文字**：
    - 原文用繁中、包 `tr()`（模組層常數用 `N_()`）。
    - 跑 `npm run i18n`，把 `public/locales/{en,ja,ko}.json` 補到「缺 0、多 0」。
@@ -101,7 +101,7 @@
 
 ## 程式上容易踩到的
 
-- `public/core.mjs`：
+- `public/core.mjs` 由 `core/*.mjs` 依順序合併，請改來源後跑 `npm run core`。
   - 網頁、node 測試、Scriptable 三邊共用，**不能有 import**。
   - 改了對外介面要動 `CORE_API`，也要對 `public/widget/main.js` 的 `NEED_CORE`。
   - 畫圖一律經過 painter 介面（`rect`／`text`／`bar`／`hatch`…）。SVG 和 DrawContext 各有一份，加新的畫法兩邊都要有。
@@ -115,3 +115,7 @@
   - Chrome 的語言是 zh-TW；要看其他語言，先設 `localStorage['ourtime:lang']`。
   - 打開時會先播特效，截圖前要等幾秒。
 - Python 一律用 uv；zip 用 `bzip`（工作區規則）。
+
+## #8 負載檢查
+
+在 Cloudflare 儀表板查看 Workers 與 Durable Objects 每日請求、運算與資料列寫入，任一達額度 70% 通知 Eason。依 [Workers](https://developers.cloudflare.com/workers/platform/pricing/) 與 [DO](https://developers.cloudflare.com/durable-objects/platform/pricing/) 的免費額度，每日各 10 萬次請求。每對每天 540–1,300 次約可容納 76–185 對，WebSocket 若降到 300 次約 333 對。這是只看請求的估算，寫入、背景排程與運算可能先達上限。

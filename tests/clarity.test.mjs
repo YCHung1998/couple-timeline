@@ -291,3 +291,21 @@ test('#19 小型小工具：158×158 裡兩條短長條（對方在上）、倒�
     for (let i = 1; i < line.length; i++) assert.ok(line[i].x >= line[i - 1].x + line[i - 1].w - .5, `「${line[i - 1].s}」「${line[i].s}」不重疊`);
   }
 });
+
+test('#12 #20 交錯繪製不串色，身分色由觀看者決定，保留手動配色', () => {
+  const s = couple(), original = structuredClone(s);
+  for (const [theme, th] of Object.entries(THEMES)) for (const me of [0, 1]) {
+    const order = [me, 1 - me], p = recorder(), rect = p.rect;
+    let nested = false;
+    p.rect = (...args) => {
+      if (!nested) { nested = true; renderWidget(s, 'B', [1, 0], T, { theme: 'dusk', barFx: 'off' }); }
+      rect(...args);
+    };
+    renderWith(p, s, 'A', order, T, { theme });
+    const ref = recorder();
+    renderWith(ref, s, 'A', order, T, { theme });
+    assert.deepEqual(p.items, ref.items);
+    if (!th.mono) for (const c of th.palette) assert.ok(JSON.stringify(p.items).includes(c.awake));
+  }
+  assert.deepEqual(s, original);
+});

@@ -130,6 +130,26 @@ const LINK = `https://example.test/?room=${ROOM}&me=0`;
 const good = { '/widget/main.js': pub('widget/main.js'), '/core.mjs': pub('core.mjs'), [`/api/rooms/${ROOM}`]: () => JSON.stringify({ state: st0 }) };
 const PORTAL = '<html><body>請先登入飯店 Wi-Fi</body></html>';
 
+test('#3 程式未變回 304，房間照抓，更新失敗保留原本的 ETag', async t => {
+  t.mock.method(Date, 'now', () => Date.UTC(2026, 11, 29, 6));
+  const main = '/widget/main.js', core = '/core.mjs';
+  const files = { ...good, [main]: { text: good[main], etag: '"m1"' }, [core]: { text: good[core], etag: 'W/"c1"' } };
+  const e = installScriptable({ files, parameter: LINK });
+  const first = shownText(await e.run());
+  assert.match(first, /Blaire/);
+  assert.equal(shownText(await e.run()), first);
+  assert.deepEqual(e.out.notModified.splice(0), [main, core]);
+  const room = '/api/rooms/' + ROOM;
+  assert.equal(e.out.requests.filter(url => url.endsWith(room)).length, 2);
+  files[room] = good[room]().replace('Blaire', 'May');
+  files[main] = { text: '// @our-time-main\nthrow Error("broken")', etag: '"m2"' };
+  assert.match(shownText(await e.run()), /May/);
+  assert.deepEqual(e.out.notModified.splice(0), [core]);
+  files[main] = { text: good[main], etag: '"m1"' };
+  assert.match(shownText(await e.run()), /May/);
+  assert.deepEqual(e.out.notModified, [main, core]);
+});
+
 test('飯店 Wi-Fi 登入頁（HTTP 200 的 HTML）不會蓋掉快取：照樣用上次好的畫面程式與資料畫', async () => {
   const files = { ...good };
   const e = installScriptable({ files, parameter: LINK });
@@ -144,7 +164,7 @@ test('畫面程式與共用程式版本對不上（新 main 配舊 core）：整
   const files = { ...good };
   const e = installScriptable({ files, parameter: LINK });
   await e.run();                                              // 存下好的一對
-  files['/widget/main.js'] = good['/widget/main.js'].replace('const NEED_CORE = 2;', 'const NEED_CORE = 99;');   // 網站上的 main 要求更新的 core
+  files['/widget/main.js'] = good['/widget/main.js'].replace(/const NEED_CORE = \d+;/, 'const NEED_CORE = 99;');   // 網站上的 main 要求更新的 core
   const w = await e.run();
   assert.ok(w.backgroundImage, '用上一組好的畫');
   files['/widget/main.js'] = good['/widget/main.js'].replace("const PRE =", "throw new Error('壞掉的新版'); const PRE =");   // 新版一跑就丟錯
@@ -177,7 +197,25 @@ test('連結裡有 $& 之類的字：填進小工具程式時不會被當成特�
 
 test('core 與 main 都帶有身分標記與介面版本', () => {
   assert.match(pub('core.mjs'), /@our-time-core/);
-  assert.match(pub('core.mjs'), /export const CORE_API = 14;/);
+  assert.match(pub('core.mjs'), /export const CORE_API = 15;/);
   assert.match(pub('widget/main.js'), /@our-time-main/);
-  assert.match(pub('widget/main.js'), /const NEED_CORE = 14;/);
+  assert.match(pub('widget/main.js'), /const NEED_CORE = 15;/);
+});
+
+test('#8 小工具換房只帶自己的憑證，收到失效通知不再顯示舊快取', async () => {
+  const key = '1'.repeat(64), next = 'movedroom_aaaaaaaaaaaaaa';
+  const src = pub('widget/loader.js').replace("const MY_LINK = '';", 'const MY_LINK = ' + JSON.stringify(LINK) + ';')
+    .replace("const DEVICE_KEY = '';", 'const DEVICE_KEY = ' + JSON.stringify(key) + ';');
+  const path = '/api/rooms/' + ROOM, files = { ...good };
+  const e = installScriptable({ files, parameter: '', scriptFile: src });
+  assert.ok((await e.run(src)).backgroundImage);
+  files[path] = req => {
+    req.response.statusCode = 410;
+    return JSON.stringify(req.headers?.['X-Device-Key'] === key ? {room:next} : {});
+  };
+  files['/api/rooms/' + next] = good[path];
+  assert.ok((await e.run(src)).backgroundImage);
+  assert.ok(e.readScript().includes('room=' + next));
+  files['/api/rooms/' + next] = req => { req.response.statusCode = 410; return '{}'; };
+  assert.match(shownText(await e.run(e.readScript())), /410/);
 });

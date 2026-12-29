@@ -18,3 +18,8 @@ This site has no account or password: **your link is your key**. So always keep 
 - If you've both lost your links, the only option is to create a new space.
 
 > Don't post your link anywhere public. Anyone who has it can see and change your data.
+
+## Replacing a link
+The first device on each side gets management rights. Once both devices are linked, choose Change link in Settings and have your partner approve. Schedules and preferences move with you. Open the old link on each original device within 30 days, then save the new link. Before changing links, copy any older widget script again from the linked device. Update Focus shortcuts afterward.
+
+Keep the script private. Clearing site data or switching phones loses management access. A link cannot restore it. If a stranger may have claimed a device first, create a new room.

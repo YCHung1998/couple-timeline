@@ -13,7 +13,7 @@ console.log('✔ 首頁靜態檔');
 const c = await call('POST', '/api/rooms', { tz: 'Asia/Taipei' });
 assert.equal(c.status, 201); const room = c.data.room;
 assert.equal(c.data.state.people[0].tz, 'Asia/Taipei');
-console.log('✔ 建立房間', room);
+console.log('✔ 建立房間');
 
 // 甲送訊息、乙加入並設時區，雙方讀到同一份
 await call('PATCH', `/api/rooms/${room}/people/0`, { msg: '剛下班 🚇', name: 'Eason' });

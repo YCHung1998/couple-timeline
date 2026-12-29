@@ -2,7 +2,8 @@
 // 兩支「手機」各是一個 iframe（我 / 對方），後端換成這個頁面裡的假伺服器（存在 localStorage），
 // 右邊有時間快轉、重設資料，以及 CHANGELOG.md 的修正紀錄。
 // 用法：npm run proto（npm test 會檢查 prototype.html 有沒有跟上）
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, realpathSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { runEval } from '../rag/eval.mjs';
 
@@ -58,6 +59,10 @@ export function buildPrototype() {
   // ── 手機裡的 App：index.html＋內嵌 CSS 與所有模組 ──
   // prototype 專用的替換：網址參數、時區、另一支手機改資料時立刻同步
   const modules = collect('app.js', {
+    'ui/help.js': [
+      ['let loaded;', "import { GUIDES, GUIDES_I18N } from '../guides.mjs';\nlet loaded;"],
+      ["const response = await fetch('/guides/' + lang + '.json');", "const response = { ok: true, json: () => GUIDES_I18N[lang] || GUIDES };"],
+    ],
     'ui/ctx.js': [
       ['new URLSearchParams(location.search)', 'new URLSearchParams(window.__SEARCH || location.search)'],
       // 手機的時區由外層指定（每支手機各自的「所在地」，可以模擬出差）
@@ -416,7 +421,7 @@ function mdToHtml(md) {
   return out + (inList ? '</ul>' : '');
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   writeFileSync(new URL('prototype.html', root), buildPrototype());
   console.log('已產生 prototype.html');
 }

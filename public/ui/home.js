@@ -2,7 +2,7 @@
 // 精簡版（v1.1.0-dev.11）：不在這裡聊天——留言、特效、長按回應、已看到、一鍵狀態、加到行事曆都拿掉了，聊天交給 LINE。
 import { renderWidget, themeOf, colorsFor, upcomingRows, dayWord, overlapWindows, durZh, personStatus, tonightInfo, tzMoved, boardEvents, cjkSpace, travelCity, tr, N_ } from '../core.mjs';
 import { zoneInfo } from '../tzpick.mjs';
-import { $, room, me, ctx, view, escHtml, deviceTz } from './ctx.js';
+import { $, room, me, ctx, view, escHtml, deviceTz, homeAlign } from './ctx.js';
 import { drawDock } from './compose.js';
 import { patchMe } from './api.js';
 import { toast, crossfade, modals } from './a11y.js';
@@ -36,6 +36,7 @@ export function draw() {
   if (!ctx.state) return;
   const now = Date.now();
   applyTheme(themeOf(ctx.state.people[me]));
+  $('home').classList.toggle('v-center', homeAlign() === 'center');   // 首頁位置（#15，設定 → 外觀）
   { // 背景柔光用兩人的代表色（毛玻璃才透得出顏色）
     const c = colorsFor(ctx.state, me), rs = document.documentElement.style;   // 依我的風格配的兩人顏色（D3）
     rs.setProperty('--a0', c.mine.awake);
