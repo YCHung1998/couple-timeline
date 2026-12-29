@@ -64,6 +64,12 @@
     <ul class="setup-facts"><li>免費、不用註冊、不用下載 App</li><li>你建立，再把連結傳給他</li><li>iPhone 和 Android 都能用網頁</li></ul>
     <button id="create" class="btn-filled">建立我們的空間</button>
     <button type="button" class="link" data-guide="about">這是什麼？誰會用？</button>
+    <!-- 資料已刪除、還在 30 天封存期（#30） -->
+    <div id="archivedBox" hidden>
+      <p class="lead" id="archivedText"></p>
+      <button id="restoreRoom" class="btn-filled">恢復我們的資料</button>
+      <button type="button" class="link danger" id="purgeRoom">永久刪除</button>
+    </div>
     <p class="err" id="setupErr"></p>
   </section>
 
@@ -321,6 +327,7 @@
       <div id="management" class="group" hidden>
         <button class="cell action" type="button" id="rotate">換新連結</button>
         <button class="cell action" type="button" id="deleteRoom">刪除我們的資料</button>
+        <button class="cell action" type="button" id="purgeRoomNow">永久刪除（不保留 30 天）</button>
       </div>
       <div class="group first"><div class="cell mono" id="myLink"></div><button class="cell action" id="copyMine">複製我的連結</button></div>
       <p class="group-footer">換手機或連結弄丟時用，建議存到備忘錄。不要轉給別人：拿到的人能看、也能改。</p>

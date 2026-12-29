@@ -147,7 +147,7 @@ export default {
       }
       if (url.pathname === '/api/push-key' && req.method === 'GET')
         return json({ key: pushReady(env) ? env.VAPID_PUBLIC_KEY : null });
-      const control = url.pathname.match(/^\/api\/rooms\/([a-zA-Z0-9_-]{20,40})(?:\/(bind|rotate|subscribe|unsubscribe))?$/);
+      const control = url.pathname.match(/^\/api\/rooms\/([a-zA-Z0-9_-]{20,40})(?:\/(bind|rotate|subscribe|unsubscribe|restore|purge))?$/);
       const key = req.headers.get('X-Device-Key');
       if (control && (control[2] ? req.method === 'POST' : req.method === 'DELETE')) {
         operation = control[2] || 'delete';

@@ -9,7 +9,7 @@ let lastOk = 0;
 export async function api(method, path, body) {
   const r = await fetch(path, { method, headers: body ? { 'content-type': 'application/json' } : (deviceKey() ? { 'X-Device-Key': deviceKey() } : {}), body: body ? JSON.stringify(body) : undefined });
   const data = await r.json().catch(() => ({}));
-  if (r.status === 410) leaveRoom(data.room);
+  if (r.status === 410) leaveRoom(data.room, data);
   if (r.ok) roomInfo(data);
   if (!r.ok) throw new Error((data.errors || [r.statusText]).join(tr('；')));
   return data;

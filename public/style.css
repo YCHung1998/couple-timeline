@@ -310,6 +310,9 @@ body:has(#home.fx-open) .toast { bottom: calc(env(safe-area-inset-bottom) + 114p
 .chip:active { opacity: .7; }
 .chip[aria-pressed="true"] { background: var(--btn); color: #fff; font-weight: 600; }
 .statuspick-foot { display: flex; justify-content: space-between; margin-top: 8px; }
+#archivedBox .btn-filled { margin-top: 8px; }
+.link.danger, #purgeRoomNow { color: #FF453A; }
+:root[data-page="light"] .link.danger, :root[data-page="light"] #purgeRoomNow { color: #D70015; }
 .link { border: 0; background: none; padding: 6px 4px; color: var(--tint); font-size: calc(13rem / 17); min-height: 32px; }
 .group-footer .link { padding: 0 0 0 4px; min-height: 0; font-size: calc(13rem / 17); }
 

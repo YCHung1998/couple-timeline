@@ -16,9 +16,32 @@ export function roomInfo(data) {
   }
   if (data.renewed) $('managementInfo').textContent = tr('已延長保留期限 180 天');
   if (data.soon) $('renewed').hidden = false;
-  if (data.expires) $('keepUntil').textContent = tr('保留到 {date}。你們任何一個人打開網頁、或小工具更新，就會再保留 180 天。', { date: new Date(data.expires).toLocaleDateString(getLang(), { year: 'numeric', month: '2-digit', day: '2-digit' }) });
+  if (data.expires) $('keepUntil').textContent = tr('保留到 {date}。你們任何一個人打開網頁、或小工具更新，就會再保留 180 天。', { date: dateText(data.expires) });
 }
-export function leaveRoom(next) {
+const dateText = t => new Date(t).toLocaleDateString(getLang(), { year: 'numeric', month: '2-digit', day: '2-digit' });
+// 資料已刪除、還在 30 天封存期（#30）：這支綁定過的手機可以恢復或永久刪除
+let archivedShown = false;
+function showArchived(until) {
+  if (archivedShown) return;
+  archivedShown = true;
+  $('home').hidden = true;
+  $('setup').hidden = false;
+  for (const el of $('setup').children) if (!/^(H1|SECTION)$/.test(el.tagName) && el.id !== 'archivedBox' && el.id !== 'setupErr') el.hidden = true;
+  $('archivedBox').hidden = false;
+  $('archivedText').textContent = tr('你們的資料已刪除。{date} 前可以恢復，之後才會真的刪除。', { date: dateText(until) });
+  $('restoreRoom').onclick = async () => {
+    try { if ((await control('restore')).restored) location.reload(); }
+    catch (e) { $('setupErr').textContent = e.message; }
+  };
+  $('purgeRoom').onclick = purgeNow;
+}
+async function purgeNow() {
+  if (!confirm(tr('立刻永久刪除兩人的資料？不會保留 30 天。')) || !confirm(tr('永久刪除後無法復原，確定刪除？'))) return;
+  try { if ((await control('purge')).purged) leaveRoom(); }
+  catch (e) { ($('archivedBox').hidden ? $('managementInfo') : $('setupErr')).textContent = e.message; }
+}
+export function leaveRoom(next, info) {
+  if (info?.archived && deviceKey()) { showArchived(info.archived.until); return; }
   if (next && /^[A-Za-z0-9_-]{20,40}$/.test(next) && deviceKey()) {
     for (const prefix of ['device','contact','seen','events','legend','push']) {
       const value = localStorage.getItem(prefix + ':' + room + ':' + me);
@@ -39,7 +62,7 @@ async function control(action, extra = {}) {
     body: JSON.stringify({ ...extra, me }),
   });
   const data = await r.json();
-  if (r.status === 410) { leaveRoom(data.room); return; }
+  if (r.status === 410) { leaveRoom(data.room, data); return; }
   if (!r.ok) throw Error(r.status === 409 ? tr('等待對方綁定裝置') : tr('沒有設定成功'));
   return data;
 }
@@ -66,10 +89,11 @@ export function wireManagement() {
     } catch (e) { $('managementInfo').textContent = e.message; }
   };
   $('deleteRoom').onclick = async () => {
-    if (!confirm(tr('刪除兩人的資料？')) || !confirm(tr('刪除後無法復原，確定刪除？'))) return;
-    try { if ((await control('')).deleted) leaveRoom(); }
+    if (!confirm(tr('刪除兩人的資料？30 天內可以用綁定過的手機恢復，之後才會真的刪除。'))) return;
+    try { const data = await control(''); if (data?.deleted) showArchived(data.until); }
     catch (e) { $('managementInfo').textContent = e.message; }
   };
+  $('purgeRoomNow').onclick = purgeNow;
 }
 async function setupPush() {
   if (!('serviceWorker' in navigator) || !window.PushManager || !window.Notification ||

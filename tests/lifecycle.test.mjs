@@ -10,7 +10,7 @@ function fixture() {
   state.people.forEach(p => { p.onboarded = true; });
   const data = new Map([['state',state]]);
   const db = {
-    get: k=>data.get(k), put: (k,v)=>data.set(k,v), delete: k=>Array.isArray(k)?k.forEach(x=>data.delete(x)):data.delete(k),
+    get: k=>data.get(k), put: (k,v)=>typeof k==='object'?Object.entries(k).forEach(([x,y])=>data.set(x,y)):data.set(k,v), delete: k=>Array.isArray(k)?k.forEach(x=>data.delete(x)):data.delete(k),
     deleteAll: ()=>data.clear(), list: ()=>data, transaction: callback=>callback(db), setAlarm: at=>{db.at=at;},
   };
   return {storage:db, getWebSockets:()=>[]};
@@ -124,4 +124,57 @@ test('#31 推播文字四種語言都有，點通知回到上次的房間',async
   for (const lang of ['zh-TW','en','ja','ko']) assert.match(sw,new RegExp(`'?${lang}'?: \\[('[^']+',?\\s*){4}\\]`));
   assert.match(sw,/openWindow\('\/\?open=1'\)/);
   assert.match(readFileSync(new URL('../public/app.js',import.meta.url),'utf8'),/location\.search === '\?open=1'/);
+});
+
+test('#30 刪除後封存 30 天：只有綁定的裝置看得到、恢復後跟刪除前完全一樣',async()=>{
+  const ctx=fixture(), db=ctx.storage, t0=Date.UTC(2026,0,1);
+  db.put('push1',{...sub,who:1});
+  await manage(ctx,'bind',0,a,null,t0); await manage(ctx,'bind',1,b,null,t0);
+  const before=structuredClone(Object.fromEntries(db.list()));
+  const r=await manage(ctx,'delete',0,a,null,t0);
+  assert.equal(r.until,t0+30*DAY);
+  assert.deepEqual([...db.list().keys()],['archived']);
+  // 沒綁定的人只看到「連結已失效」；綁定過的兩個人都看得到可以恢復
+  assert.equal((await lookup(db,null,t0+DAY)).archived,undefined);
+  assert.equal((await lookup(db,'9'.repeat(64),t0+DAY)).archived,undefined);
+  for (const key of [a,b]) assert.deepEqual((await lookup(db,key,t0+DAY)).archived,{until:t0+30*DAY});
+  assert.equal((await manage(ctx,'restore',0,'9'.repeat(64),null,t0+DAY)).status,410);
+  assert.equal(db.get('state'),undefined);
+  assert.equal((await manage(ctx,'restore',1,b,null,t0+2*DAY)).restored,true);
+  const after=Object.fromEntries(db.list());
+  assert.deepEqual(after.state,before.state);
+  assert.deepEqual(after.keys,before.keys);
+  assert.deepEqual(after.push1,before.push1);
+  assert.equal(after.timing.expires,t0+2*DAY+180*DAY);
+  assert.equal(after.archived,undefined);
+});
+test('#30 封存 30 天後才真的刪除；永久刪除不用等',async()=>{
+  const ctx=fixture(), db=ctx.storage, t0=Date.UTC(2026,0,1);
+  await manage(ctx,'bind',0,a,null,t0);
+  await manage(ctx,'delete',0,a,null,t0);
+  assert.equal(db.at,t0+30*DAY);
+  assert.equal(await expire(ctx,t0+29*DAY),true);
+  assert.ok(db.get('archived'));
+  await expire(ctx,t0+30*DAY);
+  assert.equal(db.list().size,0);
+  assert.equal((await manage(ctx,'restore',0,a,null,t0+30*DAY)).status,404);
+  // 永久刪除：正常狀態下直接刪；封存中也可以
+  const other=fixture();
+  await manage(other,'bind',0,a,null,t0);
+  assert.equal((await manage(other,'purge',0,a,null,t0)).purged,true);
+  assert.equal(other.storage.list().size,0);
+  const third=fixture();
+  await manage(third,'bind',0,a,null,t0);
+  await manage(third,'delete',0,a,null,t0);
+  assert.equal((await manage(third,'purge',0,'9'.repeat(64),null,t0)).status,410);
+  assert.equal((await manage(third,'purge',0,a,null,t0)).purged,true);
+  assert.equal(third.storage.list().size,0);
+});
+test('#30 閒置 180 天清除也先封存，30 天內可以恢復',async()=>{
+  const ctx=fixture(), db=ctx.storage, t0=Date.UTC(2026,0,1);
+  await manage(ctx,'bind',0,a,null,t0);
+  await expire(ctx,t0+180*DAY);
+  assert.ok(db.get('archived'));
+  assert.equal((await manage(ctx,'restore',0,a,null,t0+200*DAY)).restored,true);
+  assert.ok(db.get('state'));
 });

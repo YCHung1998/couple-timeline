@@ -48,33 +48,72 @@ export async function lookup(storage, key, now = Date.now()) {
     const pending = await storage.get('pending');
     return { status: 200, state, pending, renewed: left <= 30 * DAY, soon: left <= 7 * DAY, expires: now + KEEP };
   }
+  const hash = await digest(key);
+  // 刪除或閒置清除後先封存 30 天（#30）：只有綁定過的裝置看得到「可以恢復」
+  const archived = await storage.get('archived');
+  if (archived) return hash && archived.until > now && archived.keys.includes(hash) ? { ...gone, archived: { until: archived.until } } : gone;
   const moved = await storage.get('moved');
   if (!moved) return { status: 404, errors: ['找不到這個房間'] };
-  const hash = await digest(key);
-  if (hash && moved.until > Date.now() && moved.keys.includes(hash)) return { ...gone, room: moved.room };
+  if (hash && moved.until > now && moved.keys.includes(hash)) return { ...gone, room: moved.room };
   return gone;
 }
 
-export async function clearRoom(ctx, redirect) {
-  const db = ctx.storage;
-  const moved = { ...redirect, until: Date.now() + 30 * DAY, keys: redirect?.keys || [] };
-  // SQLite DO 的同步交易讓舊資料與轉址一起切換。
-  await db.transaction(async tx => {
-    await tx.delete(['state','keys','pending','timing','push0','push1']);
-    await tx.put('moved', moved);
-    await tx.setAlarm(moved.until);
-  });
+const closeSockets = ctx => {
   for (const ws of ctx.getWebSockets()) {
     try { ws.close(4001, 'Room closed'); } catch {}
   }
+};
+// 換連結：舊 id 只留 30 天的轉址
+export async function clearRoom(ctx, redirect) {
+  const db = ctx.storage;
+  const moved = { ...redirect, until: Date.now() + 30 * DAY, keys: redirect?.keys || [] };
+  const names = [...(await db.list()).keys()];
+  // SQLite DO 的同步交易讓舊資料與轉址一起切換。
+  await db.transaction(async tx => {
+    await tx.delete(names);
+    await tx.put('moved', moved);
+    await tx.setAlarm(moved.until);
+  });
+  closeSockets(ctx);
 }
+// 刪除、閒置清除（#30）：整份資料原樣收進 archived，30 天後 alarm 才 deleteAll。存在同一個 DO，不用別的服務
+export async function archiveRoom(ctx, now = Date.now()) {
+  const db = ctx.storage;
+  const data = Object.fromEntries(await db.list());
+  const keys = (data.keys || []).filter(Boolean);
+  const archived = { data, at: now, until: now + 30 * DAY, keys };
+  await db.transaction(async tx => {
+    await tx.delete(Object.keys(data));
+    await tx.put('archived', archived);
+    await tx.setAlarm(archived.until);
+  });
+  closeSockets(ctx);
+}
+async function restoreRoom(ctx, hash, now) {
+  const db = ctx.storage, archived = await db.get('archived');
+  if (!archived || archived.until <= now || !archived.keys.includes(hash)) return archived ? gone : { status: 404, errors: ['找不到這個房間'] };
+  await db.transaction(async tx => {
+    await tx.delete('archived');
+    await tx.put(archived.data);
+  });
+  await touch(db, now);
+  await schedule(db);
+  return { status: 200, restored: true };
+}
+const purge = async db => { await db.deleteAll(); return { status: 200, deleted: true, purged: true }; };
 
-export async function manage(ctx, action, i, key, migrate) {
+export async function manage(ctx, action, i, key, migrate, now = Date.now()) {
   const hash = await digest(key);
   if (!hash || (i !== 0 && i !== 1)) return denied;
   const db = ctx.storage;
   const state = await db.get('state');
-  if (!state) return lookup(db, key);
+  if (!state) {
+    if (action === 'restore') return restoreRoom(ctx, hash, now);
+    const archived = await db.get('archived');
+    // 封存中也能「永久刪除」（不等 30 天）
+    if (action === 'purge' && archived?.keys.includes(hash)) return purge(db);
+    return lookup(db, key, now);
+  }
   const keys = (await db.get('keys')) || [null, null];
   if (action === 'bind' && !keys[i] && state.people[i].tz && (state.people[i].onboarded || !['我','對方'].includes(state.people[i].name))) {
     if (keys[1-i] === hash) return denied;
@@ -82,12 +121,13 @@ export async function manage(ctx, action, i, key, migrate) {
     await db.put('keys', keys);
   }
   if (keys[i] !== hash) return denied;
-  await touch(db);
+  await touch(db, now);
   if (action === 'bind' || action === 'check') return { status: 200, bound: true };
   if (action === 'delete') {
-    await clearRoom(ctx);
-    return { status: 200, deleted: true };
+    await archiveRoom(ctx, now);
+    return { status: 200, deleted: true, until: now + 30 * DAY };
   }
+  if (action === 'purge') return purge(db);
   if (action !== 'rotate' || !keys[1-i]) return { status: 409, errors: ['等待對方綁定裝置'] };
   const pending = await db.get('pending');
   if (pending !== 1-i) {
@@ -104,14 +144,14 @@ export async function manage(ctx, action, i, key, migrate) {
 
 export async function expire(ctx, now = Date.now()) {
   const db = ctx.storage;
-  const moved = await db.get('moved');
-  if (moved) {
-    if (now >= moved.until) await db.deleteAll();
-    else await db.setAlarm(moved.until);
+  const kept = (await db.get('moved')) || (await db.get('archived'));
+  if (kept) {
+    if (now >= kept.until) await db.deleteAll();
+    else await db.setAlarm(kept.until);
     return true;
   }
   const timing = await db.get('timing');
   if (!timing || timing.expires > now) return false;
-  await clearRoom(ctx);
+  await archiveRoom(ctx, now);
   return true;
 }
