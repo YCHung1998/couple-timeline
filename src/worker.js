@@ -1,8 +1,8 @@
 // Cloudflare Worker：/api/* 處理同步，其餘交給 public/ 靜態檔。
 // 每個房間（一對情侶）是一個 Durable Object，狀態存在它自己的 SQLite 儲存裡。
 import { widgetSvg } from './widget-image.js';
-import { manage, lookup, expire, schedule, touch } from './lifecycle.js';
-import { deliver, reminders, pushReady, validSubscription } from './push.js';
+import { manage, lookup, schedule, touch } from './lifecycle.js';
+import { deliver, reminders, pushReady, validSubscription, wake } from './push.js';
 import { DurableObject } from 'cloudflare:workers';
 import { defaultState, applyPersonPatch, applySharedPatch, applyFocus, route, rateHit, BODY_MAX } from './state.js';
 import { ogMeta } from './og.js';
@@ -43,17 +43,7 @@ export class Room extends DurableObject {
     });
   }
 
-  async alarm() {
-    if (await expire(this.ctx)) return;
-    const db = this.ctx.storage, timing = await db.get('timing');
-    const now = Date.now();
-    for (const i of [0,1]) {
-      const at = timing?.reminders?.[i];
-      if (at && at <= now && now - at < 300000) this.ctx.waitUntil(deliver(db, this.env, i, 'overlap'));
-    }
-    const state = await this.read();
-    if (state) await reminders(db, state, now);
-  }
+  async alarm() { await wake(this.ctx, this.env); }
 
   async create(creatorTz) {
     if (await this.read()) return null;

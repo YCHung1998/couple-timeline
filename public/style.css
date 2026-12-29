@@ -61,6 +61,7 @@ main { max-width: 430px; margin: 0 auto; padding: calc(env(safe-area-inset-top) 
 .widget svg { display: block; }
 .glow-text { filter: drop-shadow(0 0 3px currentColor); animation: breathe 2s ease-in-out infinite; animation-delay: var(--phase, 0s); }
 @keyframes breathe { 50% { opacity: .78; } }
+.renewed { font-size: calc(13rem / 17); color: var(--card2); margin: -4px 0 10px; }
 .sync { font-size: calc(13rem / 17); font-weight: 600; color: #FF453A; margin: -4px 0 10px; }
 :root[data-page="light"] .sync { color: #D70015; }
 

@@ -15,6 +15,8 @@ export function roomInfo(data) {
     $('rotation').onclick = () => { $('gear').click(); document.querySelector('[data-go=link]').click(); };
   }
   if (data.renewed) $('managementInfo').textContent = tr('已延長保留期限 180 天');
+  if (data.soon) $('renewed').hidden = false;
+  if (data.expires) $('keepUntil').textContent = tr('保留到 {date}。你們任何一個人打開網頁、或小工具更新，就會再保留 180 天。', { date: new Date(data.expires).toLocaleDateString(getLang(), { year: 'numeric', month: '2-digit', day: '2-digit' }) });
 }
 export function leaveRoom(next) {
   if (next && /^[A-Za-z0-9_-]{20,40}$/.test(next) && deviceKey()) {

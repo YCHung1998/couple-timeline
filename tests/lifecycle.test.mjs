@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {defaultState} from '../src/state.js';
 import {expire, lookup, manage, touch} from '../src/lifecycle.js';
-import {deliver, reminders, validSubscription} from '../src/push.js';
+import {deliver, reminders, validSubscription, wake} from '../src/push.js';
 
 function fixture() {
   const state = defaultState('Asia/Taipei');
@@ -42,8 +42,8 @@ test('#8 需要兩把不同的裝置鑰匙，舊連結只對已綁定者回傳�
 test('#8 使用會延長 180 天，手動刪除沒有轉址',async()=>{
   const ctx=fixture(), db=ctx.storage;
   await touch(db,1000);
-  const first=db.at;
-  assert.equal(await touch(db,first-1000),true);
+  const first=db.get('timing').expires;
+  assert.ok(await touch(db,first-1000) <= 30*86400000);
   assert.equal(await expire(ctx,first),false);
   assert.equal(await expire(ctx,first-1000+180*86400000),true);
   assert.equal(db.get('state'),undefined);
@@ -66,4 +66,62 @@ test('#6 訂閱限推播服務，依共同時光排程，410 清除失效訂閱'
   assert.equal(db.at, Date.UTC(2026,11,29,11,50));
   await deliver(db,{VAPID_PUBLIC_KEY:'p',VAPID_PRIVATE_KEY:'s',VAPID_SUBJECT:'m'},0,'heart',async()=>({status:410}));
   assert.equal(db.get('push0'),undefined);
+});
+
+const DAY=86400000, env={VAPID_PUBLIC_KEY:'p',VAPID_PRIVATE_KEY:'s',VAPID_SUBJECT:'m'};
+const sub={endpoint:'https://fcm.googleapis.com/fcm/send/x',keys:{p256dh:'a'.repeat(87),auth:'a'.repeat(22)},lang:'en'};
+// 假時鐘：每次照 alarm 排的時間醒來，記下推給誰、推什麼
+async function run(ctx, until, sent, uses=[]) {
+  const jobs=[]; ctx.waitUntil=p=>jobs.push(p);
+  const send=async(s,body)=>{ sent.push([s.who,body.kind]); return {ok:true,status:201}; };
+  for (let guard=0; guard<50 && ctx.storage.at<=until; guard++) {
+    const at=ctx.storage.at;
+    const use=uses.find(u=>u<at && !u.done);
+    if (use) { use.done=true; await lookup(ctx.storage,null,+use); continue; }
+    await wake(ctx,env,at,send); await Promise.all(jobs.splice(0));
+    if (ctx.storage.at===at) break;
+  }
+}
+test('#31 倒數 7 天、1 天各推一次給兩個人，第 180 天清除兩人的資料後回 410',async()=>{
+  const ctx=fixture(), db=ctx.storage, t0=Date.UTC(2026,0,1);
+  db.put('push0',{...sub,who:0}); db.put('push1',{...sub,who:1});
+  await touch(db,t0);
+  assert.equal(db.at,t0+173*DAY);
+  const sent=[];
+  await run(ctx,t0+179*DAY,sent);
+  assert.deepEqual(sent,[[0,'expiry7'],[1,'expiry7'],[0,'expiry1'],[1,'expiry1']]);
+  assert.ok(db.get('state'));
+  await run(ctx,t0+180*DAY,sent);
+  assert.equal(sent.length,4);
+  assert.equal(db.get('state'),undefined);
+  assert.equal(db.get('push0'),undefined);
+  assert.equal((await lookup(db,null)).status,410);
+});
+test('#31 中間有人使用，提醒和清除都往後延；失敗的請求不延長',async()=>{
+  const ctx=fixture(), db=ctx.storage, t0=Date.UTC(2026,0,1);
+  db.put('push0',{...sub,who:0});
+  await touch(db,t0);
+  const sent=[];
+  await run(ctx,t0+173*DAY,sent);
+  assert.deepEqual(sent,[[0,'expiry7']]);
+  // 第 175 天有人打開：到期日變成 175+180，原本第 179 天的提醒不推
+  const r=await lookup(db,null,t0+175*DAY);
+  assert.equal(r.soon,true); assert.equal(r.renewed,true);
+  assert.equal(r.expires,t0+355*DAY);
+  await run(ctx,t0+354*DAY,sent);
+  assert.deepEqual(sent,[[0,'expiry7'],[0,'expiry7'],[0,'expiry1']]);
+  assert.ok(db.get('state'));
+  // 權限不足的管理請求、找不到的房間都不算使用
+  const before=db.get('timing').expires;
+  assert.equal((await manage(ctx,'rotate',0,'9'.repeat(64))).status,403);
+  assert.equal(db.get('timing').expires,before);
+  await run(ctx,t0+356*DAY,sent);
+  assert.equal(db.get('state'),undefined);
+});
+test('#31 推播文字四種語言都有，點通知回到上次的房間',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const sw=readFileSync(new URL('../public/sw.js',import.meta.url),'utf8');
+  for (const lang of ['zh-TW','en','ja','ko']) assert.match(sw,new RegExp(`'?${lang}'?: \\[('[^']+',?\\s*){4}\\]`));
+  assert.match(sw,/openWindow\('\/\?open=1'\)/);
+  assert.match(readFileSync(new URL('../public/app.js',import.meta.url),'utf8'),/location\.search === '\?open=1'/);
 });

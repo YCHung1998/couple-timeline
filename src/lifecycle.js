@@ -9,28 +9,44 @@ async function digest(key) {
 export const denied = { status: 403, errors: ['這支裝置沒有管理權限'] };
 export const gone = { status: 410, errors: ['連結已失效'] };
 
+// 清除前提醒：倒數 7 天、倒數 1 天（#31）。warned[k] 記「已經為哪一個到期時間提醒過」，有人使用、到期日往後延就自動重新算
+export const KEEP = 180 * DAY;
+const WARN = [7 * DAY, DAY];
+const warnTimes = timing => WARN.map((d, k) => timing.warned?.[k] === timing.expires ? null : timing.expires - d);
+export function expiryDue(timing, now) {
+  if (!timing?.expires || now >= timing.expires) return null;
+  // 兩則同時到（alarm 晚醒）只推倒數 1 天那則
+  for (const k of [1, 0]) if (now >= timing.expires - WARN[k] && timing.warned?.[k] !== timing.expires) return k;
+  return null;
+}
+export function markWarned(timing, k) {
+  const warned = [...(timing.warned || [null, null])];
+  for (let j = 0; j <= k; j++) warned[j] = timing.expires;
+  return { ...timing, warned };
+}
+
 export async function schedule(storage) {
-  const { expires, reminders } = (await storage.get('timing')) || {};
-  const times = [expires, ...(reminders || [])].filter(Number.isFinite);
+  const timing = (await storage.get('timing')) || {};
+  const times = [timing.expires, ...(timing.reminders || []), ...(timing.expires ? warnTimes(timing) : [])].filter(Number.isFinite);
   if (times.length) await storage.setAlarm(Math.min(...times));
 }
 
+// 「使用」＝任何一方對這個房間的一次成功請求（#31）。回傳這次延長前還剩多久
 export async function touch(storage, now = Date.now()) {
   const timing = (await storage.get('timing')) || {};
-  const warn = timing.expires && timing.expires - now <= 30 * DAY;
+  const left = timing.expires ? timing.expires - now : Infinity;
   // 只更新到期時間。既有 alarm 先醒來檢查，不必每次存取都重新排程。
-  const expires = now + 180 * DAY;
-  await storage.put('timing', { ...timing, expires });
+  await storage.put('timing', { ...timing, expires: now + KEEP });
   if (!timing.expires) await schedule(storage);
-  return !!warn;
+  return left;
 }
 
-export async function lookup(storage, key) {
+export async function lookup(storage, key, now = Date.now()) {
   const state = await storage.get('state');
   if (state) {
-    const renewed = await touch(storage);
+    const left = await touch(storage, now);
     const pending = await storage.get('pending');
-    return { status: 200, state, pending, renewed };
+    return { status: 200, state, pending, renewed: left <= 30 * DAY, soon: left <= 7 * DAY, expires: now + KEEP };
   }
   const moved = await storage.get('moved');
   if (!moved) return { status: 404, errors: ['找不到這個房間'] };

@@ -25,7 +25,8 @@ async function start() {
   for (const el of document.querySelectorAll('.ver')) el.textContent = `v${VERSION}`;
   // 安裝入口固定為 /，只在獨立視窗恢復這支手機上次成功打開的房間。
   if (!room && location.search === '?expired=1') { $('setup').hidden = false; $('setupErr').textContent = tr('連結已失效'); }
-  if (!room && !location.search && (navigator.standalone || matchMedia('(display-mode: standalone)').matches)) {
+  // 點通知進來（?open=1）也一樣：Android 的推播在一般瀏覽器分頁也收得到
+  if (!room && ((!location.search && (navigator.standalone || matchMedia('(display-mode: standalone)').matches)) || location.search === '?open=1')) {
     let last;
     try { last = localStorage.getItem('ourtime:last'); } catch {}
     if (/^\?room=[A-Za-z0-9_-]{20,40}&me=[01]$/.test(last || '')) { location.replace('/' + last); return; }

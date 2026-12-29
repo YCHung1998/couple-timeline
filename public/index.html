@@ -94,6 +94,8 @@
     </div>
     <!-- 同步成功時什麼都不顯示；失敗才在大標題下面寫「離線 · 上次 15:02」 -->
     <button type="button" class="cell action" id="rotation" hidden></button>
+    <!-- 剩不到 7 天才有人打開（#31）：告訴他已經延長了 -->
+    <p class="renewed" id="renewed" role="status" hidden>這段時間沒有人打開，原本快要清除；已延長保留 180 天。</p>
     <p class="sync" id="sync" role="status" hidden></p>
 
     <!-- 點時間軸卡片：浮出圖例（小視窗，不把頁面往下推） -->
@@ -322,6 +324,7 @@
       </div>
       <div class="group first"><div class="cell mono" id="myLink"></div><button class="cell action" id="copyMine">複製我的連結</button></div>
       <p class="group-footer">換手機或連結弄丟時用，建議存到備忘錄。不要轉給別人：拿到的人能看、也能改。</p>
+      <p class="group-footer" id="keepUntil"></p>
     </div>
   </div>
 </div>
