@@ -33,7 +33,7 @@ export function defaultState(creatorTz) {
 // 第 3 輪新增的欄位：一鍵狀態、想你、專注模式、新手引導、已看到；第 5 輪：週末作息、今晚晚睡、上班時間；第 7 輪：小工具通知；
 // 第 8 輪：react 長按回應對方的訊息、homeTz 平常住的時區（跟 tz 不一樣＝出差中，對方看得到「· 倫敦」）
 // （舊房間沒有這些欄位，讀的地方都要當作預設值）
-const EXTRA = () => ({ status: null, pingAt: 0, pingN: 0, focus: null, onboarded: false, seenMsgAt: 0, sleepWeekend: null, sleepTonight: null, work: null, notify: null, react: null, homeTz: null, pingH: null });
+const EXTRA = () => ({ colors: null, status: null, pingAt: 0, pingN: 0, focus: null, onboarded: false, seenMsgAt: 0, sleepWeekend: null, sleepTonight: null, work: null, notify: null, react: null, homeTz: null, pingH: null });
 
 /** 時區的正規名稱：只收「UTC」或「洲/城市」這種 IANA 名稱（大小寫會被改正，例如 asia/taipei → Asia/Taipei）；
  *  「+05:30」「EST5EDT」這種 iPhone 不一定認得的寫法一律不收。不合法回傳 null */
@@ -68,6 +68,10 @@ const PERSON_RULES = rules({
   sleepStart: v => hm(v),
   sleepEnd: v => hm(v),
   awake: v => typeof v === 'string' && HEX.test(v),
+  // 自訂色（設計委員會 D3）：只影響自己這支手機；null＝跟著風格。{ mine: null|{awake,sleepColor}, overlap: null|hex }
+  colors: v => v === null || (onlyKeys(v, ['mine', 'overlap']) &&
+    (v.mine === null || (onlyKeys(v.mine, ['awake', 'sleepColor']) && typeof v.mine.awake === 'string' && HEX.test(v.mine.awake) && typeof v.mine.sleepColor === 'string' && HEX.test(v.mine.sleepColor))) &&
+    (v.overlap === null || (typeof v.overlap === 'string' && HEX.test(v.overlap)))),
   sleepColor: v => typeof v === 'string' && HEX.test(v),
   msg: v => typeof v === 'string' && len(cleanText(v)) <= MSG_MAX,
   msgFx: v => MSG_FX.includes(v),
@@ -97,7 +101,8 @@ const PERSON_RULES = rules({
   homeTz: v => v === null || validTz(v),                          // 平常住的時區（新手引導、設定改時區時記下；出差提示改 tz 時不動它）
 });
 // 存進去之前的整理：時區存正規名稱、名字訊息拿掉看不見的字元、上班日排序
-const CLEAN = { tz: canonTz, homeTz: v => v && canonTz(v), name: cleanText, msg: cleanText, work: v => v && { start: v.start, end: v.end, days: v.days.slice().sort((a, b) => a - b) } };
+const UP = c => c && c.toUpperCase();
+const CLEAN = { colors: v => v && { mine: v.mine && { awake: UP(v.mine.awake), sleepColor: UP(v.mine.sleepColor) }, overlap: UP(v.overlap) }, tz: canonTz, homeTz: v => v && canonTz(v), name: cleanText, msg: cleanText, work: v => v && { start: v.start, end: v.end, days: v.days.slice().sort((a, b) => a - b) } };
 export const BUSY_ROUND = 15 * 60e3;            // 忙碌時段往外取整到 15 分鐘：對方只看得到大概
 /** 往外取整到 15 分鐘、排序並合併重疊或相接的時段 */
 export function mergeBusy(list) {

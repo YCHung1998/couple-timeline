@@ -347,7 +347,6 @@
  "現在就能聊 · 還剩": "Free to talk · ends in",
  "現在就能聊，共同時光還剩 {d}": "Free to talk now, together time ends in {d}",
  "現在線": "Now line",
- "現在線與共同時光是兩人共用的。": "The now line and together time colors are shared by both of you.",
  "莫斯科": "Moscow",
  "設定": "Settings",
  "設定 → 分享邀請連結": "Settings → Share invite",
@@ -510,5 +509,6 @@
  "對方勿擾": "Partner on DND",
  "睡覺時間": "Sleep time",
  "共同時光 · 勿擾 · 還剩｜共同時光 · 還剩": "Together · DND · ends in｜Together · ends in",
- "距離共同時光｜距離共同時光": "Together in｜Together in"
+ "距離共同時光｜距離共同時光": "Together in｜Together in",
+ "顏色只改你這支手機上的樣子；現在線是兩人共用的。": "Colors only change how things look on your phone; the now line is shared."
 }

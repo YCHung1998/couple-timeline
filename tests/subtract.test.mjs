@@ -30,7 +30,7 @@ test('狀態色表：一個顏色只代表一件事（醒著＝灰、綠只給�
   const th = THEMES.night;
   assert.equal(th.focus, '#7D7AFF', '勿擾：indigo（深色用較亮的，才有 4.5:1）');
   assert.equal(THEMES.day.focus, '#5856D6');
-  assert.equal(THEMES.forest.palette[0].awake, '#66D4CF', '森林的「我」改成薄荷綠，不跟狀態綠撞色');
+  assert.equal(THEMES.forest.palette[0].awake, '#5ED3C9', '森林的「我」薄荷綠（D3 定案），不跟狀態綠撞色');
   const s = couple();
   assert.equal(personStatus(s.people[1], T, th).color, th.free, '醒著＝灰');
   s.people[1].status = { k: 'call', at: T - MIN, until: T + H };

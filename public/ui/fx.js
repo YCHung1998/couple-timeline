@@ -1,5 +1,5 @@
 // 訊息特效、♥ 特效；對方的新留言／♥ 只播一次；「已看到」回報。
-import { graphemes, pingLabel } from '../core.mjs';
+import { graphemes, pingLabel, colorsFor } from '../core.mjs';
 import { $, me, SEEN_KEY, EV_KEY, FX, ctx, HEART_C, view, escHtml } from './ctx.js';
 import { patchMe } from './api.js';
 
@@ -77,7 +77,7 @@ export function checkNewMessage() {
   const seen = +localStorage.getItem(SEEN_KEY) || 0;
   if (them.msg && them.msgAt > seen) {
     localStorage.setItem(SEEN_KEY, String(them.msgAt));
-    if (document.visibilityState === 'visible') playFx(them);
+    if (document.visibilityState === 'visible') playFx({ ...them, awake: colorsFor(ctx.state, me).them.awake });   // 卡片色＝我這邊看到的對方顏色（D3）
   }
 }
 

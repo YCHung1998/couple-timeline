@@ -350,7 +350,7 @@ test('行事曆上傳：往外取整到 15 分鐘；剛打開分享（伺服器�
 test('DrawContext：共同時光是有外框的框（strokePath，1pt；進行中 1.5pt），不是疊上去的色塊', async () => {
   const w = await installScriptable({ files, parameter: LINK }).run();
   const svg = shownText(w);
-  assert.match(svg, /<(rect|path) [^>]*fill="none" stroke="#FFD600" stroke-opacity="0\.(55|9)" stroke-width="1(\.5)?"/);
+  assert.match(svg, /<(rect|path) [^>]*fill="none" stroke="#FFD60A" stroke-opacity="0\.(55|9)" stroke-width="1(\.5)?"/);
 });
 
 test('第 3 輪：對方的勿擾／一鍵狀態寫在名字旁；30 分鐘內的「想你」顯示在底列（中型、小型、鎖定畫面）', async () => {

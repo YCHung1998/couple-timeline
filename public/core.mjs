@@ -3,7 +3,7 @@
 // 會在 iPhone 的 Scriptable 裡跑：不要用 iOS 15.4 以後才有的語法（Array.prototype.at、Object.hasOwn、structuredClone…）。
 
 /** 小工具畫面程式（public/widget/main.js）需要的介面版本：main.js 要求的版本比這裡新，小工具就改用上一組快取 */
-export const CORE_API = 9;   // 9：底列 row 的 moon 項目；main.js 用 crescentPath； 8：painter 的 path（彎月、斷開的外框）、crescentPath、frameFillOn； 7：時間軸光效（BAR_FX、barFxOf、hueShift）； 6：毛玻璃（glassCrop、glassTint、renderWith 的 opts.glass）； 3：planNotifications、tzMoved（第 7 輪）；4：pingWord、widgetMsg、travelCity、cjkSpace（第 8 輪）；5：setLocale、tr（多語言）
+export const CORE_API = 10;   // 10：colorsFor、PRESET_AWAKE／PRESET_OVERLAP、THEMES.day.frame／frameFill（D3）； 9：底列 row 的 moon 項目；main.js 用 crescentPath； 8：painter 的 path（彎月、斷開的外框）、crescentPath、frameFillOn； 7：時間軸光效（BAR_FX、barFxOf、hueShift）； 6：毛玻璃（glassCrop、glassTint、renderWith 的 opts.glass）； 3：planNotifications、tzMoved（第 7 輪）；4：pingWord、widgetMsg、travelCity、cjkSpace（第 8 輪）；5：setLocale、tr（多語言）
 
 // ───────────────────────── 多語言（gettext 式） ─────────────────────────
 // 程式裡直接寫繁體中文原文，用 tr(原文, {變數}) 查翻譯表（public/locales/<語言>.json：原文 → 譯文）；沒翻到就用原文。
@@ -510,23 +510,47 @@ const DARK_STATUS = { free: '#8E8E93', go: '#30D158', busy: '#FF9F0A', focus: '#
 export const THEMES = {
   night:  { name: '夜色', page: 'dark',  bg: '#1C1C1E', label: '#FFFFFF', secondary: '#98989F', tick: '#AEAEB2', dim: '#8E8E93', ...DARK_STATUS, tint: '#0A84FF',
             pageBg: '#000000', surface: '#1C1C1E', surface2: '#2C2C2E',
-            palette: [{ awake: '#0091FF', sleepColor: '#1B3A5C' }, { awake: '#FF375F', sleepColor: '#5A2433' }], overlap: '#FFD600', line: '#FFFFFF' },
+            palette: [{ awake: '#0091FF', sleepColor: '#1B3A5C' }, { awake: '#FF375F', sleepColor: '#5A2433' }], overlap: '#FFD60A', line: '#FFFFFF' },
   day:    { name: '日光', page: 'light', bg: '#FFFFFF', label: '#000000', secondary: '#6C6C70', tick: '#636366', dim: '#6C6C70',
             free: '#6C6C70', go: '#208038', busy: '#C93400', focus: '#5856D6', quick: '#0071A4', heart: '#FF2D55', tint: '#0066CC',
             pageBg: '#F2F2F7', surface: '#FFFFFF', surface2: '#E5E5EA',
-            palette: [{ awake: '#0088FF', sleepColor: '#C4DFFF' }, { awake: '#FF2D55', sleepColor: '#FFCCD6' }], overlap: '#FFCC00', line: '#1C1C1E' },
+            palette: [{ awake: '#0088FF', sleepColor: '#C4DFFF' }, { awake: '#B3003C', sleepColor: '#F0C7D3' }], overlap: '#FFCC00', frame: '#E07800', frameFill: '#FFB700', line: '#1C1C1E' },
   dusk:   { name: '暮光', page: 'dark',  bg: '#1E1A2E', label: '#FFFFFF', secondary: '#A39FBD', tick: '#B8B4D4', dim: '#9A95B6', ...DARK_STATUS, free: '#9A95B6', tint: '#0A84FF',
             pageBg: '#0E0C16', surface: '#1E1A2E', surface2: '#2C2742',
-            palette: [{ awake: '#6D7CFF', sleepColor: '#2D3166' }, { awake: '#FF9230', sleepColor: '#5C3A1C' }], overlap: '#00DAC3', line: '#FFFFFF' },
+            palette: [{ awake: '#C9A0FF', sleepColor: '#5F4D7D' }, { awake: '#FF5C5C', sleepColor: '#622E3C' }], overlap: '#FFD60A', line: '#FFFFFF' },
   forest: { name: '森林', page: 'dark',  bg: '#13201A', label: '#FFFFFF', secondary: '#9BAFA2', tick: '#B1C3B7', dim: '#93A89B', ...DARK_STATUS, free: '#93A89B', tint: '#0A84FF',
             pageBg: '#08100C', surface: '#13201A', surface2: '#1F3028',
-            palette: [{ awake: '#66D4CF', sleepColor: '#1E4744' }, { awake: '#FFD600', sleepColor: '#4F4512' }], overlap: '#64D2FF', line: '#FFFFFF' },
+            palette: [{ awake: '#5ED3C9', sleepColor: '#316860' }, { awake: '#EF5350', sleepColor: '#4C2D28' }], overlap: '#FFD60A', line: '#FFFFFF' },
   mono:   { name: '極簡', page: 'dark',  bg: '#000000', label: '#FFFFFF', secondary: '#98989F', tick: '#AEAEB2', dim: '#8E8E93', ...DARK_STATUS, tint: '#FFFFFF',
             pageBg: '#000000', surface: '#1C1C1E', surface2: '#2C2C2E',
             palette: [{ awake: '#8E8E93', sleepColor: '#2C2C2E' }, { awake: '#FFFFFF', sleepColor: '#3A3A3C' }], overlap: '#FFFFFF', line: '#FFFFFF',
             mono: { mine: { awake: '#8E8E93', sleepColor: '#2C2C2E' }, them: { awake: '#FFFFFF', sleepColor: '#3A3A3C' } } },
 };
 export const THEME = THEMES.night;
+// 身分色、共同時光色（設計委員會 D3，#20）：依「看的人」的風格指派——自己＝palette[0]、對方＝palette[1]、共同時光＝風格的 overlap（品牌金）。
+// 自訂色只存在看的人自己那邊（people[i].colors = { mine, overlap }），對方存的顏色不再影響我的畫面。
+// 舊資料沒有 colors：存的顏色是出過貨的預設值（下面兩張表）→ 跟著風格走；不是 → 當作自訂，畫面不變。
+export const PRESET_AWAKE = Object.freeze(new Set(['#0091FF', '#FF375F', '#0088FF', '#FF2D55', '#6D7CFF', '#FF9230', '#66D4CF', '#FFD600', '#30D158', '#8E8E93', '#FFFFFF',
+  '#B3003C', '#C9A0FF', '#FF5C5C', '#5ED3C9', '#EF5350', '#D08CFF', '#FF8A6E', '#FFB86B']));
+export const PRESET_OVERLAP = Object.freeze(new Set(['#FFD600', '#FFCC00', '#00DAC3', '#64D2FF', '#00D2E0', '#FFFFFF', '#FFD60A']));
+const up = c => String(c || '').toUpperCase();
+/** 看的人（viewer）這支手機上的顏色：{ mine, them, overlap, frame, ovFill }；th＝看的人的風格 */
+export function colorsFor(state, viewer, th = themeOf(state.people[viewer])) {
+  const v = state.people[viewer] || {}, light = th.page === 'light', c = v.colors;
+  const soft = awake => light ? { awake, sleepColor: mixHex('#FFFFFF', awake, .22) } : null;
+  let mine, them, overlap, custom = false;
+  if (th.mono) { mine = th.mono.mine; them = th.mono.them; overlap = th.label; }
+  else {
+    const m = c ? c.mine : (v.awake && !PRESET_AWAKE.has(up(v.awake)) ? { awake: up(v.awake), sleepColor: up(v.sleepColor || mixHex(v.awake, '#000000', .6)) } : null);
+    mine = m ? (soft(m.awake) || m) : (soft(th.palette[0].awake) || th.palette[0]);
+    them = soft(th.palette[1].awake) || th.palette[1];
+    const o = c ? c.overlap : (state.overlapColor && !PRESET_OVERLAP.has(up(state.overlapColor)) ? up(state.overlapColor) : null);
+    overlap = o || th.overlap; custom = !!o;
+  }
+  const frame = light ? (!custom && th.frame ? th.frame : frameColorOn(overlap, th.bg)) : overlap;
+  const ovFill = light ? (!custom && th.frameFill ? th.frameFill : frameFillOn(overlap)) : overlap;
+  return { mine, them, overlap, frame, ovFill };
+}
 export const themeOf = p => THEMES[p && p.theme] || THEMES.night;
 let TH = THEME;   // 這次繪製用的風格（renderWith 設定）
 export const HATCH = { width: 2, pitch: 5 };       // 忙碌斜線：線寬、間距（垂直距離），網頁與小工具共用
@@ -719,17 +743,10 @@ function kit(P, state, t, opts) {
   // 掃描線（現在線）是兩人共用的顏色；若跟自己選的底色太接近（例如白線配「日光」白底），改用風格建議色
   const lineColor = contrast(state.lineColor, TH.bg) >= 3 ? state.lineColor : TH.line;
   const light = TH.page === 'light';
-  // 共同時光色：極簡風格只用白（畫面上只留狀態字有顏色）；外框在淺色底上加深到對比 ≥ 3:1
-  const ov = TH.mono ? TH.label : state.overlapColor;
-  const frame = light ? frameColorOn(ov, TH.bg) : ov;
-  const ovFill = light ? frameFillOn(ov) : ov;
-  // 兩人的顏色：極簡風格不用存的顏色，自己灰、對方白
-  // 淺色風格：兩個人的睡眠色都用「清醒色 22% 疊在白底上」算（不然一個人是很重的深藍、另一個是淡粉，輕重差很多）
-  const colorsOf = pi => {
-    if (TH.mono) return TH.mono[pi === opts.me ? 'mine' : 'them'];
-    const p = state.people[pi];
-    return light ? { awake: p.awake, sleepColor: mixHex('#FFFFFF', p.awake, .22) } : p;
-  };
+  // 顏色依看的人的風格（D3）：自己＝palette[0]、對方＝palette[1]、共同時光＝品牌金（日光是琥珀框）；極簡自己灰、對方白、框白
+  // 淺色風格：兩個人的睡眠色都用「清醒色 22% 疊在白底上」算（輕重才一致）
+  const CF = colorsFor(state, opts.me ?? 0, TH), ov = CF.overlap, frame = CF.frame, ovFill = CF.ovFill;
+  const colorsOf = pi => pi === (opts.me ?? 0) ? CF.mine : CF.them;
   // 長條兩端是半圓：x 在長條上的位置 → 那裡上下各要內縮多少，畫在長條裡的東西才不會超出圓角
   const inset = (u, x, w, h) => { const r = h / 2, dx = Math.min(u - x, x + w - u); return dx >= r ? 0 : r - Math.sqrt(Math.max(0, r * r - (r - dx) * (r - dx))); };
   // 一片從 u 到 u+sw 的切片：取兩邊比較深的內縮，整片都在圓角裡（不會在圓頭露出鋸齒）
