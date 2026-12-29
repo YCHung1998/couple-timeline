@@ -3,7 +3,7 @@
 // 會在 iPhone 的 Scriptable 裡跑：不要用 iOS 15.4 以後才有的語法（Array.prototype.at、Object.hasOwn、structuredClone…）。
 
 /** 小工具畫面程式（public/widget/main.js）需要的介面版本：main.js 要求的版本比這裡新，小工具就改用上一組快取 */
-export const CORE_API = 8;   // 8：painter 的 path（彎月、斷開的外框）、crescentPath、frameFillOn； 7：時間軸光效（BAR_FX、barFxOf、hueShift）； 6：毛玻璃（glassCrop、glassTint、renderWith 的 opts.glass）； 3：planNotifications、tzMoved（第 7 輪）；4：pingWord、widgetMsg、travelCity、cjkSpace（第 8 輪）；5：setLocale、tr（多語言）
+export const CORE_API = 9;   // 9：底列 row 的 moon 項目；main.js 用 crescentPath； 8：painter 的 path（彎月、斷開的外框）、crescentPath、frameFillOn； 7：時間軸光效（BAR_FX、barFxOf、hueShift）； 6：毛玻璃（glassCrop、glassTint、renderWith 的 opts.glass）； 3：planNotifications、tzMoved（第 7 輪）；4：pingWord、widgetMsg、travelCity、cjkSpace（第 8 輪）；5：setLocale、tr（多語言）
 
 // ───────────────────────── 多語言（gettext 式） ─────────────────────────
 // 程式裡直接寫繁體中文原文，用 tr(原文, {變數}) 查翻譯表（public/locales/<語言>.json：原文 → 譯文）；沒翻到就用原文。
@@ -957,7 +957,8 @@ function kit(P, state, t, opts) {
     const items = []; let side = 'left';
     return { items, side: v => { side = v; },
       text: (x, y, s, o) => { if (s) items.push({ k: 'text', side, x, y, s: String(s), o }); },
-      circle: (cx, cy, r, o) => items.push({ k: 'dot', side, cx, cy, r, o }) };
+      circle: (cx, cy, r, o) => items.push({ k: 'dot', side, cx, cy, r, o }),
+      moon: (cx, cy, r, o) => items.push({ k: 'moon', side, cx, cy, r, o }) };
   };
   // 底列：左＝共同時光倒數（數字標 live：小工具會換成 iOS 自己每秒跳動的計時文字），右＝對方最新訊息（或備用文字）
   // 右邊：「● 訊息」＋ 11pt 灰色的「3 小時前」；擠的時候只截訊息，時間不截（連兩個字都放不下就整段不放）
@@ -966,7 +967,9 @@ function kit(P, state, t, opts) {
     const now = st.joined && st.until != null && st.inOverlap;
     const hush = now && them.st.k === 'focus';                        // 共同時光中、但對方開了勿擾：不寫亮綠「現在就能聊」（issue #1）
     const F = P.row ? rowRecorder() : P;
-    F.circle(M + 4, B - 4, 4, { fill: hush ? TH.focus : now ? TH.go : ov });
+    // 對方勿擾：圓點換成彎月（設計委員會 D8：勿擾交給圖示，字只寫「共同時光 · 勿擾 · 還剩」）
+    if (hush) { if (F.moon) F.moon(M + 4, B - 4, 4.2, { fill: TH.focus }); else crescent(F, M + 4, B - 4, 4.2, TH.focus); }
+    else F.circle(M + 4, B - 4, 4, { fill: now ? TH.go : ov });
     let x = M + 12, invite = false;
     const say = (s, fill = TH.secondary) => { F.text(x, B, s, { ...lab, fill }); x += textW(s, 13, 'semibold'); };
     if (!st.joined) { say(cjkSpace(tr('等{name}加入', { name: fit(them.name, 70, 13, 'semibold') }))); invite = true; }
@@ -983,8 +986,8 @@ function kit(P, state, t, opts) {
       const busyRight = !!(opts.note || pingLine(them.p, t) || widgetMsg(them.p, t));
       const need = busyRight ? 110 : 0;
       if (hush) {
-        //   「共同時光 · 對方勿擾 · 還剩 1:52:35」（擠的話只寫「對方勿擾 · 還剩」）；字用次要灰、數字用標籤色
-        const full = tr('共同時光 · 對方勿擾 · 還剩'), short = tr('對方勿擾 · 還剩');
+        //   「☾ 共同時光 · 勿擾 · 還剩 1:52:35」（擠的話「☾ 共同時光 · 還剩」：倒數的是共同時光結束，不能只寫勿擾）；字用次要灰、數字用標籤色
+        const [full, short] = tr('共同時光 · 勿擾 · 還剩｜共同時光 · 還剩').split('｜');
         say(x + textW(full, 13, 'semibold') + 4 + numW + need + 14 <= R ? full : short); x += 4;
         F.text(x, B, num, { size: 13, fill: TH.label, weight: 'semibold', tabular: true, live: t + st.until });
         x += numW;
@@ -994,7 +997,8 @@ function kit(P, state, t, opts) {
         F.text(x, B, num, { size: 13, fill: TH.go, weight: 'semibold', tabular: true, live: t + st.until });
         x += numW;
       } else {
-        say(tr('距離共同時光')); x += 4;
+        const [lng, sht] = tr('距離共同時光｜距離共同時光').split('｜');   // 日文：「いっしょの時間まで」放不下才用「いっしょまで」
+        say(x + textW(lng, 13, 'semibold') + 4 + numW + need + 14 <= R ? lng : sht); x += 4;
         F.text(x, B, num, { size: 13, fill: TH.label, weight: 'semibold', tabular: true, live: t + st.until });
         x += numW;
         const abs = `· ${at}`, aw = textW(abs, 11) + 6;
@@ -1092,8 +1096,10 @@ function variantC(P, state, order, t, opts) {
   // 左：倒數卡（中性底；正在共同時光時加 1.5pt 外框）；對方勿擾時不寫亮綠「現在就能聊」
   P.rect(M, M, TW, B - M, { r: 12, fill: TH.label, opacity: light ? .05 : .08,
     ...(now ? { stroke: k.frame, strokeWidth: 1.5, strokeOpacity: 1 } : {}) });
-  P.circle(M + 16, M + 16, 4, { fill: hush ? TH.focus : now ? TH.go : k.ov });
-  P.text(M + 24, M + 20, hush ? tr('對方勿擾') : now ? tr('現在就能聊') : tr('共同時光'), { size: 12, fill: hush ? TH.label : now ? TH.go : TH.label, weight: 'semibold' });
+  // 標題：英日韓比較長（「Together time」「지금 대화 가능」），12pt 放不下就用 11pt，再不行才截（以前直接超出卡片）
+  const ctitle = hush ? tr('對方勿擾') : now ? tr('現在就能聊') : tr('共同時光'), cts = textW(ctitle, 12, 'semibold') <= TW - 32 ? 12 : 11;
+  if (hush) crescent(P, M + 14, M + 16, 4.2, TH.focus); else P.circle(M + 14, M + 16, 4, { fill: now ? TH.go : k.ov });
+  P.text(M + 22, M + 20, fit(ctitle, TW - 30, cts, 'semibold'), { size: cts, fill: hush ? TH.label : now ? TH.go : TH.label, weight: 'semibold' });
   const dayTl = timeline(state, dayStart(tzOf(state.people[order[0]]), t), DAY);
   let foot = (opts.note || '').split('｜')[0];
   if (!st.joined) {

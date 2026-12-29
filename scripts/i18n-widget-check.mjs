@@ -18,6 +18,7 @@ const CASES = {
   notJoined: s => { s.people[1] = { ...s.people[1], tz: '' }; return s; },
   busy: s => { Object.assign(s.people[1], { calShare: true, busyAt: t, busy: [[t - H, t + 3 * H]], sleepStart: '03:00', sleepEnd: '05:00' }); return s; },
   overlapNow: s => { Object.assign(s.people[0], { sleepStart: '02:00', sleepEnd: '09:00' }); Object.assign(s.people[1], { sleepStart: '01:00', sleepEnd: '05:00' }); return s; },
+  hushOverlap: s => { Object.assign(s.people[0], { sleepStart: '02:00', sleepEnd: '09:00' }); Object.assign(s.people[1], { sleepStart: '01:00', sleepEnd: '05:00', focus: { on: true, at: Date.now() - 60e3 } }); return s; },   // 共同時光中、對方開勿擾（D8）
   noOverlap: s => { Object.assign(s.people[0], { sleepStart: '12:00', sleepEnd: '23:59' }); Object.assign(s.people[1], { sleepStart: '20:00', sleepEnd: '11:00' }); return s; },
   ping: s => { Object.assign(s.people[1], { pingAt: t - 5 * 60e3, pingN: 2, pingH: 22 }); return s; },
   focus: s => { s.people[1].focus = { on: true, at: t - 60e3 }; return s; },

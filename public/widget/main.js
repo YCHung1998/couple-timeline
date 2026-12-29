@@ -2,7 +2,7 @@
 // 版面與網頁共用 /core.mjs，這裡只負責把 painter 指令翻成 Scriptable 的 DrawContext。
 // pre＝新版 loader 已經抓好（而且驗過）的 { core, state }；舊版 loader 沒有 pre，就自己用 getText 抓。
 // 會在 iPhone 的 Scriptable 裡跑：不要用 iOS 15.4 以後才有的語法（Array.prototype.at、Object.hasOwn、structuredClone…）。
-const NEED_CORE = 6;                                   // 需要的 core.mjs 介面版本（core 的 CORE_API）；太舊就丟錯，loader 會改用上一組好的
+const NEED_CORE = 9;                                   // 需要的 core.mjs 介面版本（core 的 CORE_API）；太舊就丟錯，loader 會改用上一組好的
 const PRE = typeof pre !== 'undefined' && pre ? pre : null;
 const base = LINK.match(/^https?:\/\/[^/?#]+/)[0];
 const room = (LINK.match(/[?&]room=([A-Za-z0-9_-]+)/) || [])[1];
@@ -12,7 +12,7 @@ const forcedLang = (LINK.match(/[?&]lang=(zh-TW|en|ja|ko)(?:&|#|$)/) || [])[1]; 
 
 const coreText = PRE && PRE.core ? PRE.core : (await getText('core.mjs', base + '/core.mjs')).text;
 const core = new Function(coreText.replace(/^export /gm, '') +
-  "\nreturn { CORE_API: typeof CORE_API === 'undefined' ? 0 : CORE_API, setLocale, tr, pickLang, renderWith, status, durZh, durTimer, local, hhmm, clockStart, tzOf, busyEnd, themeOf, textW, personStatus, msgAge, pingLine, widgetMsg, cjkSpace, liveState, cornerPath, HATCH, planNotifications, tzMoved, glassCrop, glassVariants, glassTint, PHONE_SIZES };")();
+  "\nreturn { CORE_API: typeof CORE_API === 'undefined' ? 0 : CORE_API, setLocale, tr, pickLang, renderWith, status, durZh, durTimer, local, hhmm, clockStart, tzOf, busyEnd, themeOf, textW, personStatus, msgAge, pingLine, widgetMsg, cjkSpace, liveState, cornerPath, crescentPath, HATCH, planNotifications, tzMoved, glassCrop, glassVariants, glassTint, PHONE_SIZES };")();
 if (!(core.CORE_API >= NEED_CORE)) throw new Error('共用程式版本太舊');
 // 語言：翻譯表從網站抓，存一份在手機上（沒網路時用上一份；都沒有就用繁中原文）
 const lang = forcedLang || core.pickLang(typeof Device !== 'undefined' && Device.preferredLanguages ? Device.preferredLanguages() : []);
@@ -353,13 +353,22 @@ const rowFont = (weight, size) => {
   return new Font(f[weight === 'bold' || weight === 'semibold' ? 1 : 0], size);
 };
 function footerRow(w, row, k, ASC, LINE) {
-  const est = i => i.k === 'dot' ? i.r * 2 : i.o.live ? core.textW(i.s, i.o.size, i.o.weight) + i.o.size * 0.6 : core.textW(i.s, i.o.size, i.o.weight);
-  const startX = i => i.k === 'dot' ? i.cx - i.r : i.o.anchor === 'end' ? i.x - est(i) : i.x;
+  const est = i => i.k === 'dot' || i.k === 'moon' ? i.r * 2 : i.o.live ? core.textW(i.s, i.o.size, i.o.weight) + i.o.size * 0.6 : core.textW(i.s, i.o.size, i.o.weight);
+  const startX = i => i.k === 'dot' || i.k === 'moon' ? i.cx - i.r : i.o.anchor === 'end' ? i.x - est(i) : i.x;
   const addItem = (st, i, shrink) => {
     if (i.k === 'dot') {                                  // 圓點：畫成一張跟一行字一樣高的小圖，圓心在基準線上方原本的位置
       const H = 13 * LINE, desc = 13 * (LINE - ASC), d = new DrawContext();
       d.size = new Size(i.r * 2, H); d.opaque = false; d.respectScreenScale = true;
       d.setFillColor(new Color(i.o.fill)); d.fillEllipse(new Rect(0, H - desc - (row.base - i.cy) - i.r, i.r * 2, i.r * 2));
+      const im = st.addImage(d.getImage()); im.imageSize = new Size(i.r * 2 * k, H * k);
+      return;
+    }
+    if (i.k === 'moon') {                                 // 彎月（對方勿擾）：跟圓點一樣大的小圖，用 core 的彎月路徑填色
+      const H = 13 * LINE, desc = 13 * (LINE - ASC), d = new DrawContext(), cy = H - desc - (row.base - i.cy);
+      d.size = new Size(i.r * 2, H); d.opaque = false; d.respectScreenScale = true;
+      const p = new Path();
+      for (const [c, ...v] of core.crescentPath(i.r, cy, i.r)) { if (c === 'M') p.move(new Point(v[0], v[1])); else if (c === 'L') p.addLine(new Point(v[0], v[1])); else p.closeSubpath(); }
+      d.addPath(p); d.setFillColor(new Color(i.o.fill)); d.fillPath();
       const im = st.addImage(d.getImage()); im.imageSize = new Size(i.r * 2 * k, H * k);
       return;
     }
@@ -450,7 +459,7 @@ const liveClock = (stack, p, size, color, weight) =>
   timerText(stack, core.clockStart(core.local(core.tzOf(p), now), now), size, color, weight);
 // 對方還沒加入：不倒數（不然會用預設的睡眠時間算出假的共同時光）
 const noneText = !st.joined ? core.cjkSpace(tr('等{name}加入', { name: other.name })) : st.fallback ? tr('醒著的時間都有行程') : tr('近兩天沒有共同時光');
-const prefix = st.until == null ? noneText : st.inOverlap ? tr('共同時光 · 還剩') : tr('距離共同時光');
+const prefix = st.until == null ? noneText : st.inOverlap ? tr('共同時光 · 還剩') : tr('距離共同時光｜距離共同時光').split('｜')[1];   // 鎖定畫面窄：用短的
 const countdown = st.until == null ? prefix : st.inOverlap ? tr('共同時光 · 還剩 {d}', { d: core.durZh(st.until) }) : tr('共同時光 · {d}後', { d: core.durZh(st.until) });
 // 對方的時鐘：還沒加入就寫「尚未加入」，不畫時鐘
 const otherClock = (stack, size, color, weight) => other.tz ? liveClock(stack, other, size, color, weight) : addText(stack, tr('尚未加入'), size, color, weight);

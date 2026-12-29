@@ -71,7 +71,7 @@ export function installScriptable({ files, family = 'medium', parameter, offline
     layoutVertically() { this.horizontal = false; }
     topAlignContent() { this.alignTop = true; } bottomAlignContent() { this.alignBottom = true; } centerAlignContent() { this.alignCenter = true; }
     addImage(img) { const im = { image: img }; this.items.push(im); return im; }
-    setPadding() {}
+    setPadding(t = 0, l = 0, b = 0, r = 0) { this.padding = [t, r, b, l]; }   // 記下內距（CSS 順序：上右下左），截圖工具會套上
     allDates() { return this.items.flatMap(i => i instanceof WidgetDate ? [i] : i instanceof WidgetStack ? i.allDates() : []); }
     allTexts() { return this.items.flatMap(i => i instanceof WidgetText ? [i] : i instanceof WidgetStack ? i.allTexts() : []); }
   }

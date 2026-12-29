@@ -25,6 +25,7 @@ function recorder() {
     circle(cx, cy, r, o) { items.push({ k: 'circle', cx, cy, r, o }); },
     bar(x, y, w, h, base, runs, runColor) { items.push({ k: 'bar', x, y, w, h, base, runColor }); },
     hatch(x, y, w, h, c, o) { items.push({ k: 'hatch', x, y, w, h, o }); },
+    path(cmds, o) { items.push({ k: 'path', cmds, o }); },
   };
 }
 const draw = (state, v, t, order = [0, 1]) => { const P = recorder(); renderWith(P, state, v, order, t); return P.items; };
@@ -79,7 +80,7 @@ test('對方還沒加入：網頁與小工具都不顯示他的訊息、想你�
     assert.match(svg, /等對方加入/, variant);
   }
   const items = draw(s, 'A', T);
-  assert.ok(items.some(i => i.k === 'rect' && i.o.stroke && i.o.r === 6 && !i.o.fill), '空心膠囊');
+  assert.ok(items.filter(i => i.k === 'path' && i.o.stroke && !i.o.fill).length === 2 || items.some(i => i.k === 'rect' && i.o.stroke && i.o.r === 6 && !i.o.fill), '空心膠囊（字的地方斷開：左右兩段路徑）');
   assert.ok(items.some(i => i.k === 'text' && i.s === '設定 → 分享邀請連結' && i.o.fill === THEMES.night.tint), '底列邀請是可以點的藍字');
   for (const variant of ['A', 'B', 'C']) {                              // 現在線不穿過「等對方加入」那行字
     const it = draw(s, variant, T), label = it.find(i => i.k === 'text' && i.s === '等對方加入');
@@ -200,16 +201,17 @@ test('App 內建瀏覽器（LINE、Facebook、Instagram、Messenger、微信）�
 });
 
 // ── issue #1 ──
-test('issue #1：對方勿擾＋共同時光中：底列不寫亮綠「現在就能聊」，改成克制的「對方勿擾 · 還剩」', () => {
+test('對方勿擾＋共同時光中：底列不寫亮綠「現在就能聊」，改成「☾ 共同時光 · 勿擾 · 還剩」（#1、D8）', () => {
   const s = couple(), t = U(23, 1);
   s.people[1].focus = { on: true, at: t - 5 * 60e3 };
   for (const v of ['A', 'B']) {
     const items = draw(s, v, t), all = texts(items);
     assert.ok(!all.some(x => /現在就能聊/.test(x)), v + '：沒有「現在就能聊」');
-    const lab = items.find(i => i.k === 'text' && /對方勿擾 · 還剩$/.test(i.s));
-    assert.ok(lab && lab.o.fill !== THEMES.night.go, v + '：「對方勿擾 · 還剩」不是綠色');
+    const lab = items.find(i => i.k === 'text' && /^共同時光 · (勿擾 · )?還剩$/.test(i.s));
+    assert.ok(lab && lab.o.fill !== THEMES.night.go, v + '：「共同時光 · 勿擾 · 還剩」不是綠色、一定有「共同時光」');
     assert.ok(!items.some(i => i.k === 'text' && i.o.fill === THEMES.night.go), v + '：畫面上沒有亮綠字');
-    assert.ok(items.some(i => i.k === 'circle' && i.cy === 158 - 16 - 4 && i.o.fill === THEMES.night.focus), v + '：底列圓點用勿擾色');
+    assert.ok(!items.some(i => i.k === 'circle' && i.cy === 158 - 16 - 4), v + '：底列沒有圓點');
+    assert.ok(items.some(i => i.k === 'path' && i.o.fill === THEMES.night.focus), v + '：底列是勿擾色的彎月');
   }
   const c = draw(s, 'C', t);
   assert.ok(texts(c).includes('對方勿擾') && !texts(c).includes('現在就能聊'), 'C：倒數卡標題也改');
