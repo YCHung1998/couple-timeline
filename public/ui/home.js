@@ -126,7 +126,8 @@ function drawToday(now) {
 
 // ───────────────────────── 圖例 ─────────────────────────
 // 點時間軸卡片：在卡片下面浮出三行圖例（小視窗，不把頁面往下推）；點別的地方或按 Esc 收起
-// 第一週：做完新手引導後的前 3 次打開首頁，自動浮出圖例（最後一行「點時間軸可以再看一次」）
+// 第一週：做完新手引導後的前 3 次打開首頁，自動顯示圖例——自動的那次排在卡片下面（.inflow，把下面往下推），
+// 不蓋住「接下來的共同時光」（issue #1：一打開就蓋死底下的卡片，看起來像破版）
 const LEGEND_KEY = `legend:${room}:${me}`;
 let setLegend = () => {};
 export function autoLegend() {
@@ -134,10 +135,10 @@ export function autoLegend() {
   if (n >= 3 || autoLegend.done) return;
   autoLegend.done = true;
   localStorage.setItem(LEGEND_KEY, String(n + 1));
-  setTimeout(() => { setLegend(true); setTimeout(() => { if (!$('legend').hidden) setLegend(false); }, 6000); }, 400);   // 自己跳出來的 6 秒後收起（點時間軸可以再看）
+  setTimeout(() => { setLegend(true, true); setTimeout(() => { if (!$('legend').hidden) setLegend(false); }, 6000); }, 400);   // 自己跳出來的 6 秒後收起（點時間軸可以再看）
 }
 export function wireLegend() {
-  const set = setLegend = v => { $('legend').hidden = !v; $('widget').setAttribute('aria-expanded', String(v)); };
+  const set = setLegend = (v, inflow = false) => { $('legend').hidden = !v; $('legend').classList.toggle('inflow', !!(v && inflow)); $('widget').setAttribute('aria-expanded', String(v)); };
   $('widget').addEventListener('click', e => { e.stopPropagation(); set($('legend').hidden); });
   $('widget').addEventListener('keydown', e => {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set($('legend').hidden); }

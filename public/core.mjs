@@ -3,7 +3,7 @@
 // 會在 iPhone 的 Scriptable 裡跑：不要用 iOS 15.4 以後才有的語法（Array.prototype.at、Object.hasOwn、structuredClone…）。
 
 /** 小工具畫面程式（public/widget/main.js）需要的介面版本：main.js 要求的版本比這裡新，小工具就改用上一組快取 */
-export const CORE_API = 7;   // 7：時間軸光效（BAR_FX、barFxOf、hueShift）； 6：毛玻璃（glassCrop、glassTint、renderWith 的 opts.glass）； 3：planNotifications、tzMoved（第 7 輪）；4：pingWord、widgetMsg、travelCity、cjkSpace（第 8 輪）；5：setLocale、tr（多語言）
+export const CORE_API = 8;   // 8：painter 的 path（彎月、斷開的外框）、crescentPath、frameFillOn； 7：時間軸光效（BAR_FX、barFxOf、hueShift）； 6：毛玻璃（glassCrop、glassTint、renderWith 的 opts.glass）； 3：planNotifications、tzMoved（第 7 輪）；4：pingWord、widgetMsg、travelCity、cjkSpace（第 8 輪）；5：setLocale、tr（多語言）
 
 // ───────────────────────── 多語言（gettext 式） ─────────────────────────
 // 程式裡直接寫繁體中文原文，用 tr(原文, {變數}) 查翻譯表（public/locales/<語言>.json：原文 → 譯文）；沒翻到就用原文。
@@ -492,8 +492,9 @@ export function dayStart(tz, t) { const lt = local(tz, t); return Math.floor((t 
 // ───────────────────────── 版面（透過 painter 畫，網頁用 SVG、小工具用 Scriptable DrawContext） ─────────────────────────
 // 依 Apple HIG：widget 邊距 16pt、文字最小 11pt、不用細字重、≤17pt 文字對比 ≥ 4.5:1、深色模式系統色。
 // painter 介面：rect(x,y,w,h,{fill,opacity,r,stroke,strokeWidth,strokeOpacity})、text(x,y,s,{size,fill,weight,anchor,tabular,live＝計時文字的起點／終點})、
-//               line(x1,y1,x2,y2,{stroke,width})、circle(cx,cy,r,{fill})、bar(x,y,w,h,baseColor,runs,runColor)、
-//               hatch(x,y,w,h,color,{opacity,clip:{x,y,w,h,r}})＝斜線（忙碌）
+//               line(x1,y1,x2,y2,{stroke,width})、circle(cx,cy,r,{fill,opacity})、bar(x,y,w,h,baseColor,runs,runColor)、
+//               hatch(x,y,w,h,color,{opacity,clip:{x,y,w,h,r}})＝斜線（忙碌）、
+//               path(cmds,{fill,opacity,stroke,strokeWidth,strokeOpacity})＝M/L/Q/Z 指令（跟 cornerPath 同格式；彎月、斷開的外框用）
 // 只用實心圖形、線、文字加透明度：Scriptable 的 DrawContext 沒有漸層、裁切、模糊，兩邊才畫得一樣。
 // 顏色一律 6 碼 hex。
 
@@ -540,11 +541,22 @@ export const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) 
 /** 混色：a 混進 t 比例的 b（hex） */
 export const mixHex = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t)
   .toString(16).padStart(2, '0')).join('').toUpperCase();
-/** 淺色底上的共同時光外框色：先混 35% 黑（#FFD600 → #A68B00），還不到 3:1 就再加深；使用者自己選的顏色也適用 */
+/** 淺色底上的共同時光外框色（issue #1：混黑會把黃色變成濁黃褐）：保留色相、拉高飽和度，只降亮度到對比 ≥ 3:1；
+ *  黃色系（色相 40–70°）先轉成琥珀（32°），#FFD600 → 約 #D97706。灰階（白、黑）沒有色相，就直接降亮度。使用者自己選的顏色也適用 */
 export function frameColorOn(color, bg) {
-  let t = .35, c = mixHex(color, '#000000', t);
-  while (contrast(c, bg) < 3 && t < .9) { t += .05; c = mixHex(color, '#000000', t); }
+  let [h, s2, l] = hexToHsl(color);
+  if (s2 > .05) { if (h >= 40 && h <= 70) h = 32; s2 = Math.max(s2, .9); }
+  l = Math.min(l, .5);
+  let c = hslToHex(h, s2, l);
+  while (contrast(c, bg) < 3 && l > .05) { l -= .02; c = hslToHex(h, s2, l); }
   return c;
+}
+/** 淺色底上的共同時光淡填色：同一個色相、飽和、亮度 50%（黃 → #FFB800 一帶），不會在白底上變成髒黃 */
+export function frameFillOn(color) {
+  let [h, s2] = hexToHsl(color);
+  if (s2 <= .05) return color;
+  if (h >= 40 && h <= 70) h = 43;
+  return hslToHex(h, Math.max(s2, .9), .5);
 }
 
 /** 把字串切成「看起來的一個字」（grapheme）：國旗（兩個區域指示符）、ZWJ 組合 emoji、膚色、變體選擇符、組合記號不會被拆開。
@@ -679,6 +691,30 @@ const minus = (runs, cut) => runs.flatMap(([a, b]) => {
   return segs;
 });
 
+/** 彎月：半徑 r 的圓，被往右上（dx,dy）偏移、半徑 r2 的圓咬掉一塊；回傳 path 指令（M/L/Z，各 14 段折線）。
+ *  issue #1：以前用底色畫一個圓「咬」出彎月，在毛玻璃／清透背景上會留下一塊單色補丁 */
+export function crescentPath(cx, cy, r, dx = r * .5, dy = -r * .42, r2 = r * .82) {
+  const d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d;
+  // 兩圓交點：沿著連心線 a、垂直方向 ±hh
+  const a = (r * r - r2 * r2 + d * d) / (2 * d), hh = Math.sqrt(Math.max(0, r * r - a * a));
+  const px = cx + ux * a, py = cy + uy * a, P1 = [px - uy * hh, py + ux * hh], P2 = [px + uy * hh, py - ux * hh];
+  const ang = (ox, oy, [qx, qy]) => Math.atan2(qy - oy, qx - ox), N = 14, out = [];
+  // 外圓：從 P1 繞遠的那一側（背對內圓）到 P2
+  let a1 = ang(cx, cy, P1), a2 = ang(cx, cy, P2), far = Math.atan2(-uy, -ux);
+  const norm = v => ((v % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+  let sweep = norm(a2 - a1); if (Math.abs(norm(far - a1)) > sweep) sweep -= 2 * Math.PI;
+  for (let i = 0; i <= N; i++) { const q = a1 + sweep * i / N; out.push([i ? 'L' : 'M', cx + r * Math.cos(q), cy + r * Math.sin(q)]); }
+  // 內圓：從 P2 沿著靠近外圓中心的那一側回到 P1
+  const ix = cx + dx, iy = cy + dy, near = Math.atan2(-uy, -ux);
+  let b1 = ang(ix, iy, P2), b2 = ang(ix, iy, P1), sw2 = norm(b2 - b1);
+  if (Math.abs(norm(near - b1)) > sw2) sw2 -= 2 * Math.PI;
+  for (let i = 1; i <= N; i++) { const q = b1 + sw2 * i / N; out.push(['L', ix + r2 * Math.cos(q), iy + r2 * Math.sin(q)]); }
+  out.push(['Z']);
+  return out;
+}
+// 舊的小工具程式（還沒有 P.path）：退回用圓點代替
+const crescent = (P, cx, cy, r, fill) => { if (P.path) P.path(crescentPath(cx, cy, r), { fill }); else P.circle(cx, cy, r * .7, { fill }); };
+
 function kit(P, state, t, opts) {
   // 掃描線（現在線）是兩人共用的顏色；若跟自己選的底色太接近（例如白線配「日光」白底），改用風格建議色
   const lineColor = contrast(state.lineColor, TH.bg) >= 3 ? state.lineColor : TH.line;
@@ -686,6 +722,7 @@ function kit(P, state, t, opts) {
   // 共同時光色：極簡風格只用白（畫面上只留狀態字有顏色）；外框在淺色底上加深到對比 ≥ 3:1
   const ov = TH.mono ? TH.label : state.overlapColor;
   const frame = light ? frameColorOn(ov, TH.bg) : ov;
+  const ovFill = light ? frameFillOn(ov) : ov;
   // 兩人的顏色：極簡風格不用存的顏色，自己灰、對方白
   // 淺色風格：兩個人的睡眠色都用「清醒色 22% 疊在白底上」算（不然一個人是很重的深藍、另一個是淡粉，輕重差很多）
   const colorsOf = pi => {
@@ -695,48 +732,56 @@ function kit(P, state, t, opts) {
   };
   // 長條兩端是半圓：x 在長條上的位置 → 那裡上下各要內縮多少，畫在長條裡的東西才不會超出圓角
   const inset = (u, x, w, h) => { const r = h / 2, dx = Math.min(u - x, x + w - u); return dx >= r ? 0 : r - Math.sqrt(Math.max(0, r * r - (r - dx) * (r - dx))); };
+  // 一片從 u 到 u+sw 的切片：取兩邊比較深的內縮，整片都在圓角裡（不會在圓頭露出鋸齒）
+  const insetSpan = (u, sw, x, w, h) => Math.max(inset(u, x, w, h), inset(u + sw, x, w, h));
   // 跟著時間變動（Eason：小工具不能播動畫，要動的就跟著時間動）：
   // 亮頭固定在「現在」那條線，往回拖一道彗星尾——小工具每次重畫（約 5–30 分鐘）亮頭就往前走一段；
   // 極光的色偏也跟著時鐘轉（3 小時一圈）。網頁另外再加會動的光帶。
-  const TRAIL = { flow: 44, saber: 56, aurora: 56 };
-  const auroraPhase = 30 * Math.sin(2 * Math.PI * t / (3 * H));
-  const barFxBehind = (x, y, w, h, color, lit, nowX = null) => {      // 光暈：三圈越外越淡（光劍、極光）；亮頭附近再亮一圈
+  // issue #1 減法：12pt 的長條上疊太多層會過曝、把忙碌斜線洗糊——彗星尾縮短變淡、只畫在沒有斜線的清醒段；
+  // 光暈只剩一層很淡的（DrawContext 沒有模糊，多層會變成階梯硬邊）；亮芯不蓋斜線；極光只在代表色附近 ±22° 轉（不變彩虹）
+  const TRAIL = { flow: 22, saber: 24, aurora: 24 };
+  const AURORA = { spread: 16, drift: 6 };                // 沿著長條 ±16°、跟著時鐘再偏 ±6°：加起來最多 ±22°
+  const auroraPhase = AURORA.drift * Math.sin(2 * Math.PI * t / (3 * H));
+  const barFxBehind = (x, y, w, h, color, lit, nowX = null) => {      // 光暈：一圈很淡的（光劍、極光）；亮頭附近再淡淡亮一點
     if (FX !== 'saber' && FX !== 'aurora') return;
     if (P.begin) P.begin('fx-glow');
-    const c = FX === 'aurora' ? hueShift(color, 40 + auroraPhase) : color;
+    const c = FX === 'aurora' ? hueShift(color, auroraPhase) : color;
     for (const [a, b] of lit) {
       const x1 = x + a * w, x2 = x + b * w;
-      for (const [i, op] of [[3, light ? .1 : .08], [2, light ? .16 : .14], [1, light ? .26 : .24]])
-        P.rect(x1 - i * 1.6, y - i * 1.6, x2 - x1 + i * 3.2, h + i * 3.2, { r: h / 2 + i * 1.6, fill: c, opacity: op });
+      P.rect(x1 - 1.5, y - 1.5, x2 - x1 + 3, h + 3, { r: h / 2 + 1.5, fill: c, opacity: light ? .14 : .12 });
       if (nowX != null && nowX > x1 + 1 && nowX <= x2 + .01) {
-        const hx = Math.max(x1, nowX - TRAIL[FX] * .6);
-        P.rect(hx - 3, y - 3, nowX - hx + 6, h + 6, { r: h / 2 + 3, fill: c, opacity: light ? .22 : .2 });
+        const hx = Math.max(x1, nowX - TRAIL[FX]);
+        P.rect(hx - 1.5, y - 1.5, nowX - hx + 3, h + 3, { r: h / 2 + 1.5, fill: c, opacity: light ? .12 : .1 });
       }
     }
     if (P.end) P.end();
   };
-  const barFxOver = (x, y, w, h, color, lit, nowX = null) => {
+  // clear＝清醒段裡沒有忙碌斜線的部分（亮芯、彗星尾只畫在這裡）
+  const barFxOver = (x, y, w, h, color, lit, nowX = null, clear = lit) => {
     if (FX === 'off') return;
     for (const [a, b] of lit) {
       const x1 = x + a * w, x2 = x + b * w;
-      if (FX === 'aurora') {                              // 極光：沿著長條每 2pt 一條，色相從 -50° 漸變到 +50°（跟著時間軸的位置），整體再跟著時鐘偏 ±30°
+      if (FX === 'aurora') {                              // 極光：沿著長條每 2pt 一片，色相 −16° → +16°（跟著時間軸的位置），整體再跟著時鐘偏 ±6°
         if (P.begin) P.begin('fx-aurora');
-        for (let u = x1; u < x2; u += 2) {
-          const m = u + 1, k2 = inset(m, x, w, h), c = hueShift(color, ((m - x) / w) * 100 - 50 + auroraPhase);
-          P.rect(u, y + k2, Math.min(2.4, x2 - u), h - 2 * k2, { fill: c, opacity: .92 });
+        for (let u = x1; u < x2 - .01; u += 2) {
+          const sw = Math.min(2, x2 - u), k2 = insetSpan(u, sw, x, w, h), c = hueShift(color, ((u + sw / 2 - x) / w) * 2 * AURORA.spread - AURORA.spread + auroraPhase);
+          P.rect(u, y + k2, sw + (u + sw < x2 - .01 ? .3 : 0), h - 2 * k2, { fill: c, opacity: .9 });
         }
         if (P.end) P.end();
       }
-      if (FX === 'flow') P.rect(x1 + 2, y + 1.5, x2 - x1 - 4, h * .3, { r: h * .15, fill: '#FFFFFF', opacity: light ? .35 : .22 });   // 上緣一道反光
-      if (FX === 'saber' || FX === 'aurora') P.rect(x1 + 2.5, y + h * .38, x2 - x1 - 5, h * .24, { r: h * .12, fill: '#FFFFFF', opacity: FX === 'saber' ? .75 : .5 });   // 亮芯
+      if (FX === 'flow') P.rect(x1 + 2, y + 1.5, x2 - x1 - 4, h * .3, { r: h * .15, fill: '#FFFFFF', opacity: light ? .16 : .12 });   // 上緣一道反光
       if (P.sheen) P.sheen(x, y, w, h, x1, x2, FX);       // 網頁：一道光沿著長條滑過去（會動）
-      // 彗星尾：從現在往回 TRAIL pt，越靠近現在越亮（14 片、平方遞增）；只畫在醒著的這一段裡
+    }
+    for (const [a, b] of clear) {
+      const x1 = x + a * w, x2 = x + b * w;
+      if ((FX === 'saber' || FX === 'aurora') && x2 - x1 > 8) P.rect(x1 + 2.5, y + h * .38, x2 - x1 - 5, h * .24, { r: h * .12, fill: '#FFFFFF', opacity: FX === 'saber' ? .55 : .35 });   // 亮芯
+      // 彗星尾：從現在往回 TRAIL pt，越靠近現在越亮（12 片、平方遞增）；只畫在醒著、沒有斜線的這一段裡
       if (nowX != null && nowX > x1 + 1 && nowX <= x2 + .01) {
-        const L = TRAIL[FX], N = 14, from = Math.max(x1, nowX - L), sw = (nowX - from) / N;
-        const peak = FX === 'flow' ? (light ? .5 : .42) : FX === 'saber' ? .62 : .5;
+        const L = TRAIL[FX], N = 12, from = Math.max(x1, nowX - L), sw = (nowX - from) / N;
+        const peak = FX === 'flow' ? (light ? .28 : .24) : FX === 'saber' ? .28 : .24;
         for (let i = 0; i < N; i++) {
-          const u = from + i * sw, k2 = inset(u + sw / 2, x, w, h);
-          P.rect(u, y + k2, sw + .3, h - 2 * k2, { fill: '#FFFFFF', opacity: +(peak * ((i + 1) / N) ** 2).toFixed(3) });
+          const u = from + i * sw, k2 = insetSpan(u, sw, x, w, h);
+          P.rect(u, y + k2, sw + (i < N - 1 ? .3 : 0), h - 2 * k2, { fill: '#FFFFFF', opacity: +(peak * ((i + 1) / N) ** 2).toFixed(3) });
         }
       }
     }
@@ -765,18 +810,19 @@ function kit(P, state, t, opts) {
   // 狀態字（11pt semibold、有顏色）；忙碌時前面放一個 10×8 的斜線小圖示，看得懂長條上的斜線是什麼
   // short＝擠不下時「忙到 HH:MM」縮成「忙碌中」的寬度；勿擾前面放一個小彎月（跟 iOS 專注模式的圖示一樣的意思）
   const ICON = { busy: 14, work: 14, focus: 12 };
-  const statusW = (st, short) => textW(st.k === 'busy' && short ? tr('忙碌中') : st.text, 11, 'semibold') + (ICON[st.k] || 0);
+  // 擠不下時的短說法：「忙到 HH:MM」→「忙碌中」；「通常在睡」→「睡覺時間」（日文、韓文的「通常在睡」比較長）
+  const SHORT = { busy: N_('忙碌中'), sleep: N_('睡覺時間') };
+  const shortOf = st => SHORT[st.k] ? tr(SHORT[st.k]) : st.text;
+  const statusW = (st, short) => Math.min(textW(st.text, 11, 'semibold'), short ? textW(shortOf(st), 11, 'semibold') : Infinity) + (ICON[st.k] || 0);
   const statusTag = (x, base, st, maxW = Infinity) => {
     let s = st.text;
     if (st.k === 'busy' || st.k === 'work') {                         // 行事曆、上班時間：前面都是斜線小圖示
-      if (st.k === 'busy' && maxW < 14 + textW(tr('忙到 {time}', { time: '00:00' }), 11, 'semibold')) s = tr('忙碌中');
+      if (st.k === 'busy' && maxW < 14 + textW(tr('忙到 {time}', { time: '00:00' }), 11, 'semibold')) s = shortOf(st);
       P.rect(x, base - 8, 10, 8, { r: 2, fill: st.color });
       P.hatch(x, base - 8, 10, 8, TH.bg, { opacity: .7, clip: { x, y: base - 8, w: 10, h: 8, r: 2 } });
-    } else if (st.k === 'focus') {
-      P.circle(x + 4, base - 4, 4, { fill: st.color });
-      P.circle(x + 6, base - 5.5, 3.4, { fill: TH.bg });                // 用底色咬掉一塊＝彎月
-    }
+    } else if (st.k === 'focus') crescent(P, x + 4, base - 4, 4.2, st.color);   // 勿擾：真正的彎月形狀（不用底色咬）
     x += ICON[st.k] || 0; maxW -= ICON[st.k] || 0;
+    if (st.k === 'sleep' && textW(s, 11, 'semibold') > maxW) s = shortOf(st);
     // 淺色底上「忙到 16:50」的字用次要灰（橘色只留在斜線小圖示）：紅褐色的字看起來像出錯
     const fill = light && (st.k === 'busy' || st.k === 'work') ? TH.secondary : st.color;
     const f = fit(s, maxW, 11, 'semibold');
@@ -815,8 +861,8 @@ function kit(P, state, t, opts) {
       if (awake) dashedRect(x1, y1, x2 - x1, y2 - y1, frame, light ? 1 : .8, Math.min(r, (x2 - x1) / 2));
       else {
         const cur = nowX != null && nowX >= x1 && nowX <= x2;
-        P.rect(x1, y1, x2 - x1, y2 - y1, { r: Math.min(r, (x2 - x1) / 2), fill: ov,
-          opacity: cur ? (light ? .26 : .16) : (light ? .18 : .08), stroke: frame, strokeWidth: cur ? 1.5 : 1,
+        P.rect(x1, y1, x2 - x1, y2 - y1, { r: Math.min(r, (x2 - x1) / 2), fill: ovFill,
+          opacity: cur ? (light ? .2 : .16) : (light ? .12 : .08), stroke: frame, strokeWidth: cur ? 1.5 : 1,
           strokeOpacity: light ? 1 : TH.mono ? .5 : cur ? .9 : .55 });
       }
       if (!cutL) edges.push(x1);
@@ -829,15 +875,20 @@ function kit(P, state, t, opts) {
     const { p, joined, awake, sleepColor } = person(pi);
     if (!joined) {
       const s = cjkSpace(tr('等{name}加入', { name: fit(p.name, 60, 11, 'semibold') })), tw = textW(s, 11, 'semibold');
-      P.rect(x, y, w, h, { r: h / 2, stroke: TH.label, strokeWidth: 1, strokeOpacity: .25 });
-      P.rect(x + w / 2 - tw / 2 - 5, y - 1, tw + 10, h + 2, { fill: TH.bg });   // 字壓在外框上：字後面墊底色，框線在字的地方斷開
+      const ring = { stroke: TH.label, strokeWidth: 1, strokeOpacity: .25 }, r = h / 2, gl = x + w / 2 - tw / 2 - 5, gr = x + w / 2 + tw / 2 + 5;
+      if (P.path && gl > x + r && gr < x + w - r) {                   // 字壓在外框上：上下兩條框線在字的地方斷開（不墊底色）
+        P.path([['M', gl, y], ['L', x + r, y], ['Q', x, y, x, y + r], ['Q', x, y + h, x + r, y + h], ['L', gl, y + h]], ring);
+        P.path([['M', gr, y], ['L', x + w - r, y], ['Q', x + w, y, x + w, y + r], ['Q', x + w, y + h, x + w - r, y + h], ['L', gr, y + h]], ring);
+      } else P.rect(x, y, w, h, { r, ...ring });
       P.text(x + w / 2, y + h / 2 + 4, s, { size: 11, fill: TH.secondary, weight: 'semibold', anchor: 'middle' });
       return;
     }
     const lit = minus([[0, 1]], tl.sleep[pi]).filter(([a, b]) => (b - a) * w >= 8);   // 醒著的那幾段（光效只在這裡；太短的一小截不加，免得變成一顆色點）
+    const hatched = [...(tl.busy[pi] || []), ...((tl.work && tl.work[pi]) || [])].sort((p, q) => p[0] - q[0]);
+    const clear = minus(lit, hatched).filter(([a, b]) => (b - a) * w >= 2);
     barFxBehind(x, y, w, h, awake, lit, nowX);
     P.bar(x, y, w, h, awake, tl.sleep[pi], sleepColor);
-    barFxOver(x, y, w, h, awake, lit, nowX);
+    barFxOver(x, y, w, h, awake, lit, nowX, clear);
     const age = busyAge(p, t), full = light ? .75 : .65, op = age != null && age > BUSY_FADE ? .3 : full;   // 行事曆太久沒更新：斜線變淡
     const hatchRuns = (runs, o) => { for (const [a, b] of minus(runs, tl.sleep[pi])) {
       const x1 = x + a * w, x2 = x + b * w;
@@ -846,28 +897,30 @@ function kit(P, state, t, opts) {
     hatchRuns(minus((tl.work && tl.work[pi]) || [], tl.busy[pi]), full);   // 上班時間（跟行事曆重疊的部分只畫一次）
     hatchRuns(tl.busy[pi], op);
   };
-  // 日夜標記：掃描線經過長條的地方放一顆圓（外圈掃描線色）：當地白天是太陽、晚上是月亮；靠邊時往內收
-  const skyMark = (cx, cy, pi, x, w) => {
+  // 日夜標記：掃描線經過長條的地方放一顆實心圓（掃描線色，直徑 11pt，比 12pt 長條小一點），裡面當地白天是太陽、晚上是彎月。
+  // issue #1：不再用底色挖洞（毛玻璃上會變補丁）；也不再靠邊往內收——圓心永遠在掃描線上，貼邊時不會歪
+  const skyMark = (cx, cy, pi) => {
     const { lt, joined } = person(pi);
     if (!joined) return;
-    const R0 = 6.75;
-    cx = Math.min(Math.max(cx, x + R0), x + w - R0);
-    P.circle(cx, cy, R0, { fill: lineColor });
-    P.circle(cx, cy, R0 - 1.5, { fill: TH.bg });
-    const sun = TH.mono ? '#FFFFFF' : light ? '#FF9500' : '#FFD60A', moon = TH.mono ? '#AEAEB2' : light ? '#5E5CE6' : '#E5E5EA';
-    if (isDaytime(lt)) P.circle(cx, cy, 3.2, { fill: sun });
-    else { P.circle(cx, cy, 3.4, { fill: moon }); P.circle(cx + 1.6, cy - 1.4, 2.8, { fill: TH.bg }); }   // 用底色咬掉一塊＝彎月
+    const R0 = 5.5, disk = lineColor, pale = lum(disk) > .4;          // 白圓（深色風格）配橘太陽／靛藍月；深圓（日光）配黃太陽／淺灰月
+    P.circle(cx, cy, R0 + 1, { fill: pale ? '#000000' : '#FFFFFF', opacity: .3 });   // 一圈淡淡的邊：壓在同色長條上（極簡的白長條）也分得出來
+    P.circle(cx, cy, R0, { fill: disk });
+    const sun = TH.mono ? '#636366' : pale ? '#FF9500' : '#FFD60A', moon = TH.mono ? '#636366' : pale ? '#5E5CE6' : '#E5E5EA';
+    if (isDaytime(lt)) P.circle(cx, cy, 2.6, { fill: sun });
+    else crescent(P, cx, cy, 3.1, moon);
   };
-  // 掃描線：底色描邊當光暈，壓在亮色長條上也看得清楚
+  // 掃描線：1.5pt 實線（不再用 4pt 底色描邊硬砍長條和框線）；壓在長條上的那一段由日夜標記蓋住
   const playhead = (x, y1, y2) => {
-    P.line(x, y1, x, y2, { stroke: TH.bg, width: 4 });
     P.line(x, y1, x, y2, { stroke: lineColor, width: 1.5 });
   };
-  // 刻度：每 every 小時一個；午夜那格改寫星期幾（看得出跨日）；clamp＝靠邊時貼齊邊緣，否則直接省略
-  // 碰到現在線：往外移開（不刪）；穿過共同時光外框的直線：在字後面把那一小段框線蓋掉（不刪字）
-  const ticks = (tl, pi, x, w, base, every, clamp, nowX = null, edges = []) => {
+  // 刻度：每 every 小時一個；午夜那格改寫星期幾（看得出跨日，semibold 但跟一般刻度同色，不跟時鐘搶白）；clamp＝靠邊時貼齊邊緣，否則直接省略
+  // 碰到現在線或共同時光框的直線：整個字往旁邊移開（不用底色蓋）；移了還是撞到就省略這格——
+  // dropNear＝現在線在正中間的版型（以現在為中心）：一般刻度撞到中線就直接省略，不往旁邊擠（兩邊間距才對稱），只有星期幾會移
+  const ticks = (tl, pi, x, w, base, every, clamp, nowX = null, edges = [], dropNear = false) => {
     if (!state.people[pi].tz) return;
     let lastRight = -Infinity;
+    const obs = [...(nowX != null ? [nowX] : []), ...edges];
+    const hits = (l, tw) => obs.some(o => o > l - 4 && o < l + tw + 4);
     for (const tk of tl.ticks[pi]) {
       if (tk.h % every) continue;
       const midnight = tk.h === 0, s = midnight ? (WD[tk.wd] ? tr(WD[tk.wd]) : tk.wd) : String(tk.h);
@@ -875,14 +928,16 @@ function kit(P, state, t, opts) {
       let left = x + tk.x * w - tw / 2;
       if (left < x) { if (!clamp) continue; left = x; }
       if (left + tw > x + w) { if (!clamp) continue; left = x + w - tw; }
-      if (nowX != null && nowX > left - 4 && nowX < left + tw + 4) {   // 讓開現在線：往字中心那一側移到線外 5pt
-        left = left + tw / 2 <= nowX ? nowX - 5 - tw : nowX + 5;
-        if (left < x || left + tw > x + w) continue;                 // 靠邊沒地方移，這格才省略
+      if (hits(left, tw)) {
+        if (dropNear && !midnight) continue;
+        const c = left + tw / 2, cands = obs.flatMap(o => [o - 5 - tw, o + 5]).filter(l => l >= x && l + tw <= x + w && !hits(l, tw))
+          .sort((p, q) => Math.abs(p + tw / 2 - c) - Math.abs(q + tw / 2 - c));
+        if (!cands.length) continue;                                  // 靠邊、兩邊都沒地方移，這格才省略
+        left = cands[0];
       }
       if (left < lastRight + 6) continue;
       lastRight = left + tw;
-      for (const ex of edges) if (ex > left - 2 && ex < left + tw + 2) P.rect(ex - 2, base - 11, 4, 14, { fill: TH.bg });
-      P.text(left, base, s, { size: 11, fill: midnight ? TH.label : TH.tick, weight, tabular: true });
+      P.text(left, base, s, { size: 11, fill: TH.tick, weight, tabular: true });
     }
   };
   // 「Blaire：♥ 晚安 ×2」：名字＋冒號是標籤色、♥ 一律粉紅、後面的字是標籤色；anchor＝'end' 從右邊往左排，'start' 從左往右
@@ -890,8 +945,9 @@ function kit(P, state, t, opts) {
     // ♥ 的字寬比估計的寬（約 0.9em），前後各留 3pt，不黏在冒號和「晚安」上
     const word = pingLabel(p).replace(/^♥ ?/, ''), heartW = size * .9 + 3 + (word ? 4 : 0), ww = word ? textW(word, size, 'semibold') : 0;
     const name = fit(tr('{name}：', { name: p.name }), Math.max(0, maxW - heartW - ww), size, 'semibold'), nw = textW(name, size, 'semibold');
-    let left = anchor === 'end' ? x - (nw + heartW + ww) : x;
-    P2.text(left, base, name, { size, fill: TH.label, weight: 'semibold' }); left += nw + 3;
+    const gap = /：$/.test(name) ? 0 : 3;                           // 全形「：」右半格本來就是空的：♥ 不再多推 3pt（issue #1：冒號跟 ♥ 隔太開）
+    let left = anchor === 'end' ? x - (nw + gap + heartW - 3 + ww) : x;
+    P2.text(left, base, name, { size, fill: TH.label, weight: 'semibold' }); left += nw + gap;
     P2.text(left, base, '♥', { size, fill: TH.heart }); left += heartW - 3;
     if (word) P2.text(left, base, word, { size, fill: TH.label, weight: 'semibold' });
   };
@@ -908,8 +964,9 @@ function kit(P, state, t, opts) {
   const footer = (order, st, tl, fallback) => {
     const them = person(order[1]), lab = { size: 13, fill: TH.secondary, weight: 'semibold' };
     const now = st.joined && st.until != null && st.inOverlap;
+    const hush = now && them.st.k === 'focus';                        // 共同時光中、但對方開了勿擾：不寫亮綠「現在就能聊」（issue #1）
     const F = P.row ? rowRecorder() : P;
-    F.circle(M + 4, B - 4, 4, { fill: now ? TH.go : ov });
+    F.circle(M + 4, B - 4, 4, { fill: hush ? TH.focus : now ? TH.go : ov });
     let x = M + 12, invite = false;
     const say = (s, fill = TH.secondary) => { F.text(x, B, s, { ...lab, fill }); x += textW(s, 13, 'semibold'); };
     if (!st.joined) { say(cjkSpace(tr('等{name}加入', { name: fit(them.name, 70, 13, 'semibold') }))); invite = true; }
@@ -925,7 +982,13 @@ function kit(P, state, t, opts) {
       const at = hhmm(local(tzOf(state.people[order[0]]), t + st.until));
       const busyRight = !!(opts.note || pingLine(them.p, t) || widgetMsg(them.p, t));
       const need = busyRight ? 110 : 0;
-      if (now) {
+      if (hush) {
+        //   「共同時光 · 對方勿擾 · 還剩 1:52:35」（擠的話只寫「對方勿擾 · 還剩」）；字用次要灰、數字用標籤色
+        const full = tr('共同時光 · 對方勿擾 · 還剩'), short = tr('對方勿擾 · 還剩');
+        say(x + textW(full, 13, 'semibold') + 4 + numW + need + 14 <= R ? full : short); x += 4;
+        F.text(x, B, num, { size: 13, fill: TH.label, weight: 'semibold', tabular: true, live: t + st.until });
+        x += numW;
+      } else if (now) {
         const full = tr('現在就能聊 · 到 {time} · 還剩', { time: at }), short = tr('現在就能聊 · 還剩');
         say(x + textW(full, 13, 'semibold') + 4 + numW + need + 14 <= R ? full : short, TH.go); x += 4;
         F.text(x, B, num, { size: 13, fill: TH.go, weight: 'semibold', tabular: true, live: t + st.until });
@@ -972,11 +1035,11 @@ function kit(P, state, t, opts) {
 function variantA(P, state, order, t, opts) {
   const k = kit(P, state, t, opts), me = state.people[order[0]];
   const t0 = dayStart(tzOf(me), t), tl = timeline(state, t0, DAY), st = status(state, t);
-  const X = 104, W = R - X, T = [16, 72], BH = 12, BY = 20, nowX = X + (t - t0) / DAY * W;
-  // 共同時光框：從上面長條頂端 −4 到下面長條底端 +4（只在右欄，不會框到名字）
-  const edges = !st.joined ? [] : st.until == null && st.fallback
-    ? k.overlapFrame(tl.awake, X, W, T[0] + BY - 4, T[1] + BY + BH + 4, true, null, 4, BH)
-    : k.overlapFrame(tl.overlap, X, W, T[0] + BY - 4, T[1] + BY + BH + 4, false, st.inOverlap ? nowX : null, 4, BH);
+  // 右欄從 108 開始：左欄 18pt 時鐘跟長條之間留 ≥ 10pt（issue #1）
+  const X = 108, W = R - X, T = [16, 72], BH = 12, BY = 20, nowX = X + (t - t0) / DAY * W;
+  // 共同時光框：每列各自框住自己的長條（跟「以現在為中心」同一種語言；以前一個直立長框包住兩列，連中間的「週二」刻度都框進去）
+  const dim = st.until == null && !!st.fallback;
+  if (st.joined) for (const y of T) k.overlapFrame(dim ? tl.awake : tl.overlap, X, W, y + BY - 4, y + BY + BH + 4, dim, st.inOverlap ? nowX : null, 4, BH);
   order.forEach((pi, r) => {
     const y = T[r], { st: ps, name, awake } = k.person(pi), mine = r === 0;
     k.nameTag(M, y + 11, awake, name, X - M - 6, pi);
@@ -984,11 +1047,11 @@ function variantA(P, state, order, t, opts) {
     const sx = k.statusTag(M, y + 46, ps, X - M - 6), city = k.cityLeft();
     if (city) { const c = `· ${city}`; if (sx + 4 + textW(c, 11) <= X - 6) P.text(sx + 4, y + 46, c, { size: 11, fill: TH.secondary }); }
     k.personBar(pi, X, y + BY, W, BH, tl, nowX);
-    k.ticks(tl, pi, X, W, y + 46, 6, true, nowX, r === 0 ? edges : []);
+    k.ticks(tl, pi, X, W, y + 46, 6, true, nowX);
   });
   // 對方還沒加入：現在線只畫到自己那條，不穿過「等 Blaire 加入」那行字
   k.playhead(nowX, T[0] + BY - 4, st.joined ? T[1] + BY + BH + 4 : T[0] + BY + BH + 4);
-  order.forEach((pi, r) => k.skyMark(nowX, T[r] + BY + BH / 2, pi, X, W));
+  order.forEach((pi, r) => k.skyMark(nowX, T[r] + BY + BH / 2, pi));
   k.footer(order, st, tl, totalNote(k.todayTotal(tl)));
 }
 
@@ -1013,10 +1076,10 @@ function variantB(P, state, order, t, opts) {
     const nx = k.nameTag(X, y + 12, awake, name, Math.max(40, room - k.statusW(ps) - 8), pi);
     k.statusTag(nx + 8, y + 12, ps, Math.min(room - (nx + 8 - X), R - tw - 8 - nx - 8));
     k.personBar(pi, X, y + BY, W, BH, tlS, cx);
-    k.ticks(tlS, pi, X, W, y + 45, 6, false, cx, edges);
+    k.ticks(tlS, pi, X, W, y + 45, 6, false, cx, edges, true);
   });
   k.playhead(cx, T[0] + BY - 3, st.joined ? T[1] + BY + BH + 3 : T[0] + BY + BH + 3);
-  order.forEach((pi, r) => k.skyMark(cx, T[r] + BY + BH / 2, pi, X, W));
+  order.forEach((pi, r) => k.skyMark(cx, T[r] + BY + BH / 2, pi));
   k.footer(order, st, timeline(state, dayStart(tzOf(state.people[order[0]]), t), DAY), totalNote(k.todayTotal(timeline(state, dayStart(tzOf(state.people[order[0]]), t), DAY))));
 }
 
@@ -1025,12 +1088,12 @@ function variantC(P, state, order, t, opts) {
   const k = kit(P, state, t, opts);
   const t0 = Math.floor((t - 4 * H) / STEP) * STEP, tl = timeline(state, t0, DAY), st = status(state, t);
   const TW = 112, X = M + TW + 12, W = R - X, T = [16, 80], BH = 12, light = k.light;
-  const now = st.joined && st.until != null && st.inOverlap;
-  // 左：倒數卡（中性底；正在共同時光時加 1.5pt 外框）
+  const now = st.joined && st.until != null && st.inOverlap, hush = now && k.person(order[1]).st.k === 'focus';
+  // 左：倒數卡（中性底；正在共同時光時加 1.5pt 外框）；對方勿擾時不寫亮綠「現在就能聊」
   P.rect(M, M, TW, B - M, { r: 12, fill: TH.label, opacity: light ? .05 : .08,
     ...(now ? { stroke: k.frame, strokeWidth: 1.5, strokeOpacity: 1 } : {}) });
-  P.circle(M + 16, M + 16, 4, { fill: now ? TH.go : k.ov });
-  P.text(M + 24, M + 20, now ? tr('現在就能聊') : tr('共同時光'), { size: 12, fill: now ? TH.go : TH.label, weight: 'semibold' });
+  P.circle(M + 16, M + 16, 4, { fill: hush ? TH.focus : now ? TH.go : k.ov });
+  P.text(M + 24, M + 20, hush ? tr('對方勿擾') : now ? tr('現在就能聊') : tr('共同時光'), { size: 12, fill: hush ? TH.label : now ? TH.go : TH.label, weight: 'semibold' });
   const dayTl = timeline(state, dayStart(tzOf(state.people[order[0]]), t), DAY);
   let foot = (opts.note || '').split('｜')[0];
   if (!st.joined) {
@@ -1046,7 +1109,7 @@ function variantC(P, state, order, t, opts) {
     P.text(M + 12, M + 80, tr('近兩天沒有'), { size: 12, fill: TH.tick });
   } else {
     const hero = durTimer(st.until), hs = [30, 26, 22, 20].find(z => textW(hero, z, 'bold') <= TW - 24) || 20;
-    P.text(M + 12, M + 60, hero, { size: hs, fill: now ? TH.go : TH.label, weight: 'bold', tabular: true, live: t + st.until });
+    P.text(M + 12, M + 60, hero, { size: hs, fill: now && !hush ? TH.go : TH.label, weight: 'bold', tabular: true, live: t + st.until });
     // 「後開始 · 19:30」：絕對時間（自己的當地時間），小工具很久沒重畫時也看得懂
     P.text(M + 12, M + 80, tr(now ? '後結束 · {time}' : '後開始 · {time}', { time: hhmm(local(tzOf(state.people[order[0]]), t + st.until)) }), { size: 12, fill: TH.tick, tabular: true });
     if (!foot) foot = tr('今天 {h} 小時', { h: Math.round(k.todayTotal(dayTl) / H * 10) / 10 });
@@ -1059,22 +1122,21 @@ function variantC(P, state, order, t, opts) {
     const y = T[r], { p, st: ps, name, awake } = k.person(pi);
     k.clockText(R, y + 11, pi, 13, { anchor: 'end' });
     const room = W - tw - 8;
-    const nx = k.nameTag(X, y + 11, awake, name, Math.max(36, room - k.statusW(ps, true) - 6), pi);
-    k.statusTag(nx + 6, y + 11, ps, X + room - nx - 6);
+    // 名字優先（最多 64pt 不截；英文名字較寬，以前會被擠成「Blai…」），狀態字放剩下的寬度
+    const nameMax = Math.max(36, Math.min(12 + textW(name, 12, 'semibold') + .5, 64), room - k.statusW(ps, true) - 5);
+    const nx = k.nameTag(X, y + 11, awake, name, nameMax, pi);
+    k.statusTag(nx + 5, y + 11, ps, X + room - nx - 5);
+    // 共同時光：跟其他版型一樣是框住長條的圓角框（以前是長條下面一條 3pt 細線）
+    if (st.joined) k.overlapFrame(dim ? tl.awake : tl.overlap, X, W, y + 14, y + 17 + BH + 3, dim, st.inOverlap ? nowX : null, 3, BH);
     k.personBar(pi, X, y + 17, W, BH, tl, nowX);
-    if (st.joined) for (const [a, b] of dim ? tl.awake : tl.overlap) {   // 共同時光：長條正下方一條 3pt 細膠囊（都有行程時是虛線）
-      const x1 = X + a * W, x2 = X + b * W;
-      if (x2 - x1 < 2) continue;
-      if (dim) k.dashedLine(x1, y + 32, x2 - x1, k.frame, light ? 1 : .8);
-      else P.rect(x1, y + 32, x2 - x1, 3, { r: 1.5, fill: k.frame });
-    }
-    if (k.person(pi).joined) { k.playhead(nowX, y + 14, y + 37); k.skyMark(nowX, y + 17 + BH / 2, pi, X, W); }
+    k.ticks(tl, pi, X, W, y + 43, 12, false, nowX, [], true);       // 極簡刻度（每 12 小時：中午、星期幾），看得出時間尺度
+    if (k.person(pi).joined) { k.playhead(nowX, y + 14, y + 32); k.skyMark(nowX, y + 17 + BH / 2, pi); }
     const msg = widgetMsg(p, t);
-    if (pingLine(p, t)) k.pingTag(X, y + 51, p, W, 12, 'start');     // ♥ 比訊息新：先顯示「Blaire：♥ 晚安」
+    if (pingLine(p, t)) k.pingTag(X, y + 57, p, W, 12, 'start');     // ♥ 比訊息新：先顯示「Blaire：♥ 晚安」
     else if (msg) {                                                   // 6 小時內的訊息靠左、「3 小時前」靠右；只截訊息，時間不截
       const age = msgAge(p, t), aw = age ? textW(age, 11) + 8 : 0;
-      if (age) P.text(R, y + 51, age, { size: 11, fill: TH.secondary, anchor: 'end' });
-      P.text(X, y + 51, fit(msg, W - aw, 12), { size: 12, fill: TH.label });
+      if (age) P.text(R, y + 57, age, { size: 11, fill: TH.secondary, anchor: 'end' });
+      P.text(X, y + 57, fit(msg, W - aw, 12), { size: 12, fill: TH.label });
     }
   });
 }
@@ -1097,7 +1159,7 @@ export function describe(state, order, t) {
   };
   return [say(state.people[order[1]]), say(state.people[order[0]], tr('你')),
     !st.joined ? tr('等對方加入') : st.until == null ? (st.fallback ? tr('醒著的時間都有行程') : tr('近兩天沒有共同時光'))
-      : st.inOverlap ? tr('現在就能聊，共同時光還剩 {d}', { d: durZh(st.until) }) : tr('距離共同時光 {d}', { d: durZh(st.until) })].join(tr('；'));
+      : st.inOverlap ? (focusOn(state.people[order[1]], t) ? tr('共同時光中，但對方開了勿擾，還剩 {d}', { d: durZh(st.until) }) : tr('現在就能聊，共同時光還剩 {d}', { d: durZh(st.until) })) : tr('距離共同時光 {d}', { d: durZh(st.until) })].join(tr('；'));
 }
 
 /** 是不是在 LINE、Facebook、Instagram、Messenger、微信裡開的網頁（這些 App 內建的瀏覽器不能「加入主畫面」） */
@@ -1195,9 +1257,14 @@ export function svgPainter() {
         (style ? ` style="${style}"` : '') + (o.glow ? ' class="glow-text"' : '') + `>${esc(s)}</text>`;
     },
     line(x1, y1, x2, y2, o) {
-      out += `<line x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}" stroke="${o.stroke}" stroke-width="${o.width}" stroke-linecap="round"/>`;
+      out += `<line x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}" stroke="${o.stroke}" stroke-width="${o.width}" stroke-opacity="${o.opacity ?? 1}" stroke-linecap="round"/>`;
     },
-    circle(cx, cy, r, o) { out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${o.fill}"/>`; },
+    path(cmds, o = {}) {
+      const d = cmds.map(([c, ...v]) => c + v.map(n => +n.toFixed(2)).join(' ')).join('');
+      const stroke = o.stroke ? ` stroke="${o.stroke}" stroke-width="${o.strokeWidth ?? 1}" stroke-opacity="${o.strokeOpacity ?? 1}" stroke-linecap="round"` : '';
+      out += `<path d="${d}" fill="${o.fill || 'none'}" fill-opacity="${o.opacity ?? 1}"${stroke}/>`;
+    },
+    circle(cx, cy, r, o) { out += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${o.fill}"${o.opacity != null ? ` fill-opacity="${o.opacity}"` : ''}/>`; },
     begin(cls) { out += `<g class="${cls}">`; },
     end() { out += '</g>'; },
     // 光帶：裁在這一段醒著的長條裡（含兩端圓角），CSS 讓它從左滑到右（.fx-sheen，相位由 --flow 接續，每秒重畫也不會跳）

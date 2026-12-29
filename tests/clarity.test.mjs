@@ -2,7 +2,7 @@
 // 狀態字、對方的行事曆狀態、未加入的人、刻度不被吃掉、底列時間不截、淺色框對比、極簡配色、虛線框、被切到的框、進行中、VoiceOver 描述、App 內建瀏覽器
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { renderWith, renderWidget, personStatus, calStateFor, overlapWindows, liveState, describe, inAppBrowser, frameColorOn, contrast,
+import { renderWith, renderWidget, personStatus, calStateFor, overlapWindows, liveState, describe, inAppBrowser, frameColorOn, frameFillOn, crescentPath, contrast,
   textW, THEMES, status, H, MIN } from '../public/core.mjs';
 import { defaultState } from '../src/state.js';
 
@@ -89,16 +89,16 @@ test('對方還沒加入：網頁與小工具都不顯示他的訊息、想你�
   const j = couple(); assert.equal(liveState(j, T), j, '兩人都加入、沒有過時資料：回傳原物件（快取有效）');
 });
 
-test('刻度：碰到共同時光外框也不刪（後面蓋一小段框線）；碰到現在線往外移，不跟線疊在一起', () => {
+test('刻度：碰到現在線往外移，不跟線疊在一起；不再用底色小方塊蓋框線（issue #1）', () => {
   const s = couple(), t = U(23, 1, 30);                // 台北 09:30：外框在 08:00、12:00，現在線在 09:30
-  const items = draw(s, 'A', t), X = 104, W = 322 - 104;
+  const items = draw(s, 'A', t), X = 108, W = 322 - 108;
   const row0 = items.filter(i => i.k === 'text' && i.y === 16 + 46);
   assert.ok(row0.some(i => i.s === '12'), '12 點（外框邊上）還在：' + row0.map(i => i.s).join(','));
   assert.ok(row0.some(i => i.s === '週四' || i.s === '週三'), '午夜的星期還在');
   const nowX = X + (t - U(23, 0) + 8 * H) / (24 * H) * W;   // 台北 00:00＝UTC 前一天 16:00
   for (const tk of row0) assert.ok(nowX <= tk.x - 4 || nowX >= tk.x + tk.w + 4, `「${tk.s}」離現在線至少 4pt`);
-  const gaps = items.filter(i => i.k === 'rect' && i.w === 4 && i.h === 14);
-  assert.ok(gaps.length >= 1 && gaps.every(g => g.o.fill === THEMES.night.bg), '框線上墊一小塊底色');
+  assert.ok(!items.some(i => i.k === 'rect' && i.o.fill === THEMES.night.bg && i.w < 20), '沒有用底色挖洞的小方塊');
+  for (const tk of row0.filter(i => i.o.tabular)) assert.equal(tk.o.fill, THEMES.night.tick, `「${tk.s}」用刻度色（星期幾也不搶白）`);
 });
 
 test('底列訊息：「● 訊息」＋「3 小時前」；擠的時候只截訊息，時間一定完整', () => {
@@ -121,7 +121,8 @@ test('底列訊息：「● 訊息」＋「3 小時前」；擠的時候只截�
 });
 
 test('淺色風格：共同時光外框加深到對比 ≥ 3:1（使用者自己選的亮色也一樣）', () => {
-  assert.equal(frameColorOn('#FFD600', '#FFFFFF'), '#A68B00');
+  assert.equal(frameColorOn('#FFD600', '#FFFFFF'), '#E07800', '黃色在白底上變琥珀，不混黑變濁黃褐（issue #1）');
+  assert.equal(frameFillOn('#FFD600'), '#FFB700');
   for (const c of ['#FFD600', '#FFCC00', '#FFFF00', '#00FFAA', '#FFFFFF']) assert.ok(contrast(frameColorOn(c, '#FFFFFF'), '#FFFFFF') >= 3, c);
   const s = couple(); s.people[0].theme = 'day';
   const frames = draw(s, 'A', T).filter(i => i.k === 'rect' && i.o.stroke && i.o.fill);
@@ -173,7 +174,7 @@ test('共同時光進行中：現在這個框加粗（1.5pt），底列變綠「
   const s = couple(), t = U(23, 1);                     // UTC 01:00 在 00:00–04:00 裡
   const items = draw(s, 'A', t);
   const thick = items.filter(i => i.k === 'rect' && i.o.stroke && i.o.strokeWidth === 1.5);
-  assert.equal(thick.length, 1, '只有現在這個框加粗');
+  assert.equal(thick.length, 2, '只有現在這段加粗（每列各一個框）');
   const lab = items.find(i => i.k === 'text' && /^現在就能聊 · (到 \d\d:\d\d · )?還剩$/.test(i.s));
   assert.ok(lab && lab.o.fill === THEMES.night.go, '「現在就能聊」用綠（go），不是「醒著」的灰');
   const num = items.find(i => i.k === 'text' && i.o.live > t);    // 時鐘的 live 是過去（午夜），倒數的是未來
@@ -196,4 +197,47 @@ test('App 內建瀏覽器（LINE、Facebook、Instagram、Messenger、微信）�
   for (const ua of ['Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1',
     'Mozilla/5.0 (iPhone) CriOS/120 Mobile Safari', ''])
     assert.equal(inAppBrowser(ua), false, ua);
+});
+
+// ── issue #1 ──
+test('issue #1：對方勿擾＋共同時光中：底列不寫亮綠「現在就能聊」，改成克制的「對方勿擾 · 還剩」', () => {
+  const s = couple(), t = U(23, 1);
+  s.people[1].focus = { on: true, at: t - 5 * 60e3 };
+  for (const v of ['A', 'B']) {
+    const items = draw(s, v, t), all = texts(items);
+    assert.ok(!all.some(x => /現在就能聊/.test(x)), v + '：沒有「現在就能聊」');
+    const lab = items.find(i => i.k === 'text' && /對方勿擾 · 還剩$/.test(i.s));
+    assert.ok(lab && lab.o.fill !== THEMES.night.go, v + '：「對方勿擾 · 還剩」不是綠色');
+    assert.ok(!items.some(i => i.k === 'text' && i.o.fill === THEMES.night.go), v + '：畫面上沒有亮綠字');
+    assert.ok(items.some(i => i.k === 'circle' && i.cy === 158 - 16 - 4 && i.o.fill === THEMES.night.focus), v + '：底列圓點用勿擾色');
+  }
+  const c = draw(s, 'C', t);
+  assert.ok(texts(c).includes('對方勿擾') && !texts(c).includes('現在就能聊'), 'C：倒數卡標題也改');
+  assert.match(describe(s, [0, 1], t), /對方開了勿擾/);
+  s.people[1].focus = null;
+  assert.ok(texts(draw(s, 'A', t)).some(x => /^現在就能聊/.test(x)), '沒開勿擾照舊');
+});
+test('issue #1：日夜標記、現在線不用底色挖洞；標記直徑 ≤ 11pt、圓心永遠在現在線上（貼邊也一樣）', () => {
+  for (const t of [U(22, 16, 5), U(23, 15, 55), U(23, 2)]) for (const v of ['A', 'B', 'C']) {
+    const items = draw(couple(), v, t);
+    assert.ok(!items.some(i => (i.k === 'circle' || i.k === 'rect') && i.o.fill === THEMES.night.bg && i.w !== 338), `${v}：沒有底色的圓或方塊`);
+    assert.ok(!items.some(i => i.k === 'line' && i.o.stroke === THEMES.night.bg), `${v}：現在線沒有底色描邊`);
+    const big = items.filter(i => i.k === 'circle' && i.r > 4.5 && i.o.opacity == null);   // 實心標記（外面那圈 .3 的淡邊不算）
+    assert.ok(big.length >= 1 && big.every(c => c.r <= 5.5), `${v}：標記直徑 ≤ 11pt`);
+    const lines = items.filter(i => i.k === 'line');
+    for (const c of big) assert.ok(lines.some(l => Math.abs(l.x1 - c.cx) < 1e-6), `${v}：標記在現在線上`);
+  }
+});
+test('issue #1：彎月是真的幾何形狀（路徑在外圓裡、不是用底色咬一塊）', () => {
+  const p = crescentPath(10, 10, 4);
+  assert.equal(p[0][0], 'M'); assert.equal(p[p.length - 1][0], 'Z');
+  for (const [c, x, y] of p) if (c !== 'Z') assert.ok(Math.hypot(x - 10, y - 10) <= 4 + 1e-6, '點都在外圓上或裡面');
+  const pts = p.filter(q => q[0] !== 'Z'), area = Math.abs(pts.reduce((a, [, x, y], i) => { const [, x2, y2] = pts[(i + 1) % pts.length]; return a + x * y2 - x2 * y; }, 0)) / 2;
+  assert.ok(area > Math.PI * 16 * .15 && area < Math.PI * 16 * .6, '是一彎、不是整圓：面積 ' + area.toFixed(1));
+});
+test('issue #1：版型 C 有刻度、共同時光是框住長條的圓角框（跟 A、B 一樣）', () => {
+  const items = draw(couple(), 'C', T);
+  assert.ok(items.filter(i => i.k === 'text' && i.o.tabular && i.o.size === 11).length >= 2, '右欄有刻度');
+  assert.ok(items.some(i => i.k === 'rect' && i.o.stroke && i.o.fill && i.h > 12), '共同時光是框');
+  assert.ok(!items.some(i => i.k === 'rect' && i.h === 3 && i.o.r === 1.5), '不再是 3pt 細線');
 });

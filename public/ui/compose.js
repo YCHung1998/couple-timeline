@@ -31,6 +31,8 @@ export function drawDock() {
   if ($('contactText').textContent !== text) $('contactText').textContent = text;
   const t = them(), nudge = url && t && t.tz ? contactNudge(t, Date.now()) : null, sub = nudge ? cjkSpace(nudge) : '';
   if ($('contactSub').textContent !== sub) { $('contactSub').textContent = sub; $('contactSub').hidden = !sub; }
+  // 他不方便（在睡、勿擾、忙、上班）：按鈕降成中性的玻璃色、兩行字用比較高的膠囊（issue #1）；照樣一按就打開
+  $('contact').classList.toggle('quiet', !!sub);
   const ok = partnerJoined(ctx.state, me);
   if ($('ping').disabled === ok) { $('ping').disabled = !ok; $('ping').title = ok ? tr('想你') : tr('等對方加入後才能用'); }
 }

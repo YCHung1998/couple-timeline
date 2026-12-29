@@ -129,16 +129,19 @@ function dcPainter(W, Hh, lives) {
   const font = (w, s) => w === 'bold' ? Font.boldSystemFont(s) : w === 'semibold' ? Font.semiboldSystemFont(s)
     : w === 'heavy' ? Font.heavySystemFont(s) : Font.systemFont(s);
   // r 是數字：一般圓角；r 是陣列 [左上, 右上, 右下, 左下]：四角各自（例如被時間窗切到的那一側畫直角），用直線＋二次曲線組
-  const rounded = (x, y, w, h, r) => {
+  const toPath = cmds => {
     const p = new Path();
-    if (!Array.isArray(r)) { p.addRoundedRect(new Rect(x, y, w, h), r, r); return p; }
-    for (const [c, ...v] of core.cornerPath(x, y, w, h, r)) {
+    for (const [c, ...v] of cmds) {
       if (c === 'M') p.move(new Point(v[0], v[1]));
       else if (c === 'L') p.addLine(new Point(v[0], v[1]));
       else if (c === 'Q') p.addQuadCurve(new Point(v[2], v[3]), new Point(v[0], v[1]));
       else p.closeSubpath();
     }
     return p;
+  };
+  const rounded = (x, y, w, h, r) => {
+    if (Array.isArray(r)) return toPath(core.cornerPath(x, y, w, h, r));
+    const p = new Path(); p.addRoundedRect(new Rect(x, y, w, h), r, r); return p;
   };
   return {
     rect(x, y, w, h, o = {}) {
@@ -158,9 +161,14 @@ function dcPainter(W, Hh, lives) {
     },
     line(x1, y1, x2, y2, o) {
       const p = new Path(); p.move(new Point(x1, y1)); p.addLine(new Point(x2, y2));
-      dc.addPath(p); dc.setStrokeColor(col(o.stroke)); dc.setLineWidth(o.width); dc.strokePath();
+      dc.addPath(p); dc.setStrokeColor(col(o.stroke, o.opacity ?? 1)); dc.setLineWidth(o.width); dc.strokePath();
     },
-    circle(cx, cy, r, o) { dc.setFillColor(col(o.fill)); dc.fillEllipse(new Rect(cx - r, cy - r, 2 * r, 2 * r)); },
+    // 任意路徑（M/L/Q/Z）：彎月、斷開的外框；填色與描邊跟 rect 一樣
+    path(cmds, o = {}) {
+      if (o.fill) { dc.addPath(toPath(cmds)); dc.setFillColor(col(o.fill, o.opacity ?? 1)); dc.fillPath(); }
+      if (o.stroke) { dc.addPath(toPath(cmds)); dc.setStrokeColor(col(o.stroke, o.strokeOpacity ?? 1)); dc.setLineWidth(o.strokeWidth ?? 1); dc.strokePath(); }
+    },
+    circle(cx, cy, r, o) { dc.setFillColor(col(o.fill, o.opacity ?? 1)); dc.fillEllipse(new Rect(cx - r, cy - r, 2 * r, 2 * r)); },
     // DrawContext 沒有裁切：把長條切成清醒／睡眠小段，最左、最右兩段畫圓角
     bar(x, y, w, h, baseColor, runs, runColor) {
       const pieces = []; let pos = 0;

@@ -134,7 +134,7 @@ export function wireSettings() {
     async k => { ctx.state.people[me].variant = k; hooks.draw(); if (await patchMe({ variant: k })) toast(tr(WIDGET_HINT)); });
   $('themes').innerHTML = Object.entries(THEMES).map(([id, T]) =>
     `<button type="button" class="theme" role="radio" aria-checked="false" data-id="${id}">` +
-    `<span class="sw" style="background:${T.bg}"><i style="background:${T.palette[0].awake};width:80%"></i>` +
+    `<span class="sw" style="background:${id === 'day' ? '#F2F2F7' : T.bg}"><i style="background:${T.palette[0].awake};width:80%"></i>` +
     `<i style="background:${T.palette[1].awake};width:60%;align-self:flex-end"></i></span>${tr(T.name)}</button>`).join('');
   $('themes').querySelectorAll('button').forEach(b => b.onclick = async () => {
     const id = b.dataset.id, T = THEMES[id];

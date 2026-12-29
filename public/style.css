@@ -105,7 +105,7 @@ main { max-width: 430px; margin: 0 auto; padding: calc(env(safe-area-inset-top) 
 /* 分段控制（UISegmentedControl） */
 .segmented { position: relative; display: flex; height: 32px; padding: 2px; border-radius: 9px; background: var(--fill); }
 .segmented button { flex: 1; min-width: 0; border: 0; background: none; border-radius: 7px; font-size: calc(13rem / 17); font-weight: 500; color: var(--label); }
-.segmented button[aria-checked="true"] { background: #636366; font-weight: 600; box-shadow: 0 3px 8px rgba(0,0,0,.12), 0 3px 1px rgba(0,0,0,.04); }
+.segmented button[aria-checked="true"] { background: rgba(255, 255, 255, .18); font-weight: 600; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 3px 8px rgba(0,0,0,.12), 0 3px 1px rgba(0,0,0,.04); }
 .segmented.wide { width: 100%; }
 
 /* 風格選擇：每格是一張小預覽 */
@@ -115,6 +115,8 @@ main { max-width: 430px; margin: 0 auto; padding: calc(env(safe-area-inset-top) 
 .theme .sw i { display: block; height: 6px; border-radius: 3px; }
 .theme[aria-checked="true"] { color: var(--label); font-weight: 600; }
 .theme[aria-checked="true"] .sw { box-shadow: 0 0 0 2px var(--tint); }
+.theme[data-id="mono"] .sw { box-shadow: inset 0 0 0 1px #48484A; }   /* 極簡（純黑）跟夜色在深底上分得出來 */
+.theme[data-id="mono"][aria-checked="true"] .sw { box-shadow: inset 0 0 0 1px #48484A, 0 0 0 2px var(--tint); }
 
 /* 輸入列（iMessage 樣式）：固定在底部，避開 Home 指示條 */
 .composer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; flex-direction: column; gap: 8px;
@@ -386,7 +388,9 @@ body:has(#home.fx-open) .toast { bottom: calc(env(safe-area-inset-bottom) + 114p
 .widget-wrap { position: relative; }
 .legend { position: absolute; z-index: 5; left: 12px; right: 12px; top: calc(100% + 6px); margin: 0; padding: 10px 14px; border-radius: 13px;
   background: var(--bg3); box-shadow: 0 8px 24px rgba(0, 0, 0, .4); line-height: calc(24rem / 17); }
-.lg-frame { box-shadow: inset 0 0 0 1px var(--ov-c, #FFD600); background: rgba(255, 214, 0, .12); }
+.lg-frame { box-shadow: inset 0 0 0 1px var(--ov-c, #FFD600); background: rgba(255, 214, 0, .12); border-radius: 6px; }
+/* 自動顯示的那次：排在卡片下面，不蓋住「接下來的共同時光」 */
+.legend.inflow { position: static; margin: 8px 0 0; }
 .lg-now { width: 22px; height: 12px; background: none; position: relative; }
 .lg-now::after { content: ''; position: absolute; left: 10px; top: 0; width: 2px; height: 12px; border-radius: 1px; background: var(--label); }
 .lg-sky { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; color: var(--label2); }
@@ -582,7 +586,7 @@ body:has(.dock-hint:not([hidden])) .toast { bottom: calc(env(safe-area-inset-bot
    背景：兩人的代表色各一團柔光（--a0 我、--a1 對方），玻璃才透得出顏色。 */
 :root {
   --a0: #0091FF; --a1: #FF375F;
-  --ambient-o: 34%;
+  --ambient-o: 20%;                                 /* issue #1：34% 的藍粉疊黑底會混出暗紫紅 */
   --glass: rgba(30, 30, 34, .46);                  /* Liquid Glass regular（深色） */
   --glass-edge: rgba(255, 255, 255, .16);
   --glass-hi: rgba(255, 255, 255, .30);            /* 上緣高光 */
@@ -593,7 +597,7 @@ body:has(.dock-hint:not([hidden])) .toast { bottom: calc(env(safe-area-inset-bot
   --mat-edge: rgba(255, 255, 255, .07);
 }
 :root[data-page="light"] {
-  --ambient-o: 26%;
+  --ambient-o: 16%;
   --glass: rgba(255, 255, 255, .56);
   --glass-edge: rgba(0, 0, 0, .06);
   --glass-hi: rgba(255, 255, 255, .95);
@@ -603,9 +607,9 @@ body:has(.dock-hint:not([hidden])) .toast { bottom: calc(env(safe-area-inset-bot
 }
 :root {
   --ambient:
-    radial-gradient(70% 42% at 8% 4%, color-mix(in srgb, var(--a0) var(--ambient-o), transparent), transparent 72%),
-    radial-gradient(64% 40% at 96% 34%, color-mix(in srgb, var(--a1) var(--ambient-o), transparent), transparent 72%),
-    radial-gradient(80% 36% at 30% 96%, color-mix(in srgb, var(--a0) calc(var(--ambient-o) * .6), transparent), transparent 72%);
+    radial-gradient(60% 34% at 4% 0%, color-mix(in srgb, var(--a0) var(--ambient-o), transparent), transparent 70%),
+    radial-gradient(56% 32% at 100% 6%, color-mix(in srgb, var(--a1) var(--ambient-o), transparent), transparent 70%),
+    radial-gradient(70% 30% at 50% 104%, color-mix(in srgb, var(--a1) calc(var(--ambient-o) * .5), transparent), transparent 70%);   /* 兩團各在上方兩角，不在畫面中央混成髒色 */
 }
 body { background: transparent; }
 body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--ambient), var(--bg); }
@@ -617,7 +621,8 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
   box-shadow: inset 0 0 0 .5px var(--mat-edge);
 }
 .inapp { background: color-mix(in srgb, var(--tint) 16%, var(--mat)); }
-.today { border-radius: 22px; }
+.today { border-radius: 22px; margin-top: 14px; background-color: color-mix(in srgb, var(--bg2) 84%, transparent);
+  box-shadow: inset 0 0 0 .5px var(--mat-edge), 0 0 0 .5px var(--sep), 0 10px 30px rgba(0, 0, 0, .18); }   /* 跟時間軸卡片同一種邊與陰影（issue #1：一實一透、材質打架） */
 .group { border-radius: 14px; }
 /* 時間軸卡片跟主畫面小工具一樣是實色（圖裡用底色「咬」出彎月、斷線），只加玻璃邊與陰影 */
 .widget { box-shadow: inset 0 0 0 .5px var(--mat-edge), 0 0 0 .5px var(--sep), 0 10px 30px rgba(0, 0, 0, .22); }
@@ -674,7 +679,14 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 /* 「聯絡」：他不方便時按鈕上多一行小字，照樣一按就打開 */
 .contact-lines { display: flex; flex-direction: column; align-items: center; min-width: 0; line-height: 1.15; }
 .contact-lines > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.contact-sub { font-size: calc(12rem / 17); font-weight: 500; opacity: .85; margin-top: 2px; }
+.contact-sub { font-size: calc(12rem / 17); font-weight: 500; opacity: .85; margin-top: 3px; }
+/* 兩行時膠囊高一點（56px）、字跟圖示上下置中；他不方便時降成中性玻璃色，不用亮藍搶戲（issue #1） */
+.dock .contact-btn.quiet { height: 56px; border-radius: 28px; background: var(--glass); color: var(--label);
+  box-shadow: inset 0 1px 0 var(--glass-hi), inset 0 0 0 .5px var(--glass-edge), var(--glass-shadow); }
+.contact-btn.quiet .contact-lines { line-height: 1.2; }
+.contact-btn.quiet .contact-sub { color: var(--label2); opacity: 1; }
+.dock:has(.contact-btn.quiet) .ping-btn { width: 56px; height: 56px; border-radius: 28px; }
+@media (prefers-reduced-transparency: reduce) { .dock .contact-btn.quiet { background: var(--bg3); } }
 /* 問問看 */
 .askbox { margin-bottom: 8px; }
 .askbox .group-header { margin-top: 16px; }
@@ -736,5 +748,6 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .fxsw.fx-off { opacity: .55; }
 .fxsw.fx-flow { background: linear-gradient(90deg, var(--a0, #0A84FF) 0 35%, #fff 50%, var(--a0, #0A84FF) 65% 100%); background-size: 250% 100%; animation: fxSw 2.4s linear infinite; }
 .fxsw.fx-saber { background: linear-gradient(180deg, var(--a0, #0A84FF), #fff 50%, var(--a0, #0A84FF)); box-shadow: 0 0 4px var(--a0, #0A84FF), 0 0 10px var(--a0, #0A84FF); animation: fxGlow 2.4s ease-in-out infinite; }
-.fxsw.fx-aurora { background: linear-gradient(90deg, #FF5EA8, #7B61FF, #00C6FF, #2CF0A6, #FFD166, #FF5EA8); background-size: 300% 100%; box-shadow: 0 0 6px #7B61FF, 0 0 12px #00C6FF80; animation: fxSw 3s linear infinite; }
+.fxsw.fx-aurora { background: linear-gradient(90deg, color-mix(in oklch shorter hue, var(--a0, #0A84FF), #00C6FF 30%), var(--a0, #0A84FF), color-mix(in oklch shorter hue, var(--a0, #0A84FF), #7B61FF 30%), var(--a0, #0A84FF), color-mix(in oklch shorter hue, var(--a0, #0A84FF), #00C6FF 30%));
+  background-size: 300% 100%; box-shadow: 0 0 4px color-mix(in srgb, var(--a0, #0A84FF) 70%, transparent); animation: fxSw 3s linear infinite; }   /* 跟實際畫出來一樣：只在代表色附近 ±22° 轉，不是彩虹（issue #1） */
 @keyframes fxSw { from { background-position: 100% 0; } to { background-position: -150% 0; } }
