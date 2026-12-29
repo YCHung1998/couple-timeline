@@ -1,6 +1,7 @@
 // 全螢幕頁（設定、時區、說明、新手引導）的開關與焦點、提示（toast）、轉場，以及幾個小元件（分段控制、字數上限、欄位錯誤字）。
 import { clampCp, tr } from '../core.mjs';
 import { $, reduceMotion, room, me } from './ctx.js';
+import { chosenLang } from './i18n.js';
 
 // ───────────────────────── 分段控制 ─────────────────────────
 export function segmented(el, options, current, onPick) {
@@ -85,7 +86,8 @@ export async function copy(text, done = tr('已複製')) {
 
 /** 分享邀請連結（iOS 分享表單；不支援就複製）：設定頁、首頁底部膠囊、新手引導最後一步共用 */
 export async function shareInvite() {
-  const partnerLink = `${location.origin}/?room=${room}&me=${1 - me}`;
+  // 不是繁中時帶上 &lang=：只給 LINE／iMessage 的爬蟲看（分享預覽的標題換語言）；對方的介面還是跟他自己的手機走
+  const lang = chosenLang(), partnerLink = `${location.origin}/?room=${room}&me=${1 - me}${lang && lang !== 'zh-TW' ? `&lang=${lang}` : ''}`;
   if (navigator.share) { try { await navigator.share({ title: tr('我們的時間'), url: partnerLink }); return; } catch { return; } }
   copy(partnerLink, tr('已複製邀請連結'));
 }

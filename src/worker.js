@@ -4,6 +4,7 @@ import { DurableObject } from 'cloudflare:workers';
 import Anthropic from '@anthropic-ai/sdk';
 import { defaultState, applyPersonPatch, applySharedPatch, applyFocus, route, rateHit, BODY_MAX, ROOM_ID } from './state.js';
 import { validateAsk, answer, ASK_LIMIT } from './rag.js';
+import { ogMeta } from './og.js';
 // 介面翻譯表：問問看用英日韓回答時，按鈕名稱要跟畫面上的一樣（src/rag.js uiTerms）
 import EN_DICT from '../public/locales/en.json';
 import JA_DICT from '../public/locales/ja.json';
@@ -78,6 +79,16 @@ async function ask(req, env) {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    // 首頁（只有這兩條路徑會先經過 worker，見 wrangler.jsonc 的 run_worker_first）：換掉分享預覽的語言與圖片網址
+    if (req.method === 'GET' && (url.pathname === '/' || url.pathname === '/index.html')) {
+      const m = ogMeta(url.searchParams.get('lang'), url.origin, { en: EN_DICT, ja: JA_DICT, ko: KO_DICT }), res = await env.ASSETS.fetch(req);
+      if (!(res.headers.get('content-type') || '').includes('text/html')) return res;
+      return new HTMLRewriter()
+        .on('meta[property="og:title"]', { element: e => e.setAttribute('content', m.title) })
+        .on('meta[property="og:description"]', { element: e => e.setAttribute('content', m.description) })
+        .on('meta[property="og:image"]', { element: e => e.setAttribute('content', m.image) })
+        .transform(res);
+    }
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
 
     try {
