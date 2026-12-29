@@ -69,7 +69,12 @@
 
 - 遠端：`origin` = GitHub `YCHung1998/couple-timeline`（private）。工作在 `main`，部署時 push main 與 tag；commit 訊息引用 issue（`Refs #N`、修完用 `Fixes #N`）。
 - `review-assets` 分支：只放 issue comment 用的截圖，不併回 main。
-- commit 訊息用繁中，格式「v版本：做了什麼」。
+- **commit 訊息與 issue 標題**用 Conventional Commits 格式（Eason 2026-12-29）：`type(scope): 繁中描述`。
+  - type：`feat` 新功能、`fix` 修錯（含破圖、對比、安全漏洞）、`docs` 說明書與文件、`perf` 效能、`refactor` 不改行為的重構、`test` 測試、`ci` CI、`chore` 雜務（repo、release）、`style` 只動格式。
+  - scope（選用）：`widget` 小工具、`web` 網頁首頁、`settings` 設定頁、`onboarding` 新手引導、`theme` 風格配色、`brand` icon 與分享預覽、`worker` 伺服器、`sync` 同步、`notify` 通知、`security` 安全、`a11y` 無障礙、`i18n` 多語言、`core` 共用程式、`android`、`repo`。
+  - commit 結尾引用 issue：做一部分寫 `Refs #N`、做完寫 `Fixes #N`（push 後 GitHub 會自動關 issue）。
+  - 版本 commit：`chore(release): v1.2.0-dev.13`（跟 package.json、version.mjs、CHANGELOG、tag 同一個版本號）。
+  - 例：`fix(widget): 大型小工具改成專屬 338×354 版面`＋空一行＋`Fixes #17`。
 - **不要加 `Co-Authored-By` 或任何 AI／Claude 署名**，只用 repo 設定的作者。
 - 不要 commit `.env`、`.dev.vars`、任何金鑰。
 - 這個專案**不走 openspec**。
