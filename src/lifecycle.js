@@ -1,0 +1,101 @@
+// 每人只綁定第一支裝置。憑證不進共用狀態，房間搬移只複製雜湊。
+const DAY = 86400000;
+const validKey = key => typeof key === 'string' && /^[a-f0-9]{64}$/.test(key);
+async function digest(key) {
+  if (!validKey(key)) return '';
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key));
+  return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2,'0')).join('');
+}
+export const denied = { status: 403, errors: ['這支裝置沒有管理權限'] };
+export const gone = { status: 410, errors: ['連結已失效'] };
+
+export async function schedule(storage) {
+  const { expires, reminders } = (await storage.get('timing')) || {};
+  const times = [expires, ...(reminders || [])].filter(Number.isFinite);
+  if (times.length) await storage.setAlarm(Math.min(...times));
+}
+
+export async function touch(storage, now = Date.now()) {
+  const timing = (await storage.get('timing')) || {};
+  const warn = timing.expires && timing.expires - now <= 30 * DAY;
+  // 只更新到期時間。既有 alarm 先醒來檢查，不必每次存取都重新排程。
+  const expires = now + 180 * DAY;
+  await storage.put('timing', { ...timing, expires });
+  if (!timing.expires) await schedule(storage);
+  return !!warn;
+}
+
+export async function lookup(storage, key) {
+  const state = await storage.get('state');
+  if (state) {
+    const renewed = await touch(storage);
+    const pending = await storage.get('pending');
+    return { status: 200, state, pending, renewed };
+  }
+  const moved = await storage.get('moved');
+  if (!moved) return { status: 404, errors: ['找不到這個房間'] };
+  const hash = await digest(key);
+  if (hash && moved.until > Date.now() && moved.keys.includes(hash)) return { ...gone, room: moved.room };
+  return gone;
+}
+
+export async function clearRoom(ctx, redirect) {
+  const db = ctx.storage;
+  const moved = { ...redirect, until: Date.now() + 30 * DAY, keys: redirect?.keys || [] };
+  // SQLite DO 的同步交易讓舊資料與轉址一起切換。
+  await db.transaction(async tx => {
+    await tx.delete(['state','keys','pending','timing','push0','push1']);
+    await tx.put('moved', moved);
+    await tx.setAlarm(moved.until);
+  });
+  for (const ws of ctx.getWebSockets()) {
+    try { ws.close(4001, 'Room closed'); } catch {}
+  }
+}
+
+export async function manage(ctx, action, i, key, migrate) {
+  const hash = await digest(key);
+  if (!hash || (i !== 0 && i !== 1)) return denied;
+  const db = ctx.storage;
+  const state = await db.get('state');
+  if (!state) return lookup(db, key);
+  const keys = (await db.get('keys')) || [null, null];
+  if (action === 'bind' && !keys[i] && state.people[i].tz && (state.people[i].onboarded || !['我','對方'].includes(state.people[i].name))) {
+    if (keys[1-i] === hash) return denied;
+    keys[i] = hash;
+    await db.put('keys', keys);
+  }
+  if (keys[i] !== hash) return denied;
+  await touch(db);
+  if (action === 'bind' || action === 'check') return { status: 200, bound: true };
+  if (action === 'delete') {
+    await clearRoom(ctx);
+    return { status: 200, deleted: true };
+  }
+  if (action !== 'rotate' || !keys[1-i]) return { status: 409, errors: ['等待對方綁定裝置'] };
+  const pending = await db.get('pending');
+  if (pending !== 1-i) {
+    await db.put('pending', i);
+    for (const ws of ctx.getWebSockets()) {
+      try { ws.send(JSON.stringify({ state, pending: i })); } catch {}
+    }
+    return { status: 202, pending: i };
+  }
+  const room = await migrate(Object.fromEntries(await db.list()));
+  await clearRoom(ctx, { room, keys });
+  return { status: 200, room };
+}
+
+export async function expire(ctx, now = Date.now()) {
+  const db = ctx.storage;
+  const moved = await db.get('moved');
+  if (moved) {
+    if (now >= moved.until) await db.deleteAll();
+    else await db.setAlarm(moved.until);
+    return true;
+  }
+  const timing = await db.get('timing');
+  if (!timing || timing.expires > now) return false;
+  await clearRoom(ctx);
+  return true;
+}

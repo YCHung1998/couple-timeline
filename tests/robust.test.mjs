@@ -201,3 +201,21 @@ test('core 與 main 都帶有身分標記與介面版本', () => {
   assert.match(pub('widget/main.js'), /@our-time-main/);
   assert.match(pub('widget/main.js'), /const NEED_CORE = 8;/);
 });
+
+test('#8 小工具換房只帶自己的憑證，收到失效通知不再顯示舊快取', async () => {
+  const key = '1'.repeat(64), next = 'movedroom_aaaaaaaaaaaaaa';
+  const src = pub('widget/loader.js').replace("const MY_LINK = '';", 'const MY_LINK = ' + JSON.stringify(LINK) + ';')
+    .replace("const DEVICE_KEY = '';", 'const DEVICE_KEY = ' + JSON.stringify(key) + ';');
+  const path = '/api/rooms/' + ROOM, files = { ...good };
+  const e = installScriptable({ files, parameter: '', scriptFile: src });
+  assert.ok((await e.run(src)).backgroundImage);
+  files[path] = req => {
+    req.response.statusCode = 410;
+    return JSON.stringify(req.headers?.['X-Device-Key'] === key ? {room:next} : {});
+  };
+  files['/api/rooms/' + next] = good[path];
+  assert.ok((await e.run(src)).backgroundImage);
+  assert.ok(e.readScript().includes('room=' + next));
+  files['/api/rooms/' + next] = req => { req.response.statusCode = 410; return '{}'; };
+  assert.match(shownText(await e.run(e.readScript())), /410/);
+});

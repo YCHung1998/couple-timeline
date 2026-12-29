@@ -1,0 +1,99 @@
+// 管理憑證只送到同源 API。邀請網址與一般分享網址永遠不帶憑證。
+import { $, room, me } from './ctx.js';
+import { tr, getLang, isAndroid } from '../core.mjs';
+const slot = id => 'device:' + id + ':' + me;
+export function deviceKey() {
+  try { return localStorage.getItem(slot(room)) || ''; } catch { return ''; }
+}
+const root = '/api/rooms/' + room;
+let bound = false;
+export function roomInfo(data) {
+  if (data.pending === 0 || data.pending === 1) {
+    $('rotation').hidden = false;
+    $('rotation').textContent = data.pending === me ? tr('等待對方確認') : tr('對方想換新連結，請到設定確認。');
+    $('rotate').textContent = data.pending === me ? tr('等待對方確認') : tr('確認換新連結');
+    $('rotation').onclick = () => { $('gear').click(); document.querySelector('[data-go=link]').click(); };
+  }
+  if (data.renewed) $('managementInfo').textContent = tr('已延長保留期限 180 天');
+}
+export function leaveRoom(next) {
+  if (next && /^[A-Za-z0-9_-]{20,40}$/.test(next) && deviceKey()) {
+    for (const prefix of ['device','contact','seen','events','legend','push']) {
+      const value = localStorage.getItem(prefix + ':' + room + ':' + me);
+      if (value) localStorage.setItem(prefix + ':' + next + ':' + me, value);
+    }
+    location.replace('/?room=' + next + '&me=' + me);
+    return;
+  }
+  if (localStorage.getItem('ourtime:last') === '?room=' + room + '&me=' + me) localStorage.removeItem('ourtime:last');
+  document.body.hidden = true;
+  localStorage.removeItem(slot(room));
+  location.replace('/?expired=1');
+}
+async function control(action, extra = {}) {
+  const r = await fetch(root + (action ? '/' + action : ''), {
+    method: action ? 'POST' : 'DELETE',
+    headers: { 'Content-Type': 'application/json', 'X-Device-Key': deviceKey() },
+    body: JSON.stringify({ ...extra, me }),
+  });
+  const data = await r.json();
+  if (r.status === 410) { leaveRoom(data.room); return; }
+  if (!r.ok) throw Error(r.status === 409 ? tr('等待對方綁定裝置') : tr('沒有設定成功'));
+  return data;
+}
+export async function bindDevice() {
+  if (!/^https?:$/.test(location.protocol) || bound) return;
+  try {
+    if (!deviceKey()) {
+      const bytes = crypto.getRandomValues(new Uint8Array(32));
+      localStorage.setItem(slot(room), Array.from(bytes, n => n.toString(16).padStart(2,'0')).join(''));
+    }
+    bound = (await control('bind')).bound;
+    $('management').hidden = !bound;
+    $('managementInfo').textContent ||= tr('這支手機已綁定');
+    if (bound) setupPush().catch(() => {});
+  } catch { $('managementInfo').textContent = tr('這支裝置沒有管理權限'); }
+}
+export function wireManagement() {
+  $('rotate').onclick = async () => {
+    if (!confirm(tr('換新連結？雙方確認後原連結會失效。'))) return;
+    try {
+      const data = await control('rotate');
+      if (data.room) leaveRoom(data.room);
+      else roomInfo(data);
+    } catch (e) { $('managementInfo').textContent = e.message; }
+  };
+  $('deleteRoom').onclick = async () => {
+    if (!confirm(tr('刪除兩人的資料？')) || !confirm(tr('刪除後無法復原，確定刪除？'))) return;
+    try { if ((await control('')).deleted) leaveRoom(); }
+    catch (e) { $('managementInfo').textContent = e.message; }
+  };
+}
+async function setupPush() {
+  if (!('serviceWorker' in navigator) || !window.PushManager || !window.Notification ||
+      !(isAndroid(navigator.userAgent) || navigator.standalone || matchMedia('(display-mode: standalone)').matches)) return;
+  const { key } = await (await fetch('/api/push-key')).json();
+  if (!key) return;
+  await navigator.serviceWorker.register('/sw.js');
+  const reg = await navigator.serviceWorker.ready, button = $('webPush');
+  const enabled = 'push:' + room + ':' + me;
+  const set = on => { button.dataset.enabled = String(!!on); button.textContent = on ? tr('關閉網頁推播') : tr('開啟網頁推播'); };
+  set(localStorage.getItem(enabled) && await reg.pushManager.getSubscription());
+  button.hidden = false;
+  button.onclick = async () => {
+    button.disabled = true;
+    try {
+      if (localStorage.getItem(enabled) && button.dataset.enabled === 'true') {
+        await control('unsubscribe');
+        localStorage.removeItem(enabled);
+        set(false);
+      } else {
+        const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+        await control('subscribe', { ...sub.toJSON(), lang: getLang() });
+        localStorage.setItem(enabled,'1');
+        set(true);
+      }
+    } catch { $('err-notify').hidden = false; $('err-notify').textContent = tr('沒有設定成功'); }
+    finally { button.disabled = false; }
+  };
+}

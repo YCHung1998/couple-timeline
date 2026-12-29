@@ -29,3 +29,6 @@ How late is "a bit late"? Your iPhone decides how often the widget updates, usua
 Settings → Advanced → Notifications, turn the switches off; together time reminders already scheduled are canceled at the widget's next update.
 
 > Notifications are scheduled on **your own** iPhone, so your partner can't see which ones you turned on.
+
+## Web push
+If available, select hearts or together time in Settings, tap Turn on web push and allow notifications. On iPhone launch from the Home Screen. On Android use Chrome. Each person has one subscription. Scriptable may send duplicates.

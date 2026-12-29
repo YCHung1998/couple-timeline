@@ -2,32 +2,40 @@
 // 貼一次就好：這支程式每天會檢查網站上的新版本並自動更新自己，畫面程式與資料也都從網站抓。
 // 連結已由網站的「複製小工具」填在下面；小工具的 Parameter 若另外貼了連結，會以 Parameter 為準。
 const MY_LINK = '';
+const DEVICE_KEY = '';
 
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 const RAW = ((typeof args !== 'undefined' && args.widgetParameter) || '').trim();
 const findLink = s => (String(s).match(/https?:\/\/[^\s"'<>]+[?&]room=[A-Za-z0-9_-]+[^\s"'<>]*/) || [''])[0];
-const LINK = findLink(RAW) || findLink(MY_LINK);   // 前後有多餘文字、換行都沒關係
+let LINK = findLink(RAW) || findLink(MY_LINK);   // 前後有多餘文字、換行都沒關係
 const TIMEOUT = 6;                                  // 每個請求最多等 6 秒（小工具一次能跑的時間有限）
 const DAY_MS = 86400e3;
 let fm, dir;
 
 // 抓一份文字：HTTP 成功而且內容看起來對（ok）才算數。
 // 飯店 Wi-Fi 的登入頁也會回 200，所以一定要驗內容，不然會把好好的快取蓋成一頁 HTML。
-async function fetchText(url, ok, previous) {
+async function fetchText(url, ok, previous, key) {
   const req = new Request(url);
   req.timeoutInterval = TIMEOUT;
   const asset = previous !== undefined;
   const tag = previous && ok(previous.text) && previous.etag;
   if (tag) req.headers = { 'If-None-Match': tag };
+  if (key) req.headers = { 'X-Device-Key': key };
   const text = await req.loadString();
   const code = req.response && req.response.statusCode;
   if (code === 304 && tag) return previous;
+  if (code === 410) {
+    const error = new Error('HTTP 410');
+    error.gone = true;
+    try { if (key) error.next = JSON.parse(text).room; } catch (e) {}
+    throw error;
+  }
   if (code !== 200) throw new Error('HTTP ' + code);
   if (!ok(text)) throw new Error('內容不對');
   if (!asset) return text;
   const headers = req.response.headers || {};
-  const key = Object.keys(headers).find(k => k.toLowerCase() === 'etag');
-  return { text, etag: key ? headers[key] : null };
+  const tagName = Object.keys(headers).find(k => k.toLowerCase() === 'etag');
+  return { text, etag: tagName ? headers[tagName] : null };
 }
 const isState = t => { try { return !!JSON.parse(t).state; } catch (e) { return false; } };
 const read = name => { try { const f = fm.joinPath(dir, name); return fm.fileExists(f) ? fm.readString(f) : null; } catch (e) { return null; } };
@@ -43,6 +51,7 @@ async function selfUpdate(base) {
     let code = await fetchText(base + '/widget/loader.js', t => t.indexOf('@our-time-loader') >= 0);
     // 用函式替換：連結裡就算有 $& 這種字也不會被當成特殊符號
     code = code.replace("const MY_LINK = '';", () => `const MY_LINK = ${JSON.stringify(MY_LINK)};`);
+    if (DEVICE_KEY) code = code.replace("const DEVICE_KEY = '';", () => `const DEVICE_KEY = ${JSON.stringify(DEVICE_KEY)};`);
     const sfm = module.filename.indexOf('/Mobile Documents/') >= 0 ? FileManager.iCloud() : FileManager.local();
     if (sfm.fileExists(module.filename) && sfm.readString(module.filename) === code) return false;
     new AsyncFunction(code);                 // 語法錯誤會在這裡丟出，壞掉的版本不會寫入
@@ -65,7 +74,7 @@ function notice(text) {
 
 // 畫面程式（main.js）與共用程式（core.mjs）是一對：網站上的新的一對畫成功了，才存成「上一組好的」；
 // 抓不到、內容不對、或畫的時候出錯，就整對改用上一組好的（不會新舊混用），資料抓不到就用上次的資料。
-async function build() {
+async function build(moved) {
   const base = (LINK.match(/^https?:\/\/[^/?#]+/) || [])[0];
   const room = (LINK.match(/[?&]room=([A-Za-z0-9_-]+)/) || [])[1];
   const stateName = `state-${room}.json`;
@@ -76,13 +85,30 @@ async function build() {
     const data = JSON.parse(read(cacheName));
     if (data && typeof data.main.text === 'string' && typeof data.core.text === 'string') pair = data;
   } catch (e) {}
+  const key = LINK === MY_LINK || moved ? DEVICE_KEY : '';
   let stateErr = null;
   const [mainNew, coreNew, stateNew] = await Promise.all([      // 三個一起抓，最多等一次逾時
     fetchText(base + '/widget/main.js', t => t.indexOf('@our-time-main') >= 0, pair && pair.main).catch(() => null),
     fetchText(base + '/core.mjs', t => t.indexOf('@our-time-core') >= 0, pair && pair.core).catch(() => null),
-    fetchText(`${base}/api/rooms/${room}`, isState).catch(e => { stateErr = e; return null; }),
+    fetchText(`${base}/api/rooms/${room}`, isState, undefined, key).catch(e => { stateErr = e; return null; }),
   ]);
+  if (stateErr && (stateErr.gone || stateErr.message === 'HTTP 404')) {
+    save(stateName, '');
+    if (stateErr.gone) save('expired-' + room, '1');
+    if (!moved && key && /^[A-Za-z0-9_-]{20,40}$/.test(stateErr.next || '')) {
+      LINK = LINK.replace('room=' + room, 'room=' + stateErr.next);
+      try {
+        const sfm = module.filename.indexOf('/Mobile Documents/') >= 0 ? FileManager.iCloud() : FileManager.local();
+        const code = sfm.readString(module.filename).replace('const MY_LINK = ' + JSON.stringify(MY_LINK) + ';', () => 'const MY_LINK = ' + JSON.stringify(LINK) + ';');
+        new AsyncFunction(code);
+        sfm.writeString(module.filename, code);
+      } catch (e) {}
+      return build(true);
+    }
+    return notice('連不上：' + stateErr.message);
+  }
   if (stateNew) save(stateName, stateNew);
+  else if (read('expired-' + room)) return notice('HTTP 410');
   const stateText = stateNew || read(stateName);
   if (!stateText) {
     const msg = stateErr ? stateErr.message : '';
@@ -127,7 +153,7 @@ try {
     widget = notice(`請到網站設定 →「主畫面小工具」重新複製小工具程式，貼到 Scriptable\n\n${got}`);
   } else {
     widget = await build();
-    await selfUpdate((LINK.match(/^https?:\/\/[^/?#]+/) || [])[0]);
+    if (!MY_LINK || LINK === MY_LINK) await selfUpdate((LINK.match(/^https?:\/\/[^/?#]+/) || [])[0]);
   }
 } catch (e) {
   widget = notice('出了點問題：' + e.message);

@@ -59,3 +59,7 @@ Wrangler 自動執行 npm run build，從 public/ 產生 dist/。問問看預設
 在 GitHub 設定 staging 與 production 兩個 Environments，各自指定 Eason 為必要審核者，再將 CLOUDFLARE_API_TOKEN、CLOUDFLARE_ACCOUNT_ID 只放入各環境的 Secrets，BASE 設為各站網址（不含尾端斜線）。不要將部署憑證放在整個倉庫共用的 Secrets。沒有審核保護就不要提供部署憑證。測試站使用獨立 Worker 與 Durable Objects。
 
 main 手動執行工作流程部署 staging。正式版先經 Eason 同意再推送與 package.json 版本相符的 v 標籤，通過檢查與環境核准後部署，確認版本並執行煙霧測試。發佈時將 prototype.html 附在對應的 Release。
+
+### 裝置與通知（#6、#8）
+
+Eason 自行在對應環境透過 wrangler secret put 設定 VAPID_PUBLIC_KEY、VAPID_PRIVATE_KEY、VAPID_SUBJECT（聯絡用 mailto 或 https）。缺少任何一項時不顯示網頁推播按鈕。只將公開金鑰交給瀏覽器。綁定憑證與小工具程式不可公開。從舊版升級的 Scriptable 腳本需從綁定裝置再複製一次以帶入憑證。

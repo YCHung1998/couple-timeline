@@ -31,7 +31,8 @@ One glance tells you: don't call now, try again at 11:30.
 ## Does it cost anything? What do I need?
 - **Free, no account, no app to download**: open the link in Safari and you're in.
 - **Do they need to install anything? No app, but you both need to open it**: one of you creates the space and sends the invite link; they show up once they open it. See [Inviting your partner](guide:invite).
-- **iPhone**: for the home screen widget you also need the free Scriptable app. See [Widget setup](guide:widget). Android can open the site but isn't supported. See [Android](guide:android).
+- **iPhone**: for the home screen widget you also need the free Scriptable app. See [Widget setup](guide:widget).
+- **Android** · Use Chrome. See [Android](guide:android).
 
 ## Get started in three minutes
 1. Tap "Create our space".

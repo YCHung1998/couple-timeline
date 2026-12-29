@@ -1,6 +1,6 @@
 // 自動產生（node scripts/gen-guides.mjs），不要手改：說明書 docs/*.md 切成的段落（RAG 原文）
 // RAG_VERSION 變了＝說明書改過：Worker 會自己把向量重算一次再放進 Vectorize（src/rag.js ensureIndex）
-export const RAG_VERSION = "f3f6e912ba00";
+export const RAG_VERSION = "eb526d1a253c";
 export const CHUNKS = [
  {
   "id": "about-1",
@@ -35,7 +35,7 @@ export const CHUNKS = [
   "guide": "about",
   "title": "這是什麼：給有時差的兩個人",
   "heading": "要錢嗎？要準備什麼？",
-  "text": "- **免費，不用註冊帳號、不用下載 App**：用 Safari 打開網址就能用。\n- **他也要裝嗎？不用裝 App，但兩個人都要打開**：一個人建立空間，把邀請連結傳給對方，對方點開才會出現在畫面上，見 邀請對方（見〈邀請對方〉）。\n- **iPhone**：想在主畫面放小工具，得另外裝免費的 Scriptable，見 小工具安裝（見〈小工具安裝〉）。Android 打得開網站，但不支援，見 Android 手機（見〈Android 手機〉）。"
+  "text": "- **免費，不用註冊帳號、不用下載 App**：用 Safari 打開網址就能用。\n- **他也要裝嗎？不用裝 App，但兩個人都要打開**：一個人建立空間，把邀請連結傳給對方，對方點開才會出現在畫面上，見 邀請對方（見〈邀請對方〉）。\n- **iPhone**：想在主畫面放小工具，得另外裝免費的 Scriptable，見 小工具安裝（見〈小工具安裝〉）。\n- **Android** · 使用 Chrome 開啟，見 Android 手機（見〈Android 手機〉）。"
  },
  {
   "id": "about-6",
@@ -126,7 +126,7 @@ export const CHUNKS = [
   "guide": "home",
   "title": "加入主畫面：把網站變成手機上的一個圖示",
   "heading": "找不到「加入主畫面」",
-  "text": "- **在 LINE 裡打開的**：LINE 裡的網頁沒有這個選項。按右下角「⋯」→「用 Safari 開啟」，再從第 2 步做。\n（有動畫示範）\n- **分享選單裡沒有**：往下滑到最底，點「編輯動作…」，把「加入主畫面」加進來。\n- **用 Chrome 打開的**：iPhone 的 Chrome 也可以（分享 →「加入主畫面」），但建議用 Safari。\n- **Android 手機**：目前只支援 iPhone，見 Android 手機（見〈Android 手機〉）。"
+  "text": "- **在 LINE 裡打開的**：LINE 裡的網頁沒有這個選項。按右下角「⋯」→「用 Safari 開啟」，再從第 2 步做。\n（有動畫示範）\n- **分享選單裡沒有**：往下滑到最底，點「編輯動作…」，把「加入主畫面」加進來。\n- **用 Chrome 打開的**：iPhone 的 Chrome 也可以（分享 →「加入主畫面」），但建議用 Safari。\n- **Android** · 使用 Chrome 開啟，見 Android 手機（見〈Android 手機〉）。"
  },
  {
   "id": "home-4",
@@ -297,6 +297,13 @@ export const CHUNKS = [
   "text": "- 請對方幫忙：對方的設定 →「對方」→「再分享一次邀請連結」，那就是你的連結。\n- 兩個人的連結都不見了的話，就只能重新建立一個新的空間。\n> 不要把連結貼到公開的地方。拿到連結的人看得到、也改得了你們的資料。"
  },
  {
+  "id": "lost-5",
+  "guide": "lost",
+  "title": "換手機或連結弄丟",
+  "heading": "需要換新連結時",
+  "text": "第一次完成設定的裝置會綁定管理權限，舊房間由每一方第一次開啟的裝置綁定。兩人都在設定看到「這支手機已綁定」後，一人在設定按「換新連結」，另一人確認。原連結失效，兩人的作息與設定保留。請在 30 天內用原裝置開啟，再備份新連結。舊版小工具沒有裝置憑證，換連結前先從已綁定的網站重新複製一次程式。勿擾捷徑請改用新網址。\n不要分享小工具程式。清除瀏覽資料或換機會失去這支裝置的管理憑證，單靠網址無法補發。若有人可能已搶先綁定，請新建房間。"
+ },
+ {
   "id": "privacy-1",
   "guide": "privacy",
   "title": "隱私總覽：對方看得到什麼",
@@ -325,25 +332,46 @@ export const CHUNKS = [
   "text": "拿到你們連結的人，看得到、也改得了資料。只傳給對方；弄丟或不小心外流，見 換手機或連結弄丟（見〈換手機或連結弄丟〉）。"
  },
  {
+  "id": "privacy-5",
+  "guide": "privacy",
+  "title": "隱私總覽：對方看得到什麼",
+  "heading": "裝置與保存期限",
+  "text": "伺服器另存管理憑證的雜湊、最後使用期限與選用的推播訂閱。任一人開網頁、小工具更新或捷徑成功回報都會重新計算 180 天。連續 180 天無人使用就自動清除。已綁定的任一方可在設定按「刪除我們的資料」，確認兩次後清除兩人的伺服器資料，無法復原。手機上的本機資料請另外清除。\n免費方案每天 10 萬次請求，若每對每天 540–1,300 次，理論約 76–185 對，實際還受寫入和運算量限制。"
+ },
+ {
   "id": "android-1",
   "guide": "android",
-  "title": "Android 手機：目前只支援 iPhone",
+  "title": "Android 手機：使用 Chrome",
   "heading": "",
-  "text": "「我們的時間」**目前只支援 iPhone**。Android 手機打得開網站，但沒有測試過，有些地方可能怪怪的；下面這些功能在 Android 上**完全不能用**：\n| 功能 | 為什麼不能用 |\n|---|---|\n| 主畫面小工具 | 要用 iPhone 的 App「Scriptable」 |\n| 分享忙碌時段（行事曆） | 靠 iPhone 小工具讀行事曆 |\n| 通知 | 靠 iPhone 小工具 |\n| 專注模式（勿擾）捷徑 | 要用 iPhone 的「捷徑」App |"
+  "text": "使用 Chrome 開啟自己的連結，看雙時區、共同時光、傳 ♥ 或聯絡對方。Chrome 的「⋮」選單可選「加到主畫面」或「安裝應用程式」。請先備份連結，若安裝後沒有自動開房間，請重新用自己的連結開啟。"
  },
  {
   "id": "android-2",
   "guide": "android",
-  "title": "Android 手機：目前只支援 iPhone",
-  "heading": "那 Android 還能做什麼",
-  "text": "- 用 Chrome 打開網址：看他現在幾點、方不方便、下一段共同時光，按 ♥ 和「聯絡」。這些大多能用，但不保證。\n- 想放到主畫面：Chrome 右上「⋮」→「加到主畫面」。不同手機選單長得不一樣，找不到就算了，存成書籤也可以。\n- 他用 iPhone 的話，他那邊的功能照常；只是你這邊沒有小工具，他也看不到你的行事曆忙碌時段。"
+  "title": "Android 手機：使用 Chrome",
+  "heading": "那 Android 怎麼加到主畫面",
+  "text": "Chrome 開啟自己的網址後，按「⋮」再選「加到主畫面」。"
  },
  {
   "id": "android-3",
   "guide": "android",
-  "title": "Android 手機：目前只支援 iPhone",
-  "heading": "在 Android 上看到怪怪的",
-  "text": "例如字重疊、按鈕按不到：先換成 Chrome 最新版試試。還是不行的話，就先用 iPhone（或請他用他的 iPhone 看）。"
+  "title": "Android 手機：使用 Chrome",
+  "heading": "在 Android 上排版不正常",
+  "text": "請確認 Chrome 已更新，記下手機型號和字體大小，截圖時遮住房間連結與私人資料。"
+ },
+ {
+  "id": "android-4",
+  "guide": "android",
+  "title": "Android 手機：使用 Chrome",
+  "heading": "通知與小工具",
+  "text": "若設定有網頁推播選項，允許通知後可收 ♥ 與共同時光提醒。Scriptable 小工具和自動讀取行事曆目前只支援 iPhone。可手動設定上班時間。"
+ },
+ {
+  "id": "android-5",
+  "guide": "android",
+  "title": "Android 手機：使用 Chrome",
+  "heading": "自動同步勿擾",
+  "text": "1. 在設定的專注模式頁複製開啟和關閉的網址，當成私人連結保存。\n2. 在 Tasker 建立勿擾狀態設定檔，進入時執行 HTTP Request，Method 選 POST，貼開啟網址，本文留空。\n3. 離開時用 POST 呼叫關閉網址。切換一次勿擾，請對方確認彎月有沒有出現及消失。依手機與版本，可能需要授予勿擾存取權。這個流程尚待 Android 真機測試。"
  },
  {
   "id": "trouble-1",
@@ -554,5 +582,12 @@ export const CHUNKS = [
   "title": "通知：共同時光快到了、對方傳 ♥",
   "heading": "關掉",
   "text": "設定 → 進階 → 通知，把開關關掉；已經排好的共同時光提醒，會在小工具下次更新時取消。\n> 通知是在**你自己的** iPhone 上排的，對方看不到你開了哪些通知。"
+ },
+ {
+  "id": "notify-6",
+  "guide": "notify",
+  "title": "通知：共同時光快到了、對方傳 ♥",
+  "heading": "網頁推播",
+  "text": "如果設定裡出現「開啟網頁推播」，先選要接收的 ♥ 或共同時光，再按按鈕允許通知。iPhone 請先加入主畫面並從圖示開啟，Android 可直接用 Chrome。每人限一份訂閱，若也開了 Scriptable 通知可能重複收到。"
  }
 ];

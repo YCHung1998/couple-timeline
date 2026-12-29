@@ -84,10 +84,10 @@ test('小工具右下「今天共…」放不下時改短說法，不會被截�
     assert.doesNotMatch(svg, />共 \d[^<]*</, '短說法也要留「今天」，不然會跟「下一段共 1 小時」看起來打架');
   }
 });
-test('Android：首頁上方說清楚「目前只支援 iPhone」，連到〈Android 手機〉', async () => {
+test('Android：首頁上方說清楚「Android 網頁版」，連到〈Android 手機〉', async () => {
   const { isAndroid } = await import('../public/core.mjs');
   assert.equal(isAndroid('Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36'), true);
   assert.equal(isAndroid('Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 Version/18.2 Mobile/15E148 Safari/604.1'), false);
-  assert.match(home, /<div class="inapp android" id="android" role="note" hidden>[\s\S]*目前只支援 iPhone[\s\S]*data-guide="android"/);
+  assert.match(home, /<div class="inapp android" id="android" role="note" hidden>[\s\S]*Android 網頁版[\s\S]*data-guide="android"/);
   assert.match(app, /\$\('android'\)\.hidden = !isAndroid\(navigator\.userAgent\)/);
 });

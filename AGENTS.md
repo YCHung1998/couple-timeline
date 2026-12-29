@@ -99,3 +99,7 @@
   - Chrome 的語言是 zh-TW；要看其他語言，先設 `localStorage['ourtime:lang']`。
   - 打開時會先播特效，截圖前要等幾秒。
 - Python 一律用 uv；zip 用 `bzip`（工作區規則）。
+
+## #8 負載檢查
+
+在 Cloudflare 儀表板查看 Workers 與 Durable Objects 每日請求、運算與資料列寫入，任一達額度 70% 通知 Eason。依 [Workers](https://developers.cloudflare.com/workers/platform/pricing/) 與 [DO](https://developers.cloudflare.com/durable-objects/platform/pricing/) 的免費額度，每日各 10 萬次請求。每對每天 540–1,300 次約可容納 76–185 對，WebSocket 若降到 300 次約 333 對。這是只看請求的估算，寫入、背景排程與運算可能先達上限。

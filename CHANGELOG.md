@@ -2,6 +2,10 @@
 
 新的在最上面。每次修正後跑 `npm run proto` 重新產生 `prototype.html`（`npm test` 會檢查它有沒有跟上）。
 
+## 2026-12-29 · v1.2.0-dev.21 · 房間管理與網頁推播
+- #8 Eason 要求雙方確認換新連結，保留設定。綁定裝置後可確認換連結或兩次確認刪除。舊連結保留 30 天供憑證轉址，180 天未使用清除。
+- #6、#25 網頁推播僅在設定 VAPID 後啟用，支援愛心與共同時光提醒。測試見 tests/lifecycle.test.mjs、tests/worker.test.mjs、tests/robust.test.mjs。
+
 ## 2026-12-29 · v1.2.0-dev.20 · 分享預覽與 Android 安裝資源
 - Eason 希望整理 #22、#25 的安裝與分享體驗。新增通用分享圖、深色日夜圖示、maskable icon 與 Android 評估報告。#6 加入 Web Push 相依套件，尚未啟用。#24 縮小設定頁大型預覽，避免整排過高。
 - 測試見 tests/icons.test.mjs。LINE、iMessage 和手機安裝仍需真機驗證。

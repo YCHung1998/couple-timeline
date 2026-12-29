@@ -58,7 +58,7 @@
       <p>下一段共同時光：你 23:30｜他 07:30</p>
       <p class="setup-eg-f">→ 現在先別打，11 點半再找他。</p>
     </div>
-    <ul class="setup-facts"><li>免費、不用註冊、不用下載 App</li><li>你建立，再把連結傳給他</li><li>iPhone 用最順；Android 不支援</li></ul>
+    <ul class="setup-facts"><li>免費、不用註冊、不用下載 App</li><li>你建立，再把連結傳給他</li><li>iPhone 和 Android 都能用網頁</li></ul>
     <button id="create" class="btn-filled">建立我們的空間</button>
     <button type="button" class="link" data-guide="about">這是什麼？誰會用？</button>
     <p class="err" id="setupErr"></p>
@@ -72,10 +72,10 @@
       <span>點右上角（LINE 在右下角）的「⋯」→「用 Safari 開啟」或「用預設瀏覽器開啟」，再按分享 →「加入主畫面」。</span>
       <button type="button" class="link" data-guide="home">看動畫示範</button>
     </div>
-    <!-- Android：目前只支援 iPhone，一打開就說清楚（小工具、行事曆、通知、勿擾捷徑都不能用） -->
+    <!-- Android：Android 網頁版，一打開就說清楚（小工具、行事曆、通知、勿擾捷徑都不能用） -->
     <div class="inapp android" id="android" role="note" hidden>
-      <b>目前只支援 iPhone</b>
-      <span>Android 打得開網站，但沒有測試過；主畫面小工具、行事曆忙碌、通知、勿擾捷徑都不能用。</span>
+      <b>Android 網頁版</b>
+      <span>可查看時間、傳 ♥ 和聯絡對方。Scriptable 小工具只適用於 iPhone。</span>
       <button type="button" class="link" data-guide="android">Android 能做什麼？</button>
     </div>
     <header class="nav">
@@ -90,6 +90,7 @@
       <span class="tzmove-actions"><button type="button" class="link" id="tzmoveYes">更新時區</button><button type="button" class="link quiet" id="tzmoveNo">不用</button></span>
     </div>
     <!-- 同步成功時什麼都不顯示；失敗才在大標題下面寫「離線 · 上次 15:02」 -->
+    <button type="button" class="cell action" id="rotation" hidden></button>
     <p class="sync" id="sync" role="status" hidden></p>
 
     <!-- 點時間軸卡片：浮出圖例（小視窗，不把頁面往下推） -->
@@ -270,6 +271,7 @@
       <div class="group">
         <label class="cell"><span id="nPingLabel">對方傳 ♥</span><input type="checkbox" class="switch" id="f-nPing" role="switch"></label>
       </div>
+      <button type="button" class="cell action" id="webPush" hidden>開啟網頁推播</button>
       <p class="field-err" id="err-notify" role="alert" hidden></p>
       <p class="group-footer">通知由主畫面小工具送出：要先裝好小工具，並允許 Scriptable 發通知。♥ 要等小工具下次更新才會跳（通常晚幾分鐘到半小時）。<button type="button" class="link" data-guide="notify">怎麼設定？</button></p>
     </div>
@@ -309,6 +311,11 @@
 
     <!-- 子頁：我的連結 -->
     <div class="spage" data-page="link" data-title="我的連結" hidden>
+      <p id="managementInfo" class="group-footer" role="status"></p>
+      <div id="management" class="group" hidden>
+        <button class="cell action" type="button" id="rotate">換新連結</button>
+        <button class="cell action" type="button" id="deleteRoom">刪除我們的資料</button>
+      </div>
       <div class="group first"><div class="cell mono" id="myLink"></div><button class="cell action" id="copyMine">複製我的連結</button></div>
       <p class="group-footer">換手機或連結弄丟時用，建議存到備忘錄。不要轉給別人：拿到的人能看、也能改。</p>
     </div>

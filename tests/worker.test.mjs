@@ -18,7 +18,7 @@ test('#7 靜態頁不送來源、不允許內嵌或跨站腳本', () => {
 
 test('#9 JSON 格式錯誤、過大與儲存服務錯誤分開處理', async t => {
   const log = t.mock.method(console, 'error', () => {});
-  const env = { ROOM: { getByName: () => ({ read: async () => { throw Error(id); } }) } };
+  const env = { ROOM: { getByName: () => ({ snapshot: async () => { throw Error(id); } }) } };
   for (const [body, status] of [['{', 400], ['null', 400], ['[]', 400], ['字'.repeat(3000), 413]]) {
     const result = await worker.fetch(new Request(url + '/shared', { method: 'PATCH', body }), env);
     assert.equal(result.status, status);

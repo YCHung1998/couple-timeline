@@ -29,9 +29,9 @@ export function liveSync(url, pull, accept, pollMs, host = window, page = docume
       host.clearTimeout(deadline);
       delay = 1000;
       ready = true;
-      accept(data.state);
+      accept(data.state, data);
     };
-    current.onclose = current.onerror = () => { if (current === socket) reconnect(); };
+    current.onclose = current.onerror = event => { if (current === socket) { reconnect(); if (event?.code === 4001) pull(); } };
   }
   host.setInterval(() => { if (visible() && !ready) pull(); }, pollMs);
   page.addEventListener('visibilitychange', () => {
