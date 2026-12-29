@@ -32,3 +32,5 @@ Settings → Advanced → Notifications, turn the switches off; together time re
 
 ## Web push
 If available, select hearts or together time in Settings, tap Turn on web push and allow notifications. On iPhone launch from the Home Screen. On Android use Chrome. Each person has one subscription. Scriptable may send duplicates.
+
+If no one has used it for 180 days and it's about to be cleared, web push reminds you both 7 days and 1 day before. Open it once and it's kept for another 180 days. Only people with web push turned on get this reminder (we have no email or phone number). You'll also get a push when your partner wants to change the link.

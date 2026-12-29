@@ -25,6 +25,11 @@
 Anyone who has your link can see and change your data. Only send it to your partner; if you lose it or it leaks, see [Lost link](guide:lost).
 
 ## Devices and retention
-The server stores device credential hashes, expiry and optional push subscriptions. Opening the web page, refreshing a widget or using a Focus shortcut restarts the 180-day period. After 180 inactive days the room is cleared. Either linked device can permanently delete both people’s server data by confirming twice in Settings. Clear local data separately.
+- The server also stores: hashes of device credentials and recovery codes (never the codes themselves), the expiry date, and optional push subscriptions.
+- **Unlinked devices that opened it**: only the time and kind of device (for example "iPhone" or "widget"), never the IP address or location. Only linked devices can see this list, up to 5 entries.
+- **What counts as "use"**: either of you opening the site, the site syncing, a widget refreshing, changing a setting, sending ♥, or a Focus shortcut reporting in. Each use restarts the 180 days from that moment. Failed requests (not found, no permission) don't count.
+- **180 days with no use**: you both get a push reminder 7 days and 1 day before (only if you turned on web push; we have no email or phone number to reach you). Then both people's data is cleared.
+- **You can restore for 30 days after deleting or clearing**: after "Delete our data", or after 180 unused days, the data is archived for 30 days. Open the site on a linked phone and you'll see "Restore our data". After 30 days it's gone for good. To delete right away, choose "Delete permanently (skip the 30 days)" and confirm twice.
+- Clear the data on your phone (contact method, language, and so on) separately.
 
 At 540–1,300 requests per couple per day, 100,000 daily requests cover about 76–185 couples before other limits.
