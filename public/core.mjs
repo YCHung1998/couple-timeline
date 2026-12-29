@@ -3,7 +3,7 @@
 // 會在 iPhone 的 Scriptable 裡跑：不要用 iOS 15.4 以後才有的語法（Array.prototype.at、Object.hasOwn、structuredClone…）。
 
 /** 小工具畫面程式（public/widget/main.js）需要的介面版本：main.js 要求的版本比這裡新，小工具就改用上一組快取 */
-export const CORE_API = 12;   // 12：renderSmall、renderSmallSvg、svg(label,w,h)、row 的 size、skyMark 半徑、pingTag 的 tag（#19）； 11：upcomingRows、demoPartner、dayWord、aboutZh、renderWith 的 opts.demo、bar 的 opacity（#15）； 10：colorsFor、PRESET_AWAKE／PRESET_OVERLAP、THEMES.day.frame／frameFill（D3）； 9：底列 row 的 moon 項目；main.js 用 crescentPath； 8：painter 的 path（彎月、斷開的外框）、crescentPath、frameFillOn； 7：時間軸光效（BAR_FX、barFxOf、hueShift）； 6：毛玻璃（glassCrop、glassTint、renderWith 的 opts.glass）； 3：planNotifications、tzMoved（第 7 輪）；4：pingWord、widgetMsg、travelCity、cjkSpace（第 8 輪）；5：setLocale、tr（多語言）
+export const CORE_API = 13;   // 13：renderLarge、renderLargeSvg、opts.large（#17）； 12：renderSmall、renderSmallSvg、svg(label,w,h)、row 的 size、skyMark 半徑、pingTag 的 tag（#19）； 11：upcomingRows、demoPartner、dayWord、aboutZh、renderWith 的 opts.demo、bar 的 opacity（#15）； 10：colorsFor、PRESET_AWAKE／PRESET_OVERLAP、THEMES.day.frame／frameFill（D3）； 9：底列 row 的 moon 項目；main.js 用 crescentPath； 8：painter 的 path（彎月、斷開的外框）、crescentPath、frameFillOn； 7：時間軸光效（BAR_FX、barFxOf、hueShift）； 6：毛玻璃（glassCrop、glassTint、renderWith 的 opts.glass）； 3：planNotifications、tzMoved（第 7 輪）；4：pingWord、widgetMsg、travelCity、cjkSpace（第 8 輪）；5：setLocale、tr（多語言）
 
 // ───────────────────────── 多語言（gettext 式） ─────────────────────────
 // 程式裡直接寫繁體中文原文，用 tr(原文, {變數}) 查翻譯表（public/locales/<語言>.json：原文 → 譯文）；沒翻到就用原文。
@@ -1062,8 +1062,8 @@ function kit(P, state, t, opts) {
       // note 可以是「長說法｜短說法」：放不下長的就用短的（共同時光中「現在就能聊 · 還剩」佔掉左邊時，不會被截成「打開網…」）
       if (opts.note) { const alts = opts.note.split('｜'), n = alts.find(v => textW(v, 13) <= avail) || alts[alts.length - 1]; F.text(R, B, fitR(n, avail, 13), { size: 13, fill: TH.secondary, anchor: 'end' }); return; }
       if (invite) return;                                              // 對方未加入：右邊留空（邀請改由首頁底部的膠囊，D4；小工具本來就沒辦法分享）
-      if (pingLine(them.p, t)) { pingTag(R, B, them.p, avail, 13, 'end', F); return; }   // 30 分鐘內的 ♥：比訊息新就先顯示「Blaire：♥ 晚安」
-      const msg = widgetMsg(them.p, t);                                // 只顯示 6 小時內的留言（昨天的「在開會」不會看起來像現在）
+      if (!opts.large && pingLine(them.p, t)) { pingTag(R, B, them.p, avail, 13, 'end', F); return; }   // 30 分鐘內的 ♥：比訊息新就先顯示「Blaire：♥ 晚安」（大型改放最底一行）
+      const msg = opts.large ? '' : widgetMsg(them.p, t);                                // 只顯示 6 小時內的留言（昨天的「在開會」不會看起來像現在）
       if (msg) {
         const age = msgAge(them.p, t), aw = age ? textW(age, 11) + 6 : 0, room = avail - aw - 9;
         if (room < 13 * 2) return;                                     // 連兩個字都放不下：不放
@@ -1295,6 +1295,65 @@ export function renderSmall(P, state, order, t, opts = {}) {
   else if (opts.note && !ps) P.text(16, 140, fit(opts.note.split('｜').pop(), SMALL.w - 32, 12), { size: 12, fill: TH.secondary });
   else if (opts.note) P.text(SMALL.w - 16, 140, fit(opts.note.split('｜').pop(), SMALL.w - 16 - sx, 12), { size: 12, fill: TH.secondary, anchor: 'end' });
   return P;
+}
+export const LARGE = { w: 338, h: 354 };
+/** 大型小工具（338×354，設計委員會 D7，#17）：上半跟中型一模一樣（1:1）；下半「接下來的共同時光」3 列（跟網頁共同時光卡同一個 upcomingRows）；最底一行 ♥ 或留言 */
+export function renderLarge(P, state, variant, order, t, opts = {}) {
+  const me = state.people[order[0]];
+  state = prep(state, order, t, opts);
+  P.rect(0, 0, LARGE.w, LARGE.h, { fill: TH.bg });                  // 大型不支援玻璃
+  (VARIANTS[variant || me.variant] ?? VARIANTS.A).render(P, state, order, t, { ...opts, me: order[0], large: true });
+  const k = kit(P, state, t, { ...opts, me: order[0] }), them = k.person(order[1]), joined = !!state.people[order[1]].tz;
+  const cf = colorsFor(state, order[0], TH), hush = them.st.k === 'focus';
+  // 對方未加入：用示範另一半算（半透明、標題接「示範」、不放計時）
+  const src = joined ? state : { ...state, people: state.people.map((p, i) => i === order[1] ? demoPartner(state, i, t) : p) };
+  const up = upcomingRows(src, order, t, 3), op = joined ? undefined : .5;
+  P.text(16, 174, joined ? tr('接下來的共同時光') : `${tr('接下來的共同時光')} · ${tr('示範')}`, { size: 13, fill: TH.secondary, weight: 'semibold' });
+  if (!up.rows.length) {
+    P.text(16, 246, tr('近兩天沒有共同時光'), { size: 15, fill: TH.label, weight: 'semibold' });
+    P.text(16, 266, fit(tr('兩人都醒著、都沒排事的時段會出現在這裡'), LARGE.w - 32, 13), { size: 13, fill: TH.secondary });
+  }
+  up.rows.forEach((r, i) => {
+    const top = 180 + 48 * i;
+    if (up.kind === 'awake') P.rect(16, top + 11, 8, 8, { r: 4, stroke: cf.frame, strokeWidth: 1, ...(op ? { strokeOpacity: op } : {}) });
+    else P.circle(20, top + 15, 4, { fill: cf.frame, ...(op ? { opacity: op } : {}) });
+    // 右側：進行中（綠；對方勿擾時用勿擾色＋彎月）、第 0 列還沒開始＝計時文字、其他＝「約 17 小時後」
+    let rw;
+    if (r.now) {
+      const s2 = tr('進行中'), fill = hush ? TH.focus : TH.go; rw = textW(s2, 13, 'semibold');
+      P.text(R, top + 20, s2, { size: 13, fill, weight: 'semibold', anchor: 'end', ...(op ? { opacity: op } : {}) });
+      if (hush) { crescent(P, R - rw - 8, top + 16, 4.2, TH.focus); rw += 12; }
+    } else if (r.rightLive != null && joined) {
+      // 「{d}後」從 {d} 切開：中文「1:23:45 後」、英文「in 1:23:45」字序不同；前後字跟計時文字固定隔 4pt（倒數只會越來越短，寬度用現在的）
+      const [pre0, post0] = tr('{d}後', { d: '\u0000' }).split('\u0000'), pre = pre0.trim(), post = post0.trim(), num = durTimer(r.start - t), o = { size: 13, fill: TH.label, weight: 'semibold' };
+      const nw = textW(num, 13, 'semibold') + 13 * .6, pw = pre ? textW(pre, 13, 'semibold') + 4 : 0, qw = post ? textW(post, 13, 'semibold') + 4 : 0;
+      rw = pw + nw + qw; let x = R - rw;
+      const F = P.row ? k.rowRecorder() : P;
+      if (pre) { F.text(x, top + 20, pre, o); x += pw; }
+      F.text(x, top + 20, num, { ...o, tabular: true, live: r.start, alignEnd: !!post && !pre }); x += nw;   // 中文「1:23:45 後」：數字靠右，空位留在前面
+      if (post) F.text(x + 4, top + 20, post, o);
+      if (F !== P) P.row(F.items, { base: top + 20, left: 16, right: R, avail: 0, size: 13 });
+    } else {
+      rw = textW(r.right, 13, 'semibold');
+      P.text(R, top + 20, r.right, { size: 13, fill: TH.secondary, weight: 'semibold', anchor: 'end', ...(op ? { opacity: op } : {}) });
+    }
+    const room = R - 30 - rw - 8;
+    P.text(30, top + 20, fit(r.line1, room, 15, 'semibold'), { size: 15, fill: TH.label, weight: 'semibold', ...(op ? { opacity: op } : {}) });
+    P.text(30, top + 38, fit(r.line2, R - 30, 12), { size: 12, fill: TH.secondary, ...(op ? { opacity: op } : {}) });
+  });
+  // 最底一行（基準線 338）：30 分鐘內的 ♥；不然 6 小時內的留言（圓點＋訊息＋「3 小時前」）
+  if (joined && pingLine(them.p, t)) k.pingTag(16, 338, them.p, LARGE.w - 32, 13, 'start');
+  else if (joined && widgetMsg(them.p, t)) {
+    const msg = widgetMsg(them.p, t), age = msgAge(them.p, t), aw = age ? textW(age, 11) + 8 : 0;
+    P.circle(19, 333.5, 3, { fill: them.awake });
+    P.text(28, 338, fit(msg, LARGE.w - 32 - 12 - aw, 13), { size: 13, fill: TH.label });
+    if (age) P.text(R, 338, age, { size: 11, fill: TH.secondary, anchor: 'end' });
+  }
+  return P;
+}
+/** 網頁用：大型的 SVG（prototype、設定頁預覽） */
+export function renderLargeSvg(state, variant, order, t, opts) {
+  return renderLarge(svgPainter(), state, variant, order, t, opts).svg(describe(state, order, t), LARGE.w, LARGE.h);
 }
 /** 網頁用：小型的 SVG（設定頁預覽，#24） */
 export function renderSmallSvg(state, order, t, opts) {

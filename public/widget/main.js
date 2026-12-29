@@ -2,7 +2,7 @@
 // 版面與網頁共用 /core.mjs，這裡只負責把 painter 指令翻成 Scriptable 的 DrawContext。
 // pre＝新版 loader 已經抓好（而且驗過）的 { core, state }；舊版 loader 沒有 pre，就自己用 getText 抓。
 // 會在 iPhone 的 Scriptable 裡跑：不要用 iOS 15.4 以後才有的語法（Array.prototype.at、Object.hasOwn、structuredClone…）。
-const NEED_CORE = 12;                                   // 需要的 core.mjs 介面版本（core 的 CORE_API）；太舊就丟錯，loader 會改用上一組好的
+const NEED_CORE = 13;                                   // 需要的 core.mjs 介面版本（core 的 CORE_API）；太舊就丟錯，loader 會改用上一組好的
 const PRE = typeof pre !== 'undefined' && pre ? pre : null;
 const base = LINK.match(/^https?:\/\/[^/?#]+/)[0];
 const room = (LINK.match(/[?&]room=([A-Za-z0-9_-]+)/) || [])[1];
@@ -12,7 +12,7 @@ const forcedLang = (LINK.match(/[?&]lang=(zh-TW|en|ja|ko)(?:&|#|$)/) || [])[1]; 
 
 const coreText = PRE && PRE.core ? PRE.core : (await getText('core.mjs', base + '/core.mjs')).text;
 const core = new Function(coreText.replace(/^export /gm, '') +
-  "\nreturn { CORE_API: typeof CORE_API === 'undefined' ? 0 : CORE_API, setLocale, tr, pickLang, renderWith, status, durZh, durTimer, local, hhmm, clockStart, tzOf, busyEnd, themeOf, textW, personStatus, msgAge, pingLine, widgetMsg, cjkSpace, liveState, cornerPath, crescentPath, renderSmall, HATCH, planNotifications, tzMoved, glassCrop, glassVariants, glassTint, PHONE_SIZES };")();
+  "\nreturn { CORE_API: typeof CORE_API === 'undefined' ? 0 : CORE_API, setLocale, tr, pickLang, renderWith, status, durZh, durTimer, local, hhmm, clockStart, tzOf, busyEnd, themeOf, textW, personStatus, msgAge, pingLine, widgetMsg, cjkSpace, liveState, cornerPath, crescentPath, renderSmall, renderLarge, HATCH, planNotifications, tzMoved, glassCrop, glassVariants, glassTint, PHONE_SIZES };")();
 if (!(core.CORE_API >= NEED_CORE)) throw new Error('共用程式版本太舊');
 // 語言：翻譯表從網站抓，存一份在手機上（沒網路時用上一份；都沒有就用繁中原文）
 const lang = forcedLang || core.pickLang(typeof Device !== 'undefined' && Device.preferredLanguages ? Device.preferredLanguages() : []);
@@ -352,7 +352,7 @@ const rowFont = (weight, size) => {
   if (!f) return weight === 'bold' || weight === 'semibold' ? Font.semiboldSystemFont(size) : Font.systemFont(size);
   return new Font(f[weight === 'bold' || weight === 'semibold' ? 1 : 0], size);
 };
-function footerRow(w, row, k, ASC, LINE, W = 338, Hh = 158) {   // W、Hh：小工具的寬高（中型 338×158、小型 158×158）
+function footerRow(w, row, k, ASC, LINE, W = 338, Hh = 158, last = true) {   // last＝false：這一排不在最底下（大型的中型底列、共同時光列），不留底   // W、Hh：小工具的寬高（中型 338×158、小型 158×158）
   const SZ = row.size || 13;                                // 這一排的字級（中型底列 13、小型狀態行 12）
   const est = i => i.k === 'dot' || i.k === 'moon' ? i.r * 2 : i.o.live ? core.textW(i.s, i.o.size, i.o.weight) + i.o.size * 0.6 : core.textW(i.s, i.o.size, i.o.weight);
   const startX = i => i.k === 'dot' || i.k === 'moon' ? i.cx - i.r : i.o.anchor === 'end' ? i.x - est(i) : i.x;
@@ -375,7 +375,9 @@ function footerRow(w, row, k, ASC, LINE, W = 338, Hh = 158) {   // W、Hh：小�
     }
     if (i.o.live) {                                       // 會跳秒的倒數：固定寬的框（數字變寬變窄時旁邊的字不會跟著動）
       const box = st.addStack(); box.size = new Size(est(i) * k, 0); box.bottomAlignContent();   // 高度 0＝跟內容一樣高
-      timerText(box, i.o.live, i.o.size * k, i.o.fill, i.o.weight).font = rowFont(i.o.weight, i.o.size * k);
+      const d = timerText(box, i.o.live, i.o.size * k, i.o.fill, i.o.weight);
+      d.font = rowFont(i.o.weight, i.o.size * k);
+      if (i.o.alignEnd) d.rightAlignText();                  // 後面還有字（中文「1:23:45 後」）：數字靠右，空位留在前面
       return;
     }
     const t = st.addText(i.s);
@@ -395,11 +397,15 @@ function footerRow(w, row, k, ASC, LINE, W = 338, Hh = 158) {   // W、Hh：小�
     box.addSpacer(); group(box, right, 0.85);
   }
   r.addSpacer((W - row.right) * k);
-  w.addSpacer((Hh - row.base - SZ * (LINE - ASC)) * k);   // 底下留到基準線：整排的底＝基準線＋字的下緣
+  if (last) w.addSpacer((Hh - row.base - SZ * (LINE - ASC)) * k);   // 底下留到基準線：整排的底＝基準線＋字的下緣
 }
 function overlayLives(w, lives, W = 338, Hh = 158) {
   const k = widgetScale(), ASC = 0.952, LINE = 1.19;      // 系統字型：基準線距行頂 0.952em、行高 1.19em
-  const rowItem = lives.find(o => o.row);
+  const rowList = lives.filter(o => o.row);
+  const rowTop = r => r.base - (r.size || 13) * ASC;
+  // 不只一排、或那一排不在最下面（大型：中型底列在 142、共同時光第一列在 200）：計時文字和整排照位置由上往下排
+  if (rowList.length > 1 || (rowList.length && lives.some(o => !o.row && o.y - o.size * ASC > rowTop(rowList[0])))) return stackLives(w, lives, k, ASC, LINE, W, Hh);
+  const rowItem = rowList[0];
   lives = lives.filter(o => !o.row);
   const items = lives.map(o => {
     const bw = core.textW(o.s, o.size, o.weight) + o.size * 0.6;   // 多留一位數的寬度（9:59:59 → 10:00:00）
@@ -436,6 +442,39 @@ function overlayLives(w, lives, W = 338, Hh = 158) {
   }
   w.addSpacer();
   if (rowItem) footerRow(w, rowItem, k, ASC, LINE, W, Hh);
+}
+// 一般情況：計時文字一列一列、整排（row）照 top 排序，用固定 spacer 推到位置；最後一個是 row 才留到基準線
+function stackLives(w, lives, k, ASC, LINE, W, Hh) {
+  const ents = lives.map(o => {
+    if (o.row) { const sz = o.size || 13; return { row: o, top: o.base - sz * ASC, bottom: o.base + sz * (LINE - ASC) }; }
+    const bw = core.textW(o.s, o.size, o.weight) + o.size * 0.6, top = o.y - o.size * ASC;
+    return { ...o, bw, left: o.anchor === 'end' ? o.x - bw : o.x, top, bottom: top + o.size * LINE };
+  }).sort((a, b) => a.top - b.top);
+  const lines = [];
+  for (const e of ents) {
+    const l = lines[lines.length - 1];
+    if (!e.row && l && !l.row && e.top < l.bottom) { l.items.push(e); l.bottom = Math.max(l.bottom, e.bottom); }
+    else lines.push(e.row ? e : { top: e.top, bottom: e.bottom, items: [e] });
+  }
+  let cur = 0;
+  lines.forEach((l, i) => {
+    if (l.top > cur) w.addSpacer((l.top - cur) * k);
+    if (l.row) { footerRow(w, l.row, k, ASC, LINE, W, Hh, i === lines.length - 1); cur = l.bottom; return; }
+    const row = w.addStack(); row.layoutHorizontally(); row.topAlignContent();
+    let x = 0;
+    for (const it of l.items.sort((a, b) => a.left - b.left)) {
+      if (it.left > x) row.addSpacer((it.left - x) * k);
+      const col = row.addStack(); col.layoutVertically();
+      if (it.top > l.top) col.addSpacer((it.top - l.top) * k);
+      const box = col.addStack(); box.size = new Size(it.bw * k, it.size * LINE * k);
+      const d = timerText(box, it.live, it.size * k, it.fill, it.weight);
+      if (it.anchor === 'end') d.rightAlignText();
+      x = it.left + it.bw;
+    }
+    row.addSpacer();
+    cur = l.bottom;
+  });
+  if (!lines.length || !lines[lines.length - 1].row) w.addSpacer();
 }
 
 // ── 組 widget ──
@@ -493,10 +532,18 @@ if (fam === 'accessoryInline') {
   if (!sg) w.backgroundColor = BG;
   overlayLives(w, lives, 158, 158);
 } else {
-  // medium / large：跟網頁一模一樣的版面；倒數數字另外疊一層會自己跳秒的計時文字
+  // medium：跟網頁一模一樣的版面；倒數數字另外疊一層會自己跳秒的計時文字
+  // large（設計委員會 D7，#17）：338×354 的真圖——上半跟中型 1:1、下半 3 列共同時光、最底 ♥；不支援玻璃
   w.backgroundColor = BG;
   w.setPadding(0, 0, 0, 0);
-  const lives = fam === 'medium' ? [] : null;          // 大型的版面比例不同，數字直接畫在圖裡
+  if (fam === 'large') {
+    const lives = [], P = dcPainter(338, 354, lives);
+    core.renderLarge(P, state, forcedVariant, [me, 1 - me], now, { note });
+    w.backgroundImage = P.image();
+    overlayLives(w, lives, 338, 354);
+    return w;
+  }
+  const lives = [];
   const P = dcPainter(338, 158, lives);
   const g = fam === 'medium' ? GLASS.load('medium') : null;   // 有設定玻璃背景：先畫玻璃，內容疊在上面
   const tint = g ? P.glass(g, TH.page === 'light') : null;

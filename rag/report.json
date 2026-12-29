@@ -1,5 +1,5 @@
 {
- "ragVersion": "40ff44666f17",
+ "ragVersion": "b0cbac912346",
  "retriever": "keyword（bigram × IDF ＋ 標題加權 ＋ 同義詞 ＋ Android 意圖路由）",
  "threshold": 2,
  "k": 5,
@@ -844,14 +844,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 4.008,
+   "top": 3.977,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-6",
      "title": "主畫面小工具安裝",
      "heading": "看懂畫面",
-     "score": 4.008,
+     "score": 3.977,
      "routed": false,
      "ok": true
     },
@@ -859,7 +859,7 @@
      "id": "about-3",
      "title": "這是什麼",
      "heading": "解決什麼問題：一個例子",
-     "score": 3.654,
+     "score": 3.617,
      "routed": false,
      "ok": false
     },
@@ -867,7 +867,7 @@
      "id": "about-4",
      "title": "這是什麼",
      "heading": "會做什麼、不做什麼：不是聊天 App",
-     "score": 3.491,
+     "score": 3.456,
      "routed": false,
      "ok": false
     },
@@ -875,7 +875,7 @@
      "id": "about-1",
      "title": "這是什麼",
      "heading": "開頭",
-     "score": 3.192,
+     "score": 3.147,
      "routed": false,
      "ok": false
     },
@@ -883,7 +883,7 @@
      "id": "about-6",
      "title": "這是什麼",
      "heading": "三分鐘開始",
-     "score": 3.12,
+     "score": 3.076,
      "routed": false,
      "ok": false
     }
@@ -1481,14 +1481,14 @@
    "go": null,
    "oos": false,
    "rank": 4,
-   "top": 4.308,
+   "top": 4.26,
    "rejected": false,
    "retrieved": [
     {
      "id": "travel-1",
      "title": "出差、旅行與時區",
      "heading": "開頭",
-     "score": 4.308,
+     "score": 4.26,
      "routed": false,
      "ok": false
     },
@@ -1496,7 +1496,7 @@
      "id": "notify-1",
      "title": "通知",
      "heading": "開頭",
-     "score": 3.004,
+     "score": 2.903,
      "routed": false,
      "ok": false
     },
@@ -1504,7 +1504,7 @@
      "id": "notify-5",
      "title": "通知",
      "heading": "關掉",
-     "score": 2.538,
+     "score": 2.453,
      "routed": false,
      "ok": false
     },
@@ -1512,7 +1512,7 @@
      "id": "schedule-1",
      "title": "作息與上班時間（週末、今晚晚睡、上班）",
      "heading": "開頭",
-     "score": 2.407,
+     "score": 2.364,
      "routed": false,
      "ok": true
     },
@@ -1520,7 +1520,7 @@
      "id": "notify-2",
      "title": "通知",
      "heading": "有哪幾種",
-     "score": 2.254,
+     "score": 2.178,
      "routed": false,
      "ok": false
     }
@@ -2169,14 +2169,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 9.875,
+   "top": 9.792,
    "rejected": false,
    "retrieved": [
     {
      "id": "calendar-6",
      "title": "分享忙碌時段（行事曆）",
      "heading": "多久更新一次",
-     "score": 9.875,
+     "score": 9.792,
      "routed": false,
      "ok": true
     },
@@ -2184,7 +2184,7 @@
      "id": "notify-2",
      "title": "通知",
      "heading": "有哪幾種",
-     "score": 4.029,
+     "score": 3.988,
      "routed": false,
      "ok": false
     },
@@ -2192,7 +2192,7 @@
      "id": "privacy-2",
      "title": "隱私總覽",
      "heading": "對方看不到",
-     "score": 3.491,
+     "score": 3.45,
      "routed": false,
      "ok": false
     },
@@ -2200,7 +2200,7 @@
      "id": "calendar-2",
      "title": "分享忙碌時段（行事曆）",
      "heading": "對方會看到什麼、不會看到什麼",
-     "score": 3.012,
+     "score": 2.973,
      "routed": false,
      "ok": false
     },
@@ -2527,7 +2527,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 4.383,
+     "score": 4.155,
      "routed": false,
      "ok": true
     },
@@ -2569,14 +2569,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 5.468,
+   "top": 5.184,
    "rejected": false,
    "retrieved": [
     {
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 5.468,
+     "score": 5.184,
      "routed": false,
      "ok": true
     },
@@ -2613,7 +2613,7 @@
      "ok": false
     }
    ],
-   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 中型：完整時間軸（推薦）。\n· 大型：跟中型一樣的時間軸，放大顯示。\n· 小型：大字倒數、現在前後 6 小時的兩條短時間軸（對方在上）、對方的時間與狀態（醒著、上班中、勿擾…）、最新的 ♥。\n· 鎖定畫面（長方形／一行文字）：倒數＋對方的時間與狀態。加法：長按鎖定畫面 →「自訂」→ 點時間下面那一排 → 找 Scriptable。\n· 想換樣式（一整天／以現在為中心／大字倒數）或風格：網站 設定 →「進階」→「外觀」，小工具會跟著換…\n[看〈主畫面小工具安裝〉](guide:widget)"
+   "answer": "（prototype 不會真的問 Claude；這是說明書裡最相關的一段）\n· 中型：完整時間軸（推薦）。\n· 大型：上半跟中型一樣，下半列出接下來三段共同時光（兩人各自的時間、多久後），最下面是最新的 ♥ 或留言。\n· 小型：大字倒數、現在前後 6 小時的兩條短時間軸（對方在上）、對方的時間與狀態（醒著、上班中、勿擾…）、最新的 ♥。\n· 鎖定畫面（長方形／一行文字）：倒數＋對方的時間與狀態。加法：長按鎖定畫面 →「自訂」→ 點時間下面那一排 → 找 Scriptable。\n· 想換樣式（一整天／以現在為中心…\n[看〈主畫面小工具安裝〉](guide:widget)"
   },
   {
    "id": "q043",
@@ -2699,7 +2699,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 1.132,
+     "score": 1.073,
      "routed": false,
      "ok": true
     },
@@ -3290,7 +3290,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 3.329,
+     "score": 3.155,
      "routed": false,
      "ok": false
     }
@@ -3629,7 +3629,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 2.12,
+     "score": 2.01,
      "routed": false,
      "ok": true
     },
@@ -4266,10 +4266,10 @@
      "ok": false
     },
     {
-     "id": "widget-5",
+     "id": "widget-1",
      "title": "主畫面小工具安裝",
-     "heading": "小、中、大與鎖定畫面",
-     "score": 1.098,
+     "heading": "開頭",
+     "score": 1.067,
      "routed": false,
      "ok": false
     }
@@ -4289,14 +4289,14 @@
    "go": null,
    "oos": false,
    "rank": 1,
-   "top": 14.86,
+   "top": 14.947,
    "rejected": false,
    "retrieved": [
     {
      "id": "trouble-5",
      "title": "疑難排解",
      "heading": "設定複製錯了 › 開了勿擾，他那邊卻沒顯示（或關了還顯示）",
-     "score": 14.86,
+     "score": 14.947,
      "routed": false,
      "ok": true
     },
@@ -4304,7 +4304,7 @@
      "id": "contact-4",
      "title": "聯絡與想你",
      "heading": "會不會吵到他？",
-     "score": 3.855,
+     "score": 3.89,
      "routed": false,
      "ok": false
     },
@@ -4328,7 +4328,7 @@
      "id": "focus-1",
      "title": "用 iPhone「專注模式」自動告訴對方「勿擾」",
      "heading": "開頭",
-     "score": 1.772,
+     "score": 1.809,
      "routed": false,
      "ok": true
     }
@@ -5461,7 +5461,7 @@
      "id": "widget-5",
      "title": "主畫面小工具安裝",
      "heading": "小、中、大與鎖定畫面",
-     "score": 1.298,
+     "score": 1.231,
      "routed": false,
      "ok": false
     },

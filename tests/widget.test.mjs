@@ -212,12 +212,15 @@ test('時鐘：從當地午夜往上數，數到的就是現在的當地時間�
   secs.sort((a, b) => a - b).forEach((s, i) => near(shown[i], s, 2, '時鐘＝當地時間'));
 });
 
-test('medium C：大字倒數也是計時文字；large 直接畫在圖裡', async () => {
+test('medium C：大字倒數也是計時文字；large 是 338×354 的真圖（#17）：時鐘、倒數也是計時文字，下半列出接下來的共同時光', async () => {
   const c = await installScriptable({ files, parameter: LINK + '&v=C' }).run();
   assert.equal(c.allDates().filter(d => d.font.size >= 20).length, 1, '一個大字倒數');
   const large = await installScriptable({ files, parameter: LINK, family: 'large' }).run();
-  assert.equal(large.allDates().length, 0);
-  assert.match(large.backgroundImage.svg(), /\d+:\d\d/);
+  const svg = large.backgroundImage.svg();
+  assert.match(svg, /height="354"/, '背景圖是 338×354（不再拉伸中型的圖）');
+  assert.match(svg, /接下來的共同時光/, '下半段標題');
+  assert.ok(large.allDates().length >= 2, '時鐘、倒數是 iOS 計時文字（不畫死）');
+  assert.ok(large.allDates().every(d => d.style === 'timer'));
 });
 
 test('small、鎖定畫面長方形：倒數與對方時鐘都是計時文字', async () => {

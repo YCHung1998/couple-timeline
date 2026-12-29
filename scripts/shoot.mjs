@@ -26,7 +26,7 @@ const node = (it, horiz) => {
   if ('spacer' in it) return it.spacer == null ? '<div style="flex:1"></div>' : `<div style="flex:0 0 ${it.spacer}px"></div>`;
   if (it.image) return `<div style="width:${it.imageSize ? it.imageSize.width : 20}px;height:${it.imageSize ? it.imageSize.height : 20}px;flex:none;background:url('data:image/svg+xml,${encodeURIComponent(it.image.svg ? it.image.svg() : '')}') 0 0/100% 100%"></div>`;
   if (it.text !== undefined) return `<div style="${font(it.font)};color:${it.textColor ? it.textColor.hex : '#fff'};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0">${esc(it.text)}</div>`;
-  if (it.date) return `<div style="${font(it.font)};color:${it.textColor ? it.textColor.hex : '#fff'};white-space:nowrap">1:23:45</div>`;
+  if (it.date) return `<div style="${font(it.font)};color:${it.textColor ? it.textColor.hex : '#fff'};white-space:nowrap;flex:1;text-align:${it.align === 'right' ? 'right' : 'left'}">1:23:45</div>`;   // rightAlignText 也照做
   if (it.items) return stack(it);
   return '';
 };
